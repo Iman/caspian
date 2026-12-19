@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.26"
+          go-version: "1.27"
           check-latest: true
       - name: Run the build gate
         run: bash scripts/gate.sh
@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.26"
+          go-version: "1.27"
           check-latest: true
 
       - name: Build every artefact
@@ -103,7 +103,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.26"
+          go-version: "1.27"
           check-latest: true
       - uses: actions/setup-dotnet@v4
         with:
@@ -138,7 +138,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.26"
+          go-version: "1.27"
           check-latest: true
       - name: Build the macOS DMG
         run: bash packaging/darwin/build-dmg.sh "${{ github.ref_name }}" "${{ matrix.architecture }}"

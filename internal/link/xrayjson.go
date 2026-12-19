@@ -139,6 +139,10 @@ func proxyOutboundOf(outbounds []json.RawMessage) (*conf.OutboundDetourConfig, e
 	if chosen < 0 {
 		return nil, ErrNoProxyOutbound
 	}
+	// Inspect nested download streams too, before typed decoding drops old options.
+	if err := checkStreamOptions(outbounds[chosen]); err != nil {
+		return nil, err
+	}
 	var ob conf.OutboundDetourConfig
 	if err := json.Unmarshal(outbounds[chosen], &ob); err != nil {
 		return nil, ErrNoLink
@@ -146,36 +150,99 @@ func proxyOutboundOf(outbounds []json.RawMessage) (*conf.OutboundDetourConfig, e
 	return &ob, nil
 }
 
+// Follow the same object fields as the engine. JSON can repeat a stream
+// object and merge its members. A map would keep only the last occurrence.
+// Arbitrary HTTP header names never enter this view.
+type streamOptions struct {
+	StreamSettings, DownloadSettings, XHTTPSettings, SplitHTTPSettings, Extra *streamOptions
+	FinalMask, QuicParams, Sockopt                                            *streamOptions
+	DialerProxy                                                               string
+	UDPHop                                                                    json.RawMessage
+	UDP                                                                       []conf.Mask
+}
+
+func checkStreamOptions(raw []byte) error {
+	if len(raw) == 0 {
+		return nil
+	}
+	var options streamOptions
+	if json.Unmarshal(raw, &options) != nil {
+		return ErrNoLink
+	}
+	return options.check()
+}
+
+func (o *streamOptions) check() error {
+	if o.DialerProxy != "" {
+		return ErrChainedOutbound
+	}
+	if len(o.UDPHop) > 0 {
+		var legacy map[string]any
+		if json.Unmarshal(o.UDPHop, &legacy) != nil || len(legacy) > 0 {
+			return ErrLegacyHop
+		}
+	}
+	for _, mask := range o.UDP {
+		if strings.EqualFold(mask.Type, "noise") && mask.Settings != nil {
+			var noise struct{ Script string }
+			if json.Unmarshal(*mask.Settings, &noise) != nil || noise.Script != "" {
+				return ErrScript
+			}
+		}
+	}
+	for _, child := range []*streamOptions{o.StreamSettings, o.DownloadSettings, o.XHTTPSettings, o.SplitHTTPSettings, o.Extra, o.FinalMask, o.QuicParams, o.Sockopt} {
+		if child != nil {
+			if err := child.check(); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// Validate the new UDP mask after selection, before Xray expands port ranges.
+func checkHopPorts(stream *conf.StreamConfig) error {
+	if stream == nil || stream.FinalMask == nil {
+		return nil
+	}
+	for _, mask := range stream.FinalMask.Udp {
+		if !strings.EqualFold(mask.Type, "udphop") || mask.Settings == nil {
+			continue
+		}
+		var fields struct {
+			Ports json.RawMessage `json:"remotePorts"`
+		}
+		if json.Unmarshal(*mask.Settings, &fields) != nil {
+			return ErrBadPort
+		}
+		if len(fields.Ports) == 0 {
+			continue
+		}
+		var text string
+		if json.Unmarshal(fields.Ports, &text) == nil && strings.Contains(text, "env:") {
+			return ErrBadPort
+		}
+		var ports conf.PortList
+		if json.Unmarshal(fields.Ports, &ports) != nil || len(ports.Range) == 0 {
+			return ErrBadPort
+		}
+		for _, r := range ports.Range {
+			if r.From == 0 || r.To < r.From || r.To > 65535 {
+				return ErrBadPort
+			}
+		}
+	}
+	return nil
+}
+
 // checkChain refuses an outbound that dials through another outbound.
 //
-// Two ways to say it exist: streamSettings.sockopt.dialerProxy and the older
-// proxySettings.tag. Both name another outbound by tag, and the engine looks
-// that tag up only when it dials: transport/internet/dialer.go:271-279 in the
-// pinned xray-core returns "there is no outbound handler for dialerProxy" per
-// connection. So a dangling reference builds, starts, and carries nothing.
-//
-// Carrying the chained outbound as well was considered and not done, on what
-// the samples actually contain. Measured 2026-09-23 across the 209 documents in
-// the issue 7 samples (one v2rayN custom config, a 208-entry BPB array): zero
-// use dialerProxy or proxySettings. BPB expresses its TLS ClientHello fragment
-// as streamSettings.finalmask.tcp on the proxy outbound itself, which the
-// engine builds as a transport mask (infra/conf/transport_internet.go:2092-2098,
-// FragmentMask at :1406-1448) and which this package carries untouched. The
-// chained shape is the older form, where the fragment lived in a freedom
-// outbound's settings; the pinned engine still accepts that
-// (infra/conf/freedom.go:78), but it needs a second outbound, and this box
-// emits exactly one from what was pasted.
-//
-// There is a second reason, independent of the first. The tag is resolved
-// against the engine's whole outbound list, which in a running box is this
-// box's own document: "direct", "block" and "dns-out" (internal/xcfg/build.go,
-// direct, blackhole and dnsOut). A pasted "dialerProxy": "direct" would bind the
-// user's proxy to an outbound this box owns. No pasted text gets to name one.
-//
-// It runs from fill, so it holds for every input path, not only JSON. The
-// vendored share-link parser never sets either field today.
+// Xray no longer decodes proxySettings into a tag. Refuse the removed
+// setting and any socket-level reference to another outbound. Imported
+// profiles cannot select the appliance's direct, block or DNS outbounds.
+// checkStreamOptions also covers nested XHTTP download streams.
 func checkChain(ob *conf.OutboundDetourConfig) error {
-	if ob.ProxySettings != nil && ob.ProxySettings.Tag != "" {
+	if ob.ProxySettings != nil {
 		return ErrChainedOutbound
 	}
 	if ss := ob.StreamSetting; ss != nil && ss.SocketSettings != nil && ss.SocketSettings.DialerProxy != "" {
@@ -292,6 +359,18 @@ func flattenSettings(ob *conf.OutboundDetourConfig) error {
 			Password: s.Password, Flow: s.Flow,
 		}
 	case "shadowsocks":
+		var legacy struct {
+			UoT     bool `json:"uot"`
+			Servers []struct {
+				UoT bool `json:"uot"`
+			} `json:"servers"`
+		}
+		if json.Unmarshal(raw, &legacy) != nil {
+			return ErrNoLink
+		}
+		if legacy.UoT || (len(legacy.Servers) > 0 && legacy.Servers[0].UoT) {
+			return ErrUDPOverTCP
+		}
 		var c conf.ShadowsocksClientConfig
 		if json.Unmarshal(raw, &c) != nil {
 			return ErrNoLink
@@ -305,7 +384,7 @@ func flattenSettings(ob *conf.OutboundDetourConfig) error {
 		s := c.Servers[0]
 		out = &conf.ShadowsocksClientConfig{
 			Address: s.Address, Port: s.Port, Level: s.Level, Email: s.Email,
-			Cipher: s.Cipher, Password: s.Password, UoT: s.UoT, UoTVersion: s.UoTVersion,
+			Cipher: s.Cipher, Password: s.Password,
 		}
 	case "socks":
 		var c conf.SocksClientConfig

@@ -78,11 +78,7 @@ const tunReleaseGrace = 2 * time.Second
 
 // tunInboundNames returns the device name of every TUN inbound in cfg.
 //
-// The name is already defaulted by the time it gets here: infra/conf/tun.go
-// substitutes "xray0" for an empty name when it builds the protobuf, which
-// TestTheLoaderDefaultsTheTunDeviceName pins. An empty name reaching this
-// point would mean that stopped being true, and it is skipped rather than
-// guessed at, because a wrong name here deletes the wrong interface.
+// The loader supplies omitted names. Never guess the device to delete.
 func tunInboundNames(cfg *coreConfig) []string {
 	if cfg == nil {
 		return nil

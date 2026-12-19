@@ -176,7 +176,7 @@ Caspian کنٹرول میں **تیار** کا مطلب ہے کہ دو پس من�
 - ایک فعال انٹرنیٹ کنیکشن۔
 - ایک Wi-Fi اڈاپٹر جو Windows Mobile Hotspot کو سپورٹ کرتا ہے۔
 - [ونڈوز کے لیے گٹ](https://git-scm.com/download/win)
-- [1.26 یا بعد میں جائیں۔](https://go.dev/dl/)
+- [1.27 یا بعد میں جائیں۔](https://go.dev/dl/)
 - [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
 
 سیٹ اپ پروگرام اور ڈویلپر کا طریقہ x64 اور ARM64 ونڈوز سسٹم کو سپورٹ کرتا ہے۔
@@ -413,7 +413,7 @@ GitHub ایکشنز کے ذریعے ٹیگ شدہ کمٹ، اور ورک فلو 
 #### دستی: اسے خود بنائیں
 
 خودکار راستے کے بارے میں کچھ بھی ضروری نہیں ہے۔ ماخذ سے تعمیر Go کی ضرورت ہے۔
-1.26 یا بعد میں اور فنکشن میں ایک جیسی بائنری دیتا ہے۔
+1.27 یا بعد میں اور فنکشن میں ایک جیسی بائنری دیتا ہے۔
 
 گٹ کلون https://github.com/Iman/caspian.git
 سی ڈی Caspian
@@ -459,4 +459,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: c2e3cf2c15822dd24d4ad8935128a8cd77b53ea25f5d72dddf4d14a1633d04d2 -->
+<!-- English-source-sha256: e35e4c4a3ca5e29fb69ccebbd24e614f1ac05aaadb2df5a0d82fdde0f21ff38f -->

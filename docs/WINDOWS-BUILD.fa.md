@@ -1,40 +1,54 @@
+<div dir="ltr" align="left">
+
 [English](WINDOWS-BUILD.md) · [فارسی](WINDOWS-BUILD.fa.md) · [Русский](../README.ru.md) · [中文](../README.zh.md)
+
+</div>
+
+<div dir="rtl" align="right">
 
 # ساخت محلی Windows
 
 نسخهٔ انگلیسی مرجع این سند است. آزمون‌ها برابری شناسه‌ها و پیوندها را بررسی می‌کنند.
 از پوشهٔ مخزن اجرا کنید:
 
+<div dir="ltr" align="left">
+
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build-windows.ps1
 ```
 
+</div>
+
 این فرمان برنامهٔ Go، ابزار کمکی هات‌اسپات، برنامهٔ دسکتاپ و نصب‌کننده را می‌سازد.
-نسخهٔ پیش‌فرض `0.0.0` و معماری پیش‌فرض `x64` است.
+نسخهٔ پیش‌فرض <bdi dir="ltr">`0.0.0`</bdi> و معماری پیش‌فرض <bdi dir="ltr">`x64`</bdi> است.
 ساخت به دسترسی مدیر نیاز ندارد.
 
 ابزارهای لازم:
 
-- Go 1.26 یا جدیدتر
+- Go 1.27 یا جدیدتر
 - .NET SDK 9 یا جدیدتر
-- Inno Setup 6 در پوشهٔ نصب استاندارد یا روی `PATH`
+- Inno Setup 6 در پوشهٔ نصب استاندارد یا روی <bdi dir="ltr">`PATH`</bdi>
 
-Go و .NET باید روی `PATH` باشند.
+Go و .NET باید روی <bdi dir="ltr">`PATH`</bdi> باشند.
 اولین ساخت برای وابستگی‌ها و Wintun به اینترنت نیاز دارد.
-ساخت Wintun را در `.cache` ذخیره و در هر اجرا چک‌سام آن را مقایسه می‌کند.
+ساخت Wintun را در <bdi dir="ltr">`.cache`</bdi> ذخیره و در هر اجرا چک‌سام آن را مقایسه می‌کند.
 چک‌سام محتوای مورد انتظار فایل را مشخص می‌کند.
 
 برای نسخهٔ مشخص یا ARM64 اجرا کنید:
+
+<div dir="ltr" align="left">
 
 ```powershell
 .\build-windows.ps1 -Version 1.2.3 -Architecture arm64
 ```
 
+</div>
+
 خروجی‌ها:
 
-- نصب‌کننده: `out\installer\CaspianSetup-0.0.0-windows-x64.exe`
-- چک‌سام نصب‌کننده: همان مسیر با پسوند `.sha256`
-- برنامه و ابزارهای کمکی: `packaging\windows\installer\payload\x64\`
+- نصب‌کننده: <bdi dir="ltr">`out\installer\CaspianSetup-0.0.0-windows-x64.exe`</bdi>
+- چک‌سام نصب‌کننده: همان مسیر با پسوند <bdi dir="ltr">`.sha256`</bdi>
+- برنامه و ابزارهای کمکی: <bdi dir="ltr">`packaging\windows\installer\payload\x64\`</bdi>
 
 مسیرها نسخه و معماری انتخاب‌شده را به کار می‌برند.
 نصب‌کننده محیط اجرای .NET و Wintun را شامل می‌شود.
@@ -61,3 +75,5 @@ Go و .NET باید روی `PATH` باشند.
 <!-- Caspian guide navigation -->
 
 راهنماهای Caspian: [راه‌اندازی و پروتکل‌های پشتیبانی‌شده](../README.fa.md) · [جعل SNI برای عبور از DPI: تنظیم و محدودیت‌ها](SNI.fa.md).
+
+</div>

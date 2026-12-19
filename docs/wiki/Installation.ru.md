@@ -174,7 +174,7 @@ Windows отключает устройства, когда вы останав�
 - Активное подключение к Интернету.
 - Адаптер Wi-Fi, поддерживающий точку доступа Windows Mobile.
 - [Git для Windows](https://git-scm.com/download/win).
-- [Перейти на версию 1.26 или новее](https://go.dev/dl/).
+- [Перейти на версию 1.27 или новее](https://go.dev/dl/).
 - [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0).
 
 Программа установки и метод разработчика поддерживают системы Windows x64 и ARM64.
@@ -411,7 +411,7 @@ sha256sum -c SHA256SUMS --игнорировать отсутствие
 #### Руководство: собери сам
 
 Ничего об автоматизированном маршруте не требуется. Сборка из исходного кода требует Go
-1.26 или более поздней версии и дает идентичный по функциям двоичный файл.
+1.27 или более поздней версии и дает идентичный по функциям двоичный файл.
 
 git-клон https://github.com/Iman/caspian.git
 компакт-диск Caspianский
@@ -455,4 +455,4 @@ Zero и Zero W, которые его устанавливают. Рабочий
 Путеводители по Каспию: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
 
-<!-- English-source-sha256: c2e3cf2c15822dd24d4ad8935128a8cd77b53ea25f5d72dddf4d14a1633d04d2 -->
+<!-- English-source-sha256: e35e4c4a3ca5e29fb69ccebbd24e614f1ac05aaadb2df5a0d82fdde0f21ff38f -->

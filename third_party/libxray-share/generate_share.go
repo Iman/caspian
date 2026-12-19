@@ -236,7 +236,7 @@ func streamSettingsQuery(proxy conf.OutboundDetourConfig, link *url.URL) {
 			}
 		}
 
-		// QuicParams (bandwidth + port-hopping)
+		// QuicParams (bandwidth)
 		if streamSettings.FinalMask != nil && streamSettings.FinalMask.QuicParams != nil {
 			qp := streamSettings.FinalMask.QuicParams
 			if len(qp.BrutalUp) > 0 {
@@ -245,26 +245,27 @@ func streamSettingsQuery(proxy conf.OutboundDetourConfig, link *url.URL) {
 			if len(qp.BrutalDown) > 0 {
 				query = addQuery(query, "down", string(qp.BrutalDown))
 			}
-			if qp.UdpHop.PortList != nil {
-				var portList string
-				if json.Unmarshal(qp.UdpHop.PortList, &portList) == nil && len(portList) > 0 {
-					query = addQuery(query, "ports", portList)
-				}
-			}
-			if qp.UdpHop.Interval != nil {
-				query = addQuery(query, "hop-interval", strconv.FormatInt(int64(qp.UdpHop.Interval.From), 10))
-			}
 		}
-
-		// Salamander
-		if streamSettings.FinalMask != nil && len(streamSettings.FinalMask.Udp) > 0 {
-			mask := streamSettings.FinalMask.Udp[0]
-			if mask.Settings != nil {
-				var obfs *conf.Salamander
-				err := json.Unmarshal(*mask.Settings, &obfs)
-				if err == nil {
-					query = addQuery(query, "obfs", "salamander")
-					query = addQuery(query, "obfs-password", obfs.Password)
+		if streamSettings.FinalMask != nil {
+			for _, mask := range streamSettings.FinalMask.Udp {
+				if mask.Settings == nil {
+					continue
+				}
+				switch mask.Type {
+				case "udphop":
+					var hop conf.UDPHop
+					if json.Unmarshal(*mask.Settings, &hop) == nil && len(hop.RemotePorts.Range) > 0 {
+						query = addQuery(query, "ports", hop.RemotePorts.String())
+						if hop.Interval.From > 0 {
+							query = addQuery(query, "hop-interval", strconv.FormatInt(int64(hop.Interval.From), 10))
+						}
+					}
+				case "salamander":
+					var obfs conf.Salamander
+					if json.Unmarshal(*mask.Settings, &obfs) == nil && obfs.Password != "" {
+						query = addQuery(query, "obfs", "salamander")
+						query = addQuery(query, "obfs-password", obfs.Password)
+					}
 				}
 			}
 		}

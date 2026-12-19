@@ -67,18 +67,9 @@ package engine
 //	import proxy/tun directly: infra/conf/tun.go:4 imports it, and infra/conf
 //	is on the path from main.
 //
-// The whole JSON surface is three fields
-//
-//	infra/conf/tun.go:8-12 declares exactly:
-//	    Name      string `json:"name"`
-//	    MTU       uint32 `json:"MTU"`
-//	    UserLevel uint32 `json:"userLevel"`
-//
-//	Note the capitalised "MTU" JSON key. Defaults are applied at
-//	infra/conf/tun.go:21-27: name "xray0", MTU 1500. There is no address
-//	field, no routes field, no rules field, and no gateway field. Build()
-//	copies the three values into a tun.Config and returns; it validates
-//	nothing else.
+// Caspian sets the device name explicitly. Xray chooses a free name if
+// none is supplied. Caspian owns the routes and DNS, so it leaves the
+// automatic system configuration fields in infra/conf/tun.go unset.
 //
 // What the Linux implementation actually does
 //

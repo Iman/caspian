@@ -176,7 +176,7 @@ Control** را انتخاب کرده و روی **Finish** کلیک کنید.
 - یک اتصال اینترنتی فعال
 - یک آداپتور Wi-Fi که از Windows Mobile Hotspot پشتیبانی می کند.
 - [Git برای ویندوز](https://git-scm.com/download/win).
-- [برو 1.26 یا بالاتر](https://go.dev/dl/).
+- [برو 1.27 یا بالاتر](https://go.dev/dl/).
 - [NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0).
 
 برنامه راه اندازی و روش توسعه دهنده از سیستم های ویندوز x64 و ARM64 پشتیبانی می کند.
@@ -413,7 +413,7 @@ sha256sum -c SHA256SUMS --نادیده-نبود
 #### راهنما: خودتان آن را بسازید
 
 هیچ چیزی در مورد مسیر خودکار مورد نیاز نیست. ساختن از منبع نیاز به رفتن دارد
-1.26 یا بالاتر و یک تابع باینری یکسان می دهد.
+1.27 یا بالاتر و یک تابع باینری یکسان می دهد.
 
 git clone https://github.com/Iman/caspian.git
 سی دی کاسپین
@@ -459,4 +459,4 @@ bash scripts/gate.sh
 </div>
 
 
-<!-- English-source-sha256: c2e3cf2c15822dd24d4ad8935128a8cd77b53ea25f5d72dddf4d14a1633d04d2 -->
+<!-- English-source-sha256: e35e4c4a3ca5e29fb69ccebbd24e614f1ac05aaadb2df5a0d82fdde0f21ff38f -->

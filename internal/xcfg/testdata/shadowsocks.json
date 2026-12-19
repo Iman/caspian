@@ -43,9 +43,7 @@
         "level": 0,
         "method": "aes-256-gcm",
         "password": "not-a-real-password",
-        "port": 8388,
-        "uot": false,
-        "uotVersion": 0
+        "port": 8388
       },
       "tag": "proxy",
       "targetStrategy": ""

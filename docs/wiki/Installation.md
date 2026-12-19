@@ -163,7 +163,7 @@ This method needs these additional programs:
 - An active internet connection.
 - A Wi-Fi adapter that supports Windows Mobile Hotspot.
 - [Git for Windows](https://git-scm.com/download/win).
-- [Go 1.26 or later](https://go.dev/dl/).
+- [Go 1.27 or later](https://go.dev/dl/).
 - [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0).
 
 The setup program and developer method support x64 and ARM64 Windows systems.
@@ -387,7 +387,7 @@ readable even though it is not independently reproducible.
 #### Manual: build it yourself
 
 Nothing about the automated route is required. Building from source needs Go
-1.26 or later and gives a binary identical in function.
+1.27 or later and gives a binary identical in function.
 
     git clone https://github.com/Iman/caspian.git
     cd caspian

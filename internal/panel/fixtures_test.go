@@ -91,18 +91,8 @@ func unparseableConfig() string {
 // state instead. Raw xray JSON with an invented protocol fails at the first
 // state too, because internal/link finds no address in it.
 //
-// insecure=1 is the case that does reach the engine, and internal/link's own
-// TestAllowInsecureIsRejectedByTheEngine_KnownTrap documents why: the vendored
-// parser carries insecure=1 through to tlsSettings.allowInsecure, and
-// xray-core v1.260327.0 refuses such a config at
-// transport_internet.go:709-716 with a removed-feature error.
-//
-// The trap that comes with it, recorded by that same test: the gate is the WALL
-// CLOCK, not the engine version. The same binary accepted allowInsecure before
-// 2026-06-01 and refuses it after. So this fixture stops being an
-// engine-rejected config on a box whose clock has come up wrong, which is
-// exactly the condition design section 9 warns about. The test that uses it
-// checks the premise rather than assuming it.
+// The parser maps insecure=1 to allowInsecure. The engine refuses it
+// in infra/conf/transport_security.go regardless of the system clock.
 func engineRejectedConfig() string {
 	return "hysteria2://not-a-real-auth-string@" + fakeHostForPanel + ":443?insecure=1#Insecure"
 }

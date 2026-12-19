@@ -14,7 +14,7 @@ The build does not need administrator access.
 
 The build needs these tools:
 
-- Go 1.26 or later
+- Go 1.27 or later
 - .NET SDK 9 or later
 - Inno Setup 6, in a standard installation folder or on `PATH`
 

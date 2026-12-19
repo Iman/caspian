@@ -65,25 +65,20 @@ func TestGenerate_Hy2_WithBandwidth(t *testing.T) {
 func TestGenerate_Hy2_WithSalamanderBandwidthPortHopping(t *testing.T) {
 	tls := &conf.TLSConfig{ServerName: "example.com"}
 
-	portListJSON, err := json.Marshal("20000-40000")
-	require.NoError(t, err)
-
 	fm := &conf.FinalMask{
 		QuicParams: &conf.QuicParamsConfig{
 			Congestion: "brutal",
 			BrutalUp:   conf.Bandwidth("50 mbps"),
 			BrutalDown: conf.Bandwidth("100 mbps"),
-			UdpHop: conf.UdpHop{
-				PortList: portListJSON,
-				Interval: &conf.Int32Range{Left: 30, Right: 30, From: 30, To: 30},
-			},
 		},
 	}
-
-	salamander := &conf.Salamander{Password: "secret"}
-	salJSON, err := json.Marshal(salamander)
+	hop := conf.UDPHop{Mode: "intervalLocal,intervalRemote", RemotePorts: conf.PortList{Range: []conf.PortRange{{From: 20000, To: 40000}}}, Interval: conf.Int32Range{Left: 30, Right: 30, From: 30, To: 30}}
+	hopJSON, err := json.Marshal(&hop)
 	require.NoError(t, err)
-	fm.Udp = []conf.Mask{{Type: "salamander", Settings: new(json.RawMessage(salJSON))}}
+	mask := conf.Mask{Type: "udphop", Settings: new(json.RawMessage(hopJSON))}
+	salJSON, err := json.Marshal(&conf.Salamander{Password: "secret"})
+	require.NoError(t, err)
+	fm.Udp = []conf.Mask{mask, {Type: "salamander", Settings: new(json.RawMessage(salJSON))}}
 
 	ss := buildHy2StreamSettings("auth", tls, fm)
 	outbound := buildHy2Outbound(t, "auth", "host", 443, ss)
@@ -99,6 +94,15 @@ func TestGenerate_Hy2_WithSalamanderBandwidthPortHopping(t *testing.T) {
 	assert.Equal(t, "30", q.Get("hop-interval"))
 	assert.Equal(t, "salamander", q.Get("obfs"))
 	assert.Equal(t, "secret", q.Get("obfs-password"))
+}
+
+func TestGenerate_Hy2_HoppingWithoutBandwidth(t *testing.T) {
+	link, err := ConvertShareLinksToXrayJson(`hy2://auth@host:443?ports=20000-40000&hop-interval=17`)
+	require.NoError(t, err)
+	generated, err := shareLink(link.OutboundConfigs[0])
+	require.NoError(t, err)
+	assert.Equal(t, "20000-40000", generated.Query().Get("ports"))
+	assert.Equal(t, "17", generated.Query().Get("hop-interval"))
 }
 
 func TestGenerate_Hy2_WithFullTLSParams(t *testing.T) {

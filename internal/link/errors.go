@@ -31,6 +31,10 @@ import "errors"
 // purpose; the alternative is a panel that prints the user's key when they
 // mistype it.
 var (
+	ErrUDPOverTCP = errors.New("this engine cannot carry Shadowsocks UDP over TCP")
+	ErrLegacyHop  = errors.New("this profile uses the old QUIC hopping format. Import a Hysteria2 link with its port range instead")
+	ErrScript     = errors.New("this box does not accept scripts in proxy settings")
+
 	// ErrEmpty means nothing usable was pasted.
 	//
 	// This has to be checked here rather than relied on from below: the

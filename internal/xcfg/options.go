@@ -155,8 +155,7 @@ type TUN struct {
 	// developer machine with no /dev/net/tun and no root.
 	Disabled bool
 
-	// Name is the interface name. Empty means the engine default, "xray0",
-	// which this package writes out explicitly rather than leaving implicit.
+	// Name defaults to Caspian's explicit interface name so the firewall and engine agree.
 	Name string
 
 	// MTU is the interface MTU. Zero means the engine default, 1500.

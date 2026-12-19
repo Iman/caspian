@@ -206,3 +206,29 @@ func TestSplitServiceRejectsRealityBeforeMutation(t *testing.T) {
 		t.Fatal("mutated before validation")
 	}
 }
+
+// A local forwarder changes the dial address to loopback. Validate the
+// provider's public destination before that rewrite can affect policy.
+func TestPlainPublicVLESSRefusedBeforeForwarding(t *testing.T) {
+	w := newWorld(t)
+	req := startRequest(t)
+	l, err := link.Parse("vless://" + fakeUUID + "@192.0.2.1:443?security=none&type=tcp&encryption=none")
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.ConfigJSON, err = l.XrayConfig()
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.SpoofSNI = "cover.example.invalid"
+	w.svc.cfg.StartSNI = func(netip.AddrPort, string, snispoof.Options) (SNIForwarder, error) {
+		t.Fatal("forwarder started before validation")
+		return nil, nil
+	}
+	if fault := faultOf(w.svc.Start(t.Context(), req)); fault != panel.FaultEngineRejectedConfig {
+		t.Fatalf("unexpected refusal: %v", fault)
+	}
+	if len(w.mutatingCommands()) != 0 || len(w.eng.documents()) != 0 {
+		t.Fatal("refused endpoint changed the running system")
+	}
+}

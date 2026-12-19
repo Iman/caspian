@@ -46,23 +46,27 @@
         "finalmask": {
           "quicParams": {
             "bbrProfile": "",
+            "brutalDisableLossCompensation": false,
             "brutalDown": "200mbps",
             "brutalUp": "50mbps",
             "congestion": "brutal",
             "debug": false,
+            "disableChromeParrot": false,
+            "disableGSO": false,
             "disablePathMTUDiscovery": false,
+            "disableStatelessReset": false,
             "initConnectionReceiveWindow": 0,
             "initStreamReceiveWindow": 0,
             "keepAlivePeriod": 0,
             "maxConnectionReceiveWindow": 0,
             "maxIdleTimeout": 0,
             "maxIncomingStreams": 0,
-            "maxStreamReceiveWindow": 0,
-            "udpHop": {}
+            "maxStreamReceiveWindow": 0
           },
           "udp": [
             {
               "settings": {
+                "packetSize": "0",
                 "password": "not-a-real-password"
               },
               "type": "salamander"
@@ -78,7 +82,8 @@
             "rewriteHost": false,
             "statusCode": 0,
             "type": "",
-            "url": ""
+            "url": "",
+            "xForwarded": false
           },
           "udpIdleTimeout": 0,
           "version": 2
@@ -91,7 +96,6 @@
           "cipherSuites": "",
           "disableSystemRoot": false,
           "echConfigList": "",
-          "echForceQuery": "",
           "echServerKeys": "",
           "enableSessionResumption": false,
           "fingerprint": "",
@@ -101,6 +105,7 @@
           "pinnedPeerCertSha256": "",
           "rejectUnknownSni": false,
           "serverName": "www.fake-front.invalid",
+          "useSystemCA": false,
           "verifyPeerCertByName": ""
         }
       },

@@ -174,7 +174,7 @@ Web 面板变为绿色，然后重新连接每个设备。
 - 有效的互联网连接。
 - 支持 Windows Mobile 热点的 Wi-Fi 适配器。
 - [适用于 Windows 的 Git](https://git-scm.com/download/win)。
-- [转到 1.26 或更高版本](https://go.dev/dl/)。
+- [转到 1.27 或更高版本](https://go.dev/dl/)。
 - [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)。
 
 安装程序和开发者方法支持x64和ARM64 Windows系统。
@@ -411,7 +411,7 @@ sha256sum -c SHA256SUMS --忽略缺失
 #### 手册：自己构建
 
 不需要任何关于自动路线的信息。从源代码构建需要 Go
-1.26 或更高版本并给出功能相同的二进制文件。
+1.27 或更高版本并给出功能相同的二进制文件。
 
 git 克隆 https://github.com/Iman/caspian.git
 CaspianCD
@@ -455,4 +455,4 @@ SNI 欺骗来源：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-S
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: c2e3cf2c15822dd24d4ad8935128a8cd77b53ea25f5d72dddf4d14a1633d04d2 -->
+<!-- English-source-sha256: e35e4c4a3ca5e29fb69ccebbd24e614f1ac05aaadb2df5a0d82fdde0f21ff38f -->

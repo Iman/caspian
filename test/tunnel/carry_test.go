@@ -55,10 +55,11 @@ const (
 // attempt with a defect in it is a client that disagrees with a correct server:
 // which is what a user with a typo in their pasted link has.
 type attempt struct {
-	clientSecret string
-	clientPort   int
-	clientPin    string
-	startTunnel  bool
+	clientSecret    string
+	clientPort      int
+	clientPin       string
+	startTunnel     bool
+	expectRejection bool
 
 	// timeout bounds the request. Zero means carryTimeout.
 	timeout time.Duration
@@ -190,6 +191,15 @@ func carry(t *testing.T, p protocolCase, a attempt) error {
 	}
 
 	body, err := socksGet(fmt.Sprintf("127.0.0.1:%d", socksPort), originHost, sentinel.port, path, a.timeout)
+	if a.expectRejection {
+		if err == nil || len(origin.requests()) != 0 || len(sentinel.requests()) != sentinelBeforeTunnel {
+			return errors.New("rejected identity received a response or reached an endpoint")
+		}
+		if e == nil || e.State().Phase != engine.PhaseRunning {
+			return errors.New("client was not running for the rejection check")
+		}
+		return checkTheProxyOutboundCarriedIt(e, decoyAuthority)
+	}
 	if err != nil {
 		return fmt.Errorf("no traffic reached the origin through the %s tunnel: %w", p.name, err)
 	}

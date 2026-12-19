@@ -95,16 +95,7 @@ func textThatIsNotALinkAtAll(w *World) error {
 }
 
 // aLinkTheEngineWillNotAccept parses cleanly and is refused by the engine.
-// insecure=1 is the common shape for a self-signed server and xray-core
-// v1.260327.0 removed the option it maps to.
 func aLinkTheEngineWillNotAccept(w *World) error {
-	if !time.Now().After(allowInsecureGate) {
-		return fmt.Errorf(
-			"this machine's clock reads %s, before the %s gate on which the engine starts refusing "+
-				"allowInsecure, so this scenario cannot distinguish anything. That clock dependency is "+
-				"the trap itself: config validity is not a property of the config alone",
-			time.Now().UTC().Format(time.RFC3339), allowInsecureGate.Format("2006-01-02"))
-	}
 	w.pasted = insecureShareLink()
 	return nil
 }

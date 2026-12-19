@@ -1,6 +1,6 @@
 # Caspian on Windows 7 and older Windows, through VirtualBox
 
-[فارسی](WINDOWS-7.fa.md)
+[English](WINDOWS-7.md) · [فارسی](WINDOWS-7.fa.md) · [Русский](../README.ru.md) · [中文](../README.zh.md)
 
 > **Not yet tested on Windows 7.** Every step below uses tools that exist and
 > download today, and Caspian's own part is the normal Linux install. Nobody has

@@ -115,12 +115,11 @@
 // Read that narrowly, because the combinations this suite does not touch are
 // where a share link is most likely to differ from these:
 //
-//   - transport. Every row but hysteria2 runs over raw TCP. websocket, gRPC,
-//     httpupgrade, splithttp and kcp carry no traffic here, and internal/xcfg's
-//     goldens are still the only thing that looks at them.
-//   - TLS and REALITY. vless, vmess, shadowsocks and socks are driven with
-//     security none; trojan and hysteria2 with TLS pinned by digest. No row
-//     drives REALITY, whose server side needs a real handshake target.
+//   - Transport coverage includes VLESS over WebSocket, gRPC and HTTPUpgrade.
+//     TestXHTTPCarriesHTTP2AndHTTP3ThroughTheALPN checks XHTTP over TLS.
+//     TestRealityLoopback exercises VLESS over TCP and XHTTP with a local
+//     TLS target. These cases do not establish compatibility with every
+//     combination of security, transport and flow.
 //   - shadowsocks ciphers. aes-256-gcm only. The 2022 ciphers take a different
 //     code path (infra/conf/shadowsocks.go, buildShadowsocks2022) and are not
 //     exercised.

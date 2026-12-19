@@ -11,7 +11,7 @@
 # and to inspect what is inside a release. To actually run the appliance, use
 # install.sh on a real Linux machine. README.md, "Installing", has both routes.
 
-FROM golang:1.26-alpine AS build
+FROM golang:1.27-alpine AS build
 WORKDIR /src
 # Dependencies first, so a source-only change does not refetch the module graph.
 COPY go.mod go.sum ./

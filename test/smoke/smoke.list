@@ -64,6 +64,9 @@ internal/panel         ^TestGolden_StatusJSON$|^TestGolden_RouteInventory$
 # live if one existed.
 internal/privsvc       ^TestStartAppliesThingsInTheRequiredOrder$|^TestAFailedStartLeavesNothingApplied$|^TestWindowsSupportIsCheckedBeforeStartupChanges$
 
+# The stream remains usable after the dial context is cancelled.
+test/httpupgrade       ^TestSuccessfulHandoff$
+
 # Real traffic through a real xray-core server: one row per protocol the parser
 # accepts, driven from a pasted share link. The passing direction is well under a
 # second. The mutation half, TestEveryCarriageProofCanFail, runs the whole table

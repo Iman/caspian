@@ -99,17 +99,24 @@ func TestHysteria2_WithEverything(t *testing.T) {
 	assert.Equal(t, conf.Bandwidth("50 mbps"), qp.BrutalUp)
 	assert.Equal(t, conf.Bandwidth("100 mbps"), qp.BrutalDown)
 
-	// UdpHop
-	var portList string
-	require.NoError(t, json.Unmarshal(qp.UdpHop.PortList, &portList))
-	assert.Equal(t, "20000-40000", portList)
-	require.NotNil(t, qp.UdpHop.Interval)
-	assert.Equal(t, int32(30), qp.UdpHop.Interval.From)
-	assert.Equal(t, int32(30), qp.UdpHop.Interval.To)
+	// UDP hopping is represented as its own FinalMask UDP layer.
+	require.Len(t, ss.FinalMask.Udp, 2)
+	var hop conf.UDPHop
+	require.NoError(t, json.Unmarshal(*ss.FinalMask.Udp[0].Settings, &hop))
+	assert.Equal(t, "intervalLocal,intervalRemote", hop.Mode)
+	assert.Equal(t, "20000-40000", hop.RemotePorts.String())
+	assert.Equal(t, int32(30), hop.Interval.From)
 
-	// Salamander
-	require.Len(t, ss.FinalMask.Udp, 1)
-	assert.Equal(t, "salamander", ss.FinalMask.Udp[0].Type)
+	// Salamander follows the hopping mask.
+	assert.Equal(t, "salamander", ss.FinalMask.Udp[1].Type)
+}
+
+func TestHysteria2_HoppingBuildsAsXrayConfig(t *testing.T) {
+	outbound := parseHy2Link(t, "hy2://auth@host:443?ports=20000-40000&hop-interval=30")
+	stream, err := outbound.StreamSetting.Build()
+	require.NoError(t, err)
+	require.Len(t, stream.Udpmasks, 1)
+	assert.Equal(t, "xray.transport.internet.finalmask.udphop.Config", stream.Udpmasks[0].Type)
 }
 
 func TestHysteria2_WithTLSParams(t *testing.T) {
@@ -139,13 +146,12 @@ func TestHysteria2_PortsOnlyNoCongestion(t *testing.T) {
 	assert.Empty(t, string(qp.BrutalUp))
 	assert.Empty(t, string(qp.BrutalDown))
 
-	// UdpHop is set
-	var portList string
-	require.NoError(t, json.Unmarshal(qp.UdpHop.PortList, &portList))
-	assert.Equal(t, "20000-40000", portList)
-	require.NotNil(t, qp.UdpHop.Interval)
-	assert.Equal(t, int32(10), qp.UdpHop.Interval.From)
-	assert.Equal(t, int32(10), qp.UdpHop.Interval.To)
+	// UDPHop is a standalone mask.
+	require.Len(t, ss.FinalMask.Udp, 1)
+	var hop conf.UDPHop
+	require.NoError(t, json.Unmarshal(*ss.FinalMask.Udp[0].Settings, &hop))
+	assert.Equal(t, "20000-40000", hop.RemotePorts.String())
+	assert.Equal(t, int32(10), hop.Interval.From)
 }
 
 func TestHysteria2_TLSDefaultWhenSecurityOmitted(t *testing.T) {

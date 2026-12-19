@@ -49,15 +49,21 @@ func decodeBase64Text(text string) (string, error) {
 //   - one base64 blob that decodes to such lines
 //   - Clash / Clash.Meta YAML (proxies:)
 func ConvertShareLinksToXrayJson(links string) (*conf.Config, error) {
+	return ConvertWithSource(links, nil)
+}
+
+// ConvertWithSource reports each accepted URI before its index is lost.
+// The caller can check fields that typed engine decoding would discard.
+func ConvertWithSource(links string, accepted func(*url.URL)) (*conf.Config, error) {
 	text := strings.TrimSpace(links)
 	if strings.HasPrefix(text, "{") {
 		return parseXrayJSONConfig(text)
 	}
 	text = FixWindowsReturn(text)
 	if leadingLineHasShareScheme(text) {
-		return parsePlainShareLines(text)
+		return parsePlainShareLines(text, accepted)
 	}
-	return tryParseEncodedOrClash(text)
+	return tryParseEncodedOrClash(text, accepted)
 }
 
 func parseXrayJSONConfig(text string) (*conf.Config, error) {
@@ -90,7 +96,7 @@ func leadingLineHasShareScheme(text string) bool {
 	return false
 }
 
-func parsePlainShareLines(text string) (*conf.Config, error) {
+func parsePlainShareLines(text string, accepted func(*url.URL)) (*conf.Config, error) {
 	lines := strings.Split(text, "\n")
 	outbounds := make([]conf.OutboundDetourConfig, 0, len(lines))
 	for _, raw := range lines {
@@ -107,6 +113,9 @@ func parsePlainShareLines(text string) (*conf.Config, error) {
 		if err != nil {
 			continue
 		}
+		if accepted != nil {
+			accepted(u)
+		}
 		outbounds = append(outbounds, *ob)
 	}
 	if len(outbounds) == 0 {
@@ -115,10 +124,10 @@ func parsePlainShareLines(text string) (*conf.Config, error) {
 	return &conf.Config{OutboundConfigs: outbounds}, nil
 }
 
-func tryParseEncodedOrClash(text string) (*conf.Config, error) {
+func tryParseEncodedOrClash(text string, accepted func(*url.URL)) (*conf.Config, error) {
 	decoded, err := decodeBase64Text(text)
 	if err == nil {
-		return parsePlainShareLines(FixWindowsReturn(decoded))
+		return parsePlainShareLines(FixWindowsReturn(decoded), accepted)
 	}
 	return tryToParseClashYaml(text)
 }

@@ -174,7 +174,7 @@ Bu yöntem şu ek programlara ihtiyaç duyar:
 - Aktif bir internet bağlantısı.
 - Windows Mobile Hotspot'u destekleyen bir Wi-Fi bağdaştırıcısı.
 - [Windows için Git](https://git-scm.com/download/win).
-- [1.26 veya sonraki bir sürüme geçin](https://go.dev/dl/).
+- [1.27 veya sonraki bir sürüme geçin](https://go.dev/dl/).
 - [.NET 9 SDK'sı](https://dotnet.microsoft.com/download/dotnet/9.0).
 
 Kurulum programı ve geliştirici yöntemi x64 ve ARM64 Windows sistemlerini destekler.
@@ -411,7 +411,7 @@ bağımsız olarak tekrarlanamasa bile okunabilir.
 #### Kılavuz: kendiniz oluşturun
 
 Otomatik rota hakkında hiçbir şeye gerek yoktur. Kaynaktan inşa etmek için Go'ya ihtiyaç var
-1.26 veya üstü ve işlev açısından ikili özdeşlik verir.
+1.27 veya üstü ve işlev açısından ikili özdeşlik verir.
 
 git klonu https://github.com/Iman/caspian.git
 CD Caspian
@@ -455,4 +455,4 @@ SNI kimlik sahtekarlığı kredileri: Windows x64'te WinDivert (LGPL-3.0) ile [p
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: c2e3cf2c15822dd24d4ad8935128a8cd77b53ea25f5d72dddf4d14a1633d04d2 -->
+<!-- English-source-sha256: e35e4c4a3ca5e29fb69ccebbd24e614f1ac05aaadb2df5a0d82fdde0f21ff38f -->

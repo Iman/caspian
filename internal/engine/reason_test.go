@@ -69,9 +69,6 @@ func TestValidateReportsARemovedCipherAndARemovedInsecureFlag(t *testing.T) {
 	}
 	insecure := []byte(`{"outbounds":[{"protocol":"trojan","settings":{"servers":[{"address":"203.0.113.7","port":443,"password":"x"}]},"streamSettings":{"network":"tcp","security":"tls","tlsSettings":{"serverName":"example.invalid","allowInsecure":true}}}]}`)
 	err := Validate(insecure)
-	if err == nil {
-		t.Skip("this engine accepts allowInsecure, which is the documented clock trap before 2026-06-01 or a new engine; see TestAllowInsecureIsRejectedByTheEngine_KnownTrap in internal/link")
-	}
 	if got := ReasonOf(err); got != ReasonInsecureRemoved {
 		t.Errorf("allowInsecure: reason %q, want %q (error: %v)", got, ReasonInsecureRemoved, err)
 	}

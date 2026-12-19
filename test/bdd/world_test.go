@@ -79,20 +79,10 @@ func realityShareLink() string {
 
 // insecureShareLink parses and the engine refuses it.
 //
-// insecure=1 is the common shape for a self-signed server. The vendored parser
-// carries it through to tlsSettings.allowInsecure, and xray-core v1.260327.0
-// refuses any config containing it, pointing at pinnedPeerCertSha256 instead.
-// That refusal is gated on the WALL CLOCK, not on the version: the same binary
-// accepted it before 2026-06-01. See allowInsecureGate below, which turns a
-// silently-passing scenario into a loud failure on a box whose clock is behind.
+// The parser carries insecure=1 through to the removed allowInsecure setting.
 func insecureShareLink() string {
 	return "hysteria2://" + fakeAuth + "@" + fakeHost + ":443?insecure=1#Self-signed"
 }
-
-// allowInsecureGate is the date xray-core v1.260327.0 starts refusing
-// allowInsecure, read from infra/conf/transport_internet.go:709-716 by way of
-// internal/link's TestAllowInsecureIsRejectedByTheEngine_KnownTrap.
-var allowInsecureGate = time.Date(2026, 6, 1, 0, 0, 0, 0, time.UTC)
 
 // secrets is every value that must not appear in anything a user or a log file
 // can see. See theCredentialAppearsInNothingTheUserOrALogCanSee.

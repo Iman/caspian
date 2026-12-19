@@ -5,6 +5,7 @@ package link
 
 import (
 	"encoding/base64"
+	"net/url"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -95,14 +96,9 @@ type parsed struct {
 	// dropped is the first of the two classes List.Dropped counts.
 	dropped int
 
-	// names and refused are set only by the xray JSON path (xrayjson.go),
-	// where each entry is one pasted config object rather than one outbound.
-	// names[i] is that object's "remarks", the display name, which on that
-	// path does not travel in SendThrough. refused[i] is non-nil when the
-	// object held no usable proxy outbound; outbounds[i] is then the zero
-	// value and linkAt returns the error instead of reading it. Keeping the
-	// slot rather than removing it is what keeps the index of every later
-	// entry equal to its position in the pasted array.
+	// JSON carries display names in remarks. Both JSON and URI lists keep
+	// refused entries in place so later saved indices still identify the
+	// same server.
 	names   []string
 	refused []error
 }
@@ -138,7 +134,15 @@ func parseOutbounds(raw string) (*parsed, error) {
 
 	// The vendored parser's errors quote the user's input, so its error value
 	// is dropped rather than wrapped. See the comment in errors.go.
-	cfg, err := share.ConvertShareLinksToXrayJson(text)
+	var refused []error
+	cfg, err := share.ConvertWithSource(text, func(u *url.URL) {
+		q := u.Query()
+		err := checkStreamOptions([]byte(q.Get("fm")))
+		if err == nil {
+			err = checkStreamOptions([]byte(q.Get("extra")))
+		}
+		refused = append(refused, err)
+	})
 	if err != nil {
 		return nil, ErrNoLink
 	}
@@ -146,8 +150,8 @@ func parseOutbounds(raw string) (*parsed, error) {
 		return nil, ErrNoLink
 	}
 	return &parsed{
-		outbounds: cfg.OutboundConfigs,
-		dropped:   droppedLines(text, len(cfg.OutboundConfigs)),
+		outbounds: cfg.OutboundConfigs, refused: refused,
+		dropped: droppedLines(text, len(cfg.OutboundConfigs)),
 	}, nil
 }
 

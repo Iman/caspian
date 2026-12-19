@@ -264,6 +264,9 @@ func (l *Link) fill() error {
 	if err := checkChain(ob); err != nil {
 		return err
 	}
+	if err := checkHopPorts(ob.StreamSetting); err != nil {
+		return err
+	}
 	if err := flattenSettings(ob); err != nil {
 		return err
 	}
@@ -387,26 +390,8 @@ func (l *Link) requireTLSForTrojan() {
 // while this keeps the name the user typed. Where the engine acts, this changes
 // nothing.
 //
-// # allowInsecure is not an exception, for two measured reasons
-//
-// allowInsecure is the one case where an empty server name could be deliberate,
-// since InsecureSkipVerify satisfies crypto/tls on its own. It gets no special
-// treatment here, and neither reason is a judgement call.
-//
-// First, the engine does not treat it specially either: WithDestination ignores
-// AllowInsecure completely, testing only config.ServerName == ""
-// (config.go:490-496). Measured 2026-08-30 by calling the engine directly, with
-// AllowInsecure true and WithDestination, the result is ServerName
-// "example.invalid" for a domain destination and "203.0.113.9" for an IP one,
-// identical to AllowInsecure false. TestEngineFillsServerNameEvenWhenInsecure
-// pins that.
-//
-// Second, and decisive: in xray-core v1.260327.0 a config carrying allowInsecure
-// does not load at all. transport_internet.go:709-716 refuses it outright once
-// the wall clock is past 2026-06-01, so the combination this exception would
-// have served is unreachable. Note that it is the WALL CLOCK, not the version,
-// which matters on an appliance whose clock can be wrong on boot.
-// TestAllowInsecureIsRejectedByTheEngine_KnownTrap pins it.
+// The engine refuses allowInsecure in infra/conf/transport_security.go.
+// We still fill the name uniformly before engine validation.
 //
 // The one consequence of filling that is worth naming: where the name was empty
 // and now is not, an SNI extension appears where none did before. Measured on

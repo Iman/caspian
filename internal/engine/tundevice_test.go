@@ -64,12 +64,7 @@ func xrayModuleDir(t *testing.T) string {
 	return dir
 }
 
-// TestTheLoaderDefaultsTheTunDeviceName pins the behaviour tunInboundNames
-// relies on: by the time a config reaches this package the device name is
-// never empty, because infra/conf/tun.go substitutes "xray0" while building
-// the protobuf. tunInboundNames skips an empty name rather than guessing at
-// it, so if this default ever went away the engine would stop releasing the
-// device instead of deleting one by the wrong name.
+// Xray chooses an available device name when a caller omits it.
 func TestTheLoaderDefaultsTheTunDeviceName(t *testing.T) {
 	cfg, err := loadConfig([]byte(`{
   "inbounds": [{"tag": "tun-in", "protocol": "tun", "settings": {}}],
@@ -79,9 +74,8 @@ func TestTheLoaderDefaultsTheTunDeviceName(t *testing.T) {
 		t.Fatalf("loading a tun config with no name: %v", err)
 	}
 	got := tunInboundNames(cfg)
-	want := []string{"xray0"}
-	if !reflect.DeepEqual(got, want) {
-		t.Fatalf("tunInboundNames = %v, want %v", got, want)
+	if len(got) != 1 || got[0] == "" {
+		t.Fatal("expected a single non-empty TUN name from the loader")
 	}
 }
 

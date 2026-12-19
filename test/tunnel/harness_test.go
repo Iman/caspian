@@ -224,9 +224,7 @@ type serverCert struct {
 // So the whole client configuration, credential and trust anchor included,
 // still comes from one pasted string.
 //
-// allowInsecure would have been the other candidate and is unavailable on
-// purpose: TLSConfig.Build refuses it outright once the wall clock is past
-// 2026-06-01, pointing the reader at pinnedPeerCertSha256 instead.
+// The pinned engine refuses allowInsecure. Use a digest of the test certificate.
 func makeServerCert(t *testing.T) serverCert {
 	t.Helper()
 	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
@@ -295,7 +293,7 @@ func startXrayServer(t *testing.T, config func(int) string) int {
 		configJSON := config(port)
 		cfg, err := confserial.LoadJSONConfig(strings.NewReader(configJSON))
 		if err != nil {
-			return fmt.Errorf("the test server config did not load: %w\n%s", err, configJSON)
+			return fmt.Errorf("the test server config did not load: %w", err)
 		}
 		inst, err := core.New(cfg)
 		if err != nil {
@@ -322,14 +320,9 @@ func startXrayServer(t *testing.T, config func(int) string) int {
 // a name to get there (infra/conf/freedom.go, Build sets DestinationOverride
 // from Redirect). The origin's port enters the test HERE and nowhere the
 // client can see.
-// The empty "ipsBlocked" list is load bearing since xray-core v26.4.15. From
-// that version the freedom outbound behind a vless, vmess, trojan,
-// shadowsocks or hysteria INBOUND refuses private and loopback destinations
-// by default (proxy/freedom/freedom.go, "applying default private IP
-// blocking policy"), which is exactly what this loopback server does when it
-// forwards to the origin on 127.0.0.1. An explicit empty list is the
-// documented opt-out. The appliance itself is not affected: its inbounds are
-// tun, socks and dokodemo, none of which the default names.
+// Xray blocks private destinations behind proxy inbounds by default.
+// Allow only this test's loopback origin and port after the redirect.
+// The client receives neither the rule nor the origin port.
 func serverConfig(inbound string, originPort int) string {
 	return fmt.Sprintf(`{
   "log": {"loglevel": "warning"},
@@ -337,9 +330,9 @@ func serverConfig(inbound string, originPort int) string {
   "outbounds": [{
     "tag": "to-origin",
     "protocol": "freedom",
-    "settings": {"domainStrategy": "AsIs", "redirect": "127.0.0.1:%d", "ipsBlocked": []}
+    "settings": {"domainStrategy": "AsIs", "redirect": "127.0.0.1:%d", "finalRules": [{"action":"allow","ip":["127.0.0.1"],"port":%d}]}
   }]
-}`, inbound, originPort)
+}`, inbound, originPort, originPort)
 }
 
 // ---------------------------------------------------------------------------

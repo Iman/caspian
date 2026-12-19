@@ -201,14 +201,16 @@ func (proxy ClashProxy) shadowsocksOutbound() (*conf.OutboundDetourConfig, error
 	outbound.Protocol = "shadowsocks"
 	setOutboundName(outbound, proxy.Name)
 
-	settings := conf.ShadowsocksClientConfig{}
-
+	// Keep this removed field until the importer can refuse the entry by
+	// index. Dropping the entry here would shift later saved selections.
+	settings := struct {
+		conf.ShadowsocksClientConfig
+		UoT bool `json:"uot,omitempty"`
+	}{UoT: proxy.UdpOverTcp}
 	settings.Address = parseAddress(proxy.Server)
 	settings.Port = proxy.Port
-
 	settings.Cipher = proxy.Cipher
 	settings.Password = proxy.Password
-	settings.UoT = proxy.UdpOverTcp
 
 	settingsRawMessage, err := convertJsonToRawMessage(settings)
 	if err != nil {

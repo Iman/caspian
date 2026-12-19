@@ -13,7 +13,6 @@ import (
 	"reflect"
 	"strings"
 	"testing"
-	"time"
 
 	share "caspianbyoc.org/caspian/third_party/libxray-share"
 	xnet "github.com/xtls/xray-core/common/net"
@@ -1123,72 +1122,20 @@ func TestServerNameNotFilledWhenNotTLS(t *testing.T) {
 	}
 }
 
-// TestEngineFillsServerNameEvenWhenInsecure pins the engine behaviour the
-// no-exception-for-allowInsecure decision rests on.
-//
-// allowInsecure is the one case where an empty server name could be deliberate,
-// because InsecureSkipVerify satisfies crypto/tls on its own. The engine does
-// not treat it as deliberate: tls.WithDestination
-// (transport/internet/tls/config.go:490-496) tests only whether ServerName is
-// empty and never looks at AllowInsecure. This calls the engine directly rather
-// than reading it, so it fails if upstream changes its mind.
-func TestEngineFillsServerNameEvenWhenInsecure(t *testing.T) {
-	domain := xnet.TCPDestination(xnet.DomainAddress(fakeHost), xnet.Port(443))
-	ip := xnet.TCPDestination(xnet.ParseAddress("203.0.113.9"), xnet.Port(443))
-
-	cases := []struct {
-		name string
-		cfg  *xraytls.Config
-		dest xnet.Destination
-		want string
-	}{
-		{"secure, domain", &xraytls.Config{}, domain, fakeHost},
-		{"INSECURE, domain", &xraytls.Config{AllowInsecure: true}, domain, fakeHost},
-		{"INSECURE, ip", &xraytls.Config{AllowInsecure: true}, ip, "203.0.113.9"},
+func TestEngineFillsServerNameFromDestination(t *testing.T) {
+	for _, addr := range []xnet.Address{xnet.DomainAddress(fakeHost), xnet.ParseAddress("203.0.113.9")} {
+		dest := xnet.TCPDestination(addr, 443)
+		got := (&xraytls.Config{}).GetTLSConfig(xraytls.WithDestination(dest))
+		if got.ServerName != addr.String() {
+			t.Error("TLS server name does not match the destination")
+		}
 	}
-	for _, c := range cases {
-		t.Run(c.name, func(t *testing.T) {
-			got := c.cfg.GetTLSConfig(xraytls.WithDestination(c.dest))
-			if got.ServerName != c.want {
-				t.Errorf("engine ServerName = %q, want %q. If the engine now leaves "+
-					"it empty when allowInsecure is set, revisit fillMissingServerName: "+
-					"it deliberately matches this", got.ServerName, c.want)
-			}
-		})
-	}
-
-	// And the hysteria path, which passes no options and so fills nothing.
-	if got := (&xraytls.Config{AllowInsecure: true}).GetTLSConfig(); got.ServerName != "" {
-		t.Errorf("engine with no options filled ServerName as %q. If hysteria now gets "+
-			"a name from the engine, TestHysteria2WithoutSNIHasNoServerName_KnownGap "+
-			"should be revisited", got.ServerName)
+	if (&xraytls.Config{}).GetTLSConfig().ServerName != "" {
+		t.Error("unexpected server name without a destination")
 	}
 }
 
-// TestAllowInsecureIsRejectedByTheEngine_KnownTrap records why allowInsecure
-// needs no exception in fillMissingServerName, and a trap that is nastier than
-// it looks.
-//
-// insecure=1 is a common shape in share links for self-signed servers, and the
-// vendored parser carries it through to tlsSettings.allowInsecure
-// (third_party/libxray-share/stream.go:50-52). xray-core v1.260327.0 refuses
-// such a config outright: transport_internet.go:709-716 returns a removed-feature
-// error pointing at pinnedPeerCertSha256.
-//
-// The nasty part is that the gate is the WALL CLOCK, not the version. The same
-// binary with the same config accepted allowInsecure before 2026-06-01 and
-// refuses it after. On an appliance whose clock can come up wrong, that makes
-// config acceptance depend on the time, which is worth knowing next to the
-// clock check the design already calls for before any connect.
-//
-// This package does not pre-empt the rejection. That is the "engine rejected
-// it" state, which the panel has to tell apart from "link did not parse", and
-// conflating them would make a clear failure into a confusing one.
-func TestAllowInsecureIsRejectedByTheEngine_KnownTrap(t *testing.T) {
-	if !time.Now().After(time.Date(2026, 6, 1, 0, 0, 0, 0, time.UTC)) {
-		t.Skip("this machine's clock reads before 2026-06-01, which is exactly the " +
-			"trap: the engine still accepts allowInsecure on a box whose clock is behind")
-	}
+func TestAllowInsecureIsRejectedByTheEngine(t *testing.T) {
 	raw := "hysteria2://" + fakeAuth + "@" + fakeHost + ":443?insecure=1#Insecure"
 	l := mustParse(t, raw)
 

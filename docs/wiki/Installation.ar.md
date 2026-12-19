@@ -176,7 +176,7 @@ PowerShell أو Go أو .NET SDK.
 - اتصال إنترنت نشط.
 - محول Wi-Fi يدعم Windows Mobile Hotspot.
 - [جيت لنظام التشغيل Windows](https://git-scm.com/download/win).
-- [انتقل إلى 1.26 أو الأحدث](https://go.dev/dl/).
+- [انتقل إلى 1.27 أو الأحدث](https://go.dev/dl/).
 - [صافي 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0).
 
 يدعم برنامج الإعداد وطريقة المطور أنظمة Windows x64 وARM64.
@@ -413,7 +413,7 @@ sha256sum -c SHA256SUMS - تجاهل مفقود
 #### دليل: اصنعه بنفسك
 
 ليس هناك أي شيء مطلوب بشأن المسار الآلي. البناء من المصدر يحتاج إلى الذهاب
-1.26 أو أحدث ويعطي وظيفة ثنائية متطابقة.
+1.27 أو أحدث ويعطي وظيفة ثنائية متطابقة.
 
 بوابة استنساخ https://github.com/Iman/caspian.git
 مؤتمر نزع السلاح قزوين
@@ -459,4 +459,4 @@ Zero وZero W الذي يقوم بتثبيته. يتحقق سير عمل الإ�
 </div>
 
 
-<!-- English-source-sha256: c2e3cf2c15822dd24d4ad8935128a8cd77b53ea25f5d72dddf4d14a1633d04d2 -->
+<!-- English-source-sha256: e35e4c4a3ca5e29fb69ccebbd24e614f1ac05aaadb2df5a0d82fdde0f21ff38f -->

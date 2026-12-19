@@ -217,21 +217,14 @@ func TestTheThreeFailureStatesReachTheUser(t *testing.T) {
 	})
 
 	t.Run("the engine rejected it", func(t *testing.T) {
-		// The premise is checked rather than assumed. This fixture reaches the
-		// engine only because internal/link accepts it and the engine does not,
-		// and the engine's half of that is gated on the wall clock rather than
-		// on its version: allowInsecure was accepted before 2026-06-01 and is
-		// refused after. On a box whose clock has come up wrong, this config is
-		// a perfectly good one and the test would be asserting the wrong state.
+		// Verify the parser accepts the fixture before testing engine refusal.
 		if l, err := link.Parse(engineRejectedConfig()); err != nil {
 			t.Fatalf("premise gone: internal/link now refuses this fixture (%v), so it "+
 				"tests the parse state and not the engine state", err)
 		} else if cfg, cfgErr := l.XrayConfig(); cfgErr != nil {
 			t.Fatalf("premise gone: the fixture no longer builds a config document: %v", cfgErr)
 		} else if engine.Validate(cfg) == nil {
-			t.Skipf("premise gone: the engine now accepts this fixture. If this machine's " +
-				"clock reads before 2026-06-01 that is the documented trap; otherwise the " +
-				"engine has changed and this fixture needs replacing")
+			t.Fatal("the engine accepted the allowInsecure fixture")
 		}
 
 		h := newHarness(t)

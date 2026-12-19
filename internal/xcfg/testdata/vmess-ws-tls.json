@@ -55,7 +55,6 @@
           "cipherSuites": "",
           "disableSystemRoot": false,
           "echConfigList": "",
-          "echForceQuery": "",
           "echServerKeys": "",
           "enableSessionResumption": false,
           "fingerprint": "chrome",
@@ -65,6 +64,7 @@
           "pinnedPeerCertSha256": "",
           "rejectUnknownSni": false,
           "serverName": "cdn.fake.invalid",
+          "useSystemCA": false,
           "verifyPeerCertByName": ""
         },
         "wsSettings": {

@@ -2,6 +2,7 @@ package tunnel
 
 import (
 	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
 
@@ -173,4 +174,33 @@ func TestXHTTPCarriesHTTP2AndHTTP3ThroughTheALPN(t *testing.T) {
 				"engine rather than edited to match this test.", got)
 		}
 	})
+}
+
+// Exercise each ALPN against a server advertising only that protocol.
+// The origin still requires the fresh token and the intended proxy route.
+func TestXHTTPTLSLoopback(t *testing.T) {
+	for _, alpn := range []string{"h2", "h3"} {
+		t.Run(alpn, func(t *testing.T) {
+			p := protocolCase{
+				name: "vless XHTTP " + alpn, scheme: "vless", secret: credVLess, usesTLS: true,
+				inbound: func(port int, cert serverCert) string {
+					return fmt.Sprintf(`{
+						"listen":"127.0.0.1","port":%d,"protocol":"vless",
+						"settings":{"clients":[{"id":%q}],"decryption":"none"},
+						"streamSettings":{"network":"xhttp","xhttpSettings":{"path":"/x","mode":"stream-one"},
+							"security":"tls","tlsSettings":{"alpn":[%q],"certificates":[{"certificate":%s,"key":%s}]}}
+					}`, port, credVLess, alpn, jsonArray(cert.certPEM), jsonArray(cert.keyPEM))
+				},
+				shareLink: func(port int, secret, pin string) string {
+					return fmt.Sprintf("vless://%s@127.0.0.1:%d?encryption=none&type=xhttp&mode=stream-one&path=%%2Fx&security=tls&alpn=%s&pcs=%s", secret, port, alpn, pin)
+				},
+			}
+			if err := carry(t, p, attempt{startTunnel: true}); err != nil {
+				t.Fatal(err)
+			}
+			if err := carry(t, p, attempt{startTunnel: true, clientSecret: wrongUUID, timeout: blockedTimeout, expectRejection: true}); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
 }

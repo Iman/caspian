@@ -1,14 +1,11 @@
 package share
 
-import (
-	"encoding/json"
-
-	"github.com/xtls/xray-core/infra/conf"
-)
+import "github.com/xtls/xray-core/infra/conf"
 
 // buildHy2FinalMask builds Hysteria2 QUIC hop / bandwidth / salamander mask (shared by URI and Clash).
 func buildHy2FinalMask(up, down, ports string, hopInterval *int32, obfsType, obfsPassword string) (*conf.FinalMask, error) {
 	var quicParams *conf.QuicParamsConfig
+	var udpMasks []conf.Mask
 	if up != "" || down != "" || ports != "" {
 		quicParams = &conf.QuicParamsConfig{}
 		if up != "" || down != "" {
@@ -21,21 +18,20 @@ func buildHy2FinalMask(up, down, ports string, hopInterval *int32, obfsType, obf
 			quicParams.BrutalDown = conf.Bandwidth(down)
 		}
 		if ports != "" {
-			udpHop := conf.UdpHop{}
-			portListJSON, err := json.Marshal(ports)
+			// Preserve the original port expression until the importer validates
+			// this slot. Returning a parse error here would drop a whole line.
+			raw, err := convertJsonToRawMessage(struct {
+				Mode        string `json:"mode"`
+				RemotePorts string `json:"remotePorts"`
+				Interval    *int32 `json:"interval,omitempty"`
+			}{"intervalLocal,intervalRemote", ports, hopInterval})
 			if err != nil {
 				return nil, err
 			}
-			udpHop.PortList = portListJSON
-			if hopInterval != nil {
-				i := *hopInterval
-				udpHop.Interval = &conf.Int32Range{Left: i, Right: i, From: i, To: i}
-			}
-			quicParams.UdpHop = udpHop
+			udpMasks = append(udpMasks, conf.Mask{Type: "udphop", Settings: &raw})
 		}
 	}
 
-	var udpMasks []conf.Mask
 	if obfsType == "salamander" && obfsPassword != "" {
 		obfs := conf.Mask{Type: "salamander"}
 		salamander := &conf.Salamander{Password: obfsPassword}
@@ -44,7 +40,7 @@ func buildHy2FinalMask(up, down, ports string, hopInterval *int32, obfsType, obf
 			return nil, err
 		}
 		obfs.Settings = &salamanderRawMessage
-		udpMasks = []conf.Mask{obfs}
+		udpMasks = append(udpMasks, obfs)
 	}
 
 	if quicParams == nil && len(udpMasks) == 0 {
