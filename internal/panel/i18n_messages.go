@@ -333,6 +333,7 @@ var messagesFA = map[Key]string{
 	"problem.parse.route.advice":     "این کانفیگ WireGuard فقط بخشی از اینترنت را از سرور رد می‌کند. کانفیگی بخواهید که در AllowedIPs مقدار 0.0.0.0/0 داشته باشد.",
 	"problem.parse.setting.advice":   "در آن تنظیمی هست که کاسپین پشتیبانی نمی‌کند و حذف آن، نحوه اتصال شما را تغییر می‌دهد. از کسی که آن را به شما داده کانفیگ ساده‌تری بخواهید.",
 	"problem.parse.value.advice":     "چیزی در آن کم است یا شکل درستی ندارد. از کسی که کانفیگ را به شما داده یک نسخه تازه بخواهید.",
+	"problem.parse.snowflake.advice": "کاسپین از پل‌های Snowflake پشتیبانی نمی‌کند. از یک پل obfs4، webtunnel، meek_lite یا یک پل ساده استفاده کنید.",
 
 	// Faults.
 	"fault.noapadapter":             "هیچ آداپتوری روی این دستگاه نمی‌تواند هات‌اسپات بسازد. یک آداپتور وای‌فای USB به آن وصل کنید.",
@@ -432,10 +433,10 @@ var messagesFA = map[Key]string{
 	"cut.banner":                    "ترافیک دستگاه‌ها قطع است. دستگاه‌های شما هنوز به این وای‌فای وصل‌اند و می‌توانند همین صفحه را باز کنند، اما چیزی به اینترنت نمی‌رسد. راه‌اندازی دوباره این دستگاه این حالت را پاک می‌کند، ولی کاسپین خاموش بالا می‌آید، پس تا وقتی دکمه روشن کردن را نزنید ترافیک برنمی‌گردد.",
 	"action.working":                "در حال انجام درخواست… صفحه همچنان قابل استفاده است. لطفاً دوباره دکمه را نزنید.",
 	"action.stopping":               "در حال خاموش کردن هات‌اسپات و تونل… گوشی ارتباط با این صفحه را از دست می‌دهد. برای روشن کردن دوباره، پنل را روی خود دستگاه باز کنید.",
-	"action.failed":                 "پاسخ درخواست دریافت نشد؛ ممکن است هنوز در حال انجام باشد. قبل از تلاش دوباره، وضعیت را بررسی کنید. روی مک پنل محلی را باز کنید: 127.0.0.1:8088",
-	"action.stoppedremote":          "پس از درخواست خاموش کردن، ارتباط با پنل قطع شد. این اتفاق هنگام خاموش شدن وای‌فای طبیعی است، اما نتیجه هنوز تأیید نشده. برای بررسی و روشن کردن دوباره، پنل را روی خود دستگاه باز کنید؛ روی مک: 127.0.0.1:8088",
+	"action.failed":                 "پاسخ درخواست دریافت نشد؛ ممکن است هنوز در حال انجام باشد. قبل از تلاش دوباره، وضعیت را بررسی کنید. روی کامپیوتر کاسپین پنل محلی را باز کنید: 127.0.0.1:8088",
+	"action.stoppedremote":          "پس از درخواست خاموش کردن، ارتباط با پنل قطع شد. این اتفاق هنگام خاموش شدن وای‌فای طبیعی است، اما نتیجه هنوز تأیید نشده. برای بررسی و روشن کردن دوباره، پنل را روی کامپیوتر کاسپین باز کنید: 127.0.0.1:8088",
 	"action.stale":                  "وضعیت زنده در دسترس نیست؛ اطلاعات نمایش‌داده‌شده ممکن است قدیمی باشد. ارتباط با دستگاه را بررسی کنید.",
-	"power.caption":                 "هات‌اسپات و تونل را خاموش می‌کند، نه خود کامپیوتر را. گوشی دسترسی به این صفحه را از دست می‌دهد. برای روشن کردن دوباره روی مک از 127.0.0.1:8088 استفاده کنید. برای قطع موقت اینترنت، کنترل ترافیک را بزنید تا وای‌فای و پنل روشن بمانند.",
+	"power.caption":                 "هات‌اسپات و تونل را خاموش می‌کند، نه خود کامپیوتر را. گوشی دسترسی به این صفحه را از دست می‌دهد. برای روشن کردن دوباره، روی کامپیوتر کاسپین از 127.0.0.1:8088 استفاده کنید. برای قطع موقت اینترنت، کنترل ترافیک را بزنید تا وای‌فای و پنل روشن بمانند.",
 	"cut.caption":                   "فقط اینترنت دستگاه‌های وصل را قطع می‌کند. وای‌فای روشن می‌ماند و همین صفحه باز می‌ماند.",
 	"fault.radioblocked":            "آداپتور بی‌سیم خاموش است. کاسپین تلاش کرد روشنش کند و نتوانست. بعضی دستگاه‌ها برای این کار یک کلید یا یک دکمه روی صفحه‌کلید دارند.",
 	"fault.nointernet":              "خود این دستگاه به اینترنت وصل نیست. یک کابل شبکه به آن بزنید، یا آن را به یک شبکه وای‌فای وصل کنید تا کاسپین همان اتصال را به اشتراک بگذارد.",
@@ -864,6 +865,7 @@ var messagesEN = map[Key]string{
 	"problem.parse.route.advice":     "This WireGuard config sends only part of the internet through the server. Ask for one whose AllowedIPs includes 0.0.0.0/0.",
 	"problem.parse.setting.advice":   "It uses a setting Caspian does not support, and leaving the setting out would change how you connect. Ask whoever gave it to you for a plainer config.",
 	"problem.parse.value.advice":     "Something in it is missing or has the wrong shape. Ask whoever gave you the config for a fresh copy.",
+	"problem.parse.snowflake.advice": "Caspian does not support Snowflake bridges. Use an obfs4, webtunnel, meek_lite or plain bridge.",
 
 	// Faults.
 	"fault.noapadapter":             "No adapter on this box can create a hotspot. Plug in a USB WiFi adapter.",
@@ -963,10 +965,10 @@ var messagesEN = map[Key]string{
 	"cut.banner":                    "Client traffic is cut. Your devices are still connected to this WiFi and can open this page, but nothing reaches the internet. Restarting this box clears this state, but Caspian comes back switched off, so traffic does not return until you press the switch.",
 	"action.working":                "Applying your request… You can still use the page. Please do not submit it again.",
 	"action.stopping":               "Stopping the hotspot and tunnel… Your phone will lose this page. To switch on again, open the panel on the host device.",
-	"action.failed":                 "No response received; the operation may still be running. Check the status before retrying. On a Mac, use the local panel: 127.0.0.1:8088",
-	"action.stoppedremote":          "The panel disconnected after the stop request. This is expected if Wi-Fi stopped, but the result is not yet confirmed. Check and restart from the host device; on a Mac: 127.0.0.1:8088",
+	"action.failed":                 "No response received; the operation may still be running. Check the status before retrying. On the Caspian computer, use the local panel: 127.0.0.1:8088",
+	"action.stoppedremote":          "The panel disconnected after the stop request. This is expected if Wi-Fi stopped, but the result is not yet confirmed. Check and restart on the Caspian computer: 127.0.0.1:8088",
 	"action.stale":                  "Live status is unavailable. Displayed information may be out of date. Check your connection to this device.",
-	"power.caption":                 "Stops the hotspot and tunnel, not your computer. Your phone loses this page. To switch on again on a Mac, use 127.0.0.1:8088. To pause only internet access, use the traffic control and keep Wi-Fi and the panel available.",
+	"power.caption":                 "Stops the hotspot and tunnel, not your computer. Your phone loses this page. To switch on again, use 127.0.0.1:8088 on the Caspian computer. To pause only internet access, use the traffic control and keep Wi-Fi and the panel available.",
 	"cut.caption":                   "This stops only the internet for the joined devices. The WiFi stays on, and this page stays open.",
 	"fault.radioblocked":            "The wireless adapter is switched off. Caspian tried to switch it back on and could not. Some boxes have a switch or a keyboard key for this.",
 	"fault.nointernet":              "This box is not connected to the internet itself. Plug in a network cable, or connect it to a WiFi network, and Caspian will share that connection.",

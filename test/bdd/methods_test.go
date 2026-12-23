@@ -196,7 +196,7 @@ func clientPastes() []clientPaste {
 		{"ssr", "a ShadowsocksR link", "ssr://" + b64([]byte(entryHostA+":8388:origin:aes-256-cfb:plain:"+b64([]byte("pw")))),
 			"ssr://" + b64([]byte(entryHostA+":8388:origin:aes-256-gcm:plain:"+b64([]byte("pw")))), panel.MsgParseValue},
 		{"tor", "Tor bridge lines", "webtunnel 192.0.2.7:443 url=https://" + entryHostA + "/path\n",
-			"snowflake 192.0.2.3:80\n", panel.MsgParseValue},
+			"snowflake 192.0.2.3:80\n", panel.MsgParseSnowflake},
 		{"dnstunnel", "a DNS tunnel object", tunnel, strings.Replace(tunnel, strings.Repeat("1", 64), "", 1), panel.MsgParseValue},
 	}
 }

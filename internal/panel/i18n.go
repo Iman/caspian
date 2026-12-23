@@ -464,6 +464,7 @@ const (
 	MsgParseRoute       Key = "problem.parse.route.advice"
 	MsgParseSetting     Key = "problem.parse.setting.advice"
 	MsgParseValue       Key = "problem.parse.value.advice"
+	MsgParseSnowflake   Key = "problem.parse.snowflake.advice"
 
 	// Faults from the privileged side.
 	MsgFaultNoAPAdapter           Key = "fault.noapadapter"

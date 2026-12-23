@@ -168,6 +168,9 @@ func (l *Link) fillWave2() error {
 		if err = wave2(ob, &s, func(s outbound.TorSettings) interface{ Validate() error } { return s.Config(checkDataDir) }); err == nil {
 			err = l.endpoints(s.Config(checkDataDir).Endpoints())
 		}
+		if err != nil && hasSnowflake(s.Bridges) {
+			err = ErrSnowflake
+		}
 		l.Network, l.Security, settings = "tcp", SecurityOwn, s
 	}
 	if err != nil {
@@ -177,6 +180,20 @@ func (l *Link) fillWave2() error {
 	msg := json.RawMessage(raw)
 	ob.Settings = &msg
 	return nil
+}
+
+// hasSnowflake reports whether a bridge line names the Snowflake transport.
+func hasSnowflake(lines []string) bool {
+	for _, line := range lines {
+		f := strings.Fields(line)
+		if len(f) > 1 && strings.EqualFold(f[0], "bridge") {
+			f = f[1:]
+		}
+		if len(f) > 0 && f[0] == "snowflake" {
+			return true
+		}
+	}
+	return false
 }
 
 // addressOf reads the server before the settings are checked, so that a

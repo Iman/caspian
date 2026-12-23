@@ -3,7 +3,10 @@
 
 package link
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
 // The errors in this package are written to be shown to a non-technical user
 // and to be safe to write to a log file.
@@ -105,4 +108,8 @@ var (
 
 	// ErrBadSetting means a value is missing or has the wrong shape.
 	ErrBadSetting = errors.New("a setting in this config is missing or malformed")
+
+	// ErrSnowflake means a Tor bridge line names the Snowflake transport,
+	// which the Tor method here does not run.
+	ErrSnowflake = fmt.Errorf("%w: Caspian does not support Snowflake bridges; use an obfs4, webtunnel, meek_lite or plain bridge", ErrBadSetting)
 )

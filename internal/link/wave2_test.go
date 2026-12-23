@@ -271,3 +271,23 @@ func TestWave2Lists(t *testing.T) {
 		t.Fatalf("a lone shadowtls: %v", err)
 	}
 }
+
+// A Snowflake bridge is named as such, not reported as a broken paste.
+func TestSnowflakeBridgeIsNamedInTheRefusal(t *testing.T) {
+	line := "snowflake 192.0.2.3:80 " + w2Finger
+	for name, raw := range map[string]string{
+		"one line":          line,
+		"with Bridge":       "Bridge " + line,
+		"beside others":     torLines + line,
+		"tor settings JSON": `{"outbounds":[{"protocol":"tor","settings":{"bridges":["` + line + `"]}}]}`,
+	} {
+		_, err := Parse(raw)
+		if !errors.Is(err, ErrSnowflake) || !errors.Is(err, ErrBadSetting) {
+			t.Errorf("%s: got %v", name, err)
+			continue
+		}
+		if strings.Contains(err.Error(), "192.0.2.") || strings.Contains(err.Error(), w2Finger) {
+			t.Errorf("%s: the message quotes the input: %v", name, err)
+		}
+	}
+}

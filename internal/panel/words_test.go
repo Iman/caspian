@@ -150,6 +150,7 @@ func TestEveryLinkSentinelHasItsOwnWords(t *testing.T) {
 		"ErrNotFullRoute":         link.ErrNotFullRoute,
 		"ErrUnsupportedSetting":   link.ErrUnsupportedSetting,
 		"ErrBadSetting":           link.ErrBadSetting,
+		"ErrSnowflake":            link.ErrSnowflake,
 	}
 	seen := map[string]string{}
 	for name, err := range sentinels {
@@ -481,6 +482,22 @@ func TestEngineRejectionTellsTheTwoRemediableRefusalsApart(t *testing.T) {
 				t.Errorf("%s: %q and %q render the same sentence", lang, k, o)
 			}
 			seen[s] = k
+		}
+	}
+}
+
+func TestSnowflakeRefusalSaysWhatToUseInstead(t *testing.T) {
+	_, err := link.Parse("snowflake 192.0.2.3:80 0123456789012345678901234567890123456789")
+	p := ParseProblem(err)
+	for _, l := range []Lang{LangEN, LangFA} {
+		text := p.TextIn(l)
+		for _, want := range []string{"Snowflake", "obfs4", "webtunnel", "meek_lite"} {
+			if !strings.Contains(text, want) {
+				t.Errorf("%s: %q does not mention %s", l, text, want)
+			}
+		}
+		if strings.Contains(text, "192.0.2.3") {
+			t.Errorf("%s: the message quotes the input", l)
 		}
 	}
 }

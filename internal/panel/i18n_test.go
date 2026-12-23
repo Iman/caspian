@@ -13,9 +13,11 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"testing"
+	"unicode"
 )
 
 // A bilingual interface rots one string at a time: somebody adds a message in
@@ -810,5 +812,23 @@ func TestLanguagePreferencePrecedenceAndCookie(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// The panel runs on Windows, Linux and macOS, and on all three it listens on
+// loopback, so the way back after a stop is worded for all three.
+func TestStopAndFailureTextsNameNoOneSystem(t *testing.T) {
+	for _, l := range []Lang{LangEN, LangFA} {
+		for _, k := range []Key{MsgActionFailed, MsgActionStoppedRemote, MsgPowerCaption} {
+			s := T(l, k)
+			// Whole words: the Persian for "possible" contains the letters.
+			words := strings.FieldsFunc(s, func(r rune) bool { return !unicode.IsLetter(r) })
+			if slices.Contains(words, "Mac") || slices.Contains(words, "مک") {
+				t.Errorf("%s %s names one system: %s", l, k, s)
+			}
+			if !strings.Contains(s, "127.0.0.1:8088") {
+				t.Errorf("%s %s lost the local address: %s", l, k, s)
+			}
+		}
 	}
 }

@@ -5,7 +5,7 @@
 # NOT pinned: it changes often and a churning golden trains people to
 # accept diffs unread. A key vanishing is the failure this file catches.
 
-## en: 474 keys
+## en: 475 keys
   action.failed
   action.stale
   action.stoppedremote
@@ -377,6 +377,7 @@
   problem.parse.route.advice
   problem.parse.scheme.advice
   problem.parse.setting.advice
+  problem.parse.snowflake.advice
   problem.parse.transport.advice
   problem.parse.uuid.advice
   problem.parse.value.advice
@@ -481,7 +482,7 @@
   wifi.qr.caption
   wifi.qr.failed
 
-## fa: 474 keys
+## fa: 475 keys
   action.failed
   action.stale
   action.stoppedremote
@@ -853,6 +854,7 @@
   problem.parse.route.advice
   problem.parse.scheme.advice
   problem.parse.setting.advice
+  problem.parse.snowflake.advice
   problem.parse.transport.advice
   problem.parse.uuid.advice
   problem.parse.value.advice
