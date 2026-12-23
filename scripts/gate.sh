@@ -183,12 +183,11 @@ fi
 # The output is kept so the coverage floors below are computed from THIS run
 # rather than from a stored number.
 
-# The full race matrix exceeded ten minutes on Linux and thirty on Windows.
+# The full race matrix exceeded thirty minutes on Linux and on Windows.
 # Keep every case, with a bounded package timeout that can be overridden.
 test_timeout=${CASPIAN_TEST_TIMEOUT:-}
 if [ -z "$test_timeout" ]; then
-    test_timeout=30m
-    if [ "$goos" = "windows" ]; then test_timeout=45m; fi
+    test_timeout=45m
 fi
 step "go test -count=1 -race -cover -timeout=$test_timeout ./..."
 test_output=$(mktemp)
