@@ -54,11 +54,11 @@ claims and this project does not let them blur.
 
 ## New methods and formats
 
-The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
+The new methods and formats are in v0.3.0.
 
 WireGuard, AmneziaWG, TUIC v5 and AnyTLS can be pasted and run. So can sing-box JSON and SIP008. A Clash profile may also carry `wireguard`, `tuic` and `anytls` proxies. In a list, links of the new kinds are numbered after the older kinds, so a saved choice keeps its server.
 
-All four carry TCP and UDP. The proof is on loopback only: tests in `test/tunnel` send traffic through servers built from the public libraries. None has been tried on hardware, on a real hotspot or with a real provider. A setting that would change how or where you connect, and that this box cannot honour, is refused and not dropped.
+All four carry TCP and UDP. Automated tests in `test/tunnel` send traffic through servers built from the public libraries. A setting that would change how or where you connect, and that this box cannot honour, is refused and not dropped.
 
 ### WireGuard
 
@@ -144,7 +144,7 @@ SNI spoofing does not apply to any of these methods. The panel checks that a ser
 
 ### Eight further methods
 
-Eight further methods can be pasted and run: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor with bridges and a DNS tunnel. They are proven on loopback only, not on hardware, on a real hotspot or with a real provider.
+Eight further methods can be pasted and run: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor with bridges and a DNS tunnel. Their test status is in [Test status](https://github.com/Iman/caspian/wiki/Protocols-and-Transports#test-status).
 
 | Method | What to paste |
 |---|---|
@@ -171,6 +171,27 @@ With ShadowTLS, NaiveProxy, the DNS tunnel and Tor, UDP from your devices is dro
 Refused: `faketcp` and `wechat-video` for Hysteria 1; `snowflake` bridges and any bridge line with `proxy=` or `targets=`; ShadowTLS version 1; and a profile that turns certificate checks off.
 
 Install Tor before you switch on: `apt install tor obfs4proxy` on Debian, Ubuntu and Raspberry Pi OS (from the Tor Project repository), `dnf install tor obfs4` on Fedora, `brew install tor obfs4proxy` or `sudo port install tor` on macOS, and the Tor Expert Bundle unpacked to `C:\Program Files\Tor` on Windows. MacPorts has no `obfs4proxy`, so only plain bridges work there. `webtunnel` bridges need `lyrebird`. If something is missing, the panel shows the steps. Tor can take up to three minutes to start.
+
+## Test status
+
+State on 23 December 2026.
+
+- All new methods except the DNS tunnel passed a test with one real server on the internet, from Linux, with the tunnel device off. They passed for web traffic, and for UDP where the method carries it.
+- Tor was tested with an `obfs4` bridge only.
+- A phone used the hotspot on Windows 11 with VLESS REALITY and with TUIC.
+- A phone used the hotspot on a Raspberry Pi 5 with VLESS REALITY, with the internet and the hotspot on the built-in Wi-Fi at 2.4 GHz.
+
+Not tested:
+
+- The DNS tunnel on a real server.
+- The other new methods through a hotspot.
+- A commercial provider.
+- `webtunnel` and `meek_lite` bridges.
+- Speed.
+- Caspian on a computer that also runs Docker.
+- The macOS hotspot with this version.
+
+On Windows, if the Caspian service crashes, the hotspot stops and the computer uses its own internet connection again.
 
 ## Protocols and transports
 
@@ -314,7 +335,7 @@ no exit IP is captured and none can be.
 
 The last four rows are newer and differ from the paragraph above. TUIC, WireGuard and AmneziaWG reach the server over UDP, and all four were also driven with UDP datagrams. TUIC and AnyTLS run against servers built from their own libraries, not from xray-core.
 
-The eight rows above TUIC v5 are newer still. Mieru, Juicity, Hysteria 1 and ShadowsocksR were also driven with UDP datagrams. The DNS tunnel row runs against the public `dnstt` server. The Tor row uses a stand-in program in place of `tor`, so no real Tor has run.
+The eight rows above TUIC v5 are newer still. Mieru, Juicity, Hysteria 1 and ShadowsocksR were also driven with UDP datagrams. The DNS tunnel row runs against the public `dnstt` server. The Tor row uses a stand-in program in place of `tor`, so no real Tor runs in this automated test.
 
 `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` reads the accepted-scheme
 list out of `internal/link`'s source, so another scheme cannot be added
@@ -332,13 +353,17 @@ is not what the parser accepts, and it is not what the loopback suite carries.
 | VLESS | ws (WebSocket) | TLS | yes, through a CDN |
 | VLESS | httpupgrade | TLS | yes, through a CDN |
 | VLESS | xhttp | TLS | yes |
-| VMess, Trojan, Shadowsocks, SOCKS, Hysteria2, TUIC, AnyTLS, WireGuard, AmneziaWG, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor, DNS | any | any | no |
+| VLESS | tcp (raw) | REALITY | yes, on Windows 11 and on a Raspberry Pi 5 with a phone; exit checked on the computer, 23 December 2026 |
+| TUIC v5 | QUIC | TLS | yes, on a Windows 11 hotspot with a phone; the exit was the server, 23 December 2026 |
+| VMess, Trojan, Shadowsocks, SOCKS, Hysteria2, AnyTLS, WireGuard, AmneziaWG, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor, DNS | any | any | no |
 
 Each of those was proven by driving a real browser on a real phone joined to the
 hotspot. The exit address was captured from two independent sources and matched
 to the server the configuration names. Three different servers were used and
 each returned a different address, so a repeated or cached reading cannot be
 mistaken for a working tunnel.
+
+The two rows dated 23 December 2026 come from a later test with one server, and the paragraph above does not describe them. For TUIC on Windows 11, the IP check page on the phone and the check on the computer both showed the server. For VLESS with REALITY on Windows 11 and on the Raspberry Pi 5, the exit address was checked on the computer itself, and the phone worked through the hotspot.
 
 A row that is not proven is not a claim that it is broken. It is a claim that
 nobody has watched a packet come out of the far end, which is a different thing

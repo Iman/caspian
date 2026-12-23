@@ -76,7 +76,7 @@ SNI هو اسم الخادم في تحية TLS.
 إذا فشل التأكيد، فسيتم إغلاق الاتصال دون إعادة توجيه الدفق الحقيقي.
 لا يعود إلى الاتصال العادي.
 
-ولا ينطبق كذلك على WireGuard أو AmneziaWG أو TUIC أو AnyTLS، ويرفض Caspian هذا الجمع. الطرق والصيغ الجديدة موجودة في الفرع main وليست في v0.2.14، وستأتي مع الإصدار القادم. ولا ينطبق على NaiveProxy وShadowTLS وMieru وJuicity وHysteria 1 وShadowsocksR وTor ونفق DNS.
+ولا ينطبق كذلك على WireGuard أو AmneziaWG أو TUIC أو AnyTLS، ويرفض Caspian هذا الجمع. الطرق والصيغ الجديدة موجودة في الإصدار v0.3.0. ولا ينطبق على NaiveProxy وShadowTLS وMieru وJuicity وHysteria 1 وShadowsocksR وTor ونفق DNS.
 
 يحتاج Fake SNI على نظام التشغيل Windows x64 إلى ملفات WinDivert المضمنة في بنية المثبت المحلي.
 لا يمكن لـ Windows ARM64 استخدام SNI المزيف؛ لا يستخدم وضع الانقسام فقط الواجهة الخلفية للحزمة.
@@ -142,4 +142,4 @@ SNI هو اسم الخادم في تحية TLS.
 </div>
 
 
-<!-- English-source-sha256: fca9aba7df85ecd9321eeb8d311cba02cae8536bed19d543bbcdba811aa554de -->
+<!-- English-source-sha256: c69b47fa38339ea49bb6024451b4b21f73e11913ffde7c23fb407e7a4e162c88 -->

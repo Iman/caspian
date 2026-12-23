@@ -12,6 +12,8 @@
 
 Use the installation guide for download verification, updates, and available removal procedures. Packaging and release automation remain in the repository.
 
+Version v0.3.0 adds twelve connection methods: WireGuard, AmneziaWG, TUIC v5, AnyTLS, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor with bridges and a DNS tunnel. It also reads sing-box JSON and SIP008.
+
 Version v0.2.14 limits retries for tunnel test port collisions to five attempts. It adds regression tests and updates the main CI actions to Node.js 24. [Pull request #12](https://github.com/Iman/caspian/pull/12) contains these changes.
 
 Each version tag starts the release workflow. The workflow runs the build gate, then builds Linux binaries and Windows and macOS installers. It saves these files and `SHA256SUMS` in an Actions artifact named `release-<tag>`.

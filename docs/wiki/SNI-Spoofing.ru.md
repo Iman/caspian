@@ -74,7 +74,7 @@ SOCKS может согласовать отдельную конечную то
 Если подтверждение не удалось, соединение закрывается без пересылки реального потока.
 Он не возвращается к обычному соединению.
 
-Она также не применяется к WireGuard, AmneziaWG, TUIC и AnyTLS: Caspian отклоняет такое сочетание. Новые методы и форматы есть в ветке main, их нет в v0.2.14, они выйдут в следующем релизе. Она не применяется и к NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor и DNS-туннелю.
+Она также не применяется к WireGuard, AmneziaWG, TUIC и AnyTLS: Caspian отклоняет такое сочетание. Новые методы и форматы есть в v0.3.0. Она не применяется и к NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor и DNS-туннелю.
 
 Для поддельного SNI в Windows x64 требуются файлы WinDivert, включенные в сборку локального установщика.
 Windows ARM64 не может использовать поддельный SNI; режим «только разделение» не использует серверную часть пакета.
@@ -138,4 +138,4 @@ Caspianские гиды: [настройка и поддерживаемые п
 [Результаты проверки и оставшиеся тесты оборудования](https://github.com/Iman/caspian/blob/main/docs/SNI-VALIDATION.md).
 
 
-<!-- English-source-sha256: fca9aba7df85ecd9321eeb8d311cba02cae8536bed19d543bbcdba811aa554de -->
+<!-- English-source-sha256: c69b47fa38339ea49bb6024451b4b21f73e11913ffde7c23fb407e7a4e162c88 -->

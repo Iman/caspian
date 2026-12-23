@@ -147,7 +147,7 @@ D  [1] --Wi-Fi--> [2: one radio] --Wi-Fi--> [3]
 
 کاسپین از 18 روش اتصال پشتیبانی می‌کند.
 
-نکته: روش‌های جدول دوم در شاخه <span dir="ltr">main</span> هستند. در <code dir="ltr">v0.2.14</code> نیستند. با انتشار بعدی می‌آیند.
+نکته: روش‌های جدول دوم در نسخه <code dir="ltr">v0.3.0</code> تازه هستند.
 
 ### روش‌های موجود در <span dir="ltr">v0.2.14</span>
 
@@ -189,8 +189,8 @@ D  [1] --Wi-Fi--> [2: one radio] --Wi-Fi--> [3]
 - محتوای اشتراک <span dir="ltr">Base64</span>
 - <span dir="ltr">YAML</span> از <span dir="ltr">Clash</span> و <span dir="ltr">Clash.Meta</span>
 - <span dir="ltr">Xray JSON</span>، یک کانفیگ یا فهرستی از کانفیگ‌ها
-- <span dir="ltr">sing-box JSON</span> (انتشار بعدی)
-- <span dir="ltr">SIP008</span> (انتشار بعدی)
+- <span dir="ltr">sing-box JSON</span>
+- <span dir="ltr">SIP008</span>
 
 کاسپین فقط سرورها را از کانفیگ برمی‌دارد. از قواعد مسیریابی یا تنظیمات <span dir="ltr">DNS</span> آن استفاده نمی‌کند.
 
@@ -225,6 +225,7 @@ D  [1] --Wi-Fi--> [2: one radio] --Wi-Fi--> [3]
 - کلاینت <span dir="ltr">NaiveProxy</span> در کاسپین از کد <span dir="ltr">Chromium</span> استفاده نمی‌کند. شناسایی آن آسان‌تر از کلاینت اصلی است.
 - کاسپین هنگام شروع، برای روش‌هایی که با <span dir="ltr">UDP</span> به سرور وصل می‌شوند سرور را بررسی نمی‌کند.
 - یک شبکه می‌تواند هر یک از این روش‌ها را مسدود کند.
+- در <span dir="ltr">Windows</span>، اگر سرویس کاسپین از کار بیفتد، هات‌اسپات متوقف می‌شود و کامپیوتر دوباره از اتصال اینترنت خودش استفاده می‌کند. محافظت برای دستگاه‌های متصل است.
 
 هشدار: اگر می‌توانید کانفیگ <span dir="ltr">TLS</span> یا <span dir="ltr">REALITY</span> بگیرید، از کانفیگ بدون رمزگذاری استفاده نکنید. بدون رمزگذاری، ارائه‌دهنده اینترنت شما می‌تواند آدرس‌هایی را که بازدید می‌کنید ببیند. همچنین می‌تواند اطلاعات ورود داخل کانفیگ را کپی کند. پنل برای این کانفیگ‌ها هشدار نشان می‌دهد.
 
@@ -234,9 +235,14 @@ D  [1] --Wi-Fi--> [2: one radio] --Wi-Fi--> [3]
 |---|---|---|
 | گوشی واقعی روی هات‌اسپات واقعی، با ثبت آدرس خروجی | <span dir="ltr">VLESS</span> با <span dir="ltr">REALITY</span>، <span dir="ltr">WebSocket</span>، <span dir="ltr">HTTPUpgrade</span> و <span dir="ltr">XHTTP</span> | موفق |
 | آزمون خودکار از راه یک سرور آزمایشی محلی | هر 18 روش | موفق |
+| سرور واقعی روی اینترنت، از <span dir="ltr">Linux</span>، دستگاه تونل خاموش، 23 دسامبر 2026: ترافیک وب، و <span dir="ltr">UDP</span> در روش‌هایی که آن را حمل می‌کنند | همه روش‌های تازه به جز تونل <span dir="ltr">DNS</span>. <span dir="ltr">Tor</span> فقط با بریج <code dir="ltr">obfs4</code> | موفق |
+| گوشی واقعی روی هات‌اسپات، <span dir="ltr">Windows 11</span>، 23 دسامبر 2026 | <span dir="ltr">VLESS</span> با <span dir="ltr">REALITY</span>، <span dir="ltr">TUIC v5</span> | موفق |
+| گوشی واقعی روی هات‌اسپات، <span dir="ltr">Raspberry Pi 5</span>، اینترنت و هات‌اسپات روی وای‌فای داخلی در 2.4 گیگاهرتز، 23 دسامبر 2026 | <span dir="ltr">VLESS</span> با <span dir="ltr">REALITY</span> | موفق |
 | گوشی واقعی روی هات‌اسپات واقعی | همه روش‌های دیگر | انجام نشده |
 
-آزمون <span dir="ltr">Tor</span> به جای <span dir="ltr">Tor</span> از یک برنامه جایگزین استفاده می‌کند. اتصال به شبکه واقعی <span dir="ltr">Tor</span> آزمایش نشده است.
+آزمون خودکار <span dir="ltr">Tor</span> به جای <span dir="ltr">Tor</span> از یک برنامه جایگزین استفاده می‌کند.
+
+آزمایش نشده است: تونل <span dir="ltr">DNS</span> روی سرور واقعی؛ سایر روش‌های تازه از راه هات‌اسپات؛ ارائه‌دهنده تجاری؛ بریج‌های <code dir="ltr">webtunnel</code> و <code dir="ltr">meek_lite</code>؛ سرعت؛ کاسپین روی کامپیوتری که <span dir="ltr">Docker</span> هم اجرا می‌کند؛ هات‌اسپات <span dir="ltr">macOS</span> با این نسخه.
 
 جزئیات هر روش در [راهنمای پروتکل‌ها](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.fa) آمده است. [<span dir="ltr">README</span> نسخه <span dir="ltr">v0.2.14</span>](https://github.com/Iman/caspian/blob/v0.2.14/README.fa.md) ([نسخه انگلیسی](https://github.com/Iman/caspian/blob/v0.2.14/README.md)) سابقه کامل آزمون‌های اوت و سپتامبر 2026 را نگه می‌دارد.
 

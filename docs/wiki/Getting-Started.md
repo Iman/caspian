@@ -33,9 +33,9 @@ including REALITY, plus `vmess`, `trojan`, `ss`, `socks`, `hysteria2`, `hy2`,
 name. WireGuard and AmneziaWG `.conf` files, sing-box JSON and SIP008 go in the
 same box.
 
-The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
+The new methods and formats are in v0.3.0.
 
-Eight further methods can be pasted and run: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor with bridges and a DNS tunnel. They are proven on loopback only, not on hardware, on a real hotspot or with a real provider. Tor must be installed by you; Caspian ships none and downloads none. ShadowTLS, NaiveProxy, the DNS tunnel and Tor carry no UDP. Mieru needs a correct clock. ShadowsocksR gives no modern protection, and its cipher `none` encrypts nothing. NaiveProxy here is not Chromium and is easier to recognise. `juicity-server` cuts UDP packets to 2048 bytes.
+Eight further methods can be pasted and run: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor with bridges and a DNS tunnel. The new methods, except the DNS tunnel, passed a test with a real server on 23 December 2026. Most of them are not tested through a hotspot. See [Test status](https://github.com/Iman/caspian/wiki/Protocols-and-Transports#test-status). Tor must be installed by you; Caspian ships none and downloads none. ShadowTLS, NaiveProxy, the DNS tunnel and Tor carry no UDP. Mieru needs a correct clock. ShadowsocksR gives no modern protection, and its cipher `none` encrypts nothing. NaiveProxy here is not Chromium and is easier to recognise. `juicity-server` cuts UDP packets to 2048 bytes.
 
 A config with no encryption also runs: VLESS to a public server without TLS, REALITY or VLESS Encryption, SOCKS to a public server, and ShadowsocksR with the cipher `none`. The panel warns that the internet provider can see the names and addresses of the sites visited, can copy the login in the config, and can read any page that is not HTTPS. Ask for a TLS or REALITY config. Fake SNI and TLS splitting are refused for such a config.
 
@@ -57,15 +57,14 @@ iproute2 6.15.0, brcmfmac on phy0, NetworkManager rendered by netplan.
 on x86_64, aarch64, armv7l or armv6l, with systemd 240 or newer, run as root.
 Each refusal names what it found.
 
-The Linux and Raspberry Pi backend needs two network interfaces in one of the
-arrangements below. See [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md), section 4.7. The current
+The Linux and Raspberry Pi backend uses one of the arrangements below, or one built-in radio for both the internet and the hotspot. See [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md), section 4.7. The current
 macOS backend uses wired Ethernet for the internet connection and built-in
 Wi-Fi for the hotspot. Windows uses a Wi-Fi adapter that supports Mobile
 Hotspot.
 
 ```mermaid
 flowchart LR
-    subgraph modea["Mode A, the measured one"]
+    subgraph modea["Mode A, measured"]
         A1["Ethernet<br/>brings the internet in"] --- A2["Built-in WiFi<br/>becomes the hotspot"]
     end
     subgraph modeb["Mode B, never run on real hardware"]
@@ -77,14 +76,16 @@ Mode B has never been run. `PROVENANCE.md` records that the target has exactly
 one radio and no USB device attached, so every mode B fixture in the tree is
 authored rather than captured.
 
-**On the measured hardware, bringing the hotspot up costs the box its own
-WiFi.** The `brcmfmac` driver refuses `iw phy phy0 interface add ap0 type __ap`
+One radio for both works only when the radio and its driver allow it. On 23 December 2026 a Raspberry Pi 5 ran the internet connection and the hotspot on its one built-in radio, on one channel, and a phone used the hotspot.
+
+**In the measurement of 30 August 2026, bringing the hotspot up cost the box
+its own WiFi.** The `brcmfmac` driver refuses `iw phy phy0 interface add ap0 type __ap`
 with `Input/output error (-5)`, even though `iw list` advertises the
 combination. So the appliance falls back to taking over `wlan0`: it releases the
 interface from NetworkManager, strips the address it holds on the house network,
 and retypes it. Both the refusal and the successful takeover sequence are
 measured and recorded in `PROVENANCE.md`. The panel and the log say what that
-costs before it happens. Test: `TestTheTakeoverSaysWhatItCost`.
+costs before it happens. Test: `TestTheTakeoverSaysWhatItCost`. The result of 23 December 2026 differs from this one. The reason is not established.
 
 Creating a second interface stays the first choice, because when it works it
 costs the user nothing. The fallback is reached only after the first choice has

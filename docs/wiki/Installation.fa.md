@@ -54,12 +54,12 @@ PowerShell، Go، یا NET SDK.
 
 اکثر رایانه های Intel و AMD از نصب کننده x64 استفاده می کنند:
 
-- `CaspianSetup-0.2.1-windows-x64.exe`
+- `CaspianSetup-0.3.0-windows-x64.exe`
 
 کامپیوترهای ویندوزی با اسنپدراگون یا پردازنده ARM دیگر از ARM64 استفاده می کنند
 نصب کننده:
 
-- `CaspianSetup-0.2.1-windows-arm64.exe`
+- `CaspianSetup-0.3.0-windows-arm64.exe`
 
 اگر نوع رایانه خود را نمی دانید، **تنظیمات** را باز کنید. **سیستم** را انتخاب کنید،
 سپس **درباره**. خط **نوع سیستم** را بخوانید.
@@ -247,8 +247,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\windows\unin
 <a id="choose-the-correct-download-1"></a>
 #### دانلود صحیح را انتخاب کنید
 
-- مک های اینتل از `Caspian-v0.2.4-macos-amd64.dmg` استفاده می کنند.
-- مک های اپل سیلیکون (M1 یا بالاتر) از `Caspian-v0.2.4-macos-arm64.dmg` استفاده می کنند.
+- مک های اینتل از `Caspian-v0.3.0-macos-amd64.dmg` استفاده می کنند.
+- مک های اپل سیلیکون (M1 یا بالاتر) از `Caspian-v0.3.0-macos-arm64.dmg` استفاده می کنند.
 
 اگر نمی‌دانید Mac دارای یک سیستم عامل است، **منوی اپل → درباره این مک** را باز کنید
 پردازنده اینتل یا سیلیکون اپل.
@@ -256,7 +256,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\windows\unin
 <a id="install-and-approve-the-first-opening"></a>
 #### افتتاحیه اول را نصب و تایید کنید
 
-برنامه v0.2.4 به صورت ad-hoc امضا شده است اما هنوز با یک توسعه دهنده اپل امضا نشده است
+برنامه v0.3.0 به صورت ad-hoc امضا شده است اما هنوز با یک توسعه دهنده اپل امضا نشده است
 شناسه یا محضر اپل. بنابراین دروازه بان **«کاسپین» را باز نشده نشان می دهد**
 و می گوید که اپل نمی تواند تأیید کند که این برنامه عاری از بدافزار است. این یک نیست
 خرابی برنامه اخطار را فقط برای فایلی که از
@@ -376,7 +376,7 @@ curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh | کم
 
 برای نصب یک نسخه خاص، تگ مثال زیر را جایگزین کنید:
 
-sudo env CASPIAN_VERSION=v0.2.5 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 
 
 <a id="forgotten-panel-password"></a>
@@ -459,4 +459,4 @@ bash scripts/gate.sh
 </div>
 
 
-<!-- English-source-sha256: e35e4c4a3ca5e29fb69ccebbd24e614f1ac05aaadb2df5a0d82fdde0f21ff38f -->
+<!-- English-source-sha256: 67308c315492fdcc6d925967cdb4c65b9ae2005a816d297c4d1e02b6fc90d76e -->

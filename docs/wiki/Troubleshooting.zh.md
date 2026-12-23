@@ -40,6 +40,8 @@ D  [1] --Wi-Fi--> [2: one radio] --Wi-Fi--> [3]
 
 这些是当前代码可以计划或拒绝的安排。他们并不对每个适配器、操作系统更新或笔记本电脑进行认证。可以加入家庭网络的 Wi-Fi 适配器可能仍然无法创建热点。 Linux USB配置有模型测试；现有的硬件记录并不能证明每个 USB 适配器都可以工作。在 macOS 上，使用以太网和内置 Wi-Fi 作为记录的路径。插入 USB Wi-Fi 并不会消除该限制。
 
+如果互联网和热点共用一个 Wi-Fi 适配器，两者使用同一个信道。部分 5 GHz 信道不允许开热点。在 Linux 和 Raspberry Pi 上，Caspian 此时会说明原因，并且不启动热点。任选一种做法：用网线连接互联网，并让本计算机断开那个 Wi-Fi 网络；让本计算机连接 2.4 GHz 的 Wi-Fi 网络；或者增加第二个能创建热点的 Wi-Fi 适配器。并非每个 USB 适配器都能做到。
+
 <a id="connect-first-then-start"></a>
 ## 先连接，再启动
 
@@ -96,14 +98,14 @@ sudo systemctl restart caspian.service caspian-panel.service
 
 Caspian 接受 VLESS、VMess、Shadowsocks、SOCKS、Trojan 和 Hysteria2 链接，包括 hy2 别名。它还接受受支持的 Clash/Clash.Meta YAML、完整的 Xray JSON 配置（单个，或由其组成的 JSON 数组，例如为 xray 提供的 BPB 订阅）、链接列表和 base64 订阅内容。它使用您选择的列表中的任何条目。订阅地址可以保存在配置旁边，并在您通过隧道按下按钮时刷新。向您的提供商询问实际支持的配置，而不是帐户密码或网页链接。
 
-它还接受 TUIC、AnyTLS 和 WireGuard 链接，WireGuard 和 AmneziaWG 的 `.conf` 文件，sing-box JSON 和 SIP008。 新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
+它还接受 TUIC、AnyTLS 和 WireGuard 链接，WireGuard 和 AmneziaWG 的 `.conf` 文件，sing-box JSON 和 SIP008。 新的方式和格式包含在 v0.3.0 中。
 
 支持的传输名称包括 raw/tcp、ws、grpc、httpupgrade、xhttp/splithttp 和 kcp/mkcp。协议、传输和安全设置必须兼容；并非所有组合都有效。不要重命名不受支持的协议以使其通过验证。有关限制和测试证据，请参阅方案指南。
 
 <a id="ask-for-help-without-sharing-secrets"></a>
 ## 关于新方式的提示
 
-新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
+新的方式和格式包含在 v0.3.0 中。
 
 | 面板提示 | 怎么办 |
 |---|---|
@@ -117,7 +119,7 @@ Caspian 接受 VLESS、VMess、Shadowsocks、SOCKS、Trojan 和 Hysteria2 链接
 | 找到了 Tor，但其他用户可以改动该程序 | 按常规方式重新安装 |
 | 已开启 Tor 配置但网页仍打不开 | 最多等待三分钟让 Tor 启动 |
 
-另有八种方式可以粘贴并运行：NaiveProxy、ShadowTLS、Mieru、Juicity、Hysteria 1、ShadowsocksR、使用网桥的 Tor 和 DNS 隧道。它们仅在本机回环上验证过，未在硬件、真实热点或真实服务商上验证。 Tor 需要您自行安装，Caspian 不附带也不下载。ShadowTLS、NaiveProxy、DNS 隧道和 Tor 不传输 UDP。Mieru 要求时钟准确。ShadowsocksR 不提供现代意义上的保护，其 `none` 加密方式不加密任何内容。这里的 NaiveProxy 并非 Chromium，更容易被识别。`juicity-server` 会把 UDP 数据包截断到 2048 字节。
+另有八种方式可以粘贴并运行：NaiveProxy、ShadowTLS、Mieru、Juicity、Hysteria 1、ShadowsocksR、使用网桥的 Tor 和 DNS 隧道。除 DNS 隧道外，新方式在 2026 年 12 月 23 日通过了与真实服务器的测试。其中大多数未经热点测试。参见[测试状态](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.zh#test-status)。 Tor 需要您自行安装，Caspian 不附带也不下载。ShadowTLS、NaiveProxy、DNS 隧道和 Tor 不传输 UDP。Mieru 要求时钟准确。ShadowsocksR 不提供现代意义上的保护，其 `none` 加密方式不加密任何内容。这里的 NaiveProxy 并非 Chromium，更容易被识别。`juicity-server` 会把 UDP 数据包截断到 2048 字节。
 
 没有加密的配置也能运行：不带 TLS、REALITY 或 VLESS Encryption 连接公网服务器的 VLESS，连接公网服务器的 SOCKS，以及加密方式为 `none` 的 ShadowsocksR。面板会警告：网络服务商能看到您访问的网站名称和地址，能复制配置中的登录信息，并能读取任何非 HTTPS 的页面。请索取 TLS 或 REALITY 配置。对这类配置，SNI 伪装和 TLS 分片会被拒绝。
 
@@ -146,4 +148,4 @@ Caspian 接受 VLESS、VMess、Shadowsocks、SOCKS、Trojan 和 Hysteria2 链接
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: 32f46eedde56ad71a55835be20ab68245cb71fc11d63e81328433201e5503074 -->
+<!-- English-source-sha256: ffc956e2d9e7308a541cc80336a00ad2e39dff0a5a635ca4904ab593a6e84490 -->

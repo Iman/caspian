@@ -30,7 +30,7 @@ AGPL-3.0-or-later，第 7 条下有三个附加条款。所有三个条款均属
 目的包括商业目的。你不可以做的就是筹集资金
 作者姓名。
 
-选择 AGPL 而不是 GPL，是因为本程序通常作为供他人连接的服务运行，第 13 条弥补了普通 GPL 留下的缺口。不能使用宽松许可证，因为二进制文件静态链接了 GPL-3.0-or-later 代码：`github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`、`github.com/sagernet/sing-quic` 和 `github.com/anytls/sing-anytls`。因此组合作品必须采用 GPL 系列条款，不能使用 MIT 或 Apache-2.0。新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
+选择 AGPL 而不是 GPL，是因为本程序通常作为供他人连接的服务运行，第 13 条弥补了普通 GPL 留下的缺口。不能使用宽松许可证，因为二进制文件静态链接了 GPL-3.0-or-later 代码：`github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`、`github.com/sagernet/sing-quic` 和 `github.com/anytls/sing-anytls`。因此组合作品必须采用 GPL 系列条款，不能使用 MIT 或 Apache-2.0。新的方式和格式包含在 v0.3.0 中。
 
 <a id="built-on"></a>
 ## 建立在
@@ -120,4 +120,4 @@ Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/
 [WinDivert — 巴兹尔 (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2)：Windows x64、LGPL-3.0。
 
 
-<!-- English-source-sha256: 7db296f4ff6601bb0bece24d76b6d00102ee5b984048325e16267d9860c056a5 -->
+<!-- English-source-sha256: 9123ae50ce3737cbbe87b814746d9da2e3ea1e9c120071c6025e7af2f7baa43b -->

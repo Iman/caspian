@@ -15,6 +15,8 @@
 
 
 
+Версия v0.3.0 добавляет двенадцать методов подключения: WireGuard, AmneziaWG, TUIC v5, AnyTLS, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor с мостами и DNS-туннель. Она также читает sing-box JSON и SIP008.
+
 Версия v0.2.14 ограничивает повторные попытки при конфликтах портов в тестах туннеля пятью попытками. Она добавляет регрессионные тесты и переводит основные действия CI на Node.js 24. Эти изменения входят в [запрос на слияние №12](https://github.com/Iman/caspian/pull/12).
 
 Каждый тег версии запускает процесс подготовки релиза. Процесс выполняет обязательные проверки сборки, затем собирает двоичные файлы Linux и установщики Windows и macOS. Он сохраняет эти файлы и `SHA256SUMS` в артефакте Actions с именем `release-<tag>`.
@@ -33,4 +35,4 @@
 Путеводители по Каспию: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
 
-<!-- English-source-sha256: a9ab0e86be7d35f94287c908aeec1ca9a0d9077e04d8bc103cab930f647e8798 -->
+<!-- English-source-sha256: 086208cb00e1b83de9af7f1b5a74a77af2b90466de7d2d2fb65132f9b2343f29 -->

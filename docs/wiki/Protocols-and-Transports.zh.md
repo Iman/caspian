@@ -54,11 +54,11 @@ BPB 条目。通过 dialer proxy 或 proxy settings 链接到另一个 outbound 
 <a id="protocols-and-transports-1"></a>
 ## 新的方式和格式
 
-新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
+新的方式和格式包含在 v0.3.0 中。
 
 可以粘贴并运行 WireGuard、AmneziaWG、TUIC v5 和 AnyTLS，也可以粘贴 sing-box JSON 和 SIP008。Clash 配置中还可以包含 `wireguard`、`tuic` 和 `anytls` 代理。在列表中，新种类的链接排在原有种类之后编号，因此已保存的选择仍指向同一台服务器。
 
-四种方式都传输 TCP 和 UDP。证据仅来自本机回环：`test/tunnel` 中的测试让流量经过用公开库搭建的服务器。它们都没有在硬件、真实热点或真实服务商上试过。凡是会改变连接方式或连接目标、而本设备无法照做的设置，都会被拒绝，不会被悄悄丢弃。
+四种方式都传输 TCP 和 UDP。`test/tunnel` 中的自动化测试让流量经过用公开库搭建的服务器。凡是会改变连接方式或连接目标、而本设备无法照做的设置，都会被拒绝，不会被悄悄丢弃。
 
 ### WireGuard
 
@@ -144,7 +144,7 @@ SNI 欺骗不适用于以上任何方式。面板通过建立 TCP 连接检查�
 
 ### 另外八种方式
 
-另有八种方式可以粘贴并运行：NaiveProxy、ShadowTLS、Mieru、Juicity、Hysteria 1、ShadowsocksR、使用网桥的 Tor 和 DNS 隧道。它们仅在本机回环上验证过，未在硬件、真实热点或真实服务商上验证。
+另有八种方式可以粘贴并运行：NaiveProxy、ShadowTLS、Mieru、Juicity、Hysteria 1、ShadowsocksR、使用网桥的 Tor 和 DNS 隧道。它们的测试状态见[测试状态](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.zh#test-status)。
 
 | 方式 | 粘贴内容 |
 |---|---|
@@ -171,6 +171,28 @@ Tor 需要您自行安装，Caspian 不附带也不下载。ShadowTLS、NaivePro
 以下会被拒绝：Hysteria 1 的 `faketcp` 和 `wechat-video`；`snowflake` 网桥以及任何带 `proxy=` 或 `targets=` 的网桥行；ShadowTLS 第 1 版；关闭证书校验的配置。
 
 开启前请先安装 Tor：Debian、Ubuntu 和 Raspberry Pi OS 运行 `apt install tor obfs4proxy`（使用 Tor Project 软件源），Fedora 运行 `dnf install tor obfs4`，macOS 运行 `brew install tor obfs4proxy` 或 `sudo port install tor`，Windows 把 Tor Expert Bundle 解压到 `C:\Program Files\Tor`。MacPorts 没有 `obfs4proxy`，因此只能用普通网桥。`webtunnel` 网桥需要 `lyrebird`。缺少组件时面板会显示步骤。Tor 启动最多可能需要三分钟。
+
+<a id="test-status"></a>
+## 测试状态
+
+截至 2026 年 12 月 23 日的状态。
+
+- 除 DNS 隧道外的所有新方式，在 Linux 上、隧道设备关闭的情况下，通过了与互联网上一台真实服务器的测试。网页流量通过测试；支持 UDP 的方式，其 UDP 也通过测试。
+- Tor 仅用 `obfs4` 网桥测试过。
+- 一部手机在 Windows 11 上通过 VLESS REALITY 和 TUIC 使用过热点。
+- 一部手机在 Raspberry Pi 5 上通过 VLESS REALITY 使用过热点，互联网和热点都使用内置 Wi-Fi，2.4 GHz。
+
+未测试：
+
+- 真实服务器上的 DNS 隧道。
+- 其他新方式经热点使用。
+- 商业服务商。
+- `webtunnel` 和 `meek_lite` 网桥。
+- 速度。
+- 在同时运行 Docker 的计算机上使用 Caspian。
+- 本版本的 macOS 热点。
+
+在 Windows 上，如果 Caspian 服务崩溃，热点会停止，计算机重新使用它自己的互联网连接。
 
 ## 协议和传输
 
@@ -317,7 +339,7 @@ REALITY，其服务器端需要一个真正的握手目标。 Shadowsocks 是
 
 最后四行是新增的，与上一段的说明不同。TUIC、WireGuard 和 AmneziaWG 通过 UDP 到达服务器，四种方式也都用 UDP 数据报测试过。TUIC 和 AnyTLS 的测试服务器用各自的库搭建，而不是 xray-core。
 
-TUIC v5 上方的八行是最新增加的。Mieru、Juicity、Hysteria 1 和 ShadowsocksR 也用 UDP 数据报测试过。DNS 隧道一行使用公开的 `dnstt` 服务器。Tor 一行用替身程序代替 `tor`，因此没有运行过真正的 Tor。
+TUIC v5 上方的八行是最新增加的。Mieru、Juicity、Hysteria 1 和 ShadowsocksR 也用 UDP 数据报测试过。DNS 隧道一行使用公开的 `dnstt` 服务器。Tor 一行用替身程序代替 `tor`，因此这项自动化测试中不运行真正的 Tor。
 
 `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` 读取已接受的方案
 列出了 `internal/link` 的源，因此无法添加其他方案
@@ -336,13 +358,17 @@ TUIC v5 上方的八行是最新增加的。Mieru、Juicity、Hysteria 1 和 Sha
 | VLESS | ws（WebSocket） | 传输层安全协议 | 是的，通过 CDN |
 | VLESS | http升级 | 传输层安全协议 | 是的，通过 CDN |
 | VLESS | xhttp | 传输层安全协议 | 是的 |
-| VMess、Trojan、Shadowsocks、袜子、Hysteria2、TUIC、AnyTLS、WireGuard、AmneziaWG, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor, DNS | 任何 | 任何 | 不 |
+| VLESS | tcp (raw) | REALITY | 是，Windows 11 和 Raspberry Pi 5 配手机；出口在计算机上检查，2026 年 12 月 23 日 |
+| TUIC v5 | QUIC | TLS | 是，Windows 11 热点配手机；出口为服务器，2026 年 12 月 23 日 |
+| VMess、Trojan、Shadowsocks、袜子、Hysteria2、AnyTLS、WireGuard、AmneziaWG, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor, DNS | 任何 | 任何 | 不 |
 
 每一个都通过在连接到网络的真实手机上驱动真实的浏览器来证明。
 热点。退出地址是从两个独立的来源捕获并匹配的
 到服务器的配置名称。使用了三个不同的服务器
 每个返回不同的地址，因此不能重复或缓存读取
 被误认为是工作隧道。
+
+标注 2026 年 12 月 23 日的两行来自之后用一台服务器进行的测试，上面一段不适用于它们。对于 Windows 11 上的 TUIC，手机上的 IP 检查页面和计算机上的检查都显示了该服务器。对于 Windows 11 和 Raspberry Pi 5 上使用 REALITY 的 VLESS，出口地址在计算机本身上检查，手机经热点正常工作。
 
 未经证实的行并不意味着它已被破坏。这是一个主张
 没有人看过从远端发出的数据包，这是另一回事
@@ -452,4 +478,4 @@ sni=example.com 主机=cdn.example.com
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: 61154eb6944226295d9c77cad3d9090f5c292946306d29a3830f1aba8963eaa9 -->
+<!-- English-source-sha256: eefe15ddd656c74e3380f8cd2b4c64d5113ed88a8307be770721a6989f8f3b77 -->

@@ -54,12 +54,12 @@ PowerShell، Go، یا .NET SDK۔
 
 زیادہ تر Intel اور AMD کمپیوٹرز x64 انسٹالر استعمال کرتے ہیں:
 
-- `CaspianSetup-0.2.1-windows-x64.exe`
+- `CaspianSetup-0.3.0-windows-x64.exe`
 
 اسنیپ ڈریگن یا دوسرے ARM پروسیسر والے ونڈوز کمپیوٹرز ARM64 استعمال کرتے ہیں۔
 انسٹالر:
 
-- `CaspianSetup-0.2.1-windows-arm64.exe`
+- `CaspianSetup-0.3.0-windows-arm64.exe`
 
 اگر آپ اپنے کمپیوٹر کی قسم نہیں جانتے تو **سیٹنگز** کھولیں۔ **سسٹم** کو منتخب کریں،
 پھر **کے بارے میں**۔ **سسٹم کی قسم** لائن پڑھیں۔
@@ -247,8 +247,8 @@ Caspian انجن۔ آپ کو ٹرمینل، گو، ہومبریو، یا کسی 
 <a id="choose-the-correct-download-1"></a>
 #### صحیح ڈاؤن لوڈ کا انتخاب کریں۔
 
-- Intel Macs `Caspian-v0.2.4-macos-amd64.dmg` استعمال کرتے ہیں۔
-- Apple Silicon Macs (M1 یا بعد میں) `Caspian-v0.2.4-macos-arm64.dmg` استعمال کرتے ہیں۔
+- Intel Macs `Caspian-v0.3.0-macos-amd64.dmg` استعمال کرتے ہیں۔
+- Apple Silicon Macs (M1 یا بعد میں) `Caspian-v0.3.0-macos-arm64.dmg` استعمال کرتے ہیں۔
 
 **ایپل مینو → اس میک کے بارے میں** کھولیں اگر آپ نہیں جانتے کہ میک میں کوئی ہے۔
 انٹیل پروسیسر یا ایپل سلکان۔
@@ -256,7 +256,7 @@ Caspian انجن۔ آپ کو ٹرمینل، گو، ہومبریو، یا کسی 
 <a id="install-and-approve-the-first-opening"></a>
 #### پہلے افتتاحی کو انسٹال اور منظور کریں۔
 
-v0.2.4 ایپ ایڈہاک پر دستخط شدہ ہے لیکن ابھی تک ایپل ڈیولپر کے ساتھ دستخط نہیں کی گئی ہے۔
+v0.3.0 ایپ ایڈہاک پر دستخط شدہ ہے لیکن ابھی تک ایپل ڈیولپر کے ساتھ دستخط نہیں کی گئی ہے۔
 آئی ڈی یا ایپل کے ذریعہ نوٹریائزڈ۔ اس لیے گیٹ کیپر دکھاتا ہے **"Caspian" نہیں کھولا گیا**
 اور کہتے ہیں کہ ایپل اس بات کی تصدیق نہیں کر سکا کہ یہ میلویئر سے پاک ہے۔ یہ ایک نہیں ہے۔
 درخواست کریش. صرف سے ڈاؤن لوڈ کی گئی فائل کے لیے وارننگ کو اوور رائیڈ کریں۔
@@ -376,7 +376,7 @@ curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh | کم
 
 ایک مخصوص ریلیز کو انسٹال کرنے کے لیے، ذیل میں مثال کے ٹیگ کو تبدیل کریں:
 
-sudo env CASPIAN_VERSION=v0.2.5 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 
 
 <a id="forgotten-panel-password"></a>
@@ -459,4 +459,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: e35e4c4a3ca5e29fb69ccebbd24e614f1ac05aaadb2df5a0d82fdde0f21ff38f -->
+<!-- English-source-sha256: 67308c315492fdcc6d925967cdb4c65b9ae2005a816d297c4d1e02b6fc90d76e -->

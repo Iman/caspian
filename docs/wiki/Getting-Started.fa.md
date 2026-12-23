@@ -33,9 +33,9 @@
 
 `supportedSchemes` در [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) شانزده طرح را می‌پذیرد: `vless`، از جمله REALITY، به علاوه `vmess`، `trojan`، `ss`، `socks`، `hysteria2`، `hy2`، `naive+https`, `mierus`, `mieru`, `juicity`, `hysteria`, `ssr`, `tuic`، `anytls` و `wireguard`. هر چیز دیگری، از جمله `snell`، با نام رد می‌شود. فایل‌های `.conf` از WireGuard و AmneziaWG، sing-box JSON و SIP008 در همان کادر پیست می‌شوند.
 
-روش‌ها و قالب‌های تازه در شاخه main هستند، در v0.2.14 نیستند و با انتشار بعدی می‌آیند.
+روش‌ها و قالب‌های تازه در نسخه v0.3.0 هستند.
 
-هشت روش دیگر هم پیست و اجرا می‌شوند: NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، Tor با پل و تونل DNS. این روش‌ها فقط روی loopback اثبات شده‌اند، نه روی سخت‌افزار، هات‌اسپات واقعی یا با ارائه‌دهنده واقعی. Tor را خودتان باید نصب کنید؛ کاسپین آن را همراه ندارد و دانلود نمی‌کند. ShadowTLS، NaiveProxy، تونل DNS و Tor ترافیک UDP را حمل نمی‌کنند. Mieru به ساعت درست نیاز دارد. ShadowsocksR حفاظت امروزی ندارد و رمز `none` در آن هیچ چیز را رمز نمی‌کند. NaiveProxy در اینجا Chromium نیست و راحت‌تر شناخته می‌شود. `juicity-server` بسته‌های UDP را به 2048 بایت کوتاه می‌کند.
+هشت روش دیگر هم پیست و اجرا می‌شوند: NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، Tor با پل و تونل DNS. روش‌های تازه، به جز تونل DNS، در 23 دسامبر 2026 در آزمایش با یک سرور واقعی موفق شدند. بیشتر آنها از راه هات‌اسپات آزمایش نشده‌اند. [وضعیت آزمایش](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.fa#test-status) را ببینید. Tor را خودتان باید نصب کنید؛ کاسپین آن را همراه ندارد و دانلود نمی‌کند. ShadowTLS، NaiveProxy، تونل DNS و Tor ترافیک UDP را حمل نمی‌کنند. Mieru به ساعت درست نیاز دارد. ShadowsocksR حفاظت امروزی ندارد و رمز `none` در آن هیچ چیز را رمز نمی‌کند. NaiveProxy در اینجا Chromium نیست و راحت‌تر شناخته می‌شود. `juicity-server` بسته‌های UDP را به 2048 بایت کوتاه می‌کند.
 
 کانفیگ بدون رمزگذاری هم اجرا می‌شود: VLESS به سرور عمومی بدون TLS، REALITY یا VLESS Encryption، SOCKS به سرور عمومی، و ShadowsocksR با رمز `none`. پنل هشدار می‌دهد که ارائه‌دهنده اینترنت می‌تواند نام و نشانی سایت‌هایی را که باز می‌کنید ببیند، اطلاعات ورود داخل کانفیگ را کپی کند و هر صفحه‌ای را که HTTPS نیست بخواند. کانفیگی با TLS یا REALITY بخواهید. جعل SNI و تقسیم TLS برای چنین کانفیگی رد می‌شوند.
 
@@ -58,15 +58,11 @@ iproute2 6.15.0، brcmfmac در phy0، NetworkManager ارائه شده توسط
 در x86_64، aarch64، armv7l یا armv6l، با systemd 240 یا جدیدتر، به صورت root اجرا شود.
 هر امتناع چیزی را که پیدا کرده نام می برد.
 
-باطن لینوکس و رزبری پای به دو رابط شبکه در یکی از آنها نیاز دارد
-ترتیبات زیر [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md)، بخش 4.7 را ببینید. جریان
-باطن macOS از اترنت سیمی برای اتصال به اینترنت و داخلی استفاده می کند
-Wi-Fi برای هات اسپات. ویندوز از یک آداپتور Wi-Fi استفاده می کند که از موبایل پشتیبانی می کند
-هات اسپات.
+باطن لینوکس و رزبری پای از یکی از ترتیبات زیر استفاده می‌کند، یا از یک رادیوی داخلی برای اینترنت و هات‌اسپات با هم. [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md)، بخش 4.7 را ببینید. باطن macOS از اترنت سیمی برای اینترنت و از وای‌فای داخلی برای هات‌اسپات استفاده می‌کند. ویندوز از یک آداپتور وای‌فای که Mobile Hotspot را پشتیبانی می‌کند استفاده می‌کند.
 
 ```mermaid
 flowchart LR
-    subgraph modea["Mode A, the measured one"]
+    subgraph modea["Mode A, measured"]
         A1["Ethernet<br/>brings the internet in"] --- A2["Built-in WiFi<br/>becomes the hotspot"]
     end
     subgraph modeb["Mode B, never run on real hardware"]
@@ -78,14 +74,15 @@ flowchart LR
 یک رادیو و هیچ دستگاه USB متصل نشده است، بنابراین هر فیکسچر حالت B در درخت وجود دارد
 به جای ضبط
 
-**در سخت افزار اندازه گیری شده، بالا بردن نقطه اتصال هزینه جعبه را دارد
-WiFi.** درایور `brcmfmac` `iw phy phy0 interface add ap0 type __ap` را رد می کند
+یک رادیو برای هر دو کار فقط وقتی کار می‌کند که رادیو و درایور آن اجازه دهند. در 23 دسامبر 2026 یک Raspberry Pi 5 اتصال اینترنت و هات‌اسپات را روی تنها رادیوی داخلی خود و روی یک کانال اجرا کرد، و یک گوشی از هات‌اسپات استفاده کرد.
+
+**در اندازه‌گیری 30 اوت 2026، بالا آوردن هات‌اسپات به قیمت وای‌فای خود دستگاه تمام شد.** درایور `brcmfmac` `iw phy phy0 interface add ap0 type __ap` را رد می کند
 با `Input/output error (-5)`، حتی اگر `iw list` تبلیغ می کند
 ترکیبی بنابراین دستگاه به تصاحب `wlan0` برمی گردد: آن را آزاد می کند
 رابط از NetworkManager، آدرسی را که در شبکه خانه نگه می‌دارد، حذف می‌کند،
 و آن را دوباره تایپ می کند. هر دو رد و توالی تصاحب موفق هستند
 اندازه گیری و در `PROVENANCE.md` ثبت شد. پانل و گزارش می گویند که چه
-هزینه های قبل از وقوع تست: `TestTheTakeoverSaysWhatItCost`.
+هزینه های قبل از وقوع تست: `TestTheTakeoverSaysWhatItCost`. نتیجه 23 دسامبر 2026 با این تفاوت دارد. دلیل آن مشخص نشده است.
 
 ایجاد یک رابط دوم در انتخاب اول باقی می‌ماند، زیرا وقتی کار می‌کند
 هیچ هزینه ای برای کاربر ندارد بازگشت مجدد تنها پس از انتخاب اول حاصل می شود
@@ -106,4 +103,4 @@ WiFi.** درایور `brcmfmac` `iw phy phy0 interface add ap0 type __ap` را �
 </div>
 
 
-<!-- English-source-sha256: 72a3587e0f911df841df2216d3c5e1435738221c6d3be4f035317e1bf1943098 -->
+<!-- English-source-sha256: bfaada8371e7415d0a69c962e94adadd9f0564bafe265491a8619ac509f909db -->

@@ -32,7 +32,7 @@ AGPL کے تحت سافٹ ویئر کو چلائیں، مطالعہ کریں، �
 ایک تجارتی مقصد سمیت۔ آپ جو کچھ نہیں کر سکتے وہ ہے میں رقم جمع کرنا
 مصنفین کے نام.
 
-GPL کے بجائے AGPL اس لیے ہے کہ یہ پروگرام عموماً ایسی سروس کے طور پر چلتا ہے جس سے دوسرے لوگ جڑتے ہیں، اور دفعہ 13 سادہ GPL کا چھوڑا ہوا خلا بند کرتی ہے۔ نرم لائسنس ممکن نہیں کیونکہ بائنری GPL-3.0-or-later کوڈ کو statically لنک کرتی ہے: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`، `github.com/sagernet/sing-quic` اور `github.com/anytls/sing-anytls`۔ اس لیے مشترکہ کام GPL خاندان کی شرائط پر ہونا چاہیے، اور MIT یا Apache-2.0 اس کے لیے دستیاب نہیں۔ نئے طریقے اور فارمیٹ main برانچ میں ہیں، v0.2.14 میں نہیں، اور اگلے ریلیز کے ساتھ آئیں گے۔
+GPL کے بجائے AGPL اس لیے ہے کہ یہ پروگرام عموماً ایسی سروس کے طور پر چلتا ہے جس سے دوسرے لوگ جڑتے ہیں، اور دفعہ 13 سادہ GPL کا چھوڑا ہوا خلا بند کرتی ہے۔ نرم لائسنس ممکن نہیں کیونکہ بائنری GPL-3.0-or-later کوڈ کو statically لنک کرتی ہے: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`، `github.com/sagernet/sing-quic` اور `github.com/anytls/sing-anytls`۔ اس لیے مشترکہ کام GPL خاندان کی شرائط پر ہونا چاہیے، اور MIT یا Apache-2.0 اس کے لیے دستیاب نہیں۔ نئے طریقے اور فارمیٹ v0.3.0 میں ہیں۔
 
 <a id="built-on"></a>
 ## پر بنایا گیا۔
@@ -116,4 +116,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: 7db296f4ff6601bb0bece24d76b6d00102ee5b984048325e16267d9860c056a5 -->
+<!-- English-source-sha256: 9123ae50ce3737cbbe87b814746d9da2e3ea1e9c120071c6025e7af2f7baa43b -->

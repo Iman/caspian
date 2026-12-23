@@ -137,7 +137,7 @@ If the connection does not start, read the message in the panel. Then read the [
 
 Caspian supports 18 connection methods.
 
-NOTE: The methods in the second table are in the main branch. They are not in v0.2.14. They arrive with the next release.
+NOTE: The methods in the second table are new in v0.3.0.
 
 ### Methods in v0.2.14
 
@@ -179,8 +179,8 @@ You can paste these formats:
 - Base64 subscription content
 - Clash and Clash.Meta YAML
 - Xray JSON, one config or a list of configs
-- sing-box JSON (next release)
-- SIP008 (next release)
+- sing-box JSON
+- SIP008
 
 Caspian takes only the servers from a config. It does not use the routing rules or the DNS settings.
 
@@ -215,6 +215,7 @@ The result is different on each network. Tests on one computer show that the dat
 - The NaiveProxy client in Caspian does not use Chromium code. It is easier to identify than the original client.
 - At start, Caspian does not do a server check for methods that use UDP to the server.
 - A network can block any of these methods.
+- On Windows, if the Caspian service crashes, the hotspot stops and the computer uses its own internet connection again. The protection is for joined devices.
 
 CAUTION: Do not use a config without encryption if you can get a TLS or REALITY config. Without encryption, your internet provider can see the addresses that you visit. It can also copy the login in the config. The panel shows a warning for these configs.
 
@@ -224,9 +225,14 @@ CAUTION: Do not use a config without encryption if you can get a TLS or REALITY 
 |---|---|---|
 | Real phone on a real hotspot, exit address recorded | VLESS with REALITY, WebSocket, HTTPUpgrade and XHTTP | Passed |
 | Automated test through a local test server | All 18 methods | Passed |
+| Real server on the internet, from Linux, tunnel device off, 23 December 2026: web traffic, and UDP where the method carries it | All new methods except DNS tunnel. Tor with an obfs4 bridge only | Passed |
+| Real phone on a hotspot, Windows 11, 23 December 2026 | VLESS with REALITY, TUIC v5 | Passed |
+| Real phone on a hotspot, Raspberry Pi 5, internet and hotspot on the built-in Wi-Fi at 2.4 GHz, 23 December 2026 | VLESS with REALITY | Passed |
 | Real phone on a real hotspot | All other methods | Not done |
 
-The Tor test uses a substitute program in place of Tor. A connection to the real Tor network is not tested.
+The automated Tor test uses a substitute program in place of Tor.
+
+Not tested: the DNS tunnel on a real server; the other new methods through a hotspot; a commercial provider; webtunnel and meek_lite bridges; speed; Caspian on a computer that also runs Docker; the macOS hotspot with this version.
 
 The [protocol guide](https://github.com/Iman/caspian/wiki/Protocols-and-Transports) gives the details for each method. The [v0.2.14 README](https://github.com/Iman/caspian/blob/v0.2.14/README.md) keeps the full test records from August and September 2026.
 

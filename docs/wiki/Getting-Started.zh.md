@@ -31,9 +31,9 @@
 
 [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go)中的`supportedSchemes`接受十六种方案：`vless`（包括 REALITY），以及 `vmess`、`trojan`、`ss`、`socks`、`hysteria2`、`hy2`、`naive+https`, `mierus`, `mieru`, `juicity`, `hysteria`, `ssr`, `tuic`、`anytls` 和 `wireguard`。其他任何内容，包括 `snell`，都会按名称拒绝。WireGuard 和 AmneziaWG 的 `.conf` 文件、sing-box JSON 和 SIP008 粘贴到同一个输入框。
 
-新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
+新的方式和格式包含在 v0.3.0 中。
 
-另有八种方式可以粘贴并运行：NaiveProxy、ShadowTLS、Mieru、Juicity、Hysteria 1、ShadowsocksR、使用网桥的 Tor 和 DNS 隧道。它们仅在本机回环上验证过，未在硬件、真实热点或真实服务商上验证。 Tor 需要您自行安装，Caspian 不附带也不下载。ShadowTLS、NaiveProxy、DNS 隧道和 Tor 不传输 UDP。Mieru 要求时钟准确。ShadowsocksR 不提供现代意义上的保护，其 `none` 加密方式不加密任何内容。这里的 NaiveProxy 并非 Chromium，更容易被识别。`juicity-server` 会把 UDP 数据包截断到 2048 字节。
+另有八种方式可以粘贴并运行：NaiveProxy、ShadowTLS、Mieru、Juicity、Hysteria 1、ShadowsocksR、使用网桥的 Tor 和 DNS 隧道。除 DNS 隧道外，新方式在 2026 年 12 月 23 日通过了与真实服务器的测试。其中大多数未经热点测试。参见[测试状态](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.zh#test-status)。 Tor 需要您自行安装，Caspian 不附带也不下载。ShadowTLS、NaiveProxy、DNS 隧道和 Tor 不传输 UDP。Mieru 要求时钟准确。ShadowsocksR 不提供现代意义上的保护，其 `none` 加密方式不加密任何内容。这里的 NaiveProxy 并非 Chromium，更容易被识别。`juicity-server` 会把 UDP 数据包截断到 2048 字节。
 
 没有加密的配置也能运行：不带 TLS、REALITY 或 VLESS Encryption 连接公网服务器的 VLESS，连接公网服务器的 SOCKS，以及加密方式为 `none` 的 ShadowsocksR。面板会警告：网络服务商能看到您访问的网站名称和地址，能复制配置中的登录信息，并能读取任何非 HTTPS 的页面。请索取 TLS 或 REALITY 配置。对这类配置，SNI 伪装和 TLS 分片会被拒绝。
 
@@ -56,15 +56,11 @@ iproute2 6.15.0，phy0 上的 brcmfmac，由 netplan 呈现的 NetworkManager。
 在 x86_64、aarch64、armv7l 或 armv6l 上，使用 systemd 240 或更高版本，以 root 身份运行。
 每次拒绝都会说出它发现的内容。
 
-Linux 和 Raspberry Pi 后端之一需要两个网络接口
-安排如下。参见 [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md)，第 4.7 节。目前的
-macOS 后端使用有线以太网进行互联网连接并内置
-用于热点的 Wi-Fi。 Windows 使用支持移动设备的 Wi-Fi 适配器
-热点。
+Linux 和 Raspberry Pi 后端使用下列布置之一，或用一个内置无线电同时承担互联网和热点。参见 [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md)，第 4.7 节。macOS 后端用有线以太网连接互联网，用内置 Wi-Fi 作热点。Windows 使用支持 Mobile Hotspot 的 Wi-Fi 适配器。
 
 ```mermaid
 flowchart LR
-    subgraph modea["Mode A, the measured one"]
+    subgraph modea["Mode A, measured"]
         A1["Ethernet<br/>brings the internet in"] --- A2["Built-in WiFi<br/>becomes the hotspot"]
     end
     subgraph modeb["Mode B, never run on real hardware"]
@@ -76,14 +72,15 @@ flowchart LR
 一台收音机且未连接 USB 设备，因此树中的每个 B 模式灯具都是
 创作而不是捕获。
 
-**在测量的硬件上，增加热点需要花费盒子本身的费用
-WiFi.** `brcmfmac` 驱动程序拒绝 `iw phy phy0 interface add ap0 type __ap`
+只有当无线电及其驱动允许时，一个无线电才能兼顾两者。2026 年 12 月 23 日，一台 Raspberry Pi 5 在它唯一的内置无线电上、同一信道上运行了互联网连接和热点，一部手机使用过该热点。
+
+**在 2026 年 8 月 30 日的测量中，开启热点让设备失去了它自己的 WiFi 连接。** `brcmfmac` 驱动程序拒绝 `iw phy phy0 interface add ap0 type __ap`
 与 `Input/output error (-5)`，即使 `iw list` 宣传
 组合。因此，设备回退到接管 `wlan0`：它释放
 来自 NetworkManager 的接口，剥离它在家庭网络上持有的地址，
 并重新输入。拒绝和成功的接管顺序都是
 测量并记录在`PROVENANCE.md`中。面板和日志说明了什么
-在发生之前就付出代价。测试：`TestTheTakeoverSaysWhatItCost`。
+在发生之前就付出代价。测试：`TestTheTakeoverSaysWhatItCost`。2026 年 12 月 23 日的结果与此不同。原因尚未确定。
 
 创建第二个界面仍然是第一选择，因为当它起作用时
 用户无需支付任何费用。只有在第一个选择完成后才会达到后备
@@ -102,4 +99,4 @@ SNI 欺骗来源：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-S
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: 72a3587e0f911df841df2216d3c5e1435738221c6d3be4f035317e1bf1943098 -->
+<!-- English-source-sha256: bfaada8371e7415d0a69c962e94adadd9f0564bafe265491a8619ac509f909db -->

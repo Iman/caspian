@@ -30,7 +30,7 @@ AGPL kapsamındaki yazılımı herhangi bir amaçla çalıştırın, inceleyin, 
 Ticari bir amacı da içeren bir amaç. Yapamayacağınız şey para toplamaktır
 yazarların adı.
 
-GPL yerine AGPL seçilmiştir, çünkü bu program genellikle başkalarının bağlandığı bir hizmet olarak çalıştırılır ve 13. bölüm yalın GPL'in bıraktığı boşluğu kapatır. Serbest bir lisans kullanılamaz, çünkü ikili dosya GPL-3.0-or-later kodunu statik olarak bağlar: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`, `github.com/sagernet/sing-quic` ve `github.com/anytls/sing-anytls`. Bu yüzden birleşik eser GPL ailesi koşullarında olmalıdır; MIT veya Apache-2.0 kullanılamaz. Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
+GPL yerine AGPL seçilmiştir, çünkü bu program genellikle başkalarının bağlandığı bir hizmet olarak çalıştırılır ve 13. bölüm yalın GPL'in bıraktığı boşluğu kapatır. Serbest bir lisans kullanılamaz, çünkü ikili dosya GPL-3.0-or-later kodunu statik olarak bağlar: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`, `github.com/sagernet/sing-quic` ve `github.com/anytls/sing-anytls`. Bu yüzden birleşik eser GPL ailesi koşullarında olmalıdır; MIT veya Apache-2.0 kullanılamaz. Yeni yöntemler ve biçimler v0.3.0 sürümündedir.
 
 <a id="built-on"></a>
 ## Üzerine inşa edildi
@@ -112,4 +112,4 @@ Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/I
 [WinDivert — Fesleğen (fesleğen00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0.
 
 
-<!-- English-source-sha256: 7db296f4ff6601bb0bece24d76b6d00102ee5b984048325e16267d9860c056a5 -->
+<!-- English-source-sha256: 9123ae50ce3737cbbe87b814746d9da2e3ea1e9c120071c6025e7af2f7baa43b -->

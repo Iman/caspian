@@ -37,6 +37,8 @@ D  [1] --Wi-Fi--> [2: one radio] --Wi-Fi--> [3]
 
 These are the arrangements the current code can plan or refuse. They do not certify every adapter, OS update, or laptop. A Wi-Fi adapter that can join your home network may still be unable to create a hotspot. Linux USB arrangements have modelled tests; the existing hardware record does not establish that every USB adapter works. On macOS, use Ethernet and built-in Wi-Fi for the documented path. Plugging in USB Wi-Fi does not remove that restriction.
 
+With one Wi-Fi adapter for the internet and the hotspot, both use one channel. Some 5 GHz channels do not allow a hotspot. On Linux and Raspberry Pi, Caspian then says so and does not start the hotspot. Do one of these: connect the internet with a cable and disconnect this computer from that Wi-Fi network; join this computer to a 2.4 GHz Wi-Fi network; or add a second Wi-Fi adapter that can create a hotspot. Not every USB adapter can.
+
 ## Connect first, then start
 
 1. Work on the computer running Caspian, not only on a phone connected to its hotspot. Stopping the hotspot disconnects that phone.
@@ -89,13 +91,13 @@ After the command finishes, reopen the panel and switch Caspian on if needed. If
 
 Caspian accepts VLESS, VMess, Shadowsocks, SOCKS, Trojan, and Hysteria2 links, including the hy2 alias. It also accepts supported Clash/Clash.Meta YAML, full Xray JSON configs (one, or a JSON array of them such as a BPB subscription served for xray), lists of links, and base64 subscription content. It uses whichever entry of a list you choose. A subscription address can be saved beside the config and refreshed when you press the button, through the tunnel. Ask your provider for the actual supported configuration, not an account password or a web page link.
 
-It also accepts TUIC, AnyTLS and WireGuard links, WireGuard and AmneziaWG `.conf` files, sing-box JSON and SIP008. The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
+It also accepts TUIC, AnyTLS and WireGuard links, WireGuard and AmneziaWG `.conf` files, sing-box JSON and SIP008. The new methods and formats are in v0.3.0.
 
 Supported transport names include raw/tcp, ws, grpc, httpupgrade, xhttp/splithttp, and kcp/mkcp. Protocol, transport, and security settings must be compatible; not every combination works. Do not rename an unsupported protocol to make it pass validation. See the protocol guide for restrictions and test evidence.
 
 ## Messages about the new methods
 
-The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
+The new methods and formats are in v0.3.0.
 
 | The panel says | What to do |
 |---|---|
@@ -109,7 +111,7 @@ The new methods and formats are in the main branch, not in v0.2.14, and arrive w
 | Tor was found, but another user could change the program | Install it again the usual way |
 | A Tor config is on and pages do not load yet | Wait up to three minutes while Tor starts |
 
-Eight further methods can be pasted and run: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor with bridges and a DNS tunnel. They are proven on loopback only, not on hardware, on a real hotspot or with a real provider. Tor must be installed by you; Caspian ships none and downloads none. ShadowTLS, NaiveProxy, the DNS tunnel and Tor carry no UDP. Mieru needs a correct clock. ShadowsocksR gives no modern protection, and its cipher `none` encrypts nothing. NaiveProxy here is not Chromium and is easier to recognise. `juicity-server` cuts UDP packets to 2048 bytes.
+Eight further methods can be pasted and run: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor with bridges and a DNS tunnel. The new methods, except the DNS tunnel, passed a test with a real server on 23 December 2026. Most of them are not tested through a hotspot. See [Test status](https://github.com/Iman/caspian/wiki/Protocols-and-Transports#test-status). Tor must be installed by you; Caspian ships none and downloads none. ShadowTLS, NaiveProxy, the DNS tunnel and Tor carry no UDP. Mieru needs a correct clock. ShadowsocksR gives no modern protection, and its cipher `none` encrypts nothing. NaiveProxy here is not Chromium and is easier to recognise. `juicity-server` cuts UDP packets to 2048 bytes.
 
 A config with no encryption also runs: VLESS to a public server without TLS, REALITY or VLESS Encryption, SOCKS to a public server, and ShadowsocksR with the cipher `none`. The panel warns that the internet provider can see the names and addresses of the sites visited, can copy the login in the config, and can read any page that is not HTTPS. Ask for a TLS or REALITY config. Fake SNI and TLS splitting are refused for such a config.
 

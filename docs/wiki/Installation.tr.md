@@ -52,12 +52,12 @@ adların ya sızdırıldığı ya da çözümlenmeyi bıraktığı bir durum.
 
 Çoğu Intel ve AMD bilgisayar x64 yükleyicisini kullanır:
 
-- `CaspianSetup-0.2.1-windows-x64.exe`
+- `CaspianSetup-0.3.0-windows-x64.exe`
 
 Snapdragon veya başka bir ARM işlemciye sahip Windows bilgisayarlar ARM64'ü kullanır
 yükleyici:
 
-- `CaspianSetup-0.2.1-windows-arm64.exe`
+- `CaspianSetup-0.3.0-windows-arm64.exe`
 
 Bilgisayarınızın türünü bilmiyorsanız **Ayarlar**'ı açın. **Sistem**'i seçin,
 ardından **Hakkında**. **Sistem türü** satırını okuyun.
@@ -245,8 +245,8 @@ kablolu bir Ethernet internet bağlantısı.
 <a id="choose-the-correct-download-1"></a>
 #### Doğru indirmeyi seçin
 
-- Intel Mac'ler `Caspian-v0.2.4-macos-amd64.dmg` kullanır.
-- Apple Silicon Mac'ler (M1 veya üstü) `Caspian-v0.2.4-macos-arm64.dmg` kullanır.
+- Intel Mac'ler `Caspian-v0.3.0-macos-amd64.dmg` kullanır.
+- Apple Silicon Mac'ler (M1 veya üstü) `Caspian-v0.3.0-macos-arm64.dmg` kullanır.
 
 Mac'in bir Apple menüsü olup olmadığını bilmiyorsanız **Apple menüsü → Bu Mac Hakkında**'yı açın.
 Intel işlemci veya Apple silikon.
@@ -254,7 +254,7 @@ Intel işlemci veya Apple silikon.
 <a id="install-and-approve-the-first-opening"></a>
 #### İlk açılışı kurun ve onaylayın
 
-v0.2.4 uygulaması geçici olarak imzalanmıştır ancak henüz bir Apple Geliştiricisi ile imzalanmamıştır
+v0.3.0 uygulaması geçici olarak imzalanmıştır ancak henüz bir Apple Geliştiricisi ile imzalanmamıştır
 Apple tarafından kimlik veya noter tasdikli. Bu nedenle Gatekeeper **“Caspian” Açılmamış** gösteriyor
 ve Apple'ın kötü amaçlı yazılım içermediğini doğrulayamadığını söylüyor. Bu bir şey değil
 uygulama çökmesi. Uyarıyı yalnızca şuradan indirilen bir dosya için geçersiz kılın:
@@ -374,7 +374,7 @@ ikili. `main` üzerindeki değişiklikler, bunları içeren bir sürümden sonra
 
 Belirli bir sürümü yüklemek için aşağıdaki örnek etiketi değiştirin:
 
-sudo env CASPIAN_VERSION=v0.2.5 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 
 
 <a id="forgotten-panel-password"></a>
@@ -455,4 +455,4 @@ SNI kimlik sahtekarlığı kredileri: Windows x64'te WinDivert (LGPL-3.0) ile [p
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: e35e4c4a3ca5e29fb69ccebbd24e614f1ac05aaadb2df5a0d82fdde0f21ff38f -->
+<!-- English-source-sha256: 67308c315492fdcc6d925967cdb4c65b9ae2005a816d297c4d1e02b6fc90d76e -->

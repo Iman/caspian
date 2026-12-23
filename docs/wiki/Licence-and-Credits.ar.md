@@ -32,7 +32,7 @@ AGPL-3.0-or-later، مع ثلاثة شروط إضافية بموجب القسم 
 غرض بما في ذلك غرض تجاري. ما لا يجوز لك فعله هو جمع الأموال في
 اسم المؤلفين.
 
-اختيرت AGPL لا GPL لأن هذا البرنامج يُشغَّل عادةً خدمةً يتصل بها آخرون، والقسم 13 يسد الثغرة التي تتركها GPL العادية. ولا يمكن استخدام ترخيص متساهل لأن الملف التنفيذي يربط ربطًا ثابتًا شيفرة GPL-3.0-or-later: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing` و`github.com/sagernet/sing-quic` و`github.com/anytls/sing-anytls`. لذلك يجب أن يكون العمل المدمج بشروط عائلة GPL، ولا تتاح له MIT أو Apache-2.0. الطرق والصيغ الجديدة موجودة في الفرع main وليست في v0.2.14، وستأتي مع الإصدار القادم.
+اختيرت AGPL لا GPL لأن هذا البرنامج يُشغَّل عادةً خدمةً يتصل بها آخرون، والقسم 13 يسد الثغرة التي تتركها GPL العادية. ولا يمكن استخدام ترخيص متساهل لأن الملف التنفيذي يربط ربطًا ثابتًا شيفرة GPL-3.0-or-later: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing` و`github.com/sagernet/sing-quic` و`github.com/anytls/sing-anytls`. لذلك يجب أن يكون العمل المدمج بشروط عائلة GPL، ولا تتاح له MIT أو Apache-2.0. الطرق والصيغ الجديدة موجودة في الإصدار v0.3.0.
 
 <a id="built-on"></a>
 ## بنيت على
@@ -116,4 +116,4 @@ xray-core، ومحلل ارتباط المشاركة هو XTLS. ولا يؤيد 
 </div>
 
 
-<!-- English-source-sha256: 7db296f4ff6601bb0bece24d76b6d00102ee5b984048325e16267d9860c056a5 -->
+<!-- English-source-sha256: 9123ae50ce3737cbbe87b814746d9da2e3ea1e9c120071c6025e7af2f7baa43b -->

@@ -31,9 +31,9 @@
 
 `supportedSchemes` в [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) принимает шестнадцать схем: `vless`, включая REALITY, а также `vmess`, `trojan`, `ss`, `socks`, `hysteria2`, `hy2`, `naive+https`, `mierus`, `mieru`, `juicity`, `hysteria`, `ssr`, `tuic`, `anytls` и `wireguard`. Всё остальное, включая `snell`, отклоняется по имени. Файлы `.conf` WireGuard и AmneziaWG, sing-box JSON и SIP008 вставляются в то же поле.
 
-Новые методы и форматы есть в ветке main, их нет в v0.2.14, они выйдут в следующем релизе.
+Новые методы и форматы есть в v0.3.0.
 
-Можно также вставить и запустить ещё восемь методов: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor с мостами и DNS-туннель. Они проверены только на loopback: не на оборудовании, не на настоящей точке доступа и не с настоящим провайдером. Tor вы устанавливаете сами: Caspian его не поставляет и не скачивает. ShadowTLS, NaiveProxy, DNS-туннель и Tor не передают UDP. Mieru нужны точные часы. ShadowsocksR не даёт современной защиты, а его шифр `none` ничего не шифрует. NaiveProxy здесь не является Chromium, и его легче распознать. `juicity-server` обрезает UDP-пакеты до 2048 байт.
+Можно также вставить и запустить ещё восемь методов: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor с мостами и DNS-туннель. Новые методы, кроме DNS-туннеля, 23 декабря 2026 года прошли тест с настоящим сервером. Большинство из них не проверялось через точку доступа. См. [Состояние тестирования](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.ru#test-status). Tor вы устанавливаете сами: Caspian его не поставляет и не скачивает. ShadowTLS, NaiveProxy, DNS-туннель и Tor не передают UDP. Mieru нужны точные часы. ShadowsocksR не даёт современной защиты, а его шифр `none` ничего не шифрует. NaiveProxy здесь не является Chromium, и его легче распознать. `juicity-server` обрезает UDP-пакеты до 2048 байт.
 
 Конфигурация без шифрования тоже работает: VLESS к публичному серверу без TLS, REALITY и VLESS Encryption, SOCKS к публичному серверу и ShadowsocksR с шифром `none`. Панель предупреждает, что интернет-провайдер видит названия и адреса посещаемых сайтов, может скопировать данные входа из конфигурации и прочитать любую страницу без HTTPS. Попросите конфигурацию с TLS или REALITY. Подмена SNI и разделение TLS для такой конфигурации отклоняются.
 
@@ -56,15 +56,11 @@ iproute2 6.15.0, brcmfmac на phy0, NetworkManager, созданный с по�
 на x86_64, aarch64, Armv7l или Armv6l, с systemd 240 или новее, запускайте от имени пользователя root.
 Каждый отказ называет то, что он нашел.
 
-Серверной части Linux и Raspberry Pi требуется два сетевых интерфейса в одном из
-договоренности ниже. См. [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md), раздел 4.7. Электрический ток
-Серверная часть macOS использует проводной Ethernet для подключения к Интернету и встроенный
-Wi-Fi для точки доступа. Windows использует адаптер Wi-Fi, поддерживающий мобильные устройства.
-Точка доступа.
+Серверная часть Linux и Raspberry Pi использует одну из схем ниже или одно встроенное радио и для интернета, и для точки доступа. См. [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md), раздел 4.7. Серверная часть macOS использует проводной Ethernet для интернета и встроенный Wi-Fi для точки доступа. Windows использует адаптер Wi-Fi с поддержкой Mobile Hotspot.
 
 ```mermaid
 flowchart LR
-    subgraph modea["Mode A, the measured one"]
+    subgraph modea["Mode A, measured"]
         A1["Ethernet<br/>brings the internet in"] --- A2["Built-in WiFi<br/>becomes the hotspot"]
     end
     subgraph modeb["Mode B, never run on real hardware"]
@@ -76,14 +72,16 @@ flowchart LR
 одно радио и ни одно USB-устройство не подключено, поэтому каждое устройство режима B в дереве
 создано, а не запечатлено.
 
-**На измеренном оборудовании включение точки доступа обходится отдельно
-WiFi.** Драйвер `brcmfmac` отказывается от `iw phy phy0 interface add ap0 type __ap`.
+Одно радио для обеих задач работает только тогда, когда это разрешают само радио и его драйвер. 23 декабря 2026 года Raspberry Pi 5 держал подключение к интернету и точку доступа на своём единственном встроенном радио, на одном канале, и телефон пользовался точкой доступа.
+
+**При измерении 30 августа 2026 года запуск точки доступа стоил устройству
+его собственного WiFi.** Драйвер `brcmfmac` отказывается от `iw phy phy0 interface add ap0 type __ap`.
 с `Input/output error (-5)`, хотя `iw list` рекламирует
 комбинация. Таким образом, устройство возвращается к управлению `wlan0`: оно освобождает
 интерфейс из NetworkManager удаляет адрес, который он хранит в домашней сети,
 и перепечатывает его. И отказ, и успешная последовательность поглощения
 измерено и записано в `PROVENANCE.md`. Панель и журнал говорят, что это
-затраты до того, как это произойдет. Тест: `TestTheTakeoverSaysWhatItCost`.
+затраты до того, как это произойдет. Тест: `TestTheTakeoverSaysWhatItCost`. Результат 23 декабря 2026 года отличается от этого. Причина не установлена.
 
 Создание второго интерфейса остается первым выбором, потому что, когда он работает, он
 пользователю ничего не стоит. Резервный вариант достигается только после того, как был сделан первый выбор.
@@ -102,4 +100,4 @@ WiFi.** Драйвер `brcmfmac` отказывается от `iw phy phy0 int
 Caspianские гиды: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
 
-<!-- English-source-sha256: 72a3587e0f911df841df2216d3c5e1435738221c6d3be4f035317e1bf1943098 -->
+<!-- English-source-sha256: bfaada8371e7415d0a69c962e94adadd9f0564bafe265491a8619ac509f909db -->

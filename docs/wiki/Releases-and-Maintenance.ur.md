@@ -17,6 +17,8 @@
 
 
 
+نسخہ v0.3.0 بارہ کنکشن طریقے شامل کرتا ہے: WireGuard، AmneziaWG، TUIC v5، AnyTLS، NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، پلوں کے ساتھ Tor اور DNS ٹنل۔ یہ sing-box JSON اور SIP008 بھی پڑھتا ہے۔
+
 نسخہ v0.2.14 ٹنل ٹیسٹ میں پورٹ کے ٹکراؤ پر آغاز کی کوششوں کو زیادہ سے زیادہ پانچ تک محدود کرتا ہے۔ اس میں ریگریشن ٹیسٹ شامل ہیں اور مرکزی <span dir="ltr">CI</span> ایکشنز اب <span dir="ltr">Node.js 24</span> پر چلتے ہیں۔ یہ تبدیلیاں [پل ریکویسٹ نمبر 12](https://github.com/Iman/caspian/pull/12) میں شامل ہیں۔
 
 ہر ورژن ٹیگ ریلیز ورک فلو شروع کرتا ہے۔ یہ ورک فلو پہلے بلڈ کے ضروری ٹیسٹ چلاتا ہے۔ پھر یہ <span dir="ltr">Linux</span> بائنری فائلیں اور <span dir="ltr">Windows</span> اور <span dir="ltr">macOS</span> انسٹالر بناتا ہے۔ یہ فائلیں اور `SHA256SUMS`، <span dir="ltr">Actions</span> کے ایک بلڈ آرٹیفیکٹ میں `release-<tag>` کے نام سے محفوظ ہوتے ہیں۔
@@ -37,4 +39,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: a9ab0e86be7d35f94287c908aeec1ca9a0d9077e04d8bc103cab930f647e8798 -->
+<!-- English-source-sha256: 086208cb00e1b83de9af7f1b5a74a77af2b90466de7d2d2fb65132f9b2343f29 -->

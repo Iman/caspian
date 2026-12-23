@@ -52,12 +52,12 @@ PowerShell、Go 或 .NET SDK。
 
 大多数 Intel 和 AMD 计算机使用 x64 安装程序：
 
-- `CaspianSetup-0.2.1-windows-x64.exe`
+- `CaspianSetup-0.3.0-windows-x64.exe`
 
 配备 Snapdragon 或其他 ARM 处理器的 Windows 计算机使用 ARM64
 安装人员：
 
-- `CaspianSetup-0.2.1-windows-arm64.exe`
+- `CaspianSetup-0.3.0-windows-arm64.exe`
 
 如果您不知道自己的计算机类型，请打开**设置**。选择**系统**，
 然后**关于**。阅读 **系统类型** 行。
@@ -245,8 +245,8 @@ Caspian发动机。您不需要 Terminal、Go、Homebrew 或其他运行时。
 <a id="choose-the-correct-download-1"></a>
 #### 选择正确的下载
 
-- Intel Mac 使用 `Caspian-v0.2.4-macos-amd64.dmg`。
-- Apple Silicon Mac（M1 或更高版本）使用 `Caspian-v0.2.4-macos-arm64.dmg`。
+- Intel Mac 使用 `Caspian-v0.3.0-macos-amd64.dmg`。
+- Apple Silicon Mac（M1 或更高版本）使用 `Caspian-v0.3.0-macos-arm64.dmg`。
 
 如果您不知道 Mac 是否有，请打开 **Apple 菜单 → 关于本机**
 英特尔处理器或苹果芯片。
@@ -254,7 +254,7 @@ Caspian发动机。您不需要 Terminal、Go、Homebrew 或其他运行时。
 <a id="install-and-approve-the-first-opening"></a>
 #### 安装并批准首次开放
 
-v0.2.4 应用程序是临时签名的，但尚未与 Apple 开发人员签名
+v0.3.0 应用程序是临时签名的，但尚未与 Apple 开发人员签名
 ID 或经过 Apple 公证。因此，Gatekeeper 显示**“Caspian”未打开**
 并表示苹果无法验证其是否没有恶意软件。这不是一个
 应用程序崩溃。仅针对从以下位置下载的文件覆盖警告
@@ -374,7 +374,7 @@ sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/m
 
 要安装特定版本，请替换下面的示例标签：
 
-sudo env CASPIAN_VERSION=v0.2.5 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 
 
 <a id="forgotten-panel-password"></a>
@@ -455,4 +455,4 @@ SNI 欺骗来源：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-S
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: e35e4c4a3ca5e29fb69ccebbd24e614f1ac05aaadb2df5a0d82fdde0f21ff38f -->
+<!-- English-source-sha256: 67308c315492fdcc6d925967cdb4c65b9ae2005a816d297c4d1e02b6fc90d76e -->

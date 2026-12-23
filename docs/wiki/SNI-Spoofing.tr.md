@@ -74,7 +74,7 @@ Tünel DNS trafiği de dahil olmak üzere yerel Shadowsocks UDP, bu yalnızca TC
 Onay başarısız olursa gerçek akışı iletmeden bağlantıyı kapatır.
 Sıradan bir bağlantıya dönüşmez.
 
-WireGuard, AmneziaWG, TUIC veya AnyTLS için de geçerli değildir; Caspian bu birleşimi reddeder. Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir. NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor ve DNS tüneli için de geçerli değildir.
+WireGuard, AmneziaWG, TUIC veya AnyTLS için de geçerli değildir; Caspian bu birleşimi reddeder. Yeni yöntemler ve biçimler v0.3.0 sürümündedir. NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor ve DNS tüneli için de geçerli değildir.
 
 Windows x64'teki Sahte SNI, yerel yükleyici yapısında bulunan WinDivert dosyalarına ihtiyaç duyar.
 Windows ARM64 sahte SNI kullanamaz; salt bölme modu paket arka ucunu kullanmaz.
@@ -138,4 +138,4 @@ Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/I
 [Doğrulama sonuçları ve kalan donanım testleri](https://github.com/Iman/caspian/blob/main/docs/SNI-VALIDATION.md).
 
 
-<!-- English-source-sha256: fca9aba7df85ecd9321eeb8d311cba02cae8536bed19d543bbcdba811aa554de -->
+<!-- English-source-sha256: c69b47fa38339ea49bb6024451b4b21f73e11913ffde7c23fb407e7a4e162c88 -->

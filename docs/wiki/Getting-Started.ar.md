@@ -33,9 +33,9 @@
 
 يقبل `supportedSchemes` في [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) ستة عشر مخططًا: `vless`، بما في ذلك REALITY، بالإضافة إلى `vmess` و`trojan` و`ss` و`socks` و`hysteria2` و`hy2` و`naive+https`, `mierus`, `mieru`, `juicity`, `hysteria`, `ssr`, `tuic` و`anytls` و`wireguard`. أي شيء آخر، بما في ذلك `snell`، يُرفض بالاسم. ملفات `.conf` الخاصة بـ WireGuard وAmneziaWG وsing-box JSON وSIP008 تُلصق في المربع نفسه.
 
-الطرق والصيغ الجديدة موجودة في الفرع main وليست في v0.2.14، وستأتي مع الإصدار القادم.
+الطرق والصيغ الجديدة موجودة في الإصدار v0.3.0.
 
-يمكن أيضًا لصق ثماني طرق أخرى وتشغيلها: NaiveProxy وShadowTLS وMieru وJuicity وHysteria 1 وShadowsocksR وTor مع الجسور ونفق DNS. لم يثبت عملها إلا على loopback، لا على عتاد ولا على نقطة اتصال حقيقية ولا مع مزود حقيقي. عليك تثبيت Tor بنفسك؛ فـ Caspian لا يتضمنه ولا ينزّله. لا تحمل ShadowTLS وNaiveProxy ونفق DNS وTor حركة UDP. يحتاج Mieru إلى ساعة صحيحة. لا يوفّر ShadowsocksR حماية حديثة، وشيفرته `none` لا تشفّر شيئًا. NaiveProxy هنا ليس Chromium وتمييزه أسهل. يقطع `juicity-server` حزم UDP عند 2048 بايتًا.
+يمكن أيضًا لصق ثماني طرق أخرى وتشغيلها: NaiveProxy وShadowTLS وMieru وJuicity وHysteria 1 وShadowsocksR وTor مع الجسور ونفق DNS. نجحت الطرق الجديدة، ما عدا نفق DNS، في اختبار مع خادم حقيقي في 23 ديسمبر 2026. ولم يُختبر معظمها عبر نقطة اتصال. راجع [حالة الاختبار](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.ar#test-status). عليك تثبيت Tor بنفسك؛ فـ Caspian لا يتضمنه ولا ينزّله. لا تحمل ShadowTLS وNaiveProxy ونفق DNS وTor حركة UDP. يحتاج Mieru إلى ساعة صحيحة. لا يوفّر ShadowsocksR حماية حديثة، وشيفرته `none` لا تشفّر شيئًا. NaiveProxy هنا ليس Chromium وتمييزه أسهل. يقطع `juicity-server` حزم UDP عند 2048 بايتًا.
 
 يعمل أيضًا الإعداد غير المشفَّر: VLESS إلى خادم عام بلا TLS ولا REALITY ولا VLESS Encryption، وSOCKS إلى خادم عام، وShadowsocksR بالشيفرة `none`. وتحذّر اللوحة من أن مزود الإنترنت يستطيع رؤية أسماء المواقع التي تزورها وعناوينها، ونسخ بيانات الدخول الموجودة في الإعداد، وقراءة أي صفحة ليست HTTPS. اطلب إعدادًا فيه TLS أو REALITY. ويُرفض تزييف SNI وتقسيم TLS مع مثل هذا الإعداد.
 
@@ -58,15 +58,11 @@ iproute2 6.15.0، brcmfmac على phy0، تم تقديم NetworkManager بواس
 على x86_64، أو aarch64، أوarmv7l، أوarmv6l، مع الإصدار systemd 240 أو الأحدث، قم بتشغيله كجذر.
 كل رفض يذكر ما وجده.
 
-تحتاج الواجهة الخلفية لنظامي Linux وRaspberry Pi إلى واجهتين للشبكة في إحدى هاتين الواجهتين
-الترتيبات أدناه. راجع [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md)، القسم 4.7. الحالي
-تستخدم الواجهة الخلفية لنظام التشغيل macOS شبكة إيثرنت سلكية للاتصال بالإنترنت ومدمجة
-واي فاي لنقطة الاتصال. يستخدم Windows محول Wi-Fi يدعم الهاتف المحمول
-نقطة اتصال.
+تستخدم الواجهة الخلفية لنظامي Linux وRaspberry Pi أحد الترتيبات أدناه، أو راديو مدمجًا واحدًا للإنترنت ونقطة الاتصال معًا. راجع [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md)، القسم 4.7. تستخدم الواجهة الخلفية لنظام macOS شبكة إيثرنت سلكية للإنترنت وWi-Fi المدمج لنقطة الاتصال. يستخدم Windows محوّل Wi-Fi يدعم Mobile Hotspot.
 
 ```mermaid
 flowchart LR
-    subgraph modea["Mode A, the measured one"]
+    subgraph modea["Mode A, measured"]
         A1["Ethernet<br/>brings the internet in"] --- A2["Built-in WiFi<br/>becomes the hotspot"]
     end
     subgraph modeb["Mode B, never run on real hardware"]
@@ -78,14 +74,15 @@ flowchart LR
 راديو واحد ولا يوجد جهاز USB متصل، لذلك يتم توصيل كل وضع B في الشجرة
 تأليف بدلا من التقاطها.
 
-**بالنسبة للأجهزة التي تم قياسها، فإن رفع نقطة الاتصال يكلف الصندوق نفسه
-WiFi.** يرفض برنامج التشغيل `brcmfmac` `iw phy phy0 interface add ap0 type __ap`
+لا يعمل الراديو الواحد للأمرين إلا إذا سمح بذلك الراديو وبرنامج تشغيله. في 23 ديسمبر 2026 شغّل جهاز Raspberry Pi 5 اتصال الإنترنت ونقطة الاتصال على راديوه المدمج الوحيد، على قناة واحدة، واستخدم هاتف نقطة الاتصال.
+
+**في القياس المؤرخ 30 أغسطس 2026، كلّف تشغيل نقطة الاتصال الجهازَ اتصاله عبر WiFi.** يرفض برنامج التشغيل `brcmfmac` `iw phy phy0 interface add ap0 type __ap`
 مع `Input/output error (-5)`، على الرغم من أن `iw list` يعلن عن
 مزيج. لذلك يعود الجهاز إلى الاستيلاء على `wlan0`: فهو يطلق ملف
 واجهة من NetworkManager، تزيل العنوان الموجود على الشبكة المنزلية،
 ويعيد كتابته. كل من الرفض وتسلسل الاستحواذ الناجح
 تم قياسها وتسجيلها في `PROVENANCE.md`. اللوحة والسجل يقولان ما ذلك
-التكاليف قبل حدوثها. الاختبار: `TestTheTakeoverSaysWhatItCost`.
+التكاليف قبل حدوثها. الاختبار: `TestTheTakeoverSaysWhatItCost`. تختلف نتيجة 23 ديسمبر 2026 عن هذه النتيجة. السبب غير محدد.
 
 يبقى إنشاء واجهة ثانية هو الخيار الأول، لأنه عندما يتم تشغيله
 لا يكلف المستخدم شيئا. يتم الوصول إلى الخيار الاحتياطي فقط بعد الاختيار الأول
@@ -106,4 +103,4 @@ WiFi.** يرفض برنامج التشغيل `brcmfmac` `iw phy phy0 interface a
 </div>
 
 
-<!-- English-source-sha256: 72a3587e0f911df841df2216d3c5e1435738221c6d3be4f035317e1bf1943098 -->
+<!-- English-source-sha256: bfaada8371e7415d0a69c962e94adadd9f0564bafe265491a8619ac509f909db -->

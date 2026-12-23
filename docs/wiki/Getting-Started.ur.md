@@ -33,9 +33,9 @@
 
 `supportedSchemes` [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) میں سولہ اسکیمیں قبول کرتا ہے: `vless`، بشمول REALITY، نیز `vmess`، `trojan`، `ss`، `socks`، `hysteria2`، `hy2`، `naive+https`, `mierus`, `mieru`, `juicity`, `hysteria`, `ssr`, `tuic`، `anytls` اور `wireguard`۔ `snell` سمیت باقی ہر چیز نام لے کر رد کی جاتی ہے۔ WireGuard اور AmneziaWG کی `.conf` فائلیں، sing-box JSON اور SIP008 اسی خانے میں پیسٹ ہوتے ہیں۔
 
-نئے طریقے اور فارمیٹ main برانچ میں ہیں، v0.2.14 میں نہیں، اور اگلے ریلیز کے ساتھ آئیں گے۔
+نئے طریقے اور فارمیٹ v0.3.0 میں ہیں۔
 
-آٹھ مزید طریقے بھی پیسٹ اور چلائے جا سکتے ہیں: NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، پلوں کے ساتھ Tor اور DNS ٹنل۔ یہ صرف loopback پر ثابت ہوئے ہیں، ہارڈ ویئر، اصلی ہاٹ سپاٹ یا اصلی فراہم کنندہ پر نہیں۔ Tor آپ کو خود نصب کرنا ہوگا؛ Caspian نہ اسے ساتھ دیتا ہے نہ ڈاؤن لوڈ کرتا ہے۔ ShadowTLS، NaiveProxy، DNS ٹنل اور Tor کوئی UDP نہیں لے جاتے۔ Mieru کو درست گھڑی چاہیے۔ ShadowsocksR جدید تحفظ نہیں دیتا، اور اس کا `none` سائفر کچھ بھی خفیہ نہیں کرتا۔ یہاں NaiveProxy Chromium نہیں ہے اور آسانی سے پہچانا جاتا ہے۔ `juicity-server` UDP پیکٹ 2048 بائٹ پر کاٹ دیتا ہے۔
+آٹھ مزید طریقے بھی پیسٹ اور چلائے جا سکتے ہیں: NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، پلوں کے ساتھ Tor اور DNS ٹنل۔ نئے طریقے، DNS ٹنل کے سوا، 23 دسمبر 2026 کو ایک اصلی سرور کے ساتھ آزمائش میں کامیاب ہوئے۔ ان میں سے زیادہ تر ہاٹ اسپاٹ کے ذریعے نہیں آزمائے گئے۔ [آزمائش کی صورت حال](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.ur#test-status) دیکھیں۔ Tor آپ کو خود نصب کرنا ہوگا؛ Caspian نہ اسے ساتھ دیتا ہے نہ ڈاؤن لوڈ کرتا ہے۔ ShadowTLS، NaiveProxy، DNS ٹنل اور Tor کوئی UDP نہیں لے جاتے۔ Mieru کو درست گھڑی چاہیے۔ ShadowsocksR جدید تحفظ نہیں دیتا، اور اس کا `none` سائفر کچھ بھی خفیہ نہیں کرتا۔ یہاں NaiveProxy Chromium نہیں ہے اور آسانی سے پہچانا جاتا ہے۔ `juicity-server` UDP پیکٹ 2048 بائٹ پر کاٹ دیتا ہے۔
 
 بغیر خفیہ کاری والا کنفیگ بھی چلتا ہے: TLS، REALITY یا VLESS Encryption کے بغیر عوامی سرور تک VLESS، عوامی سرور تک SOCKS، اور `none` سائفر والا ShadowsocksR۔ پینل خبردار کرتا ہے کہ انٹرنیٹ فراہم کنندہ آپ کی دیکھی ہوئی سائٹوں کے نام اور پتے دیکھ سکتا ہے، کنفیگ میں موجود لاگ اِن کاپی کر سکتا ہے، اور ہر وہ صفحہ پڑھ سکتا ہے جو HTTPS نہیں۔ TLS یا REALITY والا کنفیگ مانگیں۔ ایسے کنفیگ کے لیے جعلی SNI اور TLS تقسیم رد کی جاتی ہیں۔
 
@@ -58,15 +58,11 @@ iproute2 6.15.0، brcmfmac on phy0، NetworkManager جو نیٹپلان کے ذ�
 x86_64، aarch64، armv7l یا armv6l پر، systemd 240 یا جدید تر کے ساتھ، روٹ کے طور پر چلائیں۔
 ہر انکار نام بتاتا ہے کہ اسے کیا ملا۔
 
-لینکس اور راسبیری پائی بیک اینڈ کو ایک میں دو نیٹ ورک انٹرفیس کی ضرورت ہے۔
-ذیل میں انتظامات. دیکھیں [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md)، سیکشن 4.7۔ کرنٹ
-میکوس بیک اینڈ انٹرنیٹ کنکشن اور بلٹ ان کے لیے وائرڈ ایتھرنیٹ استعمال کرتا ہے۔
-ہاٹ اسپاٹ کے لیے وائی فائی۔ ونڈوز ایک Wi-Fi اڈاپٹر استعمال کرتا ہے جو موبائل کو سپورٹ کرتا ہے۔
-ہاٹ سپاٹ
+لینکس اور راسبیری پائی بیک اینڈ نیچے دیے گئے انتظامات میں سے ایک استعمال کرتا ہے، یا انٹرنیٹ اور ہاٹ اسپاٹ دونوں کے لیے ایک ہی بلٹ اِن ریڈیو۔ دیکھیں [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md)، سیکشن 4.7۔ macOS بیک اینڈ انٹرنیٹ کے لیے تار والا ایتھرنیٹ اور ہاٹ اسپاٹ کے لیے بلٹ اِن Wi-Fi استعمال کرتا ہے۔ Windows ایسا Wi-Fi اڈاپٹر استعمال کرتا ہے جو Mobile Hotspot کو سپورٹ کرتا ہو۔
 
 ```mermaid
 flowchart LR
-    subgraph modea["Mode A, the measured one"]
+    subgraph modea["Mode A, measured"]
         A1["Ethernet<br/>brings the internet in"] --- A2["Built-in WiFi<br/>becomes the hotspot"]
     end
     subgraph modeb["Mode B, never run on real hardware"]
@@ -78,14 +74,15 @@ flowchart LR
 ایک ریڈیو اور کوئی USB ڈیوائس منسلک نہیں ہے، لہذا درخت میں ہر موڈ B فکسچر ہے۔
 تصنیف کرنے کی بجائے۔
 
-**ماپا ہارڈ ویئر پر، ہاٹ اسپاٹ کو اوپر لانے پر باکس کا اپنا خرچہ آتا ہے۔
-وائی فائی۔** `brcmfmac` ڈرائیور نے `iw phy phy0 interface add ap0 type __ap` سے انکار کر دیا
+دونوں کاموں کے لیے ایک ریڈیو صرف تب کام کرتا ہے جب ریڈیو اور اس کا ڈرائیور اجازت دیں۔ 23 دسمبر 2026 کو ایک Raspberry Pi 5 نے انٹرنیٹ کنکشن اور ہاٹ اسپاٹ اپنے واحد بلٹ اِن ریڈیو پر، ایک ہی چینل پر چلایا، اور ایک فون نے ہاٹ اسپاٹ استعمال کیا۔
+
+**30 اگست 2026 کی پیمائش میں ہاٹ اسپاٹ چلانے کی قیمت باکس کا اپنا WiFi کنکشن تھا۔** `brcmfmac` ڈرائیور نے `iw phy phy0 interface add ap0 type __ap` سے انکار کر دیا
 `Input/output error (-5)` کے ساتھ، اگرچہ `iw list` اشتہار دیتا ہے
 مجموعہ لہذا آلات `wlan0` پر قبضہ کرنے کے لئے واپس آتا ہے: یہ جاری کرتا ہے
 نیٹ ورک مینجر سے انٹرفیس، گھر کے نیٹ ورک پر موجود ایڈریس کو ہٹا دیتا ہے،
 اور اسے دوبارہ ٹائپ کرتا ہے۔ انکار اور کامیاب قبضے کا سلسلہ دونوں ہی ہیں۔
 `PROVENANCE.md` میں ماپا اور ریکارڈ کیا گیا۔ پینل اور لاگ وہ کیا کہتے ہیں۔
-اس کے ہونے سے پہلے لاگت آتی ہے۔ ٹیسٹ: `TestTheTakeoverSaysWhatItCost`۔
+اس کے ہونے سے پہلے لاگت آتی ہے۔ ٹیسٹ: `TestTheTakeoverSaysWhatItCost`۔ 23 دسمبر 2026 کا نتیجہ اس سے مختلف ہے۔ وجہ طے نہیں ہوئی۔
 
 دوسرا انٹرفیس بنانا پہلا انتخاب رہتا ہے، کیونکہ جب یہ کام کرتا ہے۔
 صارف کو کچھ بھی خرچ نہیں ہوتا۔ پہلی پسند کے ہونے کے بعد ہی فال بیک حاصل ہوتا ہے۔
@@ -106,4 +103,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: 72a3587e0f911df841df2216d3c5e1435738221c6d3be4f035317e1bf1943098 -->
+<!-- English-source-sha256: bfaada8371e7415d0a69c962e94adadd9f0564bafe265491a8619ac509f909db -->

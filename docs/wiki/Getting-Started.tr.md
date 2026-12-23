@@ -31,9 +31,9 @@ yanında tutuldu.
 
 [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) içindeki `supportedSchemes` on altı şemayı kabul eder: REALITY dahil `vless`, ayrıca `vmess`, `trojan`, `ss`, `socks`, `hysteria2`, `hy2`, `naive+https`, `mierus`, `mieru`, `juicity`, `hysteria`, `ssr`, `tuic`, `anytls` ve `wireguard`. `snell` dahil başka her şey adıyla reddedilir. WireGuard ve AmneziaWG `.conf` dosyaları, sing-box JSON ve SIP008 aynı kutuya yapıştırılır.
 
-Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
+Yeni yöntemler ve biçimler v0.3.0 sürümündedir.
 
-Sekiz yöntem daha yapıştırılıp çalıştırılabilir: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, köprülerle Tor ve DNS tüneli. Yalnızca loopback üzerinde kanıtlanmışlardır; donanımda, gerçek bir erişim noktasında veya gerçek bir sağlayıcıyla denenmemiştir. Tor tarafınızdan kurulmalıdır; Caspian onu birlikte sunmaz ve indirmez. ShadowTLS, NaiveProxy, DNS tüneli ve Tor UDP taşımaz. Mieru doğru bir saat ister. ShadowsocksR çağdaş bir koruma vermez ve `none` şifresi hiçbir şeyi şifrelemez. Buradaki NaiveProxy Chromium değildir ve tanınması daha kolaydır. `juicity-server` UDP paketlerini 2048 bayta keser.
+Sekiz yöntem daha yapıştırılıp çalıştırılabilir: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, köprülerle Tor ve DNS tüneli. DNS tüneli dışındaki yeni yöntemler 23 Aralık 2026 tarihinde gerçek bir sunucuyla yapılan testi geçti. Çoğu erişim noktası üzerinden denenmemiştir. [Test durumu](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.tr#test-status) bölümüne bakın. Tor tarafınızdan kurulmalıdır; Caspian onu birlikte sunmaz ve indirmez. ShadowTLS, NaiveProxy, DNS tüneli ve Tor UDP taşımaz. Mieru doğru bir saat ister. ShadowsocksR çağdaş bir koruma vermez ve `none` şifresi hiçbir şeyi şifrelemez. Buradaki NaiveProxy Chromium değildir ve tanınması daha kolaydır. `juicity-server` UDP paketlerini 2048 bayta keser.
 
 Şifrelemesiz bir yapılandırma da çalışır: TLS, REALITY veya VLESS Encryption olmadan herkese açık bir sunucuya VLESS, herkese açık bir sunucuya SOCKS ve `none` şifresiyle ShadowsocksR. Panel, internet sağlayıcınızın ziyaret ettiğiniz sitelerin adlarını ve adreslerini görebileceği, yapılandırmadaki giriş bilgisini kopyalayabileceği ve HTTPS olmayan her sayfayı okuyabileceği uyarısını verir. TLS veya REALITY içeren bir yapılandırma isteyin. Böyle bir yapılandırmada sahte SNI ve TLS bölme reddedilir.
 
@@ -56,15 +56,11 @@ iproute2 6.15.0, phy0'da brcmfmac, Netplan tarafından oluşturulan NetworkManag
 x86_64, aarch64, armv7l veya armv6l'de, systemd 240 veya daha yenisiyle root olarak çalıştırın.
 Her ret, bulduğu şeyin adını verir.
 
-Linux ve Raspberry Pi arka ucunun, aşağıdakilerden birinde iki ağ arayüzüne ihtiyacı vardır:
-aşağıdaki düzenlemeler. Bkz. [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md), bölüm 4.7. Mevcut
-macOS arka ucu internet bağlantısı için kablolu Ethernet kullanır ve yerleşiktir
-Erişim noktası için Wi-Fi. Windows, Mobile'ı destekleyen bir Wi-Fi bağdaştırıcısı kullanıyor
-Sıcak nokta.
+Linux ve Raspberry Pi arka ucu aşağıdaki düzenlerden birini kullanır veya internet ile erişim noktasının ikisi için tek bir dahili radyo kullanır. Bkz. [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md), bölüm 4.7. macOS arka ucu internet için kablolu Ethernet, erişim noktası için dahili Wi-Fi kullanır. Windows, Mobile Hotspot destekleyen bir Wi-Fi bağdaştırıcısı kullanır.
 
 ```mermaid
 flowchart LR
-    subgraph modea["Mode A, the measured one"]
+    subgraph modea["Mode A, measured"]
         A1["Ethernet<br/>brings the internet in"] --- A2["Built-in WiFi<br/>becomes the hotspot"]
     end
     subgraph modeb["Mode B, never run on real hardware"]
@@ -76,14 +72,16 @@ Mod B hiç çalıştırılmadı. `PROVENANCE.md`, hedefin tam olarak sahip oldu�
 bir radyo var ve hiçbir USB aygıtı bağlı değil; dolayısıyla ağaçtaki her mod B donanımı
 yakalanmak yerine yazılmıştır.
 
-**Ölçülen donanımda, sıcak noktayı yükseltmek kutunun kendisine mal olur
-WiFi.** `brcmfmac` sürücüsü `iw phy phy0 interface add ap0 type __ap`'yi reddediyor
+İkisi için tek radyo yalnızca radyo ve sürücüsü izin verdiğinde çalışır. 23 Aralık 2026 tarihinde bir Raspberry Pi 5, internet bağlantısını ve erişim noktasını tek dahili radyosunda, tek kanalda çalıştırdı ve bir telefon erişim noktasını kullandı.
+
+**30 Ağustos 2026 tarihli ölçümde erişim noktasını açmak, cihaza kendi WiFi
+bağlantısına mal oldu.** `brcmfmac` sürücüsü `iw phy phy0 interface add ap0 type __ap`'yi reddediyor
 `Input/output error (-5)` ile `iw list`'nin reklamını yapmasına rağmen
 kombinasyon. Böylece cihaz `wlan0`'yi devralmaya geri döner:
 NetworkManager'ın arayüzü, ev ağında tuttuğu adresi çıkarır,
 ve yeniden yazar. Hem reddetme hem de başarılı devralma dizisi
 `PROVENANCE.md`'de ölçülmüş ve kaydedilmiştir. Panel ve kayıt bunun ne olduğunu söylüyor
-gerçekleşmeden önce maliyetler. Test: `TestTheTakeoverSaysWhatItCost`.
+gerçekleşmeden önce maliyetler. Test: `TestTheTakeoverSaysWhatItCost`. 23 Aralık 2026 sonucu bundan farklıdır. Nedeni belirlenmemiştir.
 
 İkinci bir arayüz oluşturmak ilk tercih olmaya devam ediyor çünkü çalıştığında
 kullanıcıya hiçbir maliyeti yoktur. Geri dönüşe ancak ilk tercih yapıldıktan sonra ulaşılır
@@ -102,4 +100,4 @@ SNI kimlik sahtekarlığı kredileri: [patterniha/SNI-Spoofing](https://github.c
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 72a3587e0f911df841df2216d3c5e1435738221c6d3be4f035317e1bf1943098 -->
+<!-- English-source-sha256: bfaada8371e7415d0a69c962e94adadd9f0564bafe265491a8619ac509f909db -->

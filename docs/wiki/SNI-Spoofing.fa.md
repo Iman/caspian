@@ -76,7 +76,7 @@ Shadowsocks UDP بومی، از جمله ترافیک DNS تونل، نمی تو
 اگر تأیید ناموفق باشد، بدون ارسال جریان واقعی، اتصال را می‌بندد.
 به یک اتصال معمولی باز نمی گردد.
 
-برای WireGuard، AmneziaWG، TUIC و AnyTLS نیز به کار نمی‌رود و کاسپین این ترکیب را رد می‌کند. روش‌ها و قالب‌های تازه در شاخه main هستند، در v0.2.14 نیستند و با انتشار بعدی می‌آیند. برای NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، Tor و تونل DNS هم به کار نمی‌رود.
+برای WireGuard، AmneziaWG، TUIC و AnyTLS نیز به کار نمی‌رود و کاسپین این ترکیب را رد می‌کند. روش‌ها و قالب‌های تازه در نسخه v0.3.0 هستند. برای NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، Tor و تونل DNS هم به کار نمی‌رود.
 
 SNI جعلی در ویندوز x64 به فایل‌های WinDivert موجود در ساخت نصب کننده محلی نیاز دارد.
 ویندوز ARM64 نمی تواند از SNI جعلی استفاده کند. حالت فقط تقسیم از باطن بسته استفاده نمی کند.
@@ -142,4 +142,4 @@ IP سرور، حجم ترافیک یا زمان‌بندی را پنهان نم�
 </div>
 
 
-<!-- English-source-sha256: fca9aba7df85ecd9321eeb8d311cba02cae8536bed19d543bbcdba811aa554de -->
+<!-- English-source-sha256: c69b47fa38339ea49bb6024451b4b21f73e11913ffde7c23fb407e7a4e162c88 -->

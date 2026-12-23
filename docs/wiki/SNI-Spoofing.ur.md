@@ -76,7 +76,7 @@ SOCKS ایک علیحدہ UDP اینڈ پوائنٹ پر بات چیت کر سک
 اگر تصدیق ناکام ہو جاتی ہے، تو یہ حقیقی سلسلہ کو آگے بھیجے بغیر کنکشن کو بند کر دیتا ہے۔
 یہ ایک عام کنکشن پر واپس نہیں آتا ہے۔
 
-یہ WireGuard، AmneziaWG، TUIC یا AnyTLS پر بھی لاگو نہیں ہوتی، اور Caspian اس ملاپ کو رد کرتا ہے۔ نئے طریقے اور فارمیٹ main برانچ میں ہیں، v0.2.14 میں نہیں، اور اگلے ریلیز کے ساتھ آئیں گے۔ یہ NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، Tor اور DNS ٹنل پر بھی لاگو نہیں ہوتی۔
+یہ WireGuard، AmneziaWG، TUIC یا AnyTLS پر بھی لاگو نہیں ہوتی، اور Caspian اس ملاپ کو رد کرتا ہے۔ نئے طریقے اور فارمیٹ v0.3.0 میں ہیں۔ یہ NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، Tor اور DNS ٹنل پر بھی لاگو نہیں ہوتی۔
 
 Windows x64 پر جعلی SNI کو مقامی انسٹالر کی تعمیر میں شامل WinDivert فائلوں کی ضرورت ہے۔
 Windows ARM64 جعلی SNI استعمال نہیں کر سکتا۔ صرف سپلٹ موڈ پیکٹ بیک اینڈ استعمال نہیں کرتا ہے۔
@@ -142,4 +142,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: fca9aba7df85ecd9321eeb8d311cba02cae8536bed19d543bbcdba811aa554de -->
+<!-- English-source-sha256: c69b47fa38339ea49bb6024451b4b21f73e11913ffde7c23fb407e7a4e162c88 -->

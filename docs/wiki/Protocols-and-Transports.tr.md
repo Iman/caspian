@@ -57,11 +57,11 @@ iddiaları var ve bu proje bunların bulanıklaşmasına izin vermiyor.
 <a id="protocols-and-transports-1"></a>
 ## Yeni yöntemler ve biçimler
 
-Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
+Yeni yöntemler ve biçimler v0.3.0 sürümündedir.
 
 WireGuard, AmneziaWG, TUIC v5 ve AnyTLS yapıştırılıp çalıştırılabilir. sing-box JSON ve SIP008 de öyle. Bir Clash profili `wireguard`, `tuic` ve `anytls` vekilleri de içerebilir. Bir listede yeni türdeki bağlantılar eski türlerden sonra numaralanır; böylece kaydedilmiş seçim aynı sunucuda kalır.
 
-Dördü de TCP ve UDP taşır. Kanıt yalnızca geri döngü üzerindedir: `test/tunnel` içindeki testler trafiği açık kitaplıklarla kurulan sunuculardan geçirir. Hiçbiri donanımda, gerçek bir erişim noktasında veya gerçek bir sağlayıcıyla denenmemiştir. Bağlanma şeklinizi veya yerinizi değiştirecek olup cihazın uyamayacağı bir ayar sessizce atılmaz, reddedilir.
+Dördü de TCP ve UDP taşır. `test/tunnel` içindeki otomatik testler trafiği açık kitaplıklarla kurulan sunuculardan geçirir. Bağlanma şeklinizi veya yerinizi değiştirecek olup cihazın uyamayacağı bir ayar sessizce atılmaz, reddedilir.
 
 ### WireGuard
 
@@ -147,7 +147,7 @@ SNI sahteciliği bu yöntemlerin hiçbirine uygulanmaz. Panel, sunucunun yanıt 
 
 ### Sekiz yöntem daha
 
-Sekiz yöntem daha yapıştırılıp çalıştırılabilir: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, köprülerle Tor ve DNS tüneli. Yalnızca loopback üzerinde kanıtlanmışlardır; donanımda, gerçek bir erişim noktasında veya gerçek bir sağlayıcıyla denenmemiştir.
+Sekiz yöntem daha yapıştırılıp çalıştırılabilir: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, köprülerle Tor ve DNS tüneli. Bunların test durumu [Test durumu](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.tr#test-status) bölümündedir.
 
 | Yöntem | Ne yapıştırılır |
 |---|---|
@@ -174,6 +174,28 @@ ShadowTLS, NaiveProxy, DNS tüneli ve Tor ile cihazlarınızdan gelen UDP düş�
 Reddedilenler: Hysteria 1 için `faketcp` ve `wechat-video`; `snowflake` köprüleri ve `proxy=` ya da `targets=` içeren her köprü satırı; ShadowTLS sürüm 1; sertifika denetimini kapatan profiller.
 
 Açmadan önce Tor kurun: Debian, Ubuntu ve Raspberry Pi OS üzerinde (Tor Project deposundan) `apt install tor obfs4proxy`, Fedora üzerinde `dnf install tor obfs4`, macOS üzerinde `brew install tor obfs4proxy` veya `sudo port install tor`, Windows üzerinde Tor Expert Bundle paketini `C:\Program Files\Tor` klasörüne açın. MacPorts içinde `obfs4proxy` yoktur, bu yüzden orada yalnızca düz köprüler çalışır. `webtunnel` köprüleri `lyrebird` ister. Bir şey eksikse panel adımları gösterir. Tor'un başlaması üç dakikayı bulabilir.
+
+<a id="test-status"></a>
+## Test durumu
+
+23 Aralık 2026 tarihindeki durum.
+
+- DNS tüneli dışındaki tüm yeni yöntemler, tünel aygıtı kapalıyken Linux üzerinden, internetteki tek bir gerçek sunucuyla yapılan testi geçti. Web trafiğinde ve yöntemin taşıdığı durumlarda UDP'de geçtiler.
+- Tor yalnızca bir `obfs4` köprüsüyle denendi.
+- Bir telefon erişim noktasını Windows 11 üzerinde VLESS REALITY ve TUIC ile kullandı.
+- Bir telefon erişim noktasını Raspberry Pi 5 üzerinde, internet ve erişim noktası 2,4 GHz'de dahili Wi-Fi üzerindeyken VLESS REALITY ile kullandı.
+
+Denenmeyenler:
+
+- Gerçek sunucuda DNS tüneli.
+- Diğer yeni yöntemler erişim noktası üzerinden.
+- Ticari bir sağlayıcı.
+- `webtunnel` ve `meek_lite` köprüleri.
+- Hız.
+- Docker da çalıştıran bir bilgisayarda Caspian.
+- Bu sürümle macOS erişim noktası.
+
+Windows'ta Caspian hizmeti çökerse erişim noktası durur ve bilgisayar yeniden kendi internet bağlantısını kullanır.
 
 ## Protokoller ve aktarımlar
 
@@ -320,7 +342,7 @@ hiçbir çıkış IP'si yakalanmaz ve hiçbiri yakalanamaz.
 
 Son dört satır daha yenidir ve yukarıdaki paragraftan farklıdır. TUIC, WireGuard ve AmneziaWG sunucuya UDP ile ulaşır ve dördü de UDP datagramlarıyla sınanmıştır. TUIC ve AnyTLS, xray-core ile değil, kendi kitaplıklarıyla kurulan sunuculara karşı çalışır.
 
-TUIC v5 üstündeki sekiz satır en yenileridir. Mieru, Juicity, Hysteria 1 ve ShadowsocksR UDP datagramlarıyla da denenmiştir. DNS tüneli satırı herkese açık `dnstt` sunucusuna karşı çalışır. Tor satırı `tor` yerine geçen bir program kullanır; gerçek Tor çalıştırılmamıştır.
+TUIC v5 üstündeki sekiz satır en yenileridir. Mieru, Juicity, Hysteria 1 ve ShadowsocksR UDP datagramlarıyla da denenmiştir. DNS tüneli satırı herkese açık `dnstt` sunucusuna karşı çalışır. Tor satırı `tor` yerine geçen bir program kullanır; bu otomatik testte gerçek Tor çalıştırılmaz.
 
 `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` kabul edilen şemayı okur
 `internal/link`'nin kaynağından liste çıkar, dolayısıyla başka bir şema eklenemez
@@ -339,13 +361,17 @@ ayrıştırıcının kabul ettiği şey değildir ve geri döngü paketinin taş
 | VLESS | ws (WebSocket) | TLS | evet, CDN aracılığıyla |
 | VLESS | httpyükseltme | TLS | evet, CDN aracılığıyla |
 | VLESS | xhttp | TLS | evet |
-| VMess, Trojan, Shadowsocks, ÇORAP, Hysteria2, TUIC, AnyTLS, WireGuard, AmneziaWG, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor, DNS | herhangi biri | herhangi biri | hayır |
+| VLESS | tcp (raw) | REALITY | evet, telefonla Windows 11 ve Raspberry Pi 5 üzerinde; çıkış bilgisayarda denetlendi, 23 Aralık 2026 |
+| TUIC v5 | QUIC | TLS | evet, telefonla Windows 11 erişim noktasında; çıkış sunucuydu, 23 Aralık 2026 |
+| VMess, Trojan, Shadowsocks, ÇORAP, Hysteria2, AnyTLS, WireGuard, AmneziaWG, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor, DNS | herhangi biri | herhangi biri | hayır |
 
 Bunların her biri, sisteme bağlı gerçek bir telefonda gerçek bir tarayıcı çalıştırılarak kanıtlanmıştır.
 sıcak nokta. Çıkış adresi iki bağımsız kaynaktan alındı ve eşleştirildi
 yapılandırma adlarını sunucuya aktarın. Üç farklı sunucu kullanıldı ve
 her biri farklı bir adres döndürdü, bu nedenle tekrarlanan veya önbelleğe alınan bir okuma yapılamaz
 çalışan bir tünelle karıştırıldı.
+
+23 Aralık 2026 tarihli iki satır, tek sunucuyla yapılan sonraki bir testten gelir ve yukarıdaki paragraf onları anlatmaz. Windows 11 üzerinde TUIC için telefondaki IP denetim sayfası ve bilgisayardaki denetim sunucuyu gösterdi. Windows 11 ve Raspberry Pi 5 üzerinde REALITY ile VLESS için çıkış adresi bilgisayarın kendisinde denetlendi ve telefon erişim noktası üzerinden çalıştı.
 
 Kanıtlanmayan bir sıra bozulduğu iddiası değildir. Bu bir iddiadır ki
 kimse uzak uçtan gelen bir paketi izlemedi, bu farklı bir şey
@@ -455,4 +481,4 @@ dahil.
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 61154eb6944226295d9c77cad3d9090f5c292946306d29a3830f1aba8963eaa9 -->
+<!-- English-source-sha256: eefe15ddd656c74e3380f8cd2b4c64d5113ed88a8307be770721a6989f8f3b77 -->

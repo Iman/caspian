@@ -52,12 +52,12 @@ PowerShell, Go или .NET SDK.
 
 Большинство компьютеров Intel и AMD используют установщик x64:
 
-- `CaspianSetup-0.2.1-windows-x64.exe`
+- `CaspianSetup-0.3.0-windows-x64.exe`
 
 Компьютеры Windows с процессором Snapdragon или другим процессором ARM используют ARM64.
 установщик:
 
-- `CaspianSetup-0.2.1-windows-arm64.exe`
+- `CaspianSetup-0.3.0-windows-arm64.exe`
 
 Если вы не знаете тип своего компьютера, откройте **Настройки**. Выберите **Система**,
 затем **О**. Прочтите строку **Тип системы**.
@@ -245,8 +245,8 @@ Caspianский двигатель. Вам не нужны Терминал, Go,
 <a id="choose-the-correct-download-1"></a>
 #### Выберите правильную загрузку
 
-- В компьютерах Intel Mac используется `Caspian-v0.2.4-macos-amd64.dmg`.
-- На компьютерах Apple Silicon Mac (M1 или новее) используется `Caspian-v0.2.4-macos-arm64.dmg`.
+- В компьютерах Intel Mac используется `Caspian-v0.3.0-macos-amd64.dmg`.
+- На компьютерах Apple Silicon Mac (M1 или новее) используется `Caspian-v0.3.0-macos-arm64.dmg`.
 
 Откройте **Меню Apple → Об этом Mac**, если вы не знаете, есть ли на Mac
 Процессор Intel или кремний Apple.
@@ -254,7 +254,7 @@ Caspianский двигатель. Вам не нужны Терминал, Go,
 <a id="install-and-approve-the-first-opening"></a>
 #### Установить и утвердить первое открытие
 
-Приложение версии 0.2.4 подписано специально, но еще не подписано разработчиком Apple.
+Приложение версии 0.3.0 подписано специально, но еще не подписано разработчиком Apple.
 Удостоверение личности или нотариально заверенное Apple. Поэтому гейткипер показывает **«Caspian» не открыт**.
 и говорит, что Apple не смогла убедиться в отсутствии вредоносного ПО. Это не
 сбой приложения. Отменить предупреждение только для файла, загруженного с
@@ -374,7 +374,7 @@ sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/m
 
 Чтобы установить конкретную версию, замените тег примера ниже:
 
-sudo env CASPIAN_VERSION=v0.2.5 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 
 
 <a id="forgotten-panel-password"></a>
@@ -455,4 +455,4 @@ Zero и Zero W, которые его устанавливают. Рабочий
 Путеводители по Каспию: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
 
-<!-- English-source-sha256: e35e4c4a3ca5e29fb69ccebbd24e614f1ac05aaadb2df5a0d82fdde0f21ff38f -->
+<!-- English-source-sha256: 67308c315492fdcc6d925967cdb4c65b9ae2005a816d297c4d1e02b6fc90d76e -->

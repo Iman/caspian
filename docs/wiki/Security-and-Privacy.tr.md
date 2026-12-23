@@ -64,6 +64,8 @@ Provokasyonlar ve daha da önemlisi olumsuz kontroller kayıt altına alınıyor
 Maliyet, keşfedilmek yerine kural kümesinin kendi başlığında belirtilir: `apt
 Cihaz açıkken kutudaki bir kabuktan güncelleme başarısız oluyor.
 
+Windows'ta Caspian hizmeti çöktükten sonra bilgisayarın kendi trafiğine yönelik bu koruma geçerli değildir: bilgisayar yeniden kendi internet bağlantısını kullanır. 23 Aralık 2026 tarihinde ölçülmüştür.
+
 <a id="there-is-an-emergency-cut-that-does-not-take-the-hotspot-with-it"></a>
 ### Sıcak noktayı yanına almayan bir acil durum kesintisi var
 
@@ -379,4 +381,4 @@ SNI kimlik sahtekarlığı kredileri: Windows x64'te WinDivert (LGPL-3.0) ile [p
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 8f4d6ea6b1e22f71404d33f3c75df1cce89daf38d59bf3a858a03473326ac253 -->
+<!-- English-source-sha256: 30eb02c2cdc9096e40f363cc35e888fc7ec7f3dbf1391cc06f8d2ed4d425dbe4 -->

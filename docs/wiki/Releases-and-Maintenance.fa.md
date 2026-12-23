@@ -17,6 +17,8 @@
 
 
 
+نسخه v0.3.0 دوازده روش اتصال اضافه می‌کند: WireGuard، AmneziaWG، TUIC v5، AnyTLS، NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، Tor با بریج و تونل DNS. همچنین sing-box JSON و SIP008 را می‌خواند.
+
 نسخه v0.2.14 تلاش دوباره برای درگاه‌های اشغال‌شده در آزمون‌های تونل را به پنج تلاش محدود می‌کند. این نسخه آزمون‌های رگرسیون را اضافه می‌کند و اکشن‌های گردش‌کار اصلی <span dir="ltr">CI</span> را به <span dir="ltr">Node.js 24</span> به‌روزرسانی می‌کند. این تغییرات در [درخواست ادغام شماره ۱۲](https://github.com/Iman/caspian/pull/12) آمده‌اند.
 
 هر برچسب نسخه، گردش‌کار انتشار را آغاز می‌کند. این گردش‌کار ابتدا آزمون‌های لازم برای ساخت را اجرا می‌کند. سپس فایل‌های اجرایی <span dir="ltr">Linux</span> و نصب‌کننده‌های <span dir="ltr">Windows</span> و <span dir="ltr">macOS</span> را می‌سازد. این فایل‌ها و `SHA256SUMS` در یک خروجی <span dir="ltr">Actions</span> با نام `release-<tag>` ذخیره می‌شوند.
@@ -37,4 +39,4 @@
 </div>
 
 
-<!-- English-source-sha256: a9ab0e86be7d35f94287c908aeec1ca9a0d9077e04d8bc103cab930f647e8798 -->
+<!-- English-source-sha256: 086208cb00e1b83de9af7f1b5a74a77af2b90466de7d2d2fb65132f9b2343f29 -->

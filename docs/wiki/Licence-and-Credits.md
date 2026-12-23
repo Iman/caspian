@@ -34,7 +34,7 @@ leaves. Not a permissive licence, because the binary statically links
 GPL-3.0-or-later code: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`,
 `github.com/sagernet/sing-quic` and `github.com/anytls/sing-anytls`. So the
 combined work must be on GPL-family terms, and MIT or Apache-2.0 are not
-available for it. The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
+available for it. The new methods and formats are in v0.3.0.
 
 ## Built on
 

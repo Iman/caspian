@@ -54,12 +54,12 @@ PowerShell أو Go أو .NET SDK.
 
 تستخدم معظم أجهزة كمبيوتر Intel وAMD المثبت x64:
 
-- `CaspianSetup-0.2.1-windows-x64.exe`
+- `CaspianSetup-0.3.0-windows-x64.exe`
 
 تستخدم أجهزة الكمبيوتر التي تعمل بنظام Windows المزودة بمعالج Snapdragon أو معالج ARM آخر ARM64
 المثبت:
 
-- `CaspianSetup-0.2.1-windows-arm64.exe`
+- `CaspianSetup-0.3.0-windows-arm64.exe`
 
 إذا كنت لا تعرف نوع جهاز الكمبيوتر الخاص بك، فافتح **الإعدادات**. حدد **النظام**،
 ثم **حول**. اقرأ سطر **نوع النظام**.
@@ -247,8 +247,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\windows\unin
 <a id="choose-the-correct-download-1"></a>
 #### اختر التنزيل الصحيح
 
-- تستخدم أجهزة Intel Mac `Caspian-v0.2.4-macos-amd64.dmg`.
-- تستخدم أجهزة Apple Silicon Mac (M1 أو الأحدث) `Caspian-v0.2.4-macos-arm64.dmg`.
+- تستخدم أجهزة Intel Mac `Caspian-v0.3.0-macos-amd64.dmg`.
+- تستخدم أجهزة Apple Silicon Mac (M1 أو الأحدث) `Caspian-v0.3.0-macos-arm64.dmg`.
 
 افتح **قائمة Apple → حول جهاز Mac هذا** إذا كنت لا تعرف ما إذا كان جهاز Mac مزودًا أم لا
 معالج Intel أو Apple silicon.
@@ -256,7 +256,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\windows\unin
 <a id="install-and-approve-the-first-opening"></a>
 #### تثبيت واعتماد الافتتاح الأول
 
-التطبيق v0.2.4 موقّع بشكل خاص، لكن لم يتم توقيعه بعد مع أحد مطوري Apple
+التطبيق v0.3.0 موقّع بشكل خاص، لكن لم يتم توقيعه بعد مع أحد مطوري Apple
 معرف أو موثق من قبل شركة أبل. لذلك يظهر برنامج حماية البوابة **"Caspian" غير مفتوح**
 وتقول إن شركة Apple لم تتمكن من التحقق من خلوها من البرامج الضارة. هذه ليست
 تعطل التطبيق. تجاوز التحذير فقط للملف الذي تم تنزيله من ملف
@@ -376,7 +376,7 @@ kernel، لم يتم تعيينه عمدا، لأن التخمين هو كيف �
 
 لتثبيت إصدار محدد، استبدل علامة المثال أدناه:
 
-sudo env CASPIAN_VERSION=v0.2.5 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 
 
 <a id="forgotten-panel-password"></a>
@@ -459,4 +459,4 @@ Zero وZero W الذي يقوم بتثبيته. يتحقق سير عمل الإ�
 </div>
 
 
-<!-- English-source-sha256: e35e4c4a3ca5e29fb69ccebbd24e614f1ac05aaadb2df5a0d82fdde0f21ff38f -->
+<!-- English-source-sha256: 67308c315492fdcc6d925967cdb4c65b9ae2005a816d297c4d1e02b6fc90d76e -->

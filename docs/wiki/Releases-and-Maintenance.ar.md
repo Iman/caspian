@@ -17,6 +17,8 @@
 
 
 
+يضيف الإصدار v0.3.0 اثنتي عشرة طريقة اتصال: WireGuard وAmneziaWG وTUIC v5 وAnyTLS وNaiveProxy وShadowTLS وMieru وJuicity وHysteria 1 وShadowsocksR وTor مع الجسور ونفق DNS. ويقرأ أيضًا sing-box JSON وSIP008.
+
 يحدد الإصدار v0.2.14 عدد محاولات بدء اختبارات النفق عند تعارض المنافذ بخمس محاولات كحد أقصى. ويضيف اختبارات انحدار ويحدّث إجراءات <span dir="ltr">CI</span> الرئيسية لتعمل على <span dir="ltr">Node.js 24</span>. يتضمن [طلب الدمج رقم 12](https://github.com/Iman/caspian/pull/12) هذه التغييرات.
 
 تبدأ كل علامة إصدار سير عمل الإصدار. يشغّل سير العمل فحوص البناء المطلوبة، ثم يبني ملفات <span dir="ltr">Linux</span> التنفيذية وبرامج تثبيت <span dir="ltr">Windows</span> و<span dir="ltr">macOS</span>. ويحفظ هذه الملفات وملف `SHA256SUMS` في ناتج بناء من <span dir="ltr">Actions</span> باسم `release-<tag>`.
@@ -37,4 +39,4 @@
 </div>
 
 
-<!-- English-source-sha256: a9ab0e86be7d35f94287c908aeec1ca9a0d9077e04d8bc103cab930f647e8798 -->
+<!-- English-source-sha256: 086208cb00e1b83de9af7f1b5a74a77af2b90466de7d2d2fb65132f9b2343f29 -->

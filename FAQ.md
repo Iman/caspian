@@ -74,10 +74,10 @@ including REALITY, plus `vmess`, `trojan`, `ss`, `socks`, `hysteria2`, `hy2`,
 `tuic`, `anytls` and `wireguard`.
 
 The same box takes WireGuard and AmneziaWG `.conf` files, sing-box JSON and
-SIP008. All four new methods carry TCP and UDP, and are proven on loopback only, not on hardware or with a real provider.
-The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
+SIP008. All four new methods carry TCP and UDP.
+The new methods and formats are in v0.3.0.
 
-Eight further methods can be pasted and run: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor with bridges and a DNS tunnel. They are proven on loopback only, not on hardware, on a real hotspot or with a real provider. Tor must be installed by you; Caspian ships none and downloads none. ShadowTLS, NaiveProxy, the DNS tunnel and Tor carry no UDP. Mieru needs a correct clock. ShadowsocksR gives no modern protection, and its cipher `none` encrypts nothing. NaiveProxy here is not Chromium and is easier to recognise. `juicity-server` cuts UDP packets to 2048 bytes.
+Eight further methods can be pasted and run: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor with bridges and a DNS tunnel. The new methods, except the DNS tunnel, passed a test with a real server on 23 December 2026. Most of them are not tested through a hotspot. See [Test status](https://github.com/Iman/caspian/wiki/Protocols-and-Transports#test-status). Tor must be installed by you; Caspian ships none and downloads none. ShadowTLS, NaiveProxy, the DNS tunnel and Tor carry no UDP. Mieru needs a correct clock. ShadowsocksR gives no modern protection, and its cipher `none` encrypts nothing. NaiveProxy here is not Chromium and is easier to recognise. `juicity-server` cuts UDP packets to 2048 bytes.
 
 A config with no encryption also runs: VLESS to a public server without TLS, REALITY or VLESS Encryption, SOCKS to a public server, and ShadowsocksR with the cipher `none`. The panel warns that the internet provider can see the names and addresses of the sites visited, can copy the login in the config, and can read any page that is not HTTPS. Ask for a TLS or REALITY config. Fake SNI and TLS splitting are refused for such a config.
 
@@ -98,14 +98,19 @@ is the one your phone scans to join the hotspot.
 
 ### What hardware do I need?
 
-A Raspberry Pi, and two network interfaces in one of two arrangements. Either
-the internet arrives on Ethernet and the built-in WiFi becomes the hotspot, or
-the internet arrives on the built-in WiFi and a USB adapter that reports AP
-support becomes the hotspot.
+A Raspberry Pi, and one of three arrangements. The internet arrives on
+Ethernet and the built-in WiFi becomes the hotspot. Or the internet arrives on
+the built-in WiFi and a USB adapter that reports AP support becomes the
+hotspot. Or the one built-in radio does both, on one channel, if the radio and
+its driver allow it.
 
-The first arrangement is the one that has been measured. The second has never
-been run on real hardware: the target has one radio and no USB adapter, so every
-fixture for it is authored rather than captured.
+The first and the third arrangement have been run on real hardware. The second
+has never been run on real hardware: the target has one radio and no USB
+adapter, so every fixture for it is authored rather than captured.
+
+The third was run on 23 December 2026 on a Raspberry Pi 5 with VLESS REALITY,
+with the internet and the hotspot on the one built-in radio at 2.4 GHz, and a
+phone used the hotspot.
 
 ---
 
@@ -237,10 +242,8 @@ anything binds to it, and `AssertHotspotIsAccessPoint` reads back an access
 point broadcasting the expected name before the service says it is running. So
 a box in that state now says it failed, and says which half failed.
 
-**The band and the channel.** If one adapter has to do both jobs, the hotspot
-must share the channel of the network the box uses for its own internet. The
-panel says so, and the channel cannot be chosen. A USB WiFi adapter removes the
-limit.
+**The band and the channel.** With one Wi-Fi adapter for the internet and the hotspot, both use one channel. Some 5 GHz channels do not allow a hotspot. On Linux and Raspberry Pi, Caspian then says so and does not start the hotspot. Do one of these: connect the internet with a cable and disconnect this computer from that Wi-Fi network; join this computer to a 2.4 GHz Wi-Fi network; or add a second Wi-Fi adapter that can create a hotspot. Not every USB adapter can. The channel cannot be chosen in this
+arrangement.
 
 ### The panel says the hotspot would not start
 
@@ -266,15 +269,21 @@ addresses did not. Restarting the machine is the first thing to try.
 
 ### Why did the Pi lose its own WiFi when I switched Caspian on?
 
-Because on the measured hardware one radio cannot do both jobs, and the driver
-refuses to pretend otherwise. `brcmfmac` refuses
-`iw phy phy0 interface add ap0 type __ap` with `Input/output error (-5)`, even
-though `iw list` advertises the combination.
+In the measurement of 30 August 2026, the driver refused to run both on one
+radio. `brcmfmac` refused `iw phy phy0 interface add ap0 type __ap` with
+`Input/output error (-5)` while `wlan0` was joined to a network, even though
+`iw list` advertises the combination.
 
-So Caspian falls back to taking `wlan0` over: it releases the interface from
-NetworkManager, strips the address it holds on the house network, and retypes
-it. The panel and the log say what that costs before it happens. Test:
+When the driver refuses and the internet arrives on a cable, Caspian takes
+`wlan0` over: it releases the interface from NetworkManager, strips the address
+it holds on the house network, and retypes it. When `wlan0` is the internet
+connection, Caspian does not take it and says so. The panel and the log say
+what a takeover costs before it happens. Test:
 `TestTheTakeoverSaysWhatItCost`.
+
+The driver does not always refuse. On 23 December 2026 a Raspberry Pi 5 ran the
+internet connection and the hotspot on its one built-in radio, on one channel,
+with a phone. Why the two results differ is not established.
 
 You get it back. Every change is written to `/var/lib/caspian-service/netcfg.journal`
 with its inverse before it is made, and switching off replays them in reverse.

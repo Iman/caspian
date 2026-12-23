@@ -137,7 +137,7 @@ D  [1] --Wi-Fi--> [2: one radio] --Wi-Fi--> [3]
 
 Caspian 支持 18 种连接方式。
 
-注：第二个表中的连接方式位于 main 分支。v0.2.14 中没有它们。它们将随下一个版本发布。
+注：第二个表中的连接方式是 v0.3.0 新增的。
 
 ### v0.2.14 中的连接方式
 
@@ -179,8 +179,8 @@ VLESS、VMess 和 Trojan 可以使用以下传输方式：raw (tcp)、ws、grpc�
 - Base64 订阅内容
 - Clash 和 Clash.Meta YAML
 - Xray JSON，单个配置或配置列表
-- sing-box JSON（下一个版本）
-- SIP008（下一个版本）
+- sing-box JSON
+- SIP008
 
 Caspian 只从配置中提取服务器。它不使用路由规则或 DNS 设置。
 
@@ -215,6 +215,7 @@ Caspian 只从配置中提取服务器。它不使用路由规则或 DNS 设置�
 - Caspian 中的 NaiveProxy 客户端不使用 Chromium 代码。它比原版客户端更容易被识别。
 - 对于以 UDP 连接服务器的方式，Caspian 在启动时不做服务器检查。
 - 网络可能阻断其中任何一种方式。
+- 在 Windows 上，如果 Caspian 服务崩溃，热点会停止，计算机重新使用它自己的互联网连接。保护针对已连接的设备。
 
 注意：如果能够获得 TLS 或 REALITY 配置，就不要使用未加密的配置。没有加密时，您的网络运营商可以看到您访问的地址。它还可以复制配置中的登录信息。面板会对这类配置显示警告。
 
@@ -224,9 +225,14 @@ Caspian 只从配置中提取服务器。它不使用路由规则或 DNS 设置�
 |---|---|---|
 | 真实手机连接真实热点，记录出口地址 | 使用 REALITY、WebSocket、HTTPUpgrade 和 XHTTP 的 VLESS | 通过 |
 | 经本地测试服务器的自动化测试 | 全部 18 种方式 | 通过 |
+| 互联网上的真实服务器，从 Linux 测试，隧道设备关闭，2026 年 12 月 23 日：网页流量，以及支持 UDP 的方式的 UDP | 除 DNS 隧道外的所有新方式。Tor 仅用 obfs4 网桥 | 通过 |
+| 真实手机连接热点，Windows 11，2026 年 12 月 23 日 | 使用 REALITY 的 VLESS、TUIC v5 | 通过 |
+| 真实手机连接热点，Raspberry Pi 5，互联网和热点都使用内置 Wi-Fi 2.4 GHz，2026 年 12 月 23 日 | 使用 REALITY 的 VLESS | 通过 |
 | 真实手机连接真实热点 | 所有其他方式 | 未进行 |
 
-Tor 测试使用一个替代程序代替 Tor。与真实 Tor 网络的连接未经测试。
+Tor 的自动化测试使用一个替代程序代替 Tor。
+
+未测试：真实服务器上的 DNS 隧道；其他新方式经热点使用；商业服务商；webtunnel 和 meek_lite 网桥；速度；在同时运行 Docker 的计算机上使用 Caspian；本版本的 macOS 热点。
 
 每种方式的详细信息见[协议指南](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.zh)。[v0.2.14 的 README](https://github.com/Iman/caspian/blob/v0.2.14/README.zh.md) 保留了 2026 年 8 月和 9 月的完整测试记录。
 

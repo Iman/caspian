@@ -60,6 +60,8 @@ The provocations and, more importantly, the negative controls are recorded in
 The cost is stated in the ruleset's own header rather than discovered: `apt
 update` from a shell on the box fails while the appliance is on.
 
+On Windows this protection of the computer's own traffic does not hold after a crash of the Caspian service: the computer then uses its own internet connection again. Measured on 23 December 2026.
+
 ### There is an emergency cut that does not take the hotspot with it
 
 Switching the appliance off takes the hotspot down, which disconnects the phone

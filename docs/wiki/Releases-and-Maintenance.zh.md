@@ -15,6 +15,8 @@
 
 
 
+v0.3.0 版本增加十二种连接方式：WireGuard、AmneziaWG、TUIC v5、AnyTLS、NaiveProxy、ShadowTLS、Mieru、Juicity、Hysteria 1、ShadowsocksR、使用网桥的 Tor 和 DNS 隧道。它还能读取 sing-box JSON 和 SIP008。
+
 v0.2.14 将隧道测试中端口冲突时的启动尝试限制为最多五次。此版本增加回归测试，并将主 CI 操作更新为基于 Node.js 24 的版本。这些更改见[拉取请求 #12](https://github.com/Iman/caspian/pull/12)。
 
 每个版本标签都会启动发布工作流。工作流先运行构建门禁检查，再构建 Linux 二进制文件以及 Windows 和 macOS 安装程序。它将这些文件和 `SHA256SUMS` 保存为名为 `release-<tag>` 的 Actions 构建产物。
@@ -33,4 +35,4 @@ v0.2.14 将隧道测试中端口冲突时的启动尝试限制为最多五次。
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: a9ab0e86be7d35f94287c908aeec1ca9a0d9077e04d8bc103cab930f647e8798 -->
+<!-- English-source-sha256: 086208cb00e1b83de9af7f1b5a74a77af2b90466de7d2d2fb65132f9b2343f29 -->

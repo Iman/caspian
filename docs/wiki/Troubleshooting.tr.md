@@ -40,6 +40,8 @@ D  [1] --Wi-Fi--> [2: one radio] --Wi-Fi--> [3]
 
 Bunlar mevcut kodun planlayabileceği veya reddedebileceği düzenlemelerdir. Her bağdaştırıcıyı, işletim sistemi güncellemesini veya dizüstü bilgisayarı onaylamazlar. Ev ağınıza katılabilecek bir Wi-Fi bağdaştırıcısı yine de bir erişim noktası oluşturamayabilir. Linux USB düzenlemeleri modellenmiş testlere sahiptir; mevcut donanım kaydı her USB adaptörünün çalıştığını kanıtlamaz. MacOS'ta belgelenen yol için Ethernet'i ve yerleşik Wi-Fi'yi kullanın. USB Wi-Fi'yi takmak bu kısıtlamayı ortadan kaldırmaz.
 
+İnternet ve erişim noktası için tek Wi-Fi bağdaştırıcısı kullanılırsa ikisi de aynı kanalı kullanır. Bazı 5 GHz kanalları erişim noktasına izin vermez. Linux ve Raspberry Pi'de Caspian bu durumda bunu bildirir ve erişim noktasını başlatmaz. Şunlardan birini yapın: interneti kabloyla bağlayın ve bu bilgisayarı o Wi-Fi ağından ayırın; bu bilgisayarı 2,4 GHz bir Wi-Fi ağına bağlayın; veya erişim noktası oluşturabilen ikinci bir Wi-Fi bağdaştırıcısı ekleyin. Her USB bağdaştırıcı bunu yapamaz.
+
 <a id="connect-first-then-start"></a>
 ## Önce bağlanın, sonra başlayın
 
@@ -96,14 +98,14 @@ Komut tamamlandıktan sonra paneli yeniden açın ve gerekirse Caspian'ı açın
 
 Caspian, hy2 takma adı da dahil olmak üzere VLESS, VMess, Shadowsocks, SOCKS, Trojan ve Hysteria2 bağlantılarını kabul eder. Ayrıca desteklenen Clash/Clash.Meta YAML, tam Xray JSON yapılandırmalarını (bir tane ya da xray için sunulan bir BPB aboneliği gibi bunlardan oluşan bir JSON dizisi), bağlantı listeleri ve base64 abonelik içeriğini de kabul eder. Seçtiğiniz listenin hangi girişini kullanır. Yapılandırmanın yanına bir abonelik adresi kaydedilebilir ve tünel aracılığıyla düğmeye bastığınızda yenilenebilir. Sağlayıcınızdan hesap şifresini veya web sayfası bağlantısını değil, desteklenen gerçek yapılandırmayı isteyin.
 
-TUIC, AnyTLS ve WireGuard bağlantılarını, WireGuard ve AmneziaWG `.conf` dosyalarını, sing-box JSON ve SIP008 biçimlerini de kabul eder. Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
+TUIC, AnyTLS ve WireGuard bağlantılarını, WireGuard ve AmneziaWG `.conf` dosyalarını, sing-box JSON ve SIP008 biçimlerini de kabul eder. Yeni yöntemler ve biçimler v0.3.0 sürümündedir.
 
 Desteklenen aktarım adları arasında raw/tcp, ws, grpc, httpupgrade, xhttp/splithttp ve kcp/mkcp bulunur. Protokol, aktarım ve güvenlik ayarları uyumlu olmalıdır; her kombinasyon işe yaramaz. Desteklenmeyen bir protokolün doğrulamayı geçmesini sağlamak için yeniden adlandırmayın. Kısıtlamalar ve test kanıtları için protokol kılavuzuna bakın.
 
 <a id="ask-for-help-without-sharing-secrets"></a>
 ## Yeni yöntemlerle ilgili iletiler
 
-Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
+Yeni yöntemler ve biçimler v0.3.0 sürümündedir.
 
 | Panel şunu söyler | Ne yapmalı |
 |---|---|
@@ -117,7 +119,7 @@ Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir so
 | Tor bulundu ama başka bir kullanıcı programı değiştirebiliyor | Her zamanki yolla yeniden kurun |
 | Tor yapılandırması açık ve sayfalar henüz yüklenmiyor | Tor başlarken üç dakikaya kadar bekleyin |
 
-Sekiz yöntem daha yapıştırılıp çalıştırılabilir: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, köprülerle Tor ve DNS tüneli. Yalnızca loopback üzerinde kanıtlanmışlardır; donanımda, gerçek bir erişim noktasında veya gerçek bir sağlayıcıyla denenmemiştir. Tor tarafınızdan kurulmalıdır; Caspian onu birlikte sunmaz ve indirmez. ShadowTLS, NaiveProxy, DNS tüneli ve Tor UDP taşımaz. Mieru doğru bir saat ister. ShadowsocksR çağdaş bir koruma vermez ve `none` şifresi hiçbir şeyi şifrelemez. Buradaki NaiveProxy Chromium değildir ve tanınması daha kolaydır. `juicity-server` UDP paketlerini 2048 bayta keser.
+Sekiz yöntem daha yapıştırılıp çalıştırılabilir: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, köprülerle Tor ve DNS tüneli. DNS tüneli dışındaki yeni yöntemler 23 Aralık 2026 tarihinde gerçek bir sunucuyla yapılan testi geçti. Çoğu erişim noktası üzerinden denenmemiştir. [Test durumu](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.tr#test-status) bölümüne bakın. Tor tarafınızdan kurulmalıdır; Caspian onu birlikte sunmaz ve indirmez. ShadowTLS, NaiveProxy, DNS tüneli ve Tor UDP taşımaz. Mieru doğru bir saat ister. ShadowsocksR çağdaş bir koruma vermez ve `none` şifresi hiçbir şeyi şifrelemez. Buradaki NaiveProxy Chromium değildir ve tanınması daha kolaydır. `juicity-server` UDP paketlerini 2048 bayta keser.
 
 Şifrelemesiz bir yapılandırma da çalışır: TLS, REALITY veya VLESS Encryption olmadan herkese açık bir sunucuya VLESS, herkese açık bir sunucuya SOCKS ve `none` şifresiyle ShadowsocksR. Panel, internet sağlayıcınızın ziyaret ettiğiniz sitelerin adlarını ve adreslerini görebileceği, yapılandırmadaki giriş bilgisini kopyalayabileceği ve HTTPS olmayan her sayfayı okuyabileceği uyarısını verir. TLS veya REALITY içeren bir yapılandırma isteyin. Böyle bir yapılandırmada sahte SNI ve TLS bölme reddedilir.
 
@@ -146,4 +148,4 @@ Kusur kaydı, güvenlik ve kurtarma boşluklarını kaydeder. Bu sorun giderme a
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 32f46eedde56ad71a55835be20ab68245cb71fc11d63e81328433201e5503074 -->
+<!-- English-source-sha256: ffc956e2d9e7308a541cc80336a00ad2e39dff0a5a635ca4904ab593a6e84490 -->
