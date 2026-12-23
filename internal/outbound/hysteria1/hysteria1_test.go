@@ -65,8 +65,13 @@ func (relay) NewConnectionEx(ctx context.Context, conn net.Conn, _ M.Socksaddr, 
 	_, _ = io.Copy(conn, up)
 }
 
-func (relay) NewPacketConnectionEx(ctx context.Context, conn N.PacketConn, _ M.Socksaddr, _ M.Socksaddr, _ N.CloseHandlerFunc) {
+// A server that rejects private addresses, a usual rule, also rejects a session
+// opened to 0.0.0.0, whatever its datagrams name.
+func (relay) NewPacketConnectionEx(ctx context.Context, conn N.PacketConn, _ M.Socksaddr, dst M.Socksaddr, _ N.CloseHandlerFunc) {
 	defer conn.Close()
+	if dst.Port == 0 || dst.Addr.IsUnspecified() {
+		return
+	}
 	sock, err := net.ListenUDP("udp", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1)})
 	if err != nil {
 		return
@@ -217,7 +222,7 @@ func TestLargeDatagramIsFragmented(t *testing.T) {
 	pki := newPKI(t)
 	port, _ := startServer(t, pki, serverOptions{})
 	c := newClient(t, config(port, pki), &redirect{})
-	pc, err := c.ListenPacket(ctxFor(t, 5*time.Second))
+	pc, err := c.ListenPacket(ctxFor(t, 5*time.Second), "192.0.2.1:53")
 	require.NoError(t, err)
 	defer pc.Close()
 	require.NoError(t, pc.SetDeadline(time.Now().Add(5*time.Second)))
@@ -306,9 +311,17 @@ func TestUDPDisabledByServer(t *testing.T) {
 	pki := newPKI(t)
 	port, _ := startServer(t, pki, serverOptions{udpDisabled: true})
 	c := newClient(t, config(port, pki), &redirect{})
-	_, err := c.ListenPacket(ctxFor(t, 5*time.Second))
+	_, err := c.ListenPacket(ctxFor(t, 5*time.Second), "192.0.2.1:53")
 	require.ErrorIs(t, err, ErrNoUDP)
 	require.NoError(t, carryTCP(t, c, tcpEcho(t)))
+}
+
+func TestUDPNeedsADestination(t *testing.T) {
+	c := newClient(t, config(443, newPKI(t)), &redirect{})
+	for _, destination := range []string{"", "192.0.2.1", "192.0.2.1:0", ":53"} {
+		_, err := c.ListenPacket(ctxFor(t, time.Second), destination)
+		require.ErrorIs(t, err, errDestination, destination)
+	}
 }
 
 func TestPortHopping(t *testing.T) {
@@ -333,7 +346,7 @@ func TestSilentServerFailsWithinBound(t *testing.T) {
 	c := newClient(t, config(sock.LocalAddr().(*net.UDPAddr).Port, pki), r)
 	for _, f := range []func() error{
 		func() error { _, err := c.DialContext(ctxFor(t, time.Second), "tcp", "192.0.2.10:80"); return err },
-		func() error { _, err := c.ListenPacket(ctxFor(t, time.Second)); return err },
+		func() error { _, err := c.ListenPacket(ctxFor(t, time.Second), "192.0.2.1:53"); return err },
 	} {
 		start := time.Now()
 		require.ErrorIs(t, f(), context.DeadlineExceeded)
@@ -355,7 +368,7 @@ func TestCloseLeavesNothingAndStartsAgain(t *testing.T) {
 		require.NoError(t, carryUDP(t, c, udp))
 		conn, err := c.DialContext(ctxFor(t, 5*time.Second), "tcp", echo)
 		require.NoError(t, err)
-		pc, err := c.ListenPacket(ctxFor(t, 5*time.Second))
+		pc, err := c.ListenPacket(ctxFor(t, 5*time.Second), "192.0.2.1:53")
 		require.NoError(t, err)
 		read := make(chan error, 2)
 		go func() { _, err := conn.Read(make([]byte, 1)); read <- err }()
@@ -374,7 +387,7 @@ func TestCloseLeavesNothingAndStartsAgain(t *testing.T) {
 		assert.Zero(t, open)
 		_, err = c.DialContext(ctxFor(t, time.Second), "tcp", echo)
 		require.ErrorIs(t, err, net.ErrClosed)
-		_, err = c.ListenPacket(ctxFor(t, time.Second))
+		_, err = c.ListenPacket(ctxFor(t, time.Second), "192.0.2.1:53")
 		require.ErrorIs(t, err, net.ErrClosed)
 		stop()
 	}

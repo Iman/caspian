@@ -72,7 +72,7 @@ func attempt(t *testing.T, cfg Config, tcp string, udp *net.UDPAddr) (carried bo
 		carried = err == nil
 		_ = conn.Close()
 	}
-	if pc, err := c.ListenPacket(ctx); err == nil {
+	if pc, err := c.ListenPacket(ctx, "192.0.2.1:53"); err == nil {
 		_ = pc.SetDeadline(time.Now().Add(time.Second))
 		_, _ = pc.WriteTo([]byte("x"), udp)
 		_, _, _ = pc.ReadFrom(buf)

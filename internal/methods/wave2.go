@@ -70,9 +70,25 @@ var errInsecure = errors.New(`"allowInsecure" has been removed: certificates are
 // client is what every package under internal/outbound offers.
 type client interface {
 	DialContext(ctx context.Context, network, address string) (net.Conn, error)
-	ListenPacket(ctx context.Context) (net.PacketConn, error)
 	Close() error
 }
+
+// A client opens UDP in one of two ways. Hysteria 1 names a destination when it
+// opens a session; the others name one in each datagram only.
+type (
+	packetClient interface {
+		ListenPacket(ctx context.Context) (net.PacketConn, error)
+	}
+	sessionClient interface {
+		ListenPacket(ctx context.Context, destination string) (net.PacketConn, error)
+	}
+)
+
+var (
+	_ = []packetClient{(*shadowtls.Client)(nil), (*naive.Client)(nil), (*mieru.Client)(nil),
+		(*juicity.Client)(nil), (*dnstunnel.Client)(nil), (*ssr.Client)(nil), (*tor.Client)(nil)}
+	_ sessionClient = (*hysteria1.Client)(nil)
+)
 
 type dialFunc = func(ctx context.Context, network, address string) (net.Conn, error)
 
@@ -83,8 +99,14 @@ func (t clientTunnel) DialTCP(ctx context.Context, dest xnet.Destination) (net.C
 	return t.DialContext(ctx, "tcp", dest.NetAddr())
 }
 
-func (t clientTunnel) ListenPacket(ctx context.Context, _ xnet.Destination) (packetConn, error) {
-	conn, err := t.client.ListenPacket(ctx)
+func (t clientTunnel) ListenPacket(ctx context.Context, dest xnet.Destination) (packetConn, error) {
+	var conn net.PacketConn
+	var err error
+	if c, ok := t.client.(sessionClient); ok {
+		conn, err = c.ListenPacket(ctx, dest.NetAddr())
+	} else {
+		conn, err = t.client.(packetClient).ListenPacket(ctx)
+	}
 	if err != nil {
 		return nil, err
 	}

@@ -265,12 +265,24 @@ func startJuicityServer(t *testing.T, cert serverCert, tcp, udp int) int {
 	return s.Port
 }
 
+// publicOnly refuses a UDP session opened to no real destination, as a server
+// with a rule against private addresses does.
+type publicOnly struct{ forwarder }
+
+func (p publicOnly) NewPacketConnectionEx(ctx context.Context, conn N.PacketConn, source, destination M.Socksaddr, done N.CloseHandlerFunc) {
+	if destination.Port == 0 || destination.Addr.IsUnspecified() {
+		_ = conn.Close()
+		return
+	}
+	p.forwarder.NewPacketConnectionEx(ctx, conn, source, destination, done)
+}
+
 func startHysteria1Server(t *testing.T, cert serverCert, f forwarder) int {
 	t.Helper()
 	ctx, cancel := context.WithCancel(context.Background())
 	s, err := hysteria.NewService[int](hysteria.ServiceOptions{
 		Context: ctx, Logger: logger.NOP(), SendBPS: 12_500_000, ReceiveBPS: 12_500_000,
-		UDPTimeout: time.Minute, Handler: f, TLSConfig: stdServerTLS{testTLS(t, cert, "hysteria")},
+		UDPTimeout: time.Minute, Handler: publicOnly{f}, TLSConfig: stdServerTLS{testTLS(t, cert, "hysteria")},
 	})
 	if err != nil {
 		t.Fatal(err)

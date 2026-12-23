@@ -234,8 +234,14 @@ func (c *Client) DialContext(ctx context.Context, network, address string) (net.
 	return &stream{Conn: conn, remote: to}, nil
 }
 
-// ListenPacket opens a UDP session. Each datagram names its own destination.
-func (c *Client) ListenPacket(ctx context.Context) (net.PacketConn, error) {
+// ListenPacket opens a UDP session. Each datagram names its own destination, but
+// a server can judge the session by the one it is opened with, so destination is
+// the real one: a server that rejects private addresses closes 0.0.0.0 at once.
+func (c *Client) ListenPacket(ctx context.Context, destination string) (net.PacketConn, error) {
+	to := M.ParseSocksaddr(destination)
+	if !to.IsValid() || to.Port == 0 {
+		return nil, errDestination
+	}
 	c.mu.Lock()
 	if c.closed {
 		c.mu.Unlock()
@@ -253,7 +259,7 @@ func (c *Client) ListenPacket(ctx context.Context) (net.PacketConn, error) {
 		// The library waits for the server's reply without a context. An
 		// abandoned attempt ends when the QUIC connection does.
 		defer c.wg.Done()
-		conn, err := c.inner.ListenPacket(ctx, M.ParseSocksaddr("0.0.0.0:0"))
+		conn, err := c.inner.ListenPacket(ctx, to)
 		select {
 		case done <- result{conn, err}:
 		case <-ctx.Done():

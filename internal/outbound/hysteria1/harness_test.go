@@ -192,7 +192,7 @@ func carryTCP(t *testing.T, c *Client, target string) error {
 
 func carryUDP(t *testing.T, c *Client, target *net.UDPAddr) error {
 	t.Helper()
-	pc, err := c.ListenPacket(ctxFor(t, 5*time.Second))
+	pc, err := c.ListenPacket(ctxFor(t, 5*time.Second), target.String())
 	if err != nil {
 		return err
 	}
@@ -224,7 +224,7 @@ func (n named) String() string { return string(n) }
 // carryUDPByName leaves the lookup of the destination to the server.
 func carryUDPByName(t *testing.T, c *Client, port int) {
 	t.Helper()
-	pc, err := c.ListenPacket(ctxFor(t, 5*time.Second))
+	pc, err := c.ListenPacket(ctxFor(t, 5*time.Second), "localhost:"+strconv.Itoa(port))
 	require.NoError(t, err)
 	defer pc.Close()
 	require.NoError(t, pc.SetDeadline(time.Now().Add(5*time.Second)))
@@ -243,7 +243,7 @@ func deadlinesAreTimeouts(t *testing.T, c *Client, target string) {
 	conn, err := c.DialContext(ctxFor(t, 5*time.Second), "tcp", target)
 	require.NoError(t, err)
 	defer conn.Close()
-	pc, err := c.ListenPacket(ctxFor(t, 5*time.Second))
+	pc, err := c.ListenPacket(ctxFor(t, 5*time.Second), target)
 	require.NoError(t, err)
 	defer pc.Close()
 	require.NoError(t, conn.SetReadDeadline(time.Now().Add(200*time.Millisecond)))
