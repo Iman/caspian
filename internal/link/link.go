@@ -57,7 +57,8 @@ type Reality struct {
 // bytes by XrayConfig.
 type Link struct {
 	// Protocol is the engine's name for the protocol: vless, vmess,
-	// shadowsocks, trojan, socks or hysteria.
+	// shadowsocks, trojan, socks, hysteria, wireguard, amneziawg, tuic or
+	// anytls.
 	Protocol string `json:"protocol"`
 
 	// Address and Port are the server the engine will dial.
@@ -122,7 +123,8 @@ type Link struct {
 var schemeRE = regexp.MustCompile(`^([a-zA-Z][a-zA-Z0-9+.\-]*)://`)
 
 // supportedSchemes is the set the vendored parser handles, from
-// third_party/libxray-share/parse_share.go:74-77 and the switch at :127-142.
+// third_party/libxray-share/parse_share.go:74-77 and the switch at :127-142,
+// and the three uri.go reads itself.
 var supportedSchemes = map[string]bool{
 	"vless":     true,
 	"vmess":     true,
@@ -131,6 +133,9 @@ var supportedSchemes = map[string]bool{
 	"trojan":    true,
 	"hysteria2": true,
 	"hy2":       true,
+	"tuic":      true,
+	"anytls":    true,
+	"wireguard": true,
 }
 
 // Parse reads one share link, several separated by newlines, or a base64
@@ -266,6 +271,9 @@ func (l *Link) fill() error {
 	}
 	if err := checkHopPorts(ob.StreamSetting); err != nil {
 		return err
+	}
+	if isOwnProtocol(l.Protocol) {
+		return l.fillOwn()
 	}
 	if err := flattenSettings(ob); err != nil {
 		return err

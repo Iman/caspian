@@ -17,6 +17,14 @@
 
 
 
+يحدد الإصدار v0.2.14 عدد محاولات بدء اختبارات النفق عند تعارض المنافذ بخمس محاولات كحد أقصى. ويضيف اختبارات انحدار ويحدّث إجراءات <span dir="ltr">CI</span> الرئيسية لتعمل على <span dir="ltr">Node.js 24</span>. يتضمن [طلب الدمج رقم 12](https://github.com/Iman/caspian/pull/12) هذه التغييرات.
+
+تبدأ كل علامة إصدار سير عمل الإصدار. يشغّل سير العمل فحوص البناء المطلوبة، ثم يبني ملفات <span dir="ltr">Linux</span> التنفيذية وبرامج تثبيت <span dir="ltr">Windows</span> و<span dir="ltr">macOS</span>. ويحفظ هذه الملفات وملف `SHA256SUMS` في ناتج بناء من <span dir="ltr">Actions</span> باسم `release-<tag>`.
+
+ينزّل مسؤول المشروع ناتج البناء ويتحقق من المجاميع الاختبارية ورقم الإصدار. ثم يستخدم حسابه على <span dir="ltr">GitHub</span> لرفع جميع الملفات إلى مسودة إصدار، وينشرها بعد ذلك. يقفل <span dir="ltr">GitHub</span> العلامة وملفات الإصدار بعد النشر.
+
+العلامات ذات اللاحقة، مثل `v1.2.3-rc.1`، تتطلب إصدارًا تجريبيًا. يجب ألا يحل الإصدار التجريبي محل أحدث إصدار مستقر.
+
 - [release.yml](https://github.com/Iman/caspian/blob/main/.github/workflows/release.yml)
 - [package.yml](https://github.com/Iman/caspian/blob/main/.github/workflows/package.yml)
 
@@ -29,4 +37,4 @@
 </div>
 
 
-<!-- English-source-sha256: 36cbe0fa1e02678e9e8d334a063f75e3f54e9a1b4fcb51c50387376bbff0fd79 -->
+<!-- English-source-sha256: a9ab0e86be7d35f94287c908aeec1ca9a0d9077e04d8bc103cab930f647e8798 -->

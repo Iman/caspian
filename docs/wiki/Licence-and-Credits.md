@@ -31,10 +31,10 @@ authors' name.
 The AGPL rather than the GPL, because this program is normally operated as a
 service other people connect to, and section 13 closes the gap the plain GPL
 leaves. Not a permissive licence, because the binary statically links
-GPL-3.0-or-later code: `github.com/sagernet/sing` and
-`github.com/sagernet/sing-shadowsocks`, both reached through xray-core. So the
+GPL-3.0-or-later code: `github.com/sagernet/sing`,
+`github.com/sagernet/sing-quic` and `github.com/anytls/sing-anytls`. So the
 combined work must be on GPL-family terms, and MIT or Apache-2.0 are not
-available for it.
+available for it. The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
 
 ## Built on
 
@@ -49,12 +49,12 @@ one; they are credited because the work is theirs.
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | The TLS camouflage transport |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | TLS fingerprint mimicry |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | The QUIC stack Hysteria2 runs on |
-| [gVisor](https://github.com/google/gvisor) | Apache-2.0 | The userspace network stack the TUN inbound uses |
-| [sing](https://github.com/sagernet/sing) and [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) | GPL-3.0-or-later | Shadowsocks 2022, and the reason this project is copyleft |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 and AnyTLS, and the reason this project is copyleft |
+| [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | The QUIC stack TUIC runs on |
 | [netlink](https://github.com/vishvananda/netlink) | Apache-2.0 | Interfaces, addresses and routes |
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | DNS message handling |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | The WebSocket transport |
-| [CIRCL](https://github.com/cloudflare/circl) | BSD-3-Clause | Post-quantum key exchange |
 | [Wintun](https://www.wintun.net/) | Wintun Prebuilt Binaries License | The signed `wintun.dll` tunnel driver on Windows |
 | [.NET runtime and Windows Forms](https://github.com/dotnet/runtime) | MIT | The self-contained Windows helper and tray app runtime |
 | `System.ServiceProcess.ServiceController` | MIT | Windows service control from `CaspianControl.exe` |

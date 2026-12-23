@@ -5,7 +5,7 @@
 # NOT pinned: it changes often and a churning golden trains people to
 # accept diffs unread. A key vanishing is the failure this file catches.
 
-## en: 457 keys
+## en: 462 keys
   action.failed
   action.stale
   action.stoppedremote
@@ -356,13 +356,18 @@
   problem.parse.empty.advice
   problem.parse.empty.headline
   problem.parse.headline
+  problem.parse.key.advice
   problem.parse.nolink.advice
   problem.parse.other.advice
+  problem.parse.peers.advice
   problem.parse.port.advice
   problem.parse.reality.advice
+  problem.parse.route.advice
   problem.parse.scheme.advice
+  problem.parse.setting.advice
   problem.parse.transport.advice
   problem.parse.uuid.advice
+  problem.parse.value.advice
   problem.refresh.badaddress.advice
   problem.refresh.badaddress.headline
   problem.refresh.badstatus.advice
@@ -464,7 +469,7 @@
   wifi.qr.caption
   wifi.qr.failed
 
-## fa: 457 keys
+## fa: 462 keys
   action.failed
   action.stale
   action.stoppedremote
@@ -815,13 +820,18 @@
   problem.parse.empty.advice
   problem.parse.empty.headline
   problem.parse.headline
+  problem.parse.key.advice
   problem.parse.nolink.advice
   problem.parse.other.advice
+  problem.parse.peers.advice
   problem.parse.port.advice
   problem.parse.reality.advice
+  problem.parse.route.advice
   problem.parse.scheme.advice
+  problem.parse.setting.advice
   problem.parse.transport.advice
   problem.parse.uuid.advice
+  problem.parse.value.advice
   problem.refresh.badaddress.advice
   problem.refresh.badaddress.headline
   problem.refresh.badstatus.advice

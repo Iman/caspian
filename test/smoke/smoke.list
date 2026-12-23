@@ -42,6 +42,10 @@
 # fastest thing in the repository that would notice a broken parser.
 internal/link          ^TestEmittedConfigPassesEngineValidate$
 
+# One accepted and one refused paste for each of WireGuard, AmneziaWG, TUIC,
+# AnyTLS, sing-box JSON and SIP008.
+internal/link          ^TestEachNewInputHasAnAcceptedAndARefusedCase$
+
 # The engine's own lifecycle. If this fails the appliance cannot start at all.
 internal/engine        ^TestStartAndStop$|^TestStopBeforeStartIsNotAnError$
 
@@ -72,6 +76,9 @@ test/httpupgrade       ^TestSuccessfulHandoff$
 # second. The mutation half, TestEveryCarriageProofCanFail, runs the whole table
 # again once per injected defect and is deliberately left to the gate.
 test/tunnel            ^TestEachProtocolCarriesRealTrafficThroughARealServer$|^TestTheProofRejectsARequestThatDidNotGoThroughTheTunnel$
+
+# AmneziaWG has no share link, so no row above. The other new methods do.
+test/tunnel            ^TestAmneziaWGCarriesOneRequest$
 
 # The leak scan over every committed fixture, including the planted-secret
 # proof that the scanner can still fail.

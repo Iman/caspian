@@ -23,6 +23,7 @@ const zlib = require('node:zlib');
 const { Given, When, Then } = require('@cucumber/cucumber');
 const { By, until, Key } = require('selenium-webdriver');
 const { threeEntries, oneEntry, threeEntriesAndABrokenLine } = require('../support/entries');
+const { PASTES } = require('../support/methods');
 
 // The palette roles the feature files name, and the custom property each one
 // resolves to. The words are the ones the stylesheet's own comments use for
@@ -108,6 +109,30 @@ Given('the stored config holds three entries', async function () {
 
 Given('the stored config holds one entry', async function () {
   await this.setConfig(oneEntry());
+});
+
+// Type into the paste box and press its button, as a person does. The form may
+// sit in a closed section, so the value is set and the form submitted by script.
+async function pasteIntoForm(name) {
+  assert.ok(PASTES[name], 'no fixture called ' + name);
+  const area = await this.find('#config');
+  await this.driver.executeScript('arguments[0].value = arguments[1]; arguments[0].form.requestSubmit();', area, PASTES[name]);
+  await this.driver.wait(until.stalenessOf(area), 10000);
+}
+When('I paste a TUIC link into the form', async function () {
+  await pasteIntoForm.call(this, 'a TUIC link');
+});
+When('I paste a WireGuard file with two peers into the form', async function () {
+  await pasteIntoForm.call(this, 'a WireGuard file with two peers');
+});
+Then('the server is named {string}', async function (summary) {
+  const body = await this.driver.executeScript('return document.body.textContent;');
+  assert.ok(body.includes(summary), 'the page does not name ' + summary);
+});
+Then('the page says in {string} why, by {string}', async function (lang, key) {
+  const body = await this.driver.executeScript('return document.body.textContent;');
+  assert.equal(this.lang, lang, 'the page was not opened in that language');
+  assert.ok(body.includes(this.msg(key)), 'the page does not carry ' + key + ' in ' + lang);
 });
 
 Given('the stored config holds three entries and a broken line', async function () {

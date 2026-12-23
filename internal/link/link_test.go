@@ -421,8 +421,8 @@ func TestEmptyInputIsNotRejectedByTheParser(t *testing.T) {
 
 func TestUnknownSchemeRejected(t *testing.T) {
 	for _, raw := range []string{
-		"wireguard://key@" + fakeHost + ":51820#WG",
-		"tuic://" + fakeUUID + ":" + fakePassword + "@" + fakeHost + ":443",
+		"hysteria://" + fakeHost + ":443?auth=" + fakePassword,
+		"naive+https://user:" + fakePassword + "@" + fakeHost + ":443",
 		"ssr://" + fakePassword,
 		"https://example.invalid/subscription",
 	} {

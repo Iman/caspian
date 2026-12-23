@@ -16,6 +16,8 @@ To build the Windows app and installer locally, see [Windows build instructions]
 
 [![ci](https://github.com/Iman/caspian/actions/workflows/ci.yml/badge.svg)](https://github.com/Iman/caspian/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/Iman/caspian?label=release)](https://github.com/Iman/caspian/releases/latest) [![licence AGPL-3.0-or-later](https://img.shields.io/badge/licence-AGPL--3.0--or--later-blue)](LICENSE) [![platform Windows, macOS, Raspberry Pi and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Raspberry%20Pi%20%7C%20Linux-blue)](https://github.com/Iman/caspian/releases/latest) [![container](https://img.shields.io/badge/ghcr.io-caspian-blue)](https://github.com/Iman/caspian/pkgs/container/caspian) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Iman/caspian)
 
+It also accepts TUIC, AnyTLS and WireGuard links, WireGuard and AmneziaWG `.conf` files, sing-box JSON and SIP008. The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
+
 </div>
 
 ![Your devices join the box's Wi-Fi. The box connects with the config you pasted and tunnels everything to your own server abroad, so your home router and your internet provider see one encrypted connection to one address instead of what you open.](docs/images/flow-en.svg)
@@ -82,7 +84,9 @@ These are the arrangements the current code can plan or refuse. They do not cert
 
 Caspian accepts VLESS, VMess, Shadowsocks, SOCKS, Trojan, and Hysteria2 links, including the hy2 alias. It also accepts supported Clash/Clash.Meta YAML, full Xray JSON configs (one, or a JSON array of them such as a BPB subscription served for xray), lists of links, and base64 subscription content. From a JSON config it takes the proxy outbound only. It uses whichever entry of a list you choose. A subscription address can be saved beside the config and refreshed when you press the button, through the tunnel. Ask your provider for the actual supported configuration, not an account password or a web page link.
 
-Supported transport names include raw/tcp, ws, grpc, httpupgrade, xhttp/splithttp, and kcp/mkcp. Protocol, transport, and security settings must be compatible; not every combination works. TUIC, WireGuard, SSR, AnyTLS, and Hysteria v1 links are not supported. Do not rename an unsupported protocol to make it pass validation. See the protocol guide for restrictions and test evidence.
+It also accepts TUIC, AnyTLS and WireGuard links, WireGuard and AmneziaWG `.conf` files, sing-box JSON and SIP008. All four new methods carry TCP and UDP, and are proven on loopback only, not on hardware or with a real provider. The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
+
+Supported transport names include raw/tcp, ws, grpc, httpupgrade, xhttp/splithttp, and kcp/mkcp. Protocol, transport, and security settings must be compatible; not every combination works. SSR and Hysteria v1 links are not supported. Do not rename an unsupported protocol to make it pass validation. See the protocol guide for restrictions and test evidence.
 
 [For connection diagrams, cable-first setup, service restarts, and common errors, read the home-user troubleshooting guide.](https://github.com/Iman/caspian/wiki/Troubleshooting)
 
@@ -167,6 +171,10 @@ product path, unmodified: `link.Parse`, then `xcfg.Build`, then
 | Hysteria2, and the `hy2` alias | QUIC | TLS, pinned by digest | yes |
 | VLESS, pasted as a v2rayN custom JSON config | tcp (raw) with an HTTP header, finalmask fragment | none | yes |
 | Trojan, pasted as a BPB JSON array | tcp (raw), finalmask ClientHello fragment | TLS, pinned by digest | yes |
+| TUIC v5 | QUIC | TLS, pinned by digest | yes |
+| AnyTLS | tcp (raw) | TLS, pinned by digest | yes |
+| WireGuard | UDP | WireGuard | yes |
+| AmneziaWG | UDP | AmneziaWG | yes |
 
 Four controls stop a request that skipped the tunnel from passing, and all four
 run rather than being asserted in prose. The client is never told where the
@@ -184,8 +192,10 @@ aes-256-gcm only, because the 2022 ciphers take a different code path. Every row
 carries a TCP request, and UDP associate is off. Everything is on loopback, so
 no exit IP is captured and none can be.
 
+The last four rows are newer and differ from the paragraph above. TUIC, WireGuard and AmneziaWG reach the server over UDP, and all four were also driven with UDP datagrams. TUIC and AnyTLS run against servers built from their own libraries, not from xray-core.
+
 `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` reads the accepted-scheme
-list out of `internal/link`'s source, so an eighth scheme cannot be added
+list out of `internal/link`'s source, so another scheme cannot be added
 without a row here.
 
 
@@ -201,7 +211,7 @@ is not what the parser accepts, and it is not what the loopback suite carries.
 | VLESS | ws (WebSocket) | TLS | yes, through a CDN |
 | VLESS | httpupgrade | TLS | yes, through a CDN |
 | VLESS | xhttp | TLS | yes |
-| VMess, Trojan, Shadowsocks, SOCKS, Hysteria2 | any | any | no |
+| VMess, Trojan, Shadowsocks, SOCKS, Hysteria2, TUIC, AnyTLS, WireGuard, AmneziaWG | any | any | no |
 
 Each of those was proven by driving a real browser on a real phone joined to the
 hotspot. The exit address was captured from two independent sources and matched

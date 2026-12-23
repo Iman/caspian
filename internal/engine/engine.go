@@ -9,6 +9,8 @@ import (
 	"sync"
 	"time"
 
+	"caspianbyoc.org/caspian/internal/methods"
+
 	"github.com/xtls/xray-core/core"
 
 	// The engine registers its protocols, transports and config parsers from
@@ -392,5 +394,15 @@ func Validate(configJSON []byte) error {
 }
 
 func loadConfig(configJSON []byte) (*coreConfig, error) {
-	return confserial.LoadJSONConfig(bytes.NewReader(configJSON))
+	// The outbounds the engine's loader does not know are taken out first and
+	// put back after. See internal/methods.
+	document, own, err := methods.Extract(configJSON)
+	if err != nil {
+		return nil, err
+	}
+	cfg, err := confserial.LoadJSONConfig(bytes.NewReader(document))
+	if err != nil {
+		return nil, err
+	}
+	return cfg, own.Install(cfg)
 }

@@ -211,6 +211,9 @@ func Build(o Options) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	if o.Link.Protocol == "wireguard" {
+		proxy = withResolvers(proxy, o.DNS.Servers)
+	}
 
 	outbounds := []any{}
 	// The proxy outbound is FIRST, and that position is load-bearing.
@@ -493,6 +496,21 @@ func outboundFromDocument(raw []byte) (json.RawMessage, error) {
 		return nil, ErrOutboundTag
 	}
 	return doc.Outbounds[0], nil
+}
+
+// withResolvers names this box's resolvers in a wireguard outbound. That
+// outbound looks destination names up itself, through its own tunnel, and
+// without this it asks Cloudflare's resolvers whatever was chosen here.
+func withResolvers(proxy json.RawMessage, servers []string) json.RawMessage {
+	// proxy is internal/link's own outbound, decoded once already, so neither
+	// direction can fail.
+	var ob, settings map[string]json.RawMessage
+	_ = json.Unmarshal(proxy, &ob)
+	_ = json.Unmarshal(ob["settings"], &settings)
+	settings["remoteDNS"], _ = json.Marshal(servers)
+	ob["settings"], _ = json.Marshal(settings)
+	out, _ := json.Marshal(ob)
+	return out
 }
 
 func direct(o Options) freedomOutbound {

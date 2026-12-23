@@ -30,13 +30,7 @@ AGPL kapsamındaki yazılımı herhangi bir amaçla çalıştırın, inceleyin, 
 Ticari bir amacı da içeren bir amaç. Yapamayacağınız şey para toplamaktır
 yazarların adı.
 
-GPL yerine AGPL çünkü bu program normalde bir
-diğer insanların bağlandığı hizmettir ve bölüm 13, düz GPL ile aradaki boşluğu kapatır
-yapraklar. İzin verici bir lisans değildir, çünkü ikili dosya statik olarak bağlanır
-GPL-3.0-or-later kodu: `github.com/sagernet/sing` ve
-`github.com/sagernet/sing-shadowsocks`, her ikisine de xray çekirdeği yoluyla ulaşıldı. Yani
-birleşik çalışma GPL ailesi koşullarında olmalıdır ve MIT veya Apache-2.0 değildir
-bunun için mevcut.
+GPL yerine AGPL seçilmiştir, çünkü bu program genellikle başkalarının bağlandığı bir hizmet olarak çalıştırılır ve 13. bölüm yalın GPL'in bıraktığı boşluğu kapatır. Serbest bir lisans kullanılamaz, çünkü ikili dosya GPL-3.0-or-later kodunu statik olarak bağlar: `github.com/sagernet/sing`, `github.com/sagernet/sing-quic` ve `github.com/anytls/sing-anytls`. Bu yüzden birleşik eser GPL ailesi koşullarında olmalıdır; MIT veya Apache-2.0 kullanılamaz. Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
 
 <a id="built-on"></a>
 ## Üzerine inşa edildi
@@ -52,12 +46,12 @@ bir; iş kendilerine ait olduğu için kredilendirilirler.
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | TLS kamuflaj taşımacılığı |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | TLS parmak izi taklidi |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | QUIC yığını Hysteria2 çalışır |
-| [gVisor](https://github.com/google/gvisor) | Apache-2.0 | Kullanıcı alanı ağı, TUN'un gelen kullanımlarını kullanır |
-| [sing](https://github.com/sagernet/sing) ve [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) | GPL-3.0-or-later | Shadowsocks 2022 ve bu projenin copyleft olmasının nedeni |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 ve AnyTLS ile bu projenin copyleft olmasının nedeni |
+| [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | TUIC'in üzerinde çalıştığı QUIC yığını |
 | [netlink](https://github.com/vishvananda/netlink) | Apache-2.0 | Arayüzler, adresler ve rotalar |
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | DNS mesajı işleme |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | WebSocket aktarımı |
-| [CIRCL](https://github.com/cloudflare/circl) | BSD-3-Clause | Kuantum sonrası anahtar değişimi |
 | [Wintun](https://www.wintun.net/) | Wintun Önceden Oluşturulmuş İkili Lisans | Windows'ta imzalı `wintun.dll` tünel sürücüsü |
 | [.NET çalışma zamanı ve Windows Forms](https://github.com/dotnet/runtime) | MIT | Bağımsız Windows yardımcısı ve tepsi uygulaması çalışma zamanı |
 | `System.ServiceProcess.ServiceController` | MIT | `CaspianControl.exe`'den Windows hizmet kontrolü |
@@ -111,4 +105,4 @@ Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/I
 [WinDivert — Fesleğen (fesleğen00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0.
 
 
-<!-- English-source-sha256: 6a5d08d8e259a405c11fa59447c1c3afa36a008c8eef3b0eac748f3d5ea7afac -->
+<!-- English-source-sha256: d9583f8f9ce4f73724308bae46e32450b1e54eab2b7ec40f80e3b43e942b6e13 -->

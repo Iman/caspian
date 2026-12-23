@@ -25,8 +25,8 @@
 
 |  | کار می کند | رد می شود |
 |---|---|---|
-| پیوندها را به اشتراک بگذارید | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` | `tuic://` `ssr://` `wireguard://` `anytls://` `naive+https://` `hysteria://` (نسخه 1) |
-| اسناد چسبانده شده | Clash و Clash.Meta YAML، یک کانفیگ کامل JSON برای xray یا یک آرایه JSON از آنها (یک کانفیگ "Custom" در v2rayN یا v2rayNG، یک اشتراک BPB که برای xray ارائه شده)، فهرستی از پیوندها در هر خط، یک حباب اشتراک base64 | یک URL اشتراک، یک سند Clash با پایه 64، یک کانفیگ JSON برای xray که پراکسی آن از راه یک outbound دیگر وصل می‌شود، متنی که خط اول آن یک نظر است |
+| پیوندها را به اشتراک بگذارید | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` `tuic://` `anytls://` `wireguard://` | `ssr://` `naive+https://` `hysteria://` (نسخه 1) |
+| اسناد چسبانده شده | Clash و Clash.Meta YAML، یک کانفیگ کامل JSON برای xray یا یک آرایه JSON از آنها (یک کانفیگ "Custom" در v2rayN یا v2rayNG، یک اشتراک BPB که برای xray ارائه شده)، فهرستی از پیوندها در هر خط، یک حباب اشتراک base64, sing-box JSON, SIP008, WireGuard / AmneziaWG `.conf` | یک URL اشتراک، یک سند Clash با پایه 64، یک کانفیگ JSON برای xray که پراکسی آن از راه یک outbound دیگر وصل می‌شود، متنی که خط اول آن یک نظر است |
 | حمل و نقل | `raw` (همچنین نوشته شده است `tcp`), `ws`, `grpc`, `httpupgrade`, `xhttp` (همچنین `splithttp`), `kcp` و `mkcp` | `h2`، `h3`، `http`، `quic`، `gun` |
 | امنیت | `none`، `tls`، `reality` | `xtls` (نوع قدیمی)، `allowInsecure` |
 | جریان VLESS | `xtls-rprx-vision`، `xtls-rprx-vision-udp443`، یا هیچ کدام | هر ارزش دیگری |
@@ -67,6 +67,96 @@ outbound از نوع freedom است، رد می‌شود. پراکسی‌ای ه
 ادعا می کند و این پروژه نمی گذارد تار شوند.
 
 <a id="protocols-and-transports-1"></a>
+## روش‌ها و قالب‌های تازه
+
+روش‌ها و قالب‌های تازه در شاخه main هستند، در v0.2.14 نیستند و با انتشار بعدی می‌آیند.
+
+می‌توانید WireGuard، AmneziaWG، TUIC v5 و AnyTLS را پیست و اجرا کنید. sing-box JSON و SIP008 نیز پذیرفته می‌شوند. یک پروفایل Clash می‌تواند پروکسی‌های `wireguard`، `tuic` و `anytls` هم داشته باشد. در یک فهرست، لینک‌های نوع تازه بعد از نوع‌های قدیمی شماره می‌خورند تا انتخاب ذخیره‌شده روی همان سرور بماند.
+
+هر چهار روش TCP و UDP را حمل می‌کنند. اثبات فقط روی loopback است: آزمون‌های `test/tunnel` ترافیک را از سرورهایی رد می‌کنند که با کتابخانه‌های عمومی ساخته شده‌اند. هیچ‌کدام روی سخت‌افزار، روی یک هات‌اسپات واقعی یا با ارائه‌دهنده واقعی آزموده نشده است. تنظیمی که نحوه یا مقصد اتصال را تغییر دهد و این دستگاه نتواند رعایتش کند، رد می‌شود و بی‌صدا حذف نمی‌شود.
+
+### WireGuard
+
+یک فایل `.conf` از WireGuard، یک لینک `wireguard://`، یک endpoint از نوع `wireguard` در sing-box یا یک پروکسی `wireguard` در Clash را پیست کنید.
+
+```
+[Interface]
+PrivateKey = CLIENT_PRIVATE_KEY
+Address = 10.66.0.2/32
+
+[Peer]
+PublicKey = SERVER_PUBLIC_KEY
+AllowedIPs = 0.0.0.0/0
+Endpoint = 192.0.2.1:51820
+```
+
+رد می‌شود: بیش از یک peer؛ `AllowedIPs` بدون `0.0.0.0/0`؛ کلید ناموجود یا خراب؛ `PostUp`، `Table`، `FwMark` و خط‌های دیگری که فرمان اجرا می‌کنند یا مسیریابی را تغییر می‌دهند. خط `DNS` نادیده گرفته می‌شود، چون DNS را خود دستگاه تعیین می‌کند. اتصال به سرور روی UDP است، پس شبکه‌ای که UDP را ببندد آن را می‌بندد.
+
+### AmneziaWG
+
+فایل `.conf` را همراه خط‌های AmneziaWG پیست کنید. دستگاه `Jc`، `Jmin`، `Jmax`، `S1`، `S2`، `H1` تا `H4`، `I1` تا `I5`، `J1` تا `J3` و `Itime` را می‌خواند.
+
+```
+[Interface]
+PrivateKey = CLIENT_PRIVATE_KEY
+Address = 10.66.0.2/32
+Jc = 4
+Jmin = 40
+Jmax = 70
+S1 = 15
+S2 = 25
+H1 = 1111
+H2 = 2222
+H3 = 3333
+H4 = 4444
+
+[Peer]
+PublicKey = SERVER_PUBLIC_KEY
+AllowedIPs = 0.0.0.0/0
+Endpoint = 192.0.2.1:51820
+```
+
+رد می‌شود: `S3`، `S4` و بازه‌های header که تنظیمات جدیدتری هستند، و همه چیزهایی که برای WireGuard رد می‌شود. اتصال به سرور روی UDP است.
+
+### TUIC v5
+
+یک لینک `tuic://`، یک outbound از نوع `tuic` در sing-box یا یک پروکسی `tuic` در Clash را پیست کنید.
+
+```
+tuic://11111111-2222-4333-8444-555555555555:PASSWORD@192.0.2.1:443?alpn=h3&congestion_control=bbr&sni=example.com
+```
+
+پارامترهای خوانده‌شده در لینک `congestion_control`، `udp_relay_mode`، `alpn`، `sni`، `allow_insecure` و `pcs` هستند. هر چیز دیگری رد می‌شود، همین‌طور `disable_sni` و `token` نسخه 4. گواهی بررسی می‌شود و موتور `allow_insecure=1` را رد می‌کند. اتصال به سرور روی UDP است.
+
+### AnyTLS
+
+یک لینک `anytls://`، یک outbound از نوع `anytls` در sing-box یا یک پروکسی `anytls` در Clash را پیست کنید.
+
+```
+anytls://PASSWORD@192.0.2.1:443/?sni=example.com
+```
+
+پارامترهای خوانده‌شده در لینک `sni`، `insecure`، `alpn`، `fp` و `pcs` هستند. TLS روی TCP لازم است و موتور `insecure=1` را رد می‌کند. اتصال به سرور روی TCP است. UDP داخل همان اتصال حمل می‌شود، پس سرور باید UDP روی TCP نسخه 2 را پشتیبانی کند.
+
+### sing-box JSON و SIP008
+
+از یک سند sing-box فقط سرورها برداشته می‌شوند: outbound‌ها و endpoint‌های WireGuard. مسیریابی، DNS و گروه‌های آن نادیده گرفته می‌شوند. `detour`، multiplex، گواهی سمت کاربر یا یک مبهم‌سازی ناشناخته رد می‌شود. از یک سند SIP008 هر سرور برداشته می‌شود و سروری که plugin لازم داشته باشد رد می‌شود.
+
+```json
+{"outbounds":[{"type":"tuic","server":"192.0.2.1","server_port":443,
+  "uuid":"11111111-2222-4333-8444-555555555555","password":"PASSWORD",
+  "tls":{"enabled":true,"server_name":"example.com"}}]}
+```
+
+```json
+{"version":1,"servers":[{"server":"192.0.2.1","server_port":8388,
+  "method":"aes-256-gcm","password":"PASSWORD"}]}
+```
+
+### محدودیت‌ها
+
+جعل SNI برای این چهار روش به کار نمی‌رود. پنل پاسخ دادن سرور را با باز کردن یک اتصال TCP بررسی می‌کند. WireGuard، AmneziaWG و TUIC از UDP استفاده می‌کنند، پس ممکن است پنل بگوید سرور پاسخ نداد در حالی که تونل کار می‌کند. Hysteria2 امروز همین رفتار را دارد.
+
 ## پروتکل ها و حمل و نقل
 
 یک پیوند اشتراکی دارای سه چیز جداگانه است و به جدا نگه داشتن آنها کمک می کند:
@@ -75,7 +165,7 @@ outbound از نوع freedom است، رد می‌شود. پراکسی‌ای ه
 بیش از TCP ساده با REALITY همان پروتکل هستند که به همان نوع می رسند
 سرور توسط دو مسیر مختلف آنها به طرق مختلف شکست می خورند.
 
-پروتکل های پروکسی هفت طرح ذکر شده در بالا هستند. VLESS یکی از بیشتر است
+پروتکل های پروکسی طرح‌های ذکر شده در بالا هستند. VLESS یکی از بیشتر است
 از نمونه های این سند استفاده می شود، زیرا REALITY برای آن ساخته شده است. هیچی
 در دستگاه مخصوص آن است. تجزیه کننده یک توصیف تولید می کند،
 `internal/xcfg` یک سند موتور در اطراف آن و بقیه جعبه می سازد
@@ -181,6 +271,10 @@ XHTTP وجود دارد که شبیه ترافیک وب معمولی به چیز
 | جوراب | tcp (خام) | هیچ کدام | بله |
 | Trojan | tcp (خام) | TLS، پین شده توسط خلاصه | بله |
 | Hysteria2 و نام مستعار `hy2` | QUIC | TLS، پین شده توسط خلاصه | بله |
+| TUIC v5 | QUIC | TLS، پین شده توسط خلاصه | بله |
+| AnyTLS | tcp (خام) | TLS، پین شده توسط خلاصه | بله |
+| WireGuard | UDP | WireGuard | بله |
+| AmneziaWG | UDP | AmneziaWG | بله |
 
 چهار کنترل، درخواستی را که مانع از عبور تونل شده بود، متوقف می‌کنند و هر چهار کنترل
 اجرا به جای اینکه در نثر ادعا شود. به مشتری هرگز گفته نمی شود که کجاست
@@ -198,8 +292,10 @@ REALITY که سمت سرور آن به یک هدف دست دادن واقعی ن
 یک درخواست TCP را حمل می کند و رابط UDP خاموش است. همه چیز در حلقه بک است، بنابراین
 هیچ IP خروجی گرفته نمی شود و نمی توان آن را گرفت.
 
+چهار ردیف آخر تازه‌ترند و با بند بالا فرق دارند. TUIC، WireGuard و AmneziaWG روی UDP به سرور می‌رسند و هر چهار روش با بسته‌های UDP نیز آزموده شده‌اند. TUIC و AnyTLS در برابر سرورهایی اجرا می‌شوند که با کتابخانه‌های خودشان ساخته شده‌اند، نه با xray-core.
+
 `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` طرح پذیرفته شده را می خواند
-فهرستی خارج از منبع `internal/link`، بنابراین طرح هشتم نمی تواند اضافه شود
+فهرستی خارج از منبع `internal/link`، بنابراین طرح دیگری نمی تواند اضافه شود
 بدون ردیف اینجا
 
 <a id="what-has-actually-been-proven-on-hardware"></a>
@@ -215,7 +311,7 @@ REALITY که سمت سرور آن به یک هدف دست دادن واقعی ن
 | VLESS | ws (WebSocket) | TLS | بله، از طریق CDN |
 | VLESS | http ارتقا دهید | TLS | بله، از طریق CDN |
 | VLESS | xhttp | TLS | بله |
-| VMess, Trojan, Shadowsocks, SOCKS, Hysteria2 | هر | هر | نه |
+| VMess, Trojan, Shadowsocks, SOCKS, Hysteria2، TUIC، AnyTLS، WireGuard، AmneziaWG | هر | هر | نه |
 
 هر یک از این موارد با راندن یک مرورگر واقعی بر روی یک تلفن واقعی متصل به آن ثابت شد
 کانون. آدرس خروجی از دو منبع مستقل گرفته شده و مطابقت داده شده است
@@ -331,4 +427,4 @@ sni نام TLS گواهی را در مقابل تایید می کند
 </div>
 
 
-<!-- English-source-sha256: b21d7af58479e89fc6983b92088c575e6ed88c7af840036382980a025b2e5695 -->
+<!-- English-source-sha256: c8c8c9ab5cc0600d76fcb2f57e049dd6367e0ff3f253631cf7ac0047b3ff48af -->

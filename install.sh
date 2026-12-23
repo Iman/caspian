@@ -1821,10 +1821,10 @@ closes that.
 Why not a permissive licence: the binary statically links code under the GNU GPL
 version 3 or later, so the combined work must be licensed on GPL-family terms.
 MIT and Apache-2.0 are not available for the work as a whole. The GPL-3.0-or-later
-modules are github.com/sagernet/sing and github.com/sagernet/sing-shadowsocks,
-both reached through xray-core's Shadowsocks 2022 support. GPL-3.0-or-later is
-one-way compatible with the AGPL, which is why AGPL-3.0-or-later is available
-and a permissive licence is not.
+modules are github.com/sagernet/sing, github.com/sagernet/sing-quic and
+github.com/anytls/sing-anytls. GPL-3.0-or-later is one-way compatible with the
+AGPL, which is why AGPL-3.0-or-later is available and a permissive licence is
+not.
 
 THIRD-PARTY CODE
 ----------------
@@ -1849,9 +1849,12 @@ noted in brackets.
 
   COPYLEFT, and therefore the terms that decide the licence of the whole:
 
+    github.com/anytls/sing-anytls               GPL-3.0-or-later
+        AnyTLS.
     github.com/sagernet/sing                    GPL-3.0-or-later
-    github.com/sagernet/sing-shadowsocks        GPL-3.0-or-later
-        Shadowsocks 2022, reached through xray-core.
+        Shared by sing-anytls and sing-quic.
+    github.com/sagernet/sing-quic               GPL-3.0-or-later
+        TUIC v5.
     github.com/juju/ratelimit                   LGPL-3.0 WITH linking exception
         Token-bucket rate limiting, reached through github.com/xtls/reality
         rather than through xray-core. The linking exception waives the
@@ -1862,40 +1865,62 @@ noted in brackets.
         is GPL and AGPL compatible by its own section 3.3.
     github.com/xtls/reality                     MPL-2.0 (LICENSE-Go: BSD-3-Clause)
         The REALITY transport.
+    layeh.com/gopher-luar                       MPL-2.0
+        Reached through xray-core.
 
   PERMISSIVE:
 
+    github.com/amnezia-vpn/amneziawg-go         MIT
+        AmneziaWG.
     github.com/andybalholm/brotli               MIT
     github.com/apernet/quic-go                  MIT
-    github.com/cloudflare/circl                 BSD-3-Clause
     github.com/ghodss/yaml                      MIT (portions BSD-3-Clause)
-    github.com/google/btree                     Apache-2.0
+    github.com/gofrs/uuid/v5                    MIT
+    github.com/google/gopacket                  BSD-3-Clause
+    github.com/google/uuid                      BSD-3-Clause
     github.com/gorilla/websocket                BSD-2-Clause
+    github.com/huin/goupnp                      BSD-2-Clause
+    github.com/jackpal/go-nat-pmp               Apache-2.0
     github.com/klauspost/compress               BSD-3-Clause (portions Apache-2.0, MIT)
     github.com/klauspost/cpuid/v2               MIT
+    github.com/koron/go-ssdp                    MIT
+    github.com/libp2p/go-nat                    Apache-2.0
+    github.com/libp2p/go-netroute               BSD-3-Clause
+    github.com/metacubex/utls                   BSD-3-Clause
     github.com/miekg/dns                        BSD-3-Clause
+    github.com/molecule-man/go-brrr             MIT
     github.com/pelletier/go-toml                MIT (two files Apache-2.0)
+    github.com/pion/dtls/v3                     MIT
+    github.com/pion/logging                     MIT
+    github.com/pion/stun/v3                     MIT
+    github.com/pion/transport/v4                MIT
     github.com/pires/go-proxyproto              Apache-2.0
     github.com/quic-go/qpack                    MIT
     github.com/refraction-networking/utls       BSD-3-Clause
+    github.com/robfig/cron/v3                   MIT
+    github.com/sagernet/quic-go                 MIT
+    github.com/tevino/abool                     MIT
     github.com/vishvananda/netlink              Apache-2.0
     github.com/vishvananda/netns                Apache-2.0
+    github.com/wlynxg/anet                      BSD-3-Clause
+    github.com/yuin/gopher-lua                  MIT
+    go.uber.org/atomic                          MIT
     go4.org/netipx                              BSD-3-Clause
     golang.org/x/crypto                         BSD-3-Clause
+    golang.org/x/crypto/x509roots/fallback      BSD-3-Clause
     golang.org/x/exp                            BSD-3-Clause
     golang.org/x/net                            BSD-3-Clause
     golang.org/x/sync                           BSD-3-Clause
     golang.org/x/sys                            BSD-3-Clause
     golang.org/x/text                           BSD-3-Clause
-    golang.org/x/time                           BSD-3-Clause
     golang.zx2c4.com/wintun                     MIT (Windows runtime binding)
     golang.zx2c4.com/wireguard                  MIT
+    golang.zx2c4.com/wireguard/windows          MIT
     google.golang.org/genproto/googleapis/rpc   Apache-2.0
     google.golang.org/grpc                      Apache-2.0
     google.golang.org/protobuf                  BSD-3-Clause
     gopkg.in/yaml.v2                            Apache-2.0 (libyaml files MIT)
     gopkg.in/yaml.v3                            MIT AND Apache-2.0
-    gvisor.dev/gvisor                           Apache-2.0 (some files MIT, BSD-3-Clause)
     lukechampine.com/blake3                     MIT
 
   Apache-2.0 is compatible with AGPL-3.0 and GPL-3.0 but not with GPL-2.0.
@@ -1905,9 +1930,7 @@ noted in brackets.
 TEST AND BUILD TOOLING, NOT DISTRIBUTED
 
     github.com/stretchr/testify                 MIT
-    github.com/davecgh/go-spew                  ISC
-    github.com/pmezard/go-difflib               BSD-2-Clause
-    golang.org/x/mod, golang.org/x/tools        BSD-3-Clause
+    go.yaml.in/yaml/v3                          MIT AND Apache-2.0
     @cucumber/cucumber                          MIT
     selenium-webdriver                          Apache-2.0
 

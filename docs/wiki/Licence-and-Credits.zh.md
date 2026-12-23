@@ -30,13 +30,7 @@ AGPL-3.0-or-later，第 7 条下有三个附加条款。所有三个条款均属
 目的包括商业目的。你不可以做的就是筹集资金
 作者姓名。
 
-AGPL 而不是 GPL，因为该程序通常作为
-其他人连接到的服务，第 13 条缩小了普通 GPL 的差距
-叶子。不是许可，因为二进制文件静态链接
-GPL-3.0-or-later 代码：`github.com/sagernet/sing` 和
-`github.com/sagernet/sing-shadowsocks`，均通过X射线核心到达。所以
-组合作品必须遵循 GPL 系列条款，并且 MIT 或 Apache-2.0 不适用
-可用它。
+选择 AGPL 而不是 GPL，是因为本程序通常作为供他人连接的服务运行，第 13 条弥补了普通 GPL 留下的缺口。不能使用宽松许可证，因为二进制文件静态链接了 GPL-3.0-or-later 代码：`github.com/sagernet/sing`、`github.com/sagernet/sing-quic` 和 `github.com/anytls/sing-anytls`。因此组合作品必须采用 GPL 系列条款，不能使用 MIT 或 Apache-2.0。新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
 
 <a id="built-on"></a>
 ## 建立在
@@ -52,12 +46,12 @@ xray-core，共享链接解析器是 XTLS 的。两个项目都不认可这一�
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | TLS迷彩运输机 |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | TLS 指纹模仿 |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | QUIC 堆栈 Hysteria2 运行于 |
-| [gVisor](https://github.com/google/gvisor) | Apache-2.0 | TUN 入站使用的用户空间网络堆栈 |
-| [sing](https://github.com/sagernet/sing) 和 [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) | GPL-3.0-or-later | Shadowsocks 2022，以及该项目是 Copyleft 的原因 |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 和 AnyTLS，以及本项目采用 copyleft 的原因 |
+| [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | TUIC 所用的 QUIC 协议栈 |
 | [netlink](https://github.com/vishvananda/netlink) | Apache-2.0 | 接口、地址和路线 |
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | DNS 消息处理 |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | WebSocket 传输 |
-| [CIRCL](https://github.com/cloudflare/circl) | BSD-3-Clause | 后量子密钥交换 |
 | [Wintun](https://www.wintun.net/) | Wintun 预构建二进制文件许可证 | Windows 上签名的 `wintun.dll` 隧道驱动程序 |
 | [.NET 运行时和 Windows 窗体](https://github.com/dotnet/runtime) | MIT | 独立的 Windows 帮助程序和托盘应用程序运行时 |
 | `System.ServiceProcess.ServiceController` | MIT | 来自 `CaspianControl.exe` 的 Windows 服务控制 |
@@ -119,4 +113,4 @@ Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/
 [WinDivert — 巴兹尔 (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2)：Windows x64、LGPL-3.0。
 
 
-<!-- English-source-sha256: 6a5d08d8e259a405c11fa59447c1c3afa36a008c8eef3b0eac748f3d5ea7afac -->
+<!-- English-source-sha256: d9583f8f9ce4f73724308bae46e32450b1e54eab2b7ec40f80e3b43e942b6e13 -->

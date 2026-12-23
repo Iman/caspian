@@ -14,6 +14,8 @@
 
 [![ci](https://github.com/Iman/caspian/actions/workflows/ci.yml/badge.svg)](https://github.com/Iman/caspian/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/Iman/caspian?label=release)](https://github.com/Iman/caspian/releases/latest) [![licence AGPL-3.0-or-later](https://img.shields.io/badge/licence-AGPL--3.0--or--later-blue)](LICENSE) [![platform Windows, macOS, Raspberry Pi and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Raspberry%20Pi%20%7C%20Linux-blue)](https://github.com/Iman/caspian/releases/latest) [![container](https://img.shields.io/badge/ghcr.io-caspian-blue)](https://github.com/Iman/caspian/pkgs/container/caspian) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Iman/caspian)
 
+Также принимаются ссылки TUIC, AnyTLS и WireGuard, файлы `.conf` WireGuard и AmneziaWG, sing-box JSON и SIP008. Новые методы и форматы есть в ветке main, их нет в v0.2.14, они выйдут в следующем релизе.
+
 </div>
 
 ![Ваши устройства подключаются к Wi-Fi этой коробки. Коробка соединяется по вставленному вами конфигу и туннелирует всё на ваш собственный сервер за границей, поэтому домашний роутер и интернет-провайдер видят одно зашифрованное соединение с одним адресом, а не то, что вы открываете.](docs/images/flow-ru.svg)
@@ -79,7 +81,9 @@ D  [1] --Wi-Fi--> [2: one radio] --Wi-Fi--> [3]
 
 Caspian принимает ссылки VLESS, VMess, Shadowsocks, SOCKS, Trojan и Hysteria2, включая псевдоним hy2. Также принимаются поддерживаемые документы Clash/Clash.Meta YAML, Xray JSON, списки ссылок и содержимое подписки в base64. Из списка используется первая ссылка; URL подписки не загружается. Попросите поставщика дать саму поддерживаемую конфигурацию, а не пароль аккаунта или ссылку на веб-страницу.
 
-Поддерживаемые названия транспорта: raw/tcp, ws, grpc, httpupgrade, xhttp/splithttp и kcp/mkcp. Протокол, транспорт и параметры безопасности должны сочетаться; работают не все комбинации. Ссылки TUIC, WireGuard, SSR, AnyTLS и Hysteria v1 не поддерживаются. Не переименовывайте протокол для обхода проверки. Ограничения и результаты тестов приведены в руководстве по протоколам.
+Также принимаются ссылки TUIC, AnyTLS и WireGuard, файлы `.conf` WireGuard и AmneziaWG, sing-box JSON и SIP008. Все четыре новых метода передают TCP и UDP и проверены только на loopback, не на оборудовании и не с настоящим провайдером. Новые методы и форматы есть в ветке main, их нет в v0.2.14, они выйдут в следующем релизе.
+
+Поддерживаемые названия транспорта: raw/tcp, ws, grpc, httpupgrade, xhttp/splithttp и kcp/mkcp. Протокол, транспорт и параметры безопасности должны сочетаться; работают не все комбинации. Ссылки SSR и Hysteria v1 не поддерживаются. Не переименовывайте протокол для обхода проверки. Ограничения и результаты тестов приведены в руководстве по протоколам.
 
 [Схемы подключения, подготовка кабеля до запуска, перезапуск служб и частые ошибки описаны в руководстве для домашних пользователей.](https://github.com/Iman/caspian/wiki/Troubleshooting.ru)
 
@@ -161,6 +165,10 @@ Caspian принимает ссылки VLESS, VMess, Shadowsocks, SOCKS, Trojan
 | SOCKS | tcp (raw) | none | да |
 | Trojan | tcp (raw) | TLS, закреплённый по отпечатку | да |
 | Hysteria2, и псевдоним `hy2` | QUIC | TLS, закреплённый по отпечатку | да |
+| TUIC v5 | QUIC | TLS, закреплённый по отпечатку | да |
+| AnyTLS | tcp (raw) | TLS, закреплённый по отпечатку | да |
+| WireGuard | UDP | WireGuard | да |
+| AmneziaWG | UDP | AmneziaWG | да |
 
 Четыре контрольных механизма не дают пройти запросу, который прошёл мимо
 туннеля, и все четыре реально выполняются, а не утверждаются в тексте. Клиенту
@@ -179,8 +187,10 @@ Caspian принимает ссылки VLESS, VMess, Shadowsocks, SOCKS, Trojan
 а UDP associate выключен. Всё происходит на loopback, поэтому адрес выхода не
 фиксируется и зафиксирован быть не может.
 
+Последние четыре строки новее и отличаются от абзаца выше. TUIC, WireGuard и AmneziaWG связываются с сервером по UDP, и все четыре метода проверены также датаграммами UDP. TUIC и AnyTLS проверяются на серверах из их собственных библиотек, а не из xray-core.
+
 `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` читает список принимаемых
-схем прямо из исходников `internal/link`, поэтому восьмую схему нельзя добавить,
+схем прямо из исходников `internal/link`, поэтому новую схему нельзя добавить,
 не добавив здесь строку.
 
 
@@ -197,7 +207,7 @@ loopback.
 | VLESS | ws (WebSocket) | TLS | да, через CDN |
 | VLESS | httpupgrade | TLS | да, через CDN |
 | VLESS | xhttp | TLS | да |
-| VMess, Trojan, Shadowsocks, SOCKS, Hysteria2 | любой | любая | нет |
+| VMess, Trojan, Shadowsocks, SOCKS, Hysteria2, TUIC, AnyTLS, WireGuard, AmneziaWG | любой | любая | нет |
 
 Каждый из этих случаев был доказан работой настоящего браузера на настоящем
 телефоне, подключённом к хотспоту. Адрес выхода фиксировался из двух независимых

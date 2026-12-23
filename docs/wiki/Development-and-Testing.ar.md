@@ -48,6 +48,10 @@ bash install.sh --dry-run --yes
 يقوم [`uninstall.sh`](https://github.com/Iman/caspian/blob/main/uninstall.sh) بإزالة الوحدات والثنائيات والأدلة وإعادة التشغيل
 مجلة الشبكة بحيث يتم ترك الصندوق كما تم العثور عليه. اقرأ [العيب د5](https://github.com/Iman/caspian/wiki/Troubleshooting.ar) قبل أن تعتمد عليه.
 
+إذا شغلت عملية أخرى منفذ اختبار النفق، يعيد المستمع محاولة البدء على منفذ جديد لواجهة الاسترجاع المحلية. يسمح البدء بخمس محاولات كحد أقصى. تؤدي أخطاء البدء الأخرى إلى فشل الاختبار فورًا. تغطي [اختبارات الانحدار](https://github.com/Iman/caspian/blob/main/test/tunnel/ports_test.go) تعارض منافذ العميل والخادم، وحركة البيانات بعد التعافي، وحد المحاولات، والأخطاء الأخرى، والتعرف على خطأ ربط المنفذ في <span dir="ltr">Windows</span>.
+
+شغّل الاختبارات باستخدام `go test -count=1 -race ./test/tunnel`.
+
 <a id="the-rules-this-project-holds-itself-to"></a>
 ## القواعد التي يحملها هذا المشروع لنفسه
 
@@ -107,4 +111,4 @@ bash install.sh --dry-run --yes
 </div>
 
 
-<!-- English-source-sha256: 0b014c20f10040f03746de1a758beef6a154eef8fa3c308a7a8ca9f7b44707a3 -->
+<!-- English-source-sha256: d62d998eec33b27840ada6481069b381c06ac5bc739a8302523d58278f5885c9 -->

@@ -119,22 +119,34 @@ func parseXrayJSON(text string) (*parsed, error) {
 // unrelated outbound this engine version cannot decode does not sink the
 // entry.
 func proxyOutboundOf(outbounds []json.RawMessage) (*conf.OutboundDetourConfig, error) {
-	chosen := -1
+	// An outbound of one of the four newer methods is taken only when there is
+	// no other, or when it is the one tagged "proxy": a config that chose a
+	// server before they were understood still chooses it.
+	chosen, newer := -1, -1
 	for i, raw := range outbounds {
 		var head struct {
 			Tag      string `json:"tag"`
 			Protocol string `json:"protocol"`
 		}
-		if json.Unmarshal(raw, &head) != nil || !proxyProtocols[head.Protocol] {
+		if json.Unmarshal(raw, &head) != nil {
+			continue
+		}
+		own := isOwnProtocol(head.Protocol)
+		if !own && !proxyProtocols[head.Protocol] {
 			continue
 		}
 		if head.Tag == OutboundTag {
 			chosen = i
 			break
 		}
-		if chosen < 0 {
+		if own && newer < 0 {
+			newer = i
+		} else if !own && chosen < 0 {
 			chosen = i
 		}
+	}
+	if chosen < 0 {
+		chosen = newer
 	}
 	if chosen < 0 {
 		return nil, ErrNoProxyOutbound

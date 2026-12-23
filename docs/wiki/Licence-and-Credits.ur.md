@@ -32,13 +32,7 @@ AGPL کے تحت سافٹ ویئر کو چلائیں، مطالعہ کریں، �
 ایک تجارتی مقصد سمیت۔ آپ جو کچھ نہیں کر سکتے وہ ہے میں رقم جمع کرنا
 مصنفین کے نام.
 
-GPL کے بجائے AGPL، کیونکہ یہ پروگرام عام طور پر ایک کے طور پر چلایا جاتا ہے۔
-خدمت دوسرے لوگ منسلک کرتے ہیں، اور سیکشن 13 سادہ GPL کے خلا کو بند کرتا ہے۔
-پتے اجازت دینے والا لائسنس نہیں، کیونکہ بائنری جامد طور پر لنک کرتا ہے۔
-GPL-3.0-or-later کوڈ: `github.com/sagernet/sing` اور
-`github.com/sagernet/sing-shadowsocks`، دونوں ایکسرے کور کے ذریعے پہنچ گئے۔ تو
-مشترکہ کام GPL-خاندانی شرائط پر ہونا چاہیے، اور MIT یا Apache-2.0 نہیں ہیں
-اس کے لیے دستیاب ہے۔
+GPL کے بجائے AGPL اس لیے ہے کہ یہ پروگرام عموماً ایسی سروس کے طور پر چلتا ہے جس سے دوسرے لوگ جڑتے ہیں، اور دفعہ 13 سادہ GPL کا چھوڑا ہوا خلا بند کرتی ہے۔ نرم لائسنس ممکن نہیں کیونکہ بائنری GPL-3.0-or-later کوڈ کو statically لنک کرتی ہے: `github.com/sagernet/sing`، `github.com/sagernet/sing-quic` اور `github.com/anytls/sing-anytls`۔ اس لیے مشترکہ کام GPL خاندان کی شرائط پر ہونا چاہیے، اور MIT یا Apache-2.0 اس کے لیے دستیاب نہیں۔ نئے طریقے اور فارمیٹ main برانچ میں ہیں، v0.2.14 میں نہیں، اور اگلے ریلیز کے ساتھ آئیں گے۔
 
 <a id="built-on"></a>
 ## پر بنایا گیا۔
@@ -54,12 +48,12 @@ xray-core، اور شیئر لنک پارسر XTLS کا ہے۔ کوئی بھی �
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | TLS کیموفلاج ٹرانسپورٹ |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | TLS فنگر پرنٹ کی نقل |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | QUIC اسٹیک Hysteria2 چلتا ہے۔ |
-| [gVisor](https://github.com/google/gvisor) | Apache-2.0 | یوزر اسپیس نیٹ ورک TUN ان باؤنڈ استعمال کو اسٹیک کرتا ہے۔ |
-| [sing](https://github.com/sagernet/sing) اور [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) | GPL-3.0-or-later | Shadowsocks 2022، اور اس منصوبے کی کاپی لیفٹ ہونے کی وجہ |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 اور AnyTLS، اور اس منصوبے کے copyleft ہونے کی وجہ |
+| [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | وہ QUIC اسٹیک جس پر TUIC چلتا ہے |
 | [netlink](https://github.com/vishvananda/netlink) | Apache-2.0 | انٹرفیس، پتے اور راستے |
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | ڈی این ایس میسج ہینڈلنگ |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | ویب ساکٹ ٹرانسپورٹ |
-| [CIRCL](https://github.com/cloudflare/circl) | BSD-3-Clause | پوسٹ کوانٹم کلید کا تبادلہ |
 | [Wintun](https://www.wintun.net/) | ونٹن پری بلٹ بائنریز لائسنس | ونڈوز پر دستخط شدہ `wintun.dll` ٹنل ڈرائیور |
 | [.NET رن ٹائم اور ونڈوز فارمز](https://github.com/dotnet/runtime) | MIT | خود ساختہ ونڈوز مددگار اور ٹرے ایپ رن ٹائم |
 | `System.ServiceProcess.ServiceController` | MIT | `CaspianControl.exe` سے ونڈوز سروس کنٹرول |
@@ -115,4 +109,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: 6a5d08d8e259a405c11fa59447c1c3afa36a008c8eef3b0eac748f3d5ea7afac -->
+<!-- English-source-sha256: d9583f8f9ce4f73724308bae46e32450b1e54eab2b7ec40f80e3b43e942b6e13 -->

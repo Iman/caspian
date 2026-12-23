@@ -307,7 +307,7 @@ var messagesFA = map[Key]string{
 	// Why a link would not parse.
 	"problem.parse.empty.headline":   "چیزی برای افزودن نبود.",
 	"problem.parse.empty.advice":     "تمام کانفیگی را که به شما داده‌اند در کادر پیست کنید و بعد دکمه افزودن را بزنید.",
-	"problem.parse.scheme.advice":    "این نوع لینک را این دستگاه پشتیبانی نمی‌کند. کاسپین لینک‌هایی را می‌شناسد که با vless، vmess، ss، socks، trojan یا hysteria2 شروع می‌شوند.",
+	"problem.parse.scheme.advice":    "این نوع لینک را این دستگاه پشتیبانی نمی‌کند. کاسپین لینک‌هایی را می‌شناسد که با vless، vmess، ss، socks، trojan، hysteria2، tuic، anytls یا wireguard شروع می‌شوند.",
 	"problem.parse.nolink.advice":    "در چیزی که پیست کردید هیچ لینک پروکسی‌ای پیدا نشد. تمام آن را از اولین حرف تا آخرین حرف دوباره کپی کنید و یک بار دیگر پیست کنید.",
 	"problem.parse.uuid.advice":      "شناسه داخل آن ناقص است، و این وقتی پیش می‌آید که لینک دو تکه کپی شده باشد. لینک را یک‌باره کپی کنید و همه‌اش را پیست کنید.",
 	"problem.parse.address.advice":   "در آن نوشته نشده به کدام سرور وصل شود. از کسی که لینک را به شما داده یک نسخه تازه بخواهید.",
@@ -315,6 +315,11 @@ var messagesFA = map[Key]string{
 	"problem.parse.reality.advice":   "یکی از تنظیمات امنیتی آن شکل درستی ندارد، پس احتمالاً بخشی از آن هنگام کپی از دست رفته است. از کسی که لینک را به شما داده یک نسخه تازه بخواهید.",
 	"problem.parse.transport.advice": "این لینک از روش اتصالی استفاده می‌کند که این نسخه کاسپین دیگر ندارد. از کسی که لینک را به شما داده بخواهید لینکی بدهد که از xhttp استفاده کند، و اگر نوع QUIC را می‌خواهید با alpn=h3.",
 	"problem.parse.other.advice":     "تمام آن را از اولین حرف تا آخرین حرف دوباره کپی کنید و یک بار دیگر پیست کنید.",
+	"problem.parse.key.advice":       "یکی از کلیدهای WireGuard در آن نیست یا ناقص است. از کسی که کانفیگ را به شما داده یک نسخه تازه بخواهید و همه آن را پیست کنید.",
+	"problem.parse.peers.advice":     "این کانفیگ WireGuard بیش از یک سرور دارد و کاسپین فقط از یکی استفاده می‌کند. کانفیگی بخواهید که یک peer داشته باشد.",
+	"problem.parse.route.advice":     "این کانفیگ WireGuard فقط بخشی از اینترنت را از سرور رد می‌کند. کانفیگی بخواهید که در AllowedIPs مقدار 0.0.0.0/0 داشته باشد.",
+	"problem.parse.setting.advice":   "در آن تنظیمی هست که کاسپین پشتیبانی نمی‌کند و حذف آن، نحوه اتصال شما را تغییر می‌دهد. از کسی که آن را به شما داده کانفیگ ساده‌تری بخواهید.",
+	"problem.parse.value.advice":     "چیزی در آن کم است یا شکل درستی ندارد. از کسی که کانفیگ را به شما داده یک نسخه تازه بخواهید.",
 
 	// Faults.
 	"fault.noapadapter":             "هیچ آداپتوری روی این دستگاه نمی‌تواند هات‌اسپات بسازد. یک آداپتور وای‌فای USB به آن وصل کنید.",
@@ -820,7 +825,7 @@ var messagesEN = map[Key]string{
 	// Why a link would not parse.
 	"problem.parse.empty.headline":   "There was nothing to add.",
 	"problem.parse.empty.advice":     "Paste the whole config you were given into the box, then press Add.",
-	"problem.parse.scheme.advice":    "It is a kind of link this box does not support. Caspian can use links that start with vless, vmess, ss, socks, trojan or hysteria2.",
+	"problem.parse.scheme.advice":    "It is a kind of link this box does not support. Caspian can use links that start with vless, vmess, ss, socks, trojan, hysteria2, tuic, anytls or wireguard.",
 	"problem.parse.nolink.advice":    "Nothing in what you pasted looked like a proxy link. Copy the whole thing again, from the first character to the last, and paste it once more.",
 	"problem.parse.uuid.advice":      "The identifier inside it is incomplete. That happens when a link is copied in two pieces. Copy the link again in one go, then paste all of it.",
 	"problem.parse.address.advice":   "It does not say which server to connect to. Ask whoever gave you the link for a fresh copy.",
@@ -828,6 +833,11 @@ var messagesEN = map[Key]string{
 	"problem.parse.reality.advice":   "One of its security settings has the wrong shape. Part of the link was probably lost when it was copied. Ask whoever gave you the link for a fresh copy.",
 	"problem.parse.transport.advice": "It uses a connection method this version of Caspian no longer carries. Ask whoever gave you the link for one that uses xhttp instead, with alpn=h3 if you want the QUIC kind.",
 	"problem.parse.other.advice":     "Copy the whole thing again, from the first character to the last, and paste it once more.",
+	"problem.parse.key.advice":       "One of its WireGuard keys is missing or incomplete. Ask whoever gave you the config for a fresh copy, then paste all of it.",
+	"problem.parse.peers.advice":     "This WireGuard config lists more than one server. Caspian uses exactly one. Ask for a config with a single peer.",
+	"problem.parse.route.advice":     "This WireGuard config sends only part of the internet through the server. Ask for one whose AllowedIPs includes 0.0.0.0/0.",
+	"problem.parse.setting.advice":   "It uses a setting Caspian does not support, and leaving the setting out would change how you connect. Ask whoever gave it to you for a plainer config.",
+	"problem.parse.value.advice":     "Something in it is missing or has the wrong shape. Ask whoever gave you the config for a fresh copy.",
 
 	// Faults.
 	"fault.noapadapter":             "No adapter on this box can create a hotspot. Plug in a USB WiFi adapter.",

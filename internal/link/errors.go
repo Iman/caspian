@@ -88,4 +88,21 @@ var (
 	// trojan.go, shadowsocks.go and socks.go); this says so before it gets
 	// there, in words that name no value.
 	ErrManyServers = errors.New("the proxy in this config lists more than one server or user; this box uses exactly one")
+
+	// ErrBadKey means a WireGuard key is missing or is not 32 bytes.
+	ErrBadKey = errors.New("a WireGuard key in this config is missing or is not a valid key")
+
+	// ErrManyPeers means a WireGuard profile names more than one peer.
+	ErrManyPeers = errors.New("this WireGuard config lists more than one peer; this box uses exactly one")
+
+	// ErrNotFullRoute means a WireGuard profile routes only part of the
+	// internet through the server.
+	ErrNotFullRoute = errors.New("this WireGuard config does not send all traffic through the server")
+
+	// ErrUnsupportedSetting means the config asks for something this box
+	// would have to drop, which would change how or where it connects.
+	ErrUnsupportedSetting = errors.New("this config uses a setting this box does not support")
+
+	// ErrBadSetting means a value is missing or has the wrong shape.
+	ErrBadSetting = errors.New("a setting in this config is missing or malformed")
 )

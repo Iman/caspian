@@ -20,6 +20,7 @@ import (
 	"math/big"
 	"net"
 	"net/http"
+	"os"
 	"strings"
 	"sync"
 	"testing"
@@ -31,6 +32,7 @@ import (
 
 	"github.com/xtls/xray-core/core"
 	confserial "github.com/xtls/xray-core/infra/conf/serial"
+	"github.com/xtls/xray-core/transport/internet"
 
 	// The server side needs the same protocol, transport and config
 	// registrations the client side gets. internal/engine blank-imports this
@@ -87,6 +89,11 @@ const (
 // somewhere no assertion can read them. Constructing one Engine here and
 // dropping it installs the creator once, for the whole package.
 func TestMain(m *testing.M) {
+	if spec := os.Getenv(awgServerEnv); spec != "" {
+		serveAmneziaWG(spec)
+		return
+	}
+	internet.UseAlternativeSystemDialer(systemDialer)
 	_ = engine.New()
 	m.Run()
 }
@@ -505,7 +512,7 @@ func readHTTPBody(c net.Conn) (string, error) {
 // It is EXECUTED in every subtest rather than argued about. If it ever returns
 // the origin's token, the tunnel was not needed and the subtest fails.
 func directGet(host string, port int, path string) (string, error) {
-	client := &http.Client{Timeout: 3 * time.Second}
+	client := &http.Client{Timeout: time.Second}
 	resp, err := client.Get(fmt.Sprintf("http://%s:%d%s", host, port, path))
 	if err != nil {
 		return "", err

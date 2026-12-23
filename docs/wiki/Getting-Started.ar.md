@@ -31,10 +31,9 @@
 يتم بيعها في العلامة v26.3.27 تحت `third_party/libxray-share/` بترخيصها الخاص
 أبقى بجانبه.
 
-يقبل `supportedSchemes` في [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) سبعة مخططات: `vless`،
-بما في ذلك REALITY، بالإضافة إلى `vmess`، `trojan`، `ss`، `socks`، `hysteria2` و
-`hy2`. أي شيء آخر، بما في ذلك `tuic`، و`ssr`، و`wireguard`، و`anytls`، هو
-رفض بالاسم.
+يقبل `supportedSchemes` في [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) عشرة مخططات: `vless`، بما في ذلك REALITY، بالإضافة إلى `vmess` و`trojan` و`ss` و`socks` و`hysteria2` و`hy2` و`tuic` و`anytls` و`wireguard`. أي شيء آخر، بما في ذلك `ssr`، يُرفض بالاسم. ملفات `.conf` الخاصة بـ WireGuard وAmneziaWG وsing-box JSON وSIP008 تُلصق في المربع نفسه.
+
+الطرق والصيغ الجديدة موجودة في الفرع main وليست في v0.2.14، وستأتي مع الإصدار القادم.
 
 <a id="what-it-needs"></a>
 ## ما يحتاجه
@@ -103,4 +102,4 @@ WiFi.** يرفض برنامج التشغيل `brcmfmac` `iw phy phy0 interface a
 </div>
 
 
-<!-- English-source-sha256: 1ab0e565056a61b09e4151ee4fcdb5fe44486f3ce99d3893135d7b5312112e40 -->
+<!-- English-source-sha256: 99e6e051699c4f855b6d73f64ac61c94bcca194d4c1b9d937827e9c68498b536 -->

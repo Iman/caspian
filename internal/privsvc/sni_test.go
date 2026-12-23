@@ -232,3 +232,29 @@ func TestPlainPublicVLESSRefusedBeforeForwarding(t *testing.T) {
 		t.Fatal("refused endpoint changed the running system")
 	}
 }
+
+// Spoofing works on the three TCP protocols it was proven on. The newer
+// methods are refused by name rather than started without it.
+func TestSNIRefusesTheNewerMethodsBeforeMutation(t *testing.T) {
+	for _, raw := range []string{
+		"anytls://p@" + fakeHost + ":443",
+		"tuic://" + fakeUUID + ":p@" + fakeHost + ":443",
+	} {
+		w := newWorld(t)
+		req := startRequest(t)
+		l, err := link.Parse(raw)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if req.ConfigJSON, err = l.XrayConfig(); err != nil {
+			t.Fatal(err)
+		}
+		req.TCPSplit = true
+		if faultOf(w.svc.Start(context.Background(), req)) != panel.FaultSNISpoofUnsupported {
+			t.Fatalf("%s: spoofing was accepted", l.Protocol)
+		}
+		if len(w.mutatingCommands()) != 0 {
+			t.Fatalf("%s: mutated before validation", l.Protocol)
+		}
+	}
+}

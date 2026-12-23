@@ -69,6 +69,8 @@ The forwarder chooses the first available IPv4 address from the detected server 
 If confirmation fails, it closes the connection without forwarding the real stream.
 It does not fall back to an ordinary connection.
 
+It does not apply to WireGuard, AmneziaWG, TUIC or AnyTLS either; Caspian refuses the combination. The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
+
 Fake SNI on Windows x64 needs the WinDivert files included in the local installer build.
 Windows ARM64 cannot use fake SNI; split-only mode does not use the packet backend.
 Fake SNI on Linux needs packet-socket privileges; macOS needs access to a BPF device on an Ethernet-style interface.

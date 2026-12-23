@@ -27,10 +27,13 @@ downloaded. The share-link parser is the MIT `share` package from XTLS/libXray,
 vendored at tag v26.3.27 under `third_party/libxray-share/` with its own licence
 kept beside it.
 
-`supportedSchemes` in [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) accepts seven schemes: `vless`,
-including REALITY, plus `vmess`, `trojan`, `ss`, `socks`, `hysteria2` and
-`hy2`. Anything else, including `tuic`, `ssr`, `wireguard` and `anytls`, is
-refused by name.
+`supportedSchemes` in [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) accepts ten schemes: `vless`,
+including REALITY, plus `vmess`, `trojan`, `ss`, `socks`, `hysteria2`, `hy2`,
+`tuic`, `anytls` and `wireguard`. Anything else, including `ssr`, is refused by
+name. WireGuard and AmneziaWG `.conf` files, sing-box JSON and SIP008 go in the
+same box.
+
+The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
 
 ## What it needs
 

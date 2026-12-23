@@ -68,11 +68,16 @@ Building it yourself is still fully supported and needs no download at all. See
 
 ### What kind of link can I paste?
 
-Seven schemes, from `supportedSchemes` in `internal/link/link.go`: `vless`,
-including REALITY, plus `vmess`, `trojan`, `ss`, `socks`, `hysteria2` and `hy2`.
+Ten schemes, from `supportedSchemes` in `internal/link/link.go`: `vless`,
+including REALITY, plus `vmess`, `trojan`, `ss`, `socks`, `hysteria2`, `hy2`,
+`tuic`, `anytls` and `wireguard`.
 
-Anything else is refused before the parser runs, including `tuic`, `ssr`,
-`wireguard` and `anytls`. `checkScheme` names the scheme it found, and the panel
+The same box takes WireGuard and AmneziaWG `.conf` files, sing-box JSON and
+SIP008. All four new methods carry TCP and UDP, and are proven on loopback only, not on hardware or with a real provider.
+The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
+
+Any other link is refused before the parser runs, including `ssr`.
+`checkScheme` names the scheme it found, and the panel
 says which kinds of link this box can use rather than failing later.
 
 Accepted is not the same as proven. `README.md` has three tables that keep the

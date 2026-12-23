@@ -106,12 +106,12 @@ func Redact(msg string) string {
 // shortIds[N] because the server-side loop at
 // infra/conf/transport_internet.go:890 and :894 indexes the key name.
 var keyedTail = regexp.MustCompile(
-	`(?i)("(?:privateKey|publicKey|password|mldsa65Seed|mldsa65Verify|shortIds\[\d+\]|shortIds|shortId|id)"\s*:\s*)(\S.*)$`)
+	`(?i)("(?:privateKey|publicKey|secretKey|preSharedKey|uuid|password|mldsa65Seed|mldsa65Verify|shortIds\[\d+\]|shortIds|shortId|id)"\s*:\s*)(\S.*)$`)
 
 // unkeyedTail matches the two engine messages that print a secret without the
 // JSON key immediately in front of it.
 var unkeyedTail = regexp.MustCompile(
-	`(?i)((?:can not be the same value|invalid UUID)\s*:\s*)(\S.*)$`)
+	`(?i)((?:can not be the same value|invalid UUID)\s*:\s*|(?:private_key|public_key|preshared_key)\s*=\s*)(\S.*)$`)
 
 // uuidShape matches a well-formed UUID anywhere in a message. This is the net
 // for valid credentials logged in prose, such as

@@ -560,6 +560,7 @@ type defect struct {
 	entryNameEchoed        bool
 	entryNameNotIsolated   bool
 	droppedLineSilenced    bool
+	pasteIgnored           bool
 }
 
 // defectsByName is the registry. test/cucumber/mutation.sh names one of these per
@@ -627,6 +628,9 @@ var defectsByName = map[string]defect{
 	"entry-name-not-isolated": {entryNameNotIsolated: true},
 	// The sentence about a line that could not be read is left off the page.
 	"dropped-line-silenced": {droppedLineSilenced: true},
+	// A pasted config is answered like a good one and goes nowhere: nothing is
+	// stored and no refusal is ever said.
+	"paste-ignored": {pasteIgnored: true},
 }
 
 // gatedDeviceCount is the device-count-gated defect: a privileged service that
@@ -678,6 +682,10 @@ func (f faulty) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		// Accepted, redirected, and nothing written. This is the shape of a
 		// save that reports success and loses the setting.
 		http.Redirect(w, r, "/?advanced=1", http.StatusSeeOther)
+		return
+	}
+	if f.d.pasteIgnored && r.Method == http.MethodPost && r.URL.Path == "/config" {
+		http.Redirect(w, r, "/", http.StatusSeeOther)
 		return
 	}
 	if f.d.selectIgnored && r.Method == http.MethodPost && r.URL.Path == "/select" {
@@ -987,6 +995,7 @@ func (noCloseReader) Close() error { return nil }
 // visible in one place rather than scattered through JavaScript string
 // literals.
 var exportedKeys = []panel.Key{
+	panel.MsgParseKey, panel.MsgParsePeers, panel.MsgParseRoute, panel.MsgParseSetting,
 	panel.MsgFaultWindowsTooOld,
 	panel.MsgCountryMissing, panel.MsgCountryAdvice,
 	panel.MsgAppName,

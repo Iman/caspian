@@ -29,10 +29,9 @@
 在 `third_party/libxray-share/` 下以 v26.3.27 标签出售，并拥有自己的许可证
 放在它旁边。
 
-[`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go)中的`supportedSchemes`接受七种方案：`vless`，
-包括 REALITY，加上 `vmess`、`trojan`、`ss`、`socks`、`hysteria2` 和
-`hy2`。其他任何内容，包括 `tuic`、`ssr`、`wireguard` 和 `anytls`，都是
-点名拒绝。
+[`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go)中的`supportedSchemes`接受十种方案：`vless`（包括 REALITY），以及 `vmess`、`trojan`、`ss`、`socks`、`hysteria2`、`hy2`、`tuic`、`anytls` 和 `wireguard`。其他任何内容，包括 `ssr`，都会按名称拒绝。WireGuard 和 AmneziaWG 的 `.conf` 文件、sing-box JSON 和 SIP008 粘贴到同一个输入框。
+
+新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
 
 <a id="what-it-needs"></a>
 ## 它需要什么
@@ -99,4 +98,4 @@ SNI 欺骗来源：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-S
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: 1ab0e565056a61b09e4151ee4fcdb5fe44486f3ce99d3893135d7b5312112e40 -->
+<!-- English-source-sha256: 99e6e051699c4f855b6d73f64ac61c94bcca194d4c1b9d937827e9c68498b536 -->

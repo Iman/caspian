@@ -31,10 +31,9 @@
 عرضه شده در برچسب v26.3.27 تحت `third_party/libxray-share/` با مجوز خاص خود
 در کنار آن نگه داشته شد
 
-`supportedSchemes` در [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) هفت طرح را می پذیرد: `vless`،
-از جمله REALITY، به علاوه `vmess`، `trojan`، `ss`، `socks`، `hysteria2` و
-`hy2`. هر چیز دیگری، از جمله `tuic`، `ssr`، `wireguard` و `anytls`،
-با نام خودداری کرد
+`supportedSchemes` در [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) ده طرح را می‌پذیرد: `vless`، از جمله REALITY، به علاوه `vmess`، `trojan`، `ss`، `socks`، `hysteria2`، `hy2`، `tuic`، `anytls` و `wireguard`. هر چیز دیگری، از جمله `ssr`، با نام رد می‌شود. فایل‌های `.conf` از WireGuard و AmneziaWG، sing-box JSON و SIP008 در همان کادر پیست می‌شوند.
+
+روش‌ها و قالب‌های تازه در شاخه main هستند، در v0.2.14 نیستند و با انتشار بعدی می‌آیند.
 
 <a id="what-it-needs"></a>
 ## آنچه نیاز دارد
@@ -103,4 +102,4 @@ WiFi.** درایور `brcmfmac` `iw phy phy0 interface add ap0 type __ap` را �
 </div>
 
 
-<!-- English-source-sha256: 1ab0e565056a61b09e4151ee4fcdb5fe44486f3ce99d3893135d7b5312112e40 -->
+<!-- English-source-sha256: 99e6e051699c4f855b6d73f64ac61c94bcca194d4c1b9d937827e9c68498b536 -->

@@ -29,10 +29,9 @@
 продается по тегу v26.3.27 под `third_party/libxray-share/` с собственной лицензией
 держался рядом с ним.
 
-`supportedSchemes` в [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) принимает семь схем: `vless`,
-включая REALITY, а также `vmess`, `trojan`, `ss`, `socks`, `hysteria2` и
-`hy2`. Все остальное, включая `tuic`, `ssr`, `wireguard` и `anytls`,
-отказался по имени.
+`supportedSchemes` в [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) принимает десять схем: `vless`, включая REALITY, а также `vmess`, `trojan`, `ss`, `socks`, `hysteria2`, `hy2`, `tuic`, `anytls` и `wireguard`. Всё остальное, включая `ssr`, отклоняется по имени. Файлы `.conf` WireGuard и AmneziaWG, sing-box JSON и SIP008 вставляются в то же поле.
+
+Новые методы и форматы есть в ветке main, их нет в v0.2.14, они выйдут в следующем релизе.
 
 <a id="what-it-needs"></a>
 ## Что ему нужно
@@ -99,4 +98,4 @@ WiFi.** Драйвер `brcmfmac` отказывается от `iw phy phy0 int
 Caspianские гиды: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
 
-<!-- English-source-sha256: 1ab0e565056a61b09e4151ee4fcdb5fe44486f3ce99d3893135d7b5312112e40 -->
+<!-- English-source-sha256: 99e6e051699c4f855b6d73f64ac61c94bcca194d4c1b9d937827e9c68498b536 -->

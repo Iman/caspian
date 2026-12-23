@@ -32,13 +32,7 @@ AGPL-3.0-or-later، با سه عبارت اضافی تحت بخش 7. هر سه �
 هدف از جمله تجاری کاری که ممکن است انجام ندهید جمع آوری پول در این است
 نام نویسندگان
 
-AGPL به جای GPL، زیرا این برنامه معمولاً به عنوان یک کار می‌کند
-خدماتی که افراد دیگر به آن متصل می شوند و بخش 13 شکاف GPL ساده را می بندد
-برگ یک مجوز مجاز نیست، زیرا باینری به صورت ایستا پیوند می یابد
-کد GPL-3.0-or-later: `github.com/sagernet/sing` و
-`github.com/sagernet/sing-shadowsocks`، هر دو از طریق هسته xray به دست آمدند. بنابراین
-کار ترکیبی باید براساس شرایط خانوادگی GPL باشد و MIT یا Apache-2.0 نیستند
-برای آن موجود است.
+دلیل انتخاب AGPL به جای GPL این است که این برنامه معمولاً به صورت سرویسی اجرا می‌شود که دیگران به آن وصل می‌شوند، و بخش 13 فاصله‌ای را می‌بندد که GPL ساده باز می‌گذارد. مجوز آسان‌گیر هم ممکن نیست، چون فایل اجرایی کد GPL-3.0-or-later را به صورت ایستا پیوند می‌دهد: `github.com/sagernet/sing`، `github.com/sagernet/sing-quic` و `github.com/anytls/sing-anytls`. پس اثر ترکیبی باید با شرایط خانواده GPL باشد و MIT یا Apache-2.0 برای آن در دسترس نیست. روش‌ها و قالب‌های تازه در شاخه main هستند، در v0.2.14 نیستند و با انتشار بعدی می‌آیند.
 
 <a id="built-on"></a>
 ## ساخته شده بر روی
@@ -54,12 +48,12 @@ xray-core، و تجزیه کننده اشتراک لینک XTLS است. هیچک
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | حمل و نقل استتار TLS |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | تقلید اثر انگشت TLS |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | پشته QUIC Hysteria2 فعال می شود |
-| [gVisor](https://github.com/google/gvisor) | Apache-2.0 | شبکه فضای کاربران استفاده های ورودی TUN را پشته می کند |
-| [sing](https://github.com/sagernet/sing) و [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) | GPL-3.0-or-later | Shadowsocks 2022 و دلیل کپی‌لفت بودن این پروژه |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 و AnyTLS، و دلیل کپی‌لفت بودن این پروژه |
+| [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | پشته QUIC که TUIC روی آن اجرا می‌شود |
 | [netlink](https://github.com/vishvananda/netlink) | Apache-2.0 | رابط ها، آدرس ها و مسیرها |
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | مدیریت پیام DNS |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | حمل و نقل WebSocket |
-| [CIRCL](https://github.com/cloudflare/circl) | BSD-3-Clause | تبادل کلید پس کوانتومی |
 | [Wintun](https://www.wintun.net/) | مجوز باینری از پیش ساخته Wintun | درایور تونل امضا شده `wintun.dll` در ویندوز |
 | [زمان اجرا دات نت و فرم های ویندوز](https://github.com/dotnet/runtime) | MIT | زمان اجرای برنامه کمکی ویندوز و سینی مستقل |
 | `System.ServiceProcess.ServiceController` | MIT | کنترل سرویس ویندوز از `CaspianControl.exe` |
@@ -115,4 +109,4 @@ xray-core، و تجزیه کننده اشتراک لینک XTLS است. هیچک
 </div>
 
 
-<!-- English-source-sha256: 6a5d08d8e259a405c11fa59447c1c3afa36a008c8eef3b0eac748f3d5ea7afac -->
+<!-- English-source-sha256: d9583f8f9ce4f73724308bae46e32450b1e54eab2b7ec40f80e3b43e942b6e13 -->

@@ -16,6 +16,8 @@
 
 [![ci](https://github.com/Iman/caspian/actions/workflows/ci.yml/badge.svg)](https://github.com/Iman/caspian/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/Iman/caspian?label=release)](https://github.com/Iman/caspian/releases/latest) [![licence AGPL-3.0-or-later](https://img.shields.io/badge/licence-AGPL--3.0--or--later-blue)](LICENSE) [![platform Windows, macOS, Raspberry Pi and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Raspberry%20Pi%20%7C%20Linux-blue)](https://github.com/Iman/caspian/releases/latest) [![container](https://img.shields.io/badge/ghcr.io-caspian-blue)](https://github.com/Iman/caspian/pkgs/container/caspian) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Iman/caspian)
 
+همچنین لینک‌های TUIC، AnyTLS و WireGuard، فایل‌های `.conf` از WireGuard و AmneziaWG، sing-box JSON و SIP008 را می‌پذیرد. روش‌ها و قالب‌های تازه در شاخه main هستند، در v0.2.14 نیستند و با انتشار بعدی می‌آیند.
+
 </div>
 
 ![دستگاه‌های شما به وای‌فای جعبه وصل می‌شوند. جعبه با کانفیگی که پیست کرده‌اید وصل می‌شود و همه چیز را به سرورِ خودتان در خارج تونل می‌کند، پس مودمِ خانه و شرکتِ اینترنتی فقط یک اتصالِ رمزگذاری‌شده به یک آدرس می‌بینند، نه اینکه شما چه باز می‌کنید.](docs/images/flow-fa.svg)
@@ -85,7 +87,9 @@ D  [1] --Wi-Fi--> [2: one radio] --Wi-Fi--> [3]
 
 کاسپین لینک‌های VLESS، VMess، Shadowsocks، SOCKS، Trojan و Hysteria2، از جمله نام جایگزین hy2 را می‌پذیرد. قالب‌های پشتیبانی‌شدهٔ Clash/Clash.Meta YAML، Xray JSON، فهرست لینک و محتوای اشتراک base64 نیز پذیرفته می‌شوند. از فهرست هر موردی را که انتخاب کنید استفاده می‌شود. نشانی اشتراک را می‌توان کنار کانفیگ ذخیره کرد و با زدن دکمه، از درون تونل تازه کرد. از ارائه‌دهنده خودِ کانفیگ سازگار را بگیرید، نه رمز حساب یا پیوند یک صفحهٔ وب.
 
-نام‌های ترابری شامل raw/tcp، ws، grpc، httpupgrade، xhttp/splithttp و kcp/mkcp هستند. پروتکل، ترابری و تنظیمات امنیت باید سازگار باشند؛ همهٔ ترکیب‌ها کار نمی‌کنند. لینک‌های TUIC، WireGuard، SSR، AnyTLS و Hysteria نسخهٔ 1 پشتیبانی نمی‌شوند. نام پروتکل ناسازگار را برای عبور از اعتبارسنجی عوض نکنید. محدودیت‌ها و شواهد آزمون را در راهنمای پروتکل‌ها بخوانید.
+همچنین لینک‌های TUIC، AnyTLS و WireGuard، فایل‌های `.conf` از WireGuard و AmneziaWG، sing-box JSON و SIP008 را می‌پذیرد. هر چهار روش تازه TCP و UDP را حمل می‌کنند و فقط روی loopback اثبات شده‌اند، نه روی سخت‌افزار یا با ارائه‌دهنده واقعی. روش‌ها و قالب‌های تازه در شاخه main هستند، در v0.2.14 نیستند و با انتشار بعدی می‌آیند.
+
+نام‌های ترابری شامل raw/tcp، ws، grpc، httpupgrade، xhttp/splithttp و kcp/mkcp هستند. پروتکل، ترابری و تنظیمات امنیت باید سازگار باشند؛ همهٔ ترکیب‌ها کار نمی‌کنند. لینک‌های SSR و Hysteria نسخه 1 پشتیبانی نمی‌شوند. نام پروتکل ناسازگار را برای عبور از اعتبارسنجی عوض نکنید. محدودیت‌ها و شواهد آزمون را در راهنمای پروتکل‌ها بخوانید.
 
 [شکل‌های اتصال، آماده‌سازی کابل پیش از شروع، راه‌اندازی دوبارهٔ سرویس‌ها و خطاهای رایج را در راهنمای عیب‌یابی کاربران خانگی بخوانید.](https://github.com/Iman/caspian/wiki/Troubleshooting.fa)
 
@@ -184,6 +188,10 @@ D  [1] --Wi-Fi--> [2: one radio] --Wi-Fi--> [3]
 | SOCKS | tcp (raw) | none | بله |
 | Trojan | tcp (raw) | TLS، سنجاق‌شده با digest | بله |
 | Hysteria2، و نام مستعارِ <span dir="ltr">`hy2`</span> | QUIC | TLS، سنجاق‌شده با digest | بله |
+| TUIC v5 | QUIC | TLS، سنجاق‌شده با digest | بله |
+| AnyTLS | tcp (raw) | TLS، سنجاق‌شده با digest | بله |
+| WireGuard | UDP | WireGuard | بله |
+| AmneziaWG | UDP | AmneziaWG | بله |
 
 چهار کنترل جلوی قبول شدنِ درخواستی را که از تونل رد نشده می‌گیرند، و هر چهار تا
 اجرا می‌شوند نه اینکه در متن ادعا شوند. به کلاینت هرگز گفته نمی‌شود مبدأ کجاست؛
@@ -201,8 +209,10 @@ Shadowsocks فقط aes-256-gcm است، چون رمزهای 2022 مسیرِ کد
 یک درخواست TCP حمل می‌کند و UDP associate خاموش است. همه چیز روی loopback است،
 پس هیچ آدرسِ خروجی‌ای گرفته نمی‌شود و نمی‌تواند گرفته شود.
 
+چهار ردیف آخر تازه‌ترند و با بند بالا فرق دارند. TUIC، WireGuard و AmneziaWG روی UDP به سرور می‌رسند و هر چهار روش با بسته‌های UDP نیز آزموده شده‌اند. TUIC و AnyTLS در برابر سرورهایی اجرا می‌شوند که با کتابخانه‌های خودشان ساخته شده‌اند، نه با xray-core.
+
 <span dir="ltr">`TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd`</span> فهرستِ اسکیم‌های
-پذیرفته‌شده را از کدِ <span dir="ltr">`internal/link`</span> می‌خواند، پس اسکیمِ هشتم بدون یک سطر در
+پذیرفته‌شده را از کدِ <span dir="ltr">`internal/link`</span> می‌خواند، پس اسکیمِ دیگری بدون یک سطر در
 اینجا اضافه نمی‌شود.
 
 
@@ -219,7 +229,7 @@ loopback حمل می‌کند.
 | VLESS | ws (WebSocket) | TLS | بله، از راه یک CDN |
 | VLESS | httpupgrade | TLS | بله، از راه یک CDN |
 | VLESS | xhttp | TLS | بله |
-| VMess، Trojan، Shadowsocks، SOCKS، Hysteria2 | هر کدام | هر کدام | نه |
+| VMess، Trojan، Shadowsocks، SOCKS، Hysteria2، TUIC، AnyTLS، WireGuard، AmneziaWG | هر کدام | هر کدام | نه |
 
 هر کدام از این‌ها با راندنِ یک مرورگر واقعی روی یک گوشیِ واقعیِ وصل به
 هات‌اسپات اثبات شده است. آدرسِ خروجی از دو منبعِ مستقل گرفته و با سروری که

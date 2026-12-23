@@ -2,7 +2,7 @@
 
 > A bring-your-own-config WiFi gateway for Windows, macOS, Raspberry Pi, and Linux. Caspian shares an Xray proxy tunnel with connected devices.
 
-Caspian accepts supported VLESS, VMess, Trojan, Shadowsocks, SOCKS, and Hysteria2 configurations. Protocol support does not mean every transport combination is supported.
+Caspian accepts supported VLESS, VMess, Trojan, Shadowsocks, SOCKS, Hysteria2, WireGuard, AmneziaWG, TUIC v5 and AnyTLS configurations, and sing-box JSON and SIP008 documents. WireGuard, AmneziaWG, TUIC v5 and AnyTLS are proven on loopback only. The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release. Protocol support does not mean every transport combination is supported.
 Optional anti-DPI (DPI circumvention) controls, SNI spoofing and TLS splitting, are on main and ship in the release after v0.2.9; the current released installer predates them.
 That mode supports VLESS, VMess, and Trojan on supported IPv4 TCP transports. It preserves the real TLS or REALITY name and certificate verification.
 DPI bypass depends on the network. Local packet and TLS tests do not prove provider-level bypass or universal detection resistance.

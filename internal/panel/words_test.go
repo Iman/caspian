@@ -145,6 +145,11 @@ func TestEveryLinkSentinelHasItsOwnWords(t *testing.T) {
 		"ErrBadPort":              link.ErrBadPort,
 		"ErrBadReality":           link.ErrBadReality,
 		"ErrUnsupportedTransport": link.ErrUnsupportedTransport,
+		"ErrBadKey":               link.ErrBadKey,
+		"ErrManyPeers":            link.ErrManyPeers,
+		"ErrNotFullRoute":         link.ErrNotFullRoute,
+		"ErrUnsupportedSetting":   link.ErrUnsupportedSetting,
+		"ErrBadSetting":           link.ErrBadSetting,
 	}
 	seen := map[string]string{}
 	for name, err := range sentinels {

@@ -46,6 +46,10 @@ CLI 本身是这样说的：“安装程序运行后，一个人所做的一切
 [`uninstall.sh`](https://github.com/Iman/caspian/blob/main/uninstall.sh) 删除单元、二进制文件和目录并重播
 网络日志，因此盒子保持被发现时的样子。在依赖它之前，请先阅读 [缺陷D5](https://github.com/Iman/caspian/wiki/Troubleshooting.zh)。
 
+如果其他进程占用了隧道测试端口，监听器会使用新的回环端口重试启动。启动最多尝试五次。其他启动错误会立即导致测试失败。[回归测试](https://github.com/Iman/caspian/blob/main/test/tunnel/ports_test.go)涵盖客户端和服务端的端口冲突、恢复后的流量、尝试次数上限、其他错误，以及 Windows 端口绑定错误识别。
+
+使用 `go test -count=1 -race ./test/tunnel` 运行测试。
+
 <a id="the-rules-this-project-holds-itself-to"></a>
 ## 该项目遵守的规则
 
@@ -103,4 +107,4 @@ CLI 本身是这样说的：“安装程序运行后，一个人所做的一切
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: 0b014c20f10040f03746de1a758beef6a154eef8fa3c308a7a8ca9f7b44707a3 -->
+<!-- English-source-sha256: d62d998eec33b27840ada6481069b381c06ac5bc739a8302523d58278f5885c9 -->

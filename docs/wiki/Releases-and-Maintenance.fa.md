@@ -17,6 +17,14 @@
 
 
 
+نسخه v0.2.14 تلاش دوباره برای درگاه‌های اشغال‌شده در آزمون‌های تونل را به پنج تلاش محدود می‌کند. این نسخه آزمون‌های رگرسیون را اضافه می‌کند و اکشن‌های گردش‌کار اصلی <span dir="ltr">CI</span> را به <span dir="ltr">Node.js 24</span> به‌روزرسانی می‌کند. این تغییرات در [درخواست ادغام شماره ۱۲](https://github.com/Iman/caspian/pull/12) آمده‌اند.
+
+هر برچسب نسخه، گردش‌کار انتشار را آغاز می‌کند. این گردش‌کار ابتدا آزمون‌های لازم برای ساخت را اجرا می‌کند. سپس فایل‌های اجرایی <span dir="ltr">Linux</span> و نصب‌کننده‌های <span dir="ltr">Windows</span> و <span dir="ltr">macOS</span> را می‌سازد. این فایل‌ها و `SHA256SUMS` در یک خروجی <span dir="ltr">Actions</span> با نام `release-<tag>` ذخیره می‌شوند.
+
+نگهدارنده پروژه این خروجی را دانلود می‌کند و جمع‌های وارسی و نسخه را بررسی می‌کند. سپس با حساب <span dir="ltr">GitHub</span> خود، همه فایل‌ها را در پیش‌نویس انتشار بارگذاری و نسخه را منتشر می‌کند. پس از انتشار، <span dir="ltr">GitHub</span> برچسب و فایل‌های انتشار را قفل می‌کند.
+
+برچسب‌های دارای پسوند، مانند `v1.2.3-rc.1`، باید به‌صورت پیش‌انتشار منتشر شوند. پیش‌انتشار نباید جایگزین آخرین نسخه پایدار شود.
+
 - [release.yml](https://github.com/Iman/caspian/blob/main/.github/workflows/release.yml)
 - [package.yml](https://github.com/Iman/caspian/blob/main/.github/workflows/package.yml)
 
@@ -29,4 +37,4 @@
 </div>
 
 
-<!-- English-source-sha256: 36cbe0fa1e02678e9e8d334a063f75e3f54e9a1b4fcb51c50387376bbff0fd79 -->
+<!-- English-source-sha256: a9ab0e86be7d35f94287c908aeec1ca9a0d9077e04d8bc103cab930f647e8798 -->

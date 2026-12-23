@@ -18,6 +18,7 @@
 const assert = require('node:assert/strict');
 const { Given, When, Then } = require('@cucumber/cucumber');
 const { ENTRY_NAMES, threeEntries, oneEntry } = require('../support/entries');
+const { PASTES, MIXED } = require('../support/methods');
 
 // entryRadio matches one radio of the entry list, as
 // internal/panel/templates/index.html renders it: the value is the entry's
@@ -75,6 +76,32 @@ Given('client traffic has been cut', async function () {
 
 Given('the stored config holds three entries', async function () {
   await this.setConfig(threeEntries());
+});
+
+Given('the stored config mixes old and new kinds', async function () {
+  await this.setConfig(MIXED);
+});
+
+// Paste into the form and read the page that answers.
+async function paste(name) {
+  assert.ok(PASTES[name], 'no fixture called ' + name);
+  await this.postForm('/config', { csrf: this.csrf, config: PASTES[name] });
+  if (this.response.status === 303) {
+    await this.get('/');
+  }
+  assert.equal(this.response.status, 200);
+}
+
+for (const name of Object.keys(PASTES)) {
+  When('I paste ' + name, async function () {
+    await paste.call(this, name);
+  });
+}
+
+Then('response body should carry the Persian message {string}', async function (key) {
+  const expected = this.msg(key, 'fa');
+  assert.notEqual(expected, this.msg(key, 'en'));
+  assert.ok(this.responseBody.includes(expected), 'the response does not carry the Persian text of ' + key);
 });
 
 Given('the stored config holds one entry', async function () {

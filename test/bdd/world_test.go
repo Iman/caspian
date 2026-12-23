@@ -253,6 +253,9 @@ type defects struct {
 	slideToANeighbourWhenRefused bool // start on entry one when the chosen entry is one this box refuses
 	restartWithoutStopping       bool // start the new entry over the running engine, which keeps the old one
 
+	// Method defect, injected in methods_test.go.
+	dropTheSecondPeer bool // take the first peer of a WireGuard file and say nothing
+
 	// Artifact defects: the text an assertion reads is damaged the way a
 	// regression in the generator would damage it.
 	ruleset   func(string) string

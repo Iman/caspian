@@ -136,9 +136,18 @@ func carry(t *testing.T, p protocolCase, a attempt) error {
 	// The origin's port enters the test here and nowhere else. Everything
 	// below this line works with the DECOY authority, which is the sentinel's
 	// port under a name that does not resolve.
-	serverPort := startXrayServer(t, func(port int) string {
-		return serverConfig(p.inbound(port, cert), origin.port)
-	})
+	var serverPort int
+	if p.serve != nil {
+		serverPort = p.serve(t, cert, origin.port)
+	} else {
+		serverPort = startXrayServer(t, func(port int) string {
+			return serverConfig(p.inbound(port, cert), origin.port)
+		})
+	}
+	host := originHost
+	if p.host != "" {
+		host = p.host
+	}
 
 	if a.clientSecret == "" {
 		a.clientSecret = p.secret
@@ -154,12 +163,12 @@ func carry(t *testing.T, p protocolCase, a attempt) error {
 	}
 	shareLink := p.shareLink(a.clientPort, a.clientSecret, a.clientPin)
 
-	decoyAuthority := fmt.Sprintf("%s:%d", originHost, sentinel.port)
+	decoyAuthority := fmt.Sprintf("%s:%d", host, sentinel.port)
 
 	// Control, executed before the tunnel is used: the client's view of the
 	// origin must be unreachable without it. If this ever returns the token,
 	// nothing below proves anything.
-	controlBody, controlErr := directGet(originHost, sentinel.port, path)
+	controlBody, controlErr := directGet(host, sentinel.port, path)
 	if controlErr == nil && controlBody == token {
 		return fmt.Errorf(
 			"the origin answered a direct request to %s, so this test would pass with no tunnel at all",
@@ -190,7 +199,7 @@ func carry(t *testing.T, p protocolCase, a attempt) error {
 		socksPort = freeLoopbackPort(t)
 	}
 
-	body, err := socksGet(fmt.Sprintf("127.0.0.1:%d", socksPort), originHost, sentinel.port, path, a.timeout)
+	body, err := socksGet(fmt.Sprintf("127.0.0.1:%d", socksPort), host, sentinel.port, path, a.timeout)
 	if a.expectRejection {
 		if err == nil || len(origin.requests()) != 0 || len(sentinel.requests()) != sentinelBeforeTunnel {
 			return errors.New("rejected identity received a response or reached an endpoint")

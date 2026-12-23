@@ -326,7 +326,7 @@ func TestXrayJSONRefusals(t *testing.T) {
 		want error
 	}{
 		{"only freedom and blackhole", customConfig("x", freedomOut, blackholeOut), ErrNoProxyOutbound},
-		{"only an unsupported protocol", customConfig("x", `{"tag":"proxy","protocol":"wireguard","settings":{"secretKey":"`+fakePassword+`"}}`), ErrNoProxyOutbound},
+		{"only an unsupported protocol", customConfig("x", `{"tag":"proxy","protocol":"http","settings":{"secretKey":"`+fakePassword+`"}}`), ErrNoProxyOutbound},
 		{"no outbounds at all", `{"remarks":"x","inbounds":[]}`, ErrNoProxyOutbound},
 		{"dialerProxy chain", customConfig("x", chained, `{"tag":"fragment","protocol":"freedom","settings":{"fragment":{"packets":"tlshello","length":"100-200","interval":"1"}}}`), ErrChainedOutbound},
 		{"proxySettings chain", customConfig("x", proxySettings), ErrChainedOutbound},

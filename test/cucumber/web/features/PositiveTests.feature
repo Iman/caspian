@@ -265,3 +265,9 @@ Feature: PositiveTests.feature
     And Windows reports build 19041
     When I press the power control
     Then the power control offers to switch the box off
+
+  @ready @paste-method
+  Scenario: a pasted TUIC link is accepted and the server is named by its method
+    Given I am signed in
+    When I paste a TUIC link into the form
+    Then the server is named "tuic a.example.invalid"

@@ -80,12 +80,13 @@ Caspian آن پروژه‌های دیگر را توزیع نمی‌کند و م�
 
 ### چه نوع لینکی می‌توانم پیست کنم؟
 
-هفت schema، از <span dir="ltr">`supportedSchemes`</span> در <span dir="ltr">`internal/link/link.go`</span>: <span dir="ltr">`vless`</span> که REALITY
-را هم شامل می‌شود، به‌علاوهٔ <span dir="ltr">`vmess`</span>، <span dir="ltr">`trojan`</span>، <span dir="ltr">`ss`</span>، <span dir="ltr">`socks`</span>، <span dir="ltr">`hysteria2`</span> و
-<span dir="ltr">`hy2`</span>.
+ده schema، از <span dir="ltr">`supportedSchemes`</span> در <span dir="ltr">`internal/link/link.go`</span>: <span dir="ltr">`vless`</span> که REALITY را هم شامل می‌شود، به‌علاوه <span dir="ltr">`vmess`</span>، <span dir="ltr">`trojan`</span>، <span dir="ltr">`ss`</span>، <span dir="ltr">`socks`</span>، <span dir="ltr">`hysteria2`</span>، <span dir="ltr">`hy2`</span>، <span dir="ltr">`tuic`</span>، <span dir="ltr">`anytls`</span> و <span dir="ltr">`wireguard`</span>.
 
-هر چیز دیگری پیش از اجرای پارسر رد می‌شود، از جمله <span dir="ltr">`tuic`</span>، <span dir="ltr">`ssr`</span>، <span dir="ltr">`wireguard`</span> و
-<span dir="ltr">`anytls`</span>. <span dir="ltr">`checkScheme`</span> نامِ schemaای را که پیدا کرده می‌گوید، و پنل به‌جای آنکه
+فایل‌های <span dir="ltr">`.conf`</span> از WireGuard و AmneziaWG، sing-box JSON و SIP008 در همان کادر پیست می‌شوند. هر چهار روش تازه TCP و UDP را حمل می‌کنند و فقط روی loopback اثبات شده‌اند، نه روی سخت‌افزار یا با ارائه‌دهنده واقعی.
+روش‌ها و قالب‌های تازه در شاخه main هستند، در v0.2.14 نیستند و با انتشار بعدی می‌آیند.
+
+هر لینک دیگری پیش از اجرای پارسر رد می‌شود، از جمله <span dir="ltr">`ssr`</span>.
+<span dir="ltr">`checkScheme`</span> نامِ schemaای را که پیدا کرده می‌گوید، و پنل به‌جای آنکه
 بعداً شکست بخورد، همان اول می‌گوید این دستگاه چه نوع لینک‌هایی را می‌تواند به کار
 ببرد.
 

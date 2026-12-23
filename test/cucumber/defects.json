@@ -48,7 +48,9 @@
     "@entries-choose": { "defect": "select-ignored", "expect": "red" },
     "@entries-persian": { "defect": "entry-name-not-isolated", "expect": "red" },
     "@entries-single": { "defect": "entry-list-always-drawn", "expect": "red" },
-    "@entries-dropped-line": { "defect": "dropped-line-silenced", "expect": "red" }
+    "@entries-dropped-line": { "defect": "dropped-line-silenced", "expect": "red" },
+    "@paste-method": { "defect": "paste-ignored", "expect": "red" },
+    "@paste-refused": { "defect": "paste-ignored", "expect": "red" }
   },
 
   "api": {
@@ -77,6 +79,10 @@
     "@api-select-unauthenticated": { "defect": "csrf-check-disabled", "expect": "red" },
     "@api-select-csrf": { "defect": "csrf-check-disabled", "expect": "red" },
     "@api-select-bad-entry": { "defect": "select-any-entry-accepted", "expect": "red" },
-    "@api-single-entry": { "defect": "entry-list-always-drawn", "expect": "red" }
+    "@api-single-entry": { "defect": "entry-list-always-drawn", "expect": "red" },
+    "@api-paste-method": { "defect": "paste-ignored", "expect": "red" },
+    "@api-paste-refused": { "defect": "paste-ignored", "expect": "red" },
+    "@api-paste-persian": { "defect": "paste-ignored", "expect": "red" },
+    "@api-paste-mixed": { "defect": "select-ignored", "expect": "red" }
   }
 }

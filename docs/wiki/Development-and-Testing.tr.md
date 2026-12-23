@@ -46,6 +46,10 @@ panelde olur."
 [`uninstall.sh`](https://github.com/Iman/caspian/blob/main/uninstall.sh) birimleri, ikili dosyaları ve dizinleri kaldırır ve tekrar oynatır
 ağ günlüğü, böylece kutu bulunduğu gibi bırakılır. Güvenmeden önce [kusur D5](https://github.com/Iman/caspian/wiki/Troubleshooting.tr)'yi okuyun.
 
+Başka bir işlem tünel testinin portunu kullanırsa dinleyici yeni bir geri döngü portunda başlamayı yeniden dener. Başlatma en fazla beş denemeye izin verir. Diğer başlatma hataları testi hemen durdurur. [Regresyon testleri](https://github.com/Iman/caspian/blob/main/test/tunnel/ports_test.go), istemci ve sunucu port çakışmalarını, kurtarma sonrası trafiği, deneme sınırlarını, diğer hataları ve Windows port bağlama hatalarının tanınmasını kapsar.
+
+Testleri `go test -count=1 -race ./test/tunnel` komutuyla çalıştırın.
+
 <a id="the-rules-this-project-holds-itself-to"></a>
 ## Bu projenin uyması gereken kurallar
 
@@ -103,4 +107,4 @@ varsayılan olarak yükleme yok, web yazı tipi yok, coğrafi veri dosyası yok 
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 0b014c20f10040f03746de1a758beef6a154eef8fa3c308a7a8ca9f7b44707a3 -->
+<!-- English-source-sha256: d62d998eec33b27840ada6481069b381c06ac5bc739a8302523d58278f5885c9 -->

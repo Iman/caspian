@@ -15,6 +15,14 @@
 
 
 
+v0.2.14, tünel testlerindeki port çakışmalarında başlatmayı en fazla beş kez dener. Regresyon testleri ekler ve ana CI eylemlerini Node.js 24'e günceller. Bu değişiklikler [12 numaralı birleştirme isteğinde](https://github.com/Iman/caspian/pull/12) yer alır.
+
+Her sürüm etiketi, sürüm iş akışını başlatır. İş akışı önce gerekli derleme kontrollerini çalıştırır, ardından Linux ikili dosyalarını ve Windows ile macOS yükleyicilerini derler. Bu dosyaları ve `SHA256SUMS` dosyasını `release-<tag>` adlı bir Actions derleme çıktısında saklar.
+
+Proje sorumlusu derleme çıktısını indirir, sağlama toplamlarını ve sürümü doğrular. Ardından kendi GitHub hesabıyla tüm dosyaları bir sürüm taslağına yükler ve taslağı yayımlar. GitHub, yayımdan sonra etiketi ve sürüm dosyalarını kilitler.
+
+`v1.2.3-rc.1` gibi son ek içeren etiketler ön sürüm olarak yayımlanmalıdır. Ön sürüm, en son kararlı sürümün yerini almamalıdır.
+
 - [release.yml](https://github.com/Iman/caspian/blob/main/.github/workflows/release.yml)
 - [package.yml](https://github.com/Iman/caspian/blob/main/.github/workflows/package.yml)
 
@@ -25,4 +33,4 @@
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 36cbe0fa1e02678e9e8d334a063f75e3f54e9a1b4fcb51c50387376bbff0fd79 -->
+<!-- English-source-sha256: a9ab0e86be7d35f94287c908aeec1ca9a0d9077e04d8bc103cab930f647e8798 -->

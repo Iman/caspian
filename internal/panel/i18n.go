@@ -444,6 +444,11 @@ const (
 	MsgParseReality     Key = "problem.parse.reality.advice"
 	MsgParseTransport   Key = "problem.parse.transport.advice"
 	MsgParseOther       Key = "problem.parse.other.advice"
+	MsgParseKey         Key = "problem.parse.key.advice"
+	MsgParsePeers       Key = "problem.parse.peers.advice"
+	MsgParseRoute       Key = "problem.parse.route.advice"
+	MsgParseSetting     Key = "problem.parse.setting.advice"
+	MsgParseValue       Key = "problem.parse.value.advice"
 
 	// Faults from the privileged side.
 	MsgFaultNoAPAdapter           Key = "fault.noapadapter"

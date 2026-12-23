@@ -132,9 +132,18 @@ func namedCarry(t *testing.T, c nameCase, pinned []netip.Addr, timeout time.Dura
 	cert := makeServerCert(t)
 	path := "/" + token
 
-	serverPort := startXrayServer(t, func(port int) string {
-		return serverConfig(c.inbound(port, cert), origin.port)
-	})
+	var serverPort int
+	if c.serve != nil {
+		serverPort = c.serve(t, cert, origin.port)
+	} else {
+		serverPort = startXrayServer(t, func(port int) string {
+			return serverConfig(c.inbound(port, cert), origin.port)
+		})
+	}
+	host := originHost
+	if c.host != "" {
+		host = c.host
+	}
 	var e *engine.Engine
 	socksPort, err := startOnLoopbackPort(t, func(port int) error {
 		var err error
@@ -144,14 +153,14 @@ func namedCarry(t *testing.T, c nameCase, pinned []netip.Addr, timeout time.Dura
 	if err != nil {
 		t.Fatalf("setting up the client: %v", err)
 	}
-	body, err := socksGet(fmt.Sprintf("127.0.0.1:%d", socksPort), originHost, sentinel.port, path, timeout)
+	body, err := socksGet(fmt.Sprintf("127.0.0.1:%d", socksPort), host, sentinel.port, path, timeout)
 	if err != nil {
 		return e, err
 	}
 	if body != token {
 		return e, fmt.Errorf("the tunnel returned %q, which is not this run's origin token", body)
 	}
-	return e, checkOriginSawTheTunnelledRequest(origin, fmt.Sprintf("%s:%d", originHost, sentinel.port), path)
+	return e, checkOriginSawTheTunnelledRequest(origin, fmt.Sprintf("%s:%d", host, sentinel.port), path)
 }
 
 // TestTheServerNameIsNeverLookedUpOnceTheAddressesArePinned is the regression
@@ -199,6 +208,12 @@ func TestWithoutPinnedAddressesTheEngineAsksTheSystemResolver(t *testing.T) {
 			serverName, len(addrs))
 	}
 	for _, c := range nameCases() {
+		// A WireGuard client looks its server up with the engine's DNS, never
+		// the system resolver, so there is no system lookup to reproduce. The
+		// test above holds it to the pinned address.
+		if c.scheme == "wireguard" {
+			continue
+		}
 		t.Run(c.name, func(t *testing.T) {
 			e, err := namedCarry(t, c, nil, blockedTimeout)
 			if err == nil {

@@ -89,7 +89,22 @@ After the command finishes, reopen the panel and switch Caspian on if needed. If
 
 Caspian accepts VLESS, VMess, Shadowsocks, SOCKS, Trojan, and Hysteria2 links, including the hy2 alias. It also accepts supported Clash/Clash.Meta YAML, full Xray JSON configs (one, or a JSON array of them such as a BPB subscription served for xray), lists of links, and base64 subscription content. It uses whichever entry of a list you choose. A subscription address can be saved beside the config and refreshed when you press the button, through the tunnel. Ask your provider for the actual supported configuration, not an account password or a web page link.
 
-Supported transport names include raw/tcp, ws, grpc, httpupgrade, xhttp/splithttp, and kcp/mkcp. Protocol, transport, and security settings must be compatible; not every combination works. TUIC, WireGuard, SSR, AnyTLS, and Hysteria v1 links are not supported. Do not rename an unsupported protocol to make it pass validation. See the protocol guide for restrictions and test evidence.
+It also accepts TUIC, AnyTLS and WireGuard links, WireGuard and AmneziaWG `.conf` files, sing-box JSON and SIP008. The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
+
+Supported transport names include raw/tcp, ws, grpc, httpupgrade, xhttp/splithttp, and kcp/mkcp. Protocol, transport, and security settings must be compatible; not every combination works. SSR and Hysteria v1 links are not supported. Do not rename an unsupported protocol to make it pass validation. See the protocol guide for restrictions and test evidence.
+
+## Messages about the new methods
+
+The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
+
+| The panel says | What to do |
+|---|---|
+| The WireGuard config lists more than one server | Ask for a config with one `[Peer]` |
+| Only part of the internet goes through the server | `AllowedIPs` must include `0.0.0.0/0` |
+| A WireGuard key is missing or incomplete | Copy the whole file again |
+| A setting is not supported | Ask for a plainer config, without chains, plugins or extra obfuscation |
+| Something is missing or has the wrong shape | Ask for a fresh copy |
+| The server did not answer, with WireGuard, AmneziaWG or TUIC | Try a web page first. The check uses TCP and these methods use UDP |
 
 ## Ask for help without sharing secrets
 

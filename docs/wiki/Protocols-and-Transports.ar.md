@@ -25,8 +25,8 @@
 
 |  | إنه يعمل | تم رفضه |
 |---|---|---|
-| مشاركة الروابط | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` | `tuic://` `ssr://` `wireguard://` `anytls://` `naive+https://` `hysteria://` (الإصدار 1) |
-| المستندات الملصقة | Clash and Clash.Meta YAML، إعداد xray JSON كامل أو مصفوفة JSON منها (إعداد "Custom" من v2rayN أو v2rayNG، أو اشتراك BPB يُقدَّم لـ xray)، قائمة الروابط واحدة لكل سطر، اشتراك base64 blob | عنوان URL للاشتراك، ومستند Clash مغلف بقاعدة 64، وإعداد xray JSON يتصل الوكيل فيه عبر outbound آخر، ونص يكون سطره الأول عبارة عن تعليق |
+| مشاركة الروابط | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` `tuic://` `anytls://` `wireguard://` | `ssr://` `naive+https://` `hysteria://` (الإصدار 1) |
+| المستندات الملصقة | Clash and Clash.Meta YAML، إعداد xray JSON كامل أو مصفوفة JSON منها (إعداد "Custom" من v2rayN أو v2rayNG، أو اشتراك BPB يُقدَّم لـ xray)، قائمة الروابط واحدة لكل سطر، اشتراك base64 blob, sing-box JSON, SIP008, WireGuard / AmneziaWG `.conf` | عنوان URL للاشتراك، ومستند Clash مغلف بقاعدة 64، وإعداد xray JSON يتصل الوكيل فيه عبر outbound آخر، ونص يكون سطره الأول عبارة عن تعليق |
 | وسائل النقل | `raw` (مكتوب أيضًا `tcp`)، `ws`، `grpc`، `httpupgrade`، `xhttp` (أيضًا `splithttp`)، `kcp` و `mkcp` | `h2`، `h3`، `http`، `quic`، `gun` |
 | الأمن | `none`، `tls`، `reality` | `xtls` (النوع القديم)، `allowInsecure` |
 | تدفق دون المستوى | `xtls-rprx-vision` أو `xtls-rprx-vision-udp443` أو لا شيء | كل قيمة أخرى |
@@ -65,6 +65,96 @@
 المطالبات وهذا المشروع لا يسمح لهم طمس.
 
 <a id="protocols-and-transports-1"></a>
+## طرق وصيغ جديدة
+
+الطرق والصيغ الجديدة موجودة في الفرع main وليست في v0.2.14، وستأتي مع الإصدار القادم.
+
+يمكن لصق WireGuard وAmneziaWG وTUIC v5 وAnyTLS وتشغيلها، وكذلك sing-box JSON وSIP008. وقد يحتوي ملف Clash أيضًا على وكلاء `wireguard` و`tuic` و`anytls`. في القائمة، تُرقَّم روابط الأنواع الجديدة بعد الأنواع القديمة، فيبقى الاختيار المحفوظ على الخادم نفسه.
+
+الطرق الأربع تنقل TCP وUDP. الدليل على الاسترجاع المحلي فقط: اختبارات `test/tunnel` ترسل الحركة عبر خوادم مبنية من المكتبات العامة. لم تُجرَّب أي منها على عتاد أو على نقطة اتصال حقيقية أو مع مزود حقيقي. أي إعداد يغيّر طريقة الاتصال أو وجهته ولا يستطيع الجهاز تنفيذه يُرفض ولا يُحذف بصمت.
+
+### WireGuard
+
+الصق ملف WireGuard بصيغة `.conf`، أو رابط `wireguard://`، أو endpoint من نوع `wireguard` في sing-box، أو وكيل `wireguard` في Clash.
+
+```
+[Interface]
+PrivateKey = CLIENT_PRIVATE_KEY
+Address = 10.66.0.2/32
+
+[Peer]
+PublicKey = SERVER_PUBLIC_KEY
+AllowedIPs = 0.0.0.0/0
+Endpoint = 192.0.2.1:51820
+```
+
+يُرفض: أكثر من peer واحد؛ و`AllowedIPs` من دون `0.0.0.0/0`؛ ومفتاح مفقود أو خاطئ؛ و`PostUp` و`Table` و`FwMark` وأي سطر آخر ينفّذ أوامر أو يغيّر التوجيه. يُتجاهل سطر `DNS` لأن الجهاز هو من يقرر DNS. الاتصال بالخادم عبر UDP، لذا فإن الشبكة التي تحجب UDP تحجبه.
+
+### AmneziaWG
+
+الصق ملف `.conf` مع أسطر AmneziaWG. يقرأ الجهاز `Jc` و`Jmin` و`Jmax` و`S1` و`S2` ومن `H1` إلى `H4` ومن `I1` إلى `I5` ومن `J1` إلى `J3` و`Itime`.
+
+```
+[Interface]
+PrivateKey = CLIENT_PRIVATE_KEY
+Address = 10.66.0.2/32
+Jc = 4
+Jmin = 40
+Jmax = 70
+S1 = 15
+S2 = 25
+H1 = 1111
+H2 = 2222
+H3 = 3333
+H4 = 4444
+
+[Peer]
+PublicKey = SERVER_PUBLIC_KEY
+AllowedIPs = 0.0.0.0/0
+Endpoint = 192.0.2.1:51820
+```
+
+يُرفض: `S3` و`S4` ونطاقات الترويسة، وهي إعدادات أحدث، وكل ما يُرفض في WireGuard. الاتصال بالخادم عبر UDP.
+
+### TUIC v5
+
+الصق رابط `tuic://`، أو outbound من نوع `tuic` في sing-box، أو وكيل `tuic` في Clash.
+
+```
+tuic://11111111-2222-4333-8444-555555555555:PASSWORD@192.0.2.1:443?alpn=h3&congestion_control=bbr&sni=example.com
+```
+
+المعاملات التي تُقرأ من الرابط هي `congestion_control` و`udp_relay_mode` و`alpn` و`sni` و`allow_insecure` و`pcs`. كل ما عداها يُرفض، وكذلك `disable_sni` و`token` من الإصدار 4. يُتحقق من الشهادة، ويرفض المحرك `allow_insecure=1`. الاتصال بالخادم عبر UDP.
+
+### AnyTLS
+
+الصق رابط `anytls://`، أو outbound من نوع `anytls` في sing-box، أو وكيل `anytls` في Clash.
+
+```
+anytls://PASSWORD@192.0.2.1:443/?sni=example.com
+```
+
+المعاملات التي تُقرأ من الرابط هي `sni` و`insecure` و`alpn` و`fp` و`pcs`. يلزم TLS فوق TCP، ويرفض المحرك `insecure=1`. الاتصال بالخادم عبر TCP. ينتقل UDP داخل هذا الاتصال، لذا يجب أن يدعم الخادم UDP فوق TCP الإصدار 2.
+
+### sing-box JSON وSIP008
+
+من مستند sing-box تؤخذ الخوادم فقط: outbounds وendpoints الخاصة بـ WireGuard. يُتجاهل توجيهه وDNS ومجموعاته. يُرفض `detour` أو تعدد الإرسال أو شهادة العميل أو التمويه غير المعروف. من مستند SIP008 يؤخذ كل خادم، ويُرفض الخادم الذي يحتاج إلى إضافة.
+
+```json
+{"outbounds":[{"type":"tuic","server":"192.0.2.1","server_port":443,
+  "uuid":"11111111-2222-4333-8444-555555555555","password":"PASSWORD",
+  "tls":{"enabled":true,"server_name":"example.com"}}]}
+```
+
+```json
+{"version":1,"servers":[{"server":"192.0.2.1","server_port":8388,
+  "method":"aes-256-gcm","password":"PASSWORD"}]}
+```
+
+### القيود
+
+تزوير SNI لا ينطبق على هذه الطرق الأربع. تتحقق اللوحة من رد الخادم بفتح اتصال TCP. تستخدم WireGuard وAmneziaWG وTUIC بروتوكول UDP، لذا قد تقول اللوحة إن الخادم لم يرد بينما النفق يعمل. يتصرف Hysteria2 بالطريقة نفسها اليوم.
+
 ## البروتوكولات ووسائل النقل
 
 يحمل رابط المشاركة ثلاثة أشياء منفصلة، ويساعد على الفصل بينها:
@@ -73,7 +163,7 @@
 عبر TCP العادي مع REALITY هما نفس البروتوكول الذي يصل إلى نفس النوع
 الخادم بطريقتين مختلفتين. لقد فشلوا بطرق مختلفة.
 
-بروتوكولات الوكيل هي المخططات السبعة المذكورة أعلاه. VLESS هو الأكثر من ذلك
+بروتوكولات الوكيل هي المخططات المذكورة أعلاه. VLESS هو الأكثر من ذلك
 تستخدم أمثلة هذا المستند، لأنه تم تصميم REALITY من أجله. لا شيء
 في الجهاز خاص به. المحلل اللغوي ينتج وصفا،
 يقوم `internal/xcfg` بتكوين مستند المحرك حوله وبقية الصندوق
@@ -179,6 +269,10 @@ TCP، لأن طريقته بأكملها هي استعارة مصافحة TLS ل
 | الجوارب | برنامج التعاون الفني (الخام) | لا شيء | نعم |
 | Trojan | برنامج التعاون الفني (الخام) | TLS، مثبت بواسطة الملخص | نعم |
 | Hysteria2، والاسم المستعار `hy2` | كويك | TLS، مثبت بواسطة الملخص | نعم |
+| TUIC v5 | QUIC | TLS، مثبت بواسطة الملخص | نعم |
+| AnyTLS | برنامج التعاون الفني (الخام) | TLS، مثبت بواسطة الملخص | نعم |
+| WireGuard | UDP | WireGuard | نعم |
+| AmneziaWG | UDP | AmneziaWG | نعم |
 
 أربعة عناصر تحكم توقف الطلب الذي تخطى النفق من المرور، والأربعة جميعهم
 تشغيل بدلا من التأكيد في النثر. لا يتم إخبار العميل أبدًا بمكان وجوده
@@ -196,8 +290,10 @@ aes-256-gcm فقط، لأن شفرات 2022 تأخذ مسارًا برمجيًا
 يحمل طلب TCP، ويتم إيقاف تشغيل UDP Associate. كل شيء على الاسترجاع، لذلك
 لم يتم القبض على أي خروج IP ولا شيء يمكن أن يكون.
 
+الصفوف الأربعة الأخيرة أحدث وتختلف عن الفقرة أعلاه. تصل TUIC وWireGuard وAmneziaWG إلى الخادم عبر UDP، وقد اختُبرت الأربعة أيضًا بحزم UDP. تُختبر TUIC وAnyTLS على خوادم مبنية من مكتباتها الخاصة لا من xray-core.
+
 يقرأ `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` المخطط المقبول
-قائمة من مصدر `internal/link`، لذلك لا يمكن إضافة المخطط الثامن
+قائمة من مصدر `internal/link`، لذلك لا يمكن إضافة مخطط آخر
 بدون صف هنا.
 
 <a id="what-has-actually-been-proven-on-hardware"></a>
@@ -213,7 +309,7 @@ aes-256-gcm فقط، لأن شفرات 2022 تأخذ مسارًا برمجيًا
 | ليس | دبليو إس (ويب سوكيت) | TLS | نعم، من خلال CDN |
 | ليس | httpupgrade | TLS | نعم، من خلال CDN |
 | ليس | xhttp | TLS | نعم |
-| VMess، Trojan، Shadowsocks، الجوارب، الهستيريا2 | أي | أي | لا |
+| VMess، Trojan، Shadowsocks، الجوارب، الهستيريا2، TUIC، AnyTLS، WireGuard، AmneziaWG | أي | أي | لا |
 
 تم إثبات كل هذه الأشياء من خلال تشغيل متصفح حقيقي على هاتف حقيقي متصل بـ
 نقطة اتصال. تم الحصول على عنوان الخروج من مصدرين مستقلين ومطابقته
@@ -329,4 +425,4 @@ sni=example.com host=cdn.example.com
 </div>
 
 
-<!-- English-source-sha256: b21d7af58479e89fc6983b92088c575e6ed88c7af840036382980a025b2e5695 -->
+<!-- English-source-sha256: c8c8c9ab5cc0600d76fcb2f57e049dd6367e0ff3f253631cf7ac0047b3ff48af -->

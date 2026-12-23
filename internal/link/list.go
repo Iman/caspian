@@ -120,6 +120,13 @@ func parseOutbounds(raw string) (*parsed, error) {
 	// carries a literal "&amp;" that means anything else, so it is unescaped
 	// here, once, for every path that parses.
 	text = strings.ReplaceAll(text, "&amp;", "&")
+	// Before the JSON test: "[Interface]" starts like an array.
+	if isWireGuardConf(text) {
+		ob, err := parseWireGuardConf(text)
+		p := &parsed{}
+		p.add("", ob, err)
+		return p, nil
+	}
 	if err := checkScheme(text); err != nil {
 		return nil, err
 	}
@@ -129,30 +136,72 @@ func parseOutbounds(raw string) (*parsed, error) {
 	// A full xray JSON config, one object or an array of them, is read here
 	// rather than by the vendored parser: see xrayjson.go for why.
 	if isXrayJSON(text) {
+		if p, ok := readSingBox(text); ok {
+			return p, nil
+		}
+		if p, ok := readSIP008(text); ok {
+			return p, nil
+		}
 		return parseXrayJSON(text)
 	}
+	return parseShareText(text)
+}
 
-	// The vendored parser's errors quote the user's input, so its error value
-	// is dropped rather than wrapped. See the comment in errors.go.
+// parseShareText reads share links, a base64 list of them or a Clash profile.
+//
+// The entries the vendored parser cannot read are numbered after the ones it
+// can, so that a selection saved before those were understood still means the
+// same server.
+func parseShareText(text string) (*parsed, error) {
+	rest, own := splitOwnLines(text)
+	extra := &parsed{}
+	for _, line := range own {
+		extra.add(parseOwnLink(line))
+	}
+	if len(own) == 0 {
+		extra = clashOwn(text)
+	}
+
+	var outbounds []conf.OutboundDetourConfig
+	// refused is filled by the vendored parser, one slot per accepted URI. It
+	// stays empty for a Clash profile.
 	var refused []error
-	cfg, err := share.ConvertWithSource(text, func(u *url.URL) {
-		q := u.Query()
-		err := checkStreamOptions([]byte(q.Get("fm")))
-		if err == nil {
-			err = checkStreamOptions([]byte(q.Get("extra")))
+	dropped := 0
+	if rest != "" {
+		// The vendored parser's errors quote the user's input, so its error
+		// value is dropped rather than wrapped. See the comment in errors.go.
+		cfg, err := share.ConvertWithSource(rest, func(u *url.URL) {
+			q := u.Query()
+			err := checkStreamOptions([]byte(q.Get("fm")))
+			if err == nil {
+				err = checkStreamOptions([]byte(q.Get("extra")))
+			}
+			refused = append(refused, err)
+		})
+		if err == nil && cfg != nil {
+			outbounds = cfg.OutboundConfigs
 		}
-		refused = append(refused, err)
-	})
-	if err != nil {
-		return nil, ErrNoLink
+		dropped = droppedLines(rest, len(outbounds))
 	}
-	if cfg == nil || len(cfg.OutboundConfigs) == 0 {
-		return nil, ErrNoLink
+	if len(extra.outbounds) == 0 {
+		if len(outbounds) == 0 {
+			return nil, ErrNoLink
+		}
+		return &parsed{outbounds: outbounds, refused: refused, dropped: dropped}, nil
 	}
-	return &parsed{
-		outbounds: cfg.OutboundConfigs, refused: refused,
-		dropped: droppedLines(text, len(cfg.OutboundConfigs)),
-	}, nil
+	p := &parsed{dropped: dropped}
+	for i, ob := range outbounds {
+		name := clearSendThrough(&ob)
+		var no error
+		if i < len(refused) {
+			no = refused[i]
+		}
+		p.add(name, ob, no)
+	}
+	for i, ob := range extra.outbounds {
+		p.add(extra.names[i], ob, extra.refused[i])
+	}
+	return p, nil
 }
 
 // linkAt builds the Link for outbound i, applying the corrections this package

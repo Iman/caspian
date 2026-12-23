@@ -48,6 +48,10 @@ CLI خود ہی کہتا ہے: "انسٹالر کے چلنے کے بعد، ہر 
 [`uninstall.sh`](https://github.com/Iman/caspian/blob/main/uninstall.sh) یونٹس، بائنری اور ڈائریکٹریز کو ہٹاتا ہے، اور دوبارہ چلاتا ہے
 نیٹ ورک جرنل تو باکس کو اسی طرح چھوڑ دیا گیا جیسا کہ یہ پایا گیا تھا۔ اس پر بھروسہ کرنے سے پہلے [خرابی D5](https://github.com/Iman/caspian/wiki/Troubleshooting.ur) پڑھیں۔
 
+اگر کوئی دوسرا عمل ٹنل ٹیسٹ کا پورٹ استعمال کر لے، تو لسنر نئے لوپ بیک پورٹ پر آغاز کی دوبارہ کوشش کرتا ہے۔ آغاز کے لیے زیادہ سے زیادہ پانچ کوششیں ہوتی ہیں۔ آغاز کی دوسری خرابیوں پر ٹیسٹ فوراً ناکام ہوتا ہے۔ [ریگریشن ٹیسٹ](https://github.com/Iman/caspian/blob/main/test/tunnel/ports_test.go) کلائنٹ اور سرور کے پورٹ ٹکراؤ، بحالی کے بعد ٹریفک، کوششوں کی حد، دوسری خرابیوں اور <span dir="ltr">Windows</span> میں پورٹ بائنڈنگ کی خرابی کی شناخت کا احاطہ کرتے ہیں۔
+
+ٹیسٹ چلانے کے لیے `go test -count=1 -race ./test/tunnel` استعمال کریں۔
+
 <a id="the-rules-this-project-holds-itself-to"></a>
 ## اس منصوبے کے قواعد و ضوابط
 
@@ -107,4 +111,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: 0b014c20f10040f03746de1a758beef6a154eef8fa3c308a7a8ca9f7b44707a3 -->
+<!-- English-source-sha256: d62d998eec33b27840ada6481069b381c06ac5bc739a8302523d58278f5885c9 -->

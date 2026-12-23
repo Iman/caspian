@@ -23,8 +23,8 @@ bir istek listesinden ziyade kabul etmeyi yapar. Her sıra ölçüldü
 
 |  | Çalışıyor | Reddedildi |
 |---|---|---|
-| Bağlantıları paylaş | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` | `tuic://` `ssr://` `wireguard://` `anytls://` `naive+https://` `hysteria://` (versiyon 1) |
-| Yapıştırılan belgeler | Clash ve Clash.Meta YAML, tam bir xray JSON yapılandırması veya bunlardan oluşan bir JSON dizisi (v2rayN veya v2rayNG "Custom" yapılandırması, xray için sunulan bir BPB aboneliği), her satıra bir bağlantı listesi, bir base64 abonelik blobu | bir abonelik URL'si, base64 ile sarılmış bir Clash belgesi, proxy'si başka bir outbound üzerinden bağlanan bir xray JSON yapılandırması, ilk satırı yorum olan metin |
+| Bağlantıları paylaş | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` `tuic://` `anytls://` `wireguard://` | `ssr://` `naive+https://` `hysteria://` (versiyon 1) |
+| Yapıştırılan belgeler | Clash ve Clash.Meta YAML, tam bir xray JSON yapılandırması veya bunlardan oluşan bir JSON dizisi (v2rayN veya v2rayNG "Custom" yapılandırması, xray için sunulan bir BPB aboneliği), her satıra bir bağlantı listesi, bir base64 abonelik blobu, sing-box JSON, SIP008, WireGuard / AmneziaWG `.conf` | bir abonelik URL'si, base64 ile sarılmış bir Clash belgesi, proxy'si başka bir outbound üzerinden bağlanan bir xray JSON yapılandırması, ilk satırı yorum olan metin |
 | Taşımalar | `raw` (aynı zamanda `tcp` olarak da yazılır), `ws`, `grpc`, `httpupgrade`, `xhttp` (ayrıca `splithttp`), `kcp` ve `mkcp` | `h2`, `h3`, `http`, `quic`, `gun` |
 | Güvenlik | `none`, `tls`, `reality` | `xtls` (eski tür), `allowInsecure` |
 | VLESS akışı | `xtls-rprx-vision`, `xtls-rprx-vision-udp443` veya hiçbiri | diğer tüm değerler |
@@ -65,6 +65,96 @@ Bunlardan hangisinin gerçek bayt taşıdığı ve hangisinin olduğu da dahil o
 iddiaları var ve bu proje bunların bulanıklaşmasına izin vermiyor.
 
 <a id="protocols-and-transports-1"></a>
+## Yeni yöntemler ve biçimler
+
+Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
+
+WireGuard, AmneziaWG, TUIC v5 ve AnyTLS yapıştırılıp çalıştırılabilir. sing-box JSON ve SIP008 de öyle. Bir Clash profili `wireguard`, `tuic` ve `anytls` vekilleri de içerebilir. Bir listede yeni türdeki bağlantılar eski türlerden sonra numaralanır; böylece kaydedilmiş seçim aynı sunucuda kalır.
+
+Dördü de TCP ve UDP taşır. Kanıt yalnızca geri döngü üzerindedir: `test/tunnel` içindeki testler trafiği açık kitaplıklarla kurulan sunuculardan geçirir. Hiçbiri donanımda, gerçek bir erişim noktasında veya gerçek bir sağlayıcıyla denenmemiştir. Bağlanma şeklinizi veya yerinizi değiştirecek olup cihazın uyamayacağı bir ayar sessizce atılmaz, reddedilir.
+
+### WireGuard
+
+Bir WireGuard `.conf` dosyası, bir `wireguard://` bağlantısı, bir sing-box `wireguard` endpoint veya bir Clash `wireguard` vekili yapıştırın.
+
+```
+[Interface]
+PrivateKey = CLIENT_PRIVATE_KEY
+Address = 10.66.0.2/32
+
+[Peer]
+PublicKey = SERVER_PUBLIC_KEY
+AllowedIPs = 0.0.0.0/0
+Endpoint = 192.0.2.1:51820
+```
+
+Reddedilenler: birden fazla peer; `0.0.0.0/0` içermeyen `AllowedIPs`; eksik veya hatalı anahtar; `PostUp`, `Table`, `FwMark` ve komut çalıştıran veya yönlendirmeyi değiştiren diğer satırlar. `DNS` satırı yok sayılır, çünkü DNS kararını cihaz verir. Sunucuya UDP ile ulaşılır; UDP engelleyen bir ağ bunu da engeller.
+
+### AmneziaWG
+
+`.conf` dosyasını AmneziaWG satırlarıyla birlikte yapıştırın. Cihaz `Jc`, `Jmin`, `Jmax`, `S1`, `S2`, `H1` ile `H4` arasını, `I1` ile `I5` arasını, `J1` ile `J3` arasını ve `Itime` değerini okur.
+
+```
+[Interface]
+PrivateKey = CLIENT_PRIVATE_KEY
+Address = 10.66.0.2/32
+Jc = 4
+Jmin = 40
+Jmax = 70
+S1 = 15
+S2 = 25
+H1 = 1111
+H2 = 2222
+H3 = 3333
+H4 = 4444
+
+[Peer]
+PublicKey = SERVER_PUBLIC_KEY
+AllowedIPs = 0.0.0.0/0
+Endpoint = 192.0.2.1:51820
+```
+
+Reddedilenler: daha yeni ayarlar olan `S3`, `S4` ve başlık aralıkları ile WireGuard için reddedilen her şey. Sunucuya UDP ile ulaşılır.
+
+### TUIC v5
+
+Bir `tuic://` bağlantısı, bir sing-box `tuic` outbound veya bir Clash `tuic` vekili yapıştırın.
+
+```
+tuic://11111111-2222-4333-8444-555555555555:PASSWORD@192.0.2.1:443?alpn=h3&congestion_control=bbr&sni=example.com
+```
+
+Bağlantıdan okunan parametreler `congestion_control`, `udp_relay_mode`, `alpn`, `sni`, `allow_insecure` ve `pcs` değerleridir. Başka her şey reddedilir; `disable_sni` ve sürüm 4 `token` de reddedilir. Sertifika doğrulanır ve motor `allow_insecure=1` değerini reddeder. Sunucuya UDP ile ulaşılır.
+
+### AnyTLS
+
+Bir `anytls://` bağlantısı, bir sing-box `anytls` outbound veya bir Clash `anytls` vekili yapıştırın.
+
+```
+anytls://PASSWORD@192.0.2.1:443/?sni=example.com
+```
+
+Bağlantıdan okunan parametreler `sni`, `insecure`, `alpn`, `fp` ve `pcs` değerleridir. TCP üzerinde TLS zorunludur ve motor `insecure=1` değerini reddeder. Sunucuya TCP ile ulaşılır. UDP bu bağlantının içinde taşınır; bu yüzden sunucu UDP over TCP sürüm 2 desteklemelidir.
+
+### sing-box JSON ve SIP008
+
+Bir sing-box belgesinden yalnızca sunucular alınır: outbound girdileri ve WireGuard endpoint girdileri. Yönlendirmesi, DNS ayarı ve grupları yok sayılır. `detour`, çoğullama, istemci sertifikası veya bilinmeyen bir gizleme reddedilir. Bir SIP008 belgesinden her sunucu alınır; eklenti gerektiren sunucu reddedilir.
+
+```json
+{"outbounds":[{"type":"tuic","server":"192.0.2.1","server_port":443,
+  "uuid":"11111111-2222-4333-8444-555555555555","password":"PASSWORD",
+  "tls":{"enabled":true,"server_name":"example.com"}}]}
+```
+
+```json
+{"version":1,"servers":[{"server":"192.0.2.1","server_port":8388,
+  "method":"aes-256-gcm","password":"PASSWORD"}]}
+```
+
+### Sınırlar
+
+SNI sahteciliği bu dört yönteme uygulanmaz. Panel, sunucunun yanıt verip vermediğini bir TCP bağlantısı açarak denetler. WireGuard, AmneziaWG ve TUIC UDP kullandığı için, tünel çalışırken panel sunucunun yanıt vermediğini söyleyebilir. Hysteria2 bugün de böyle davranır.
+
 ## Protokoller ve aktarımlar
 
 Bir paylaşım bağlantısı üç ayrı şeyi taşır ve onları ayrı tutmaya yardımcı olur:
@@ -73,7 +163,7 @@ bu ulaşımın etrafında. TLS ve VLESS bağlantısıyla WebSocket üzerinden bi
 REALITY ile düz TCP üzerinden aynı türe ulaşan aynı protokoldür
 sunucuya iki farklı yoldan. Farklı şekillerde başarısız olurlar.
 
-Proxy protokolleri yukarıda listelenen yedi şemadır. VLESS en çok
+Proxy protokolleri yukarıda listelenen şemalardır. VLESS en çok
 bu belgedeki örneklerde kullanılmaktadır çünkü REALITY bunun için tasarlanmıştır. Hiçbir şey
 cihazda buna özeldir. Ayrıştırıcı bir açıklama üretir,
 `internal/xcfg`, bunun ve kutunun geri kalanının etrafında bir motor belgesi oluşturur
@@ -179,6 +269,10 @@ Bu modülün kendi bağımlılığından oluşturulmuş gerçek bir xray-core ö
 | ÇORAP | TCP (ham) | hiçbiri | evet |
 | Trojan | TCP (ham) | TLS, özet tarafından sabitlendi | evet |
 | Hysteria2 ve `hy2` takma adı | HIZLI | TLS, özet tarafından sabitlendi | evet |
+| TUIC v5 | QUIC | TLS, özet tarafından sabitlendi | evet |
+| AnyTLS | TCP (ham) | TLS, özet tarafından sabitlendi | evet |
+| WireGuard | UDP | WireGuard | evet |
+| AmneziaWG | UDP | AmneziaWG | evet |
 
 Dört kontrol, tüneli atlayan bir isteğin geçmesini durdurur ve dördü de
 düzyazıda iddia edilmek yerine koşun. Müşteriye asla nerede olduğu söylenmez.
@@ -196,8 +290,10 @@ yalnızca aes-256-gcm, çünkü 2022 şifreleri farklı bir kod yolu kullanıyor
 bir TCP isteği taşır ve UDP ilişkilendirmesi kapalıdır. Her şey geri döngüde, yani
 hiçbir çıkış IP'si yakalanmaz ve hiçbiri yakalanamaz.
 
+Son dört satır daha yenidir ve yukarıdaki paragraftan farklıdır. TUIC, WireGuard ve AmneziaWG sunucuya UDP ile ulaşır ve dördü de UDP datagramlarıyla sınanmıştır. TUIC ve AnyTLS, xray-core ile değil, kendi kitaplıklarıyla kurulan sunuculara karşı çalışır.
+
 `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` kabul edilen şemayı okur
-`internal/link`'nin kaynağından liste çıkar, dolayısıyla sekizinci şema eklenemez
+`internal/link`'nin kaynağından liste çıkar, dolayısıyla başka bir şema eklenemez
 burada satır olmadan.
 
 <a id="what-has-actually-been-proven-on-hardware"></a>
@@ -213,7 +309,7 @@ ayrıştırıcının kabul ettiği şey değildir ve geri döngü paketinin taş
 | VLESS | ws (WebSocket) | TLS | evet, CDN aracılığıyla |
 | VLESS | httpyükseltme | TLS | evet, CDN aracılığıyla |
 | VLESS | xhttp | TLS | evet |
-| VMess, Trojan, Shadowsocks, ÇORAP, Hysteria2 | herhangi biri | herhangi biri | hayır |
+| VMess, Trojan, Shadowsocks, ÇORAP, Hysteria2, TUIC, AnyTLS, WireGuard, AmneziaWG | herhangi biri | herhangi biri | hayır |
 
 Bunların her biri, sisteme bağlı gerçek bir telefonda gerçek bir tarayıcı çalıştırılarak kanıtlanmıştır.
 sıcak nokta. Çıkış adresi iki bağımsız kaynaktan alındı ve eşleştirildi
@@ -327,4 +423,4 @@ dahil.
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: b21d7af58479e89fc6983b92088c575e6ed88c7af840036382980a025b2e5695 -->
+<!-- English-source-sha256: c8c8c9ab5cc0600d76fcb2f57e049dd6367e0ff3f253631cf7ac0047b3ff48af -->

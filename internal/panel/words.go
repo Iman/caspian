@@ -173,6 +173,16 @@ func ParseProblem(err error) Problem {
 		p.Advice = MsgParseReality
 	case errors.Is(err, link.ErrUnsupportedTransport):
 		p.Advice = MsgParseTransport
+	case errors.Is(err, link.ErrBadKey):
+		p.Advice = MsgParseKey
+	case errors.Is(err, link.ErrManyPeers):
+		p.Advice = MsgParsePeers
+	case errors.Is(err, link.ErrNotFullRoute):
+		p.Advice = MsgParseRoute
+	case errors.Is(err, link.ErrUnsupportedSetting):
+		p.Advice = MsgParseSetting
+	case errors.Is(err, link.ErrBadSetting):
+		p.Advice = MsgParseValue
 	default:
 		p.Advice = MsgParseOther
 	}

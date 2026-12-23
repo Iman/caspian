@@ -121,3 +121,15 @@ Feature: NegativeTests.feature
     When I press the power control
     Then the Windows update explanation is visible
     And the power control offers to switch the box on
+
+  @ready @paste-refused
+  Scenario Outline: a WireGuard file with two peers is refused and the page says why
+    Given I am signed in
+    When I open "/" in "<language>"
+    And I paste a WireGuard file with two peers into the form
+    Then the page says in "<language>" why, by "problem.parse.peers.advice"
+
+    Examples:
+      | language |
+      | en       |
+      | fa       |

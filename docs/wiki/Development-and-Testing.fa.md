@@ -48,6 +48,10 @@ caspian serve --panel the caspian user: پنل وب، هیچ چیز ممتازی
 [`uninstall.sh`](https://github.com/Iman/caspian/blob/main/uninstall.sh) واحدها، باینری و دایرکتوری ها را حذف می کند و دوباره پخش می کند.
 مجله شبکه بنابراین جعبه همانطور که پیدا شد باقی می ماند. قبل از اینکه به آن اعتماد کنید، [نقص D5](https://github.com/Iman/caspian/wiki/Troubleshooting.fa) را بخوانید.
 
+اگر فرایند دیگری درگاه آزمون تونل را اشغال کند، شنونده با یک درگاه تازه روی رابط حلقه محلی دوباره تلاش می‌کند. راه‌اندازی حداکثر پنج بار تلاش می‌کند. خطاهای دیگر راه‌اندازی بلافاصله آزمون را متوقف می‌کنند. [آزمون‌های رگرسیون](https://github.com/Iman/caspian/blob/main/test/tunnel/ports_test.go) برخورد درگاه‌های کلاینت و سرور، عبور ترافیک پس از بازیابی، حد تلاش‌ها، خطاهای دیگر و تشخیص خطای اتصال به درگاه در <span dir="ltr">Windows</span> را پوشش می‌دهند.
+
+آزمون‌ها را با `go test -count=1 -race ./test/tunnel` اجرا کنید.
+
 <a id="the-rules-this-project-holds-itself-to"></a>
 ## قوانینی که این پروژه به آن پایبند است
 
@@ -111,4 +115,4 @@ caspian serve --panel the caspian user: پنل وب، هیچ چیز ممتازی
 </div>
 
 
-<!-- English-source-sha256: 0b014c20f10040f03746de1a758beef6a154eef8fa3c308a7a8ca9f7b44707a3 -->
+<!-- English-source-sha256: d62d998eec33b27840ada6481069b381c06ac5bc739a8302523d58278f5885c9 -->

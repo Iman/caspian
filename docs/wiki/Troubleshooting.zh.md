@@ -96,9 +96,24 @@ sudo systemctl restart caspian.service caspian-panel.service
 
 Caspian 接受 VLESS、VMess、Shadowsocks、SOCKS、Trojan 和 Hysteria2 链接，包括 hy2 别名。它还接受受支持的 Clash/Clash.Meta YAML、完整的 Xray JSON 配置（单个，或由其组成的 JSON 数组，例如为 xray 提供的 BPB 订阅）、链接列表和 base64 订阅内容。它使用您选择的列表中的任何条目。订阅地址可以保存在配置旁边，并在您通过隧道按下按钮时刷新。向您的提供商询问实际支持的配置，而不是帐户密码或网页链接。
 
-支持的传输名称包括 raw/tcp、ws、grpc、httpupgrade、xhttp/splithttp 和 kcp/mkcp。协议、传输和安全设置必须兼容；并非所有组合都有效。不支持 TUIC、WireGuard、SSR、AnyTLS 和 Hysteria v1 链接。不要重命名不受支持的协议以使其通过验证。有关限制和测试证据，请参阅方案指南。
+它还接受 TUIC、AnyTLS 和 WireGuard 链接，WireGuard 和 AmneziaWG 的 `.conf` 文件，sing-box JSON 和 SIP008。 新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
+
+支持的传输名称包括 raw/tcp、ws、grpc、httpupgrade、xhttp/splithttp 和 kcp/mkcp。协议、传输和安全设置必须兼容；并非所有组合都有效。不支持 SSR 和 Hysteria v1 链接。不要重命名不受支持的协议以使其通过验证。有关限制和测试证据，请参阅方案指南。
 
 <a id="ask-for-help-without-sharing-secrets"></a>
+## 关于新方式的提示
+
+新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
+
+| 面板提示 | 怎么办 |
+|---|---|
+| WireGuard 配置中有多台服务器 | 索取只有一个 `[Peer]` 的配置 |
+| 只有部分网络流量经过服务器 | `AllowedIPs` 必须包含 `0.0.0.0/0` |
+| WireGuard 密钥缺失或不完整 | 重新复制整个文件 |
+| 某项设置不受支持 | 索取更简单的配置，不带链式代理、插件或额外混淆 |
+| 内容缺失或格式错误 | 索取新的副本 |
+| 使用 WireGuard、AmneziaWG 或 TUIC 时提示服务器没有应答 | 先试着打开网页。检查使用 TCP，而这些方式使用 UDP |
+
 ## 寻求帮助而不分享秘密
 
 使用错误报告表并告诉我们：Caspian 版本、操作系统/发行版和版本、以太网到 Wi-Fi 或 Wi-Fi 到 Wi-Fi 的安排、每个适配器是内置的还是外部的、启动前互联网是否工作、确切的错误以及已经尝试过的步骤。如果您知道适配器芯片组或驱动程序名称，那么它会很有用；不包括序列号。
@@ -124,4 +139,4 @@ Caspian 接受 VLESS、VMess、Shadowsocks、SOCKS、Trojan 和 Hysteria2 链接
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: 9a34210ee8a30a02504bad84453f07f2b97ff2859fa7742439a1d79b83f3cfff -->
+<!-- English-source-sha256: 2033cdd940cd292325a28abadeced46fb3c781968459836f04d469181d951470 -->

@@ -14,6 +14,8 @@ v0.2.14 为隧道测试增加端口占用时的重试。主 CI 工作流现在�
 
 [![ci](https://github.com/Iman/caspian/actions/workflows/ci.yml/badge.svg)](https://github.com/Iman/caspian/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/Iman/caspian?label=release)](https://github.com/Iman/caspian/releases/latest) [![licence AGPL-3.0-or-later](https://img.shields.io/badge/licence-AGPL--3.0--or--later-blue)](LICENSE) [![platform Windows, macOS, Raspberry Pi and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Raspberry%20Pi%20%7C%20Linux-blue)](https://github.com/Iman/caspian/releases/latest) [![container](https://img.shields.io/badge/ghcr.io-caspian-blue)](https://github.com/Iman/caspian/pkgs/container/caspian) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Iman/caspian)
 
+它还接受 TUIC、AnyTLS 和 WireGuard 链接，WireGuard 和 AmneziaWG 的 `.conf` 文件，sing-box JSON 和 SIP008。 新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
+
 </div>
 
 ![您的设备连接到盒子的 Wi-Fi。盒子用您粘贴的配置建立连接，把所有流量隧道转发到您自己在境外的服务器，于是家里的路由器和您的网络运营商只看到一条通往一个地址的加密连接，而看不到您打开了什么。](docs/images/flow-zh.svg)
@@ -75,7 +77,9 @@ D  [1] --Wi-Fi--> [2: one radio] --Wi-Fi--> [3]
 
 Caspian 接受 VLESS、VMess、Shadowsocks、SOCKS、Trojan 和 Hysteria2 链接，包括 hy2 别名。也接受受支持的 Clash/Clash.Meta YAML、Xray JSON、链接列表和 base64 订阅内容。列表只使用第一条链接；面板不会下载订阅 URL。请向提供者索取实际支持的配置，而不是账户密码或网页链接。
 
-支持的传输名称包括 raw/tcp、ws、grpc、httpupgrade、xhttp/splithttp 和 kcp/mkcp。协议、传输和安全参数必须兼容，并非任意组合都能使用。不支持 TUIC、WireGuard、SSR、AnyTLS 和 Hysteria v1 链接。不要通过改名让不支持的协议通过验证。限制和测试证据见协议指南。
+它还接受 TUIC、AnyTLS 和 WireGuard 链接，WireGuard 和 AmneziaWG 的 `.conf` 文件，sing-box JSON 和 SIP008。 四种新方式都传输 TCP 和 UDP，仅在本机回环上验证过，未在硬件上或与真实服务商验证。 新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
+
+支持的传输名称包括 raw/tcp、ws、grpc、httpupgrade、xhttp/splithttp 和 kcp/mkcp。协议、传输和安全参数必须兼容，并非任意组合都能使用。不支持 SSR 和 Hysteria v1 链接。不要通过改名让不支持的协议通过验证。限制和测试证据见协议指南。
 
 [连接示意图、先接网线再启动、服务重启和常见错误，请阅读家庭用户故障排查指南。](https://github.com/Iman/caspian/wiki/Troubleshooting.zh)
 
@@ -155,6 +159,10 @@ CPU 架构：Linux 安装程序支持 x86-64、ARM64 和 32 位 ARM（armv6 和 
 | SOCKS | tcp (raw) | none | 是 |
 | Trojan | tcp (raw) | TLS，按摘要固定 | 是 |
 | Hysteria2，以及 `hy2` 别名 | QUIC | TLS，按摘要固定 | 是 |
+| TUIC v5 | QUIC | TLS，按摘要固定 | 是 |
+| AnyTLS | tcp (raw) | TLS，按摘要固定 | 是 |
+| WireGuard | UDP | WireGuard | 是 |
+| AmneziaWG | UDP | AmneziaWG | 是 |
 
 有四道控制措施能拦下一个绕过了隧道的请求，而且这四道都是真的在跑，不是在文字里断言。
 客户端从不被告知源站在哪里，它拿到的是一个 `.invalid` 名字和一个诱饵的端口。那个名字
@@ -169,8 +177,10 @@ CPU 架构：Linux 安装程序支持 x86-64、ARM64 和 32 位 ARM（armv6 和 
 加密套件走的是另一条代码路径。每一行送的都是一个 TCP 请求，UDP associate 是关的。
 一切都在环回地址上，所以没有抓到出口 IP，也不可能抓到。
 
+最后四行是新增的，与上一段的说明不同。TUIC、WireGuard 和 AmneziaWG 通过 UDP 到达服务器，四种方式也都用 UDP 数据报测试过。TUIC 和 AnyTLS 的测试服务器用各自的库搭建，而不是 xray-core。
+
 `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` 会从 `internal/link` 的源码里读出
-那份被接受的协议名单，所以不可能加进第八种协议却不在这里加上一行。
+那份被接受的协议名单，所以不可能加进新的协议却不在这里加上一行。
 
 
 ### 什么在硬件上真的被证明过
@@ -185,7 +195,7 @@ CPU 架构：Linux 安装程序支持 x86-64、ARM64 和 32 位 ARM（armv6 和 
 | VLESS | ws (WebSocket) | TLS | 是，经由一个 CDN |
 | VLESS | httpupgrade | TLS | 是，经由一个 CDN |
 | VLESS | xhttp | TLS | 是 |
-| VMess、Trojan、Shadowsocks、SOCKS、Hysteria2 | 任意 | 任意 | 否 |
+| VMess、Trojan、Shadowsocks、SOCKS、Hysteria2、TUIC、AnyTLS、WireGuard、AmneziaWG | 任意 | 任意 | 否 |
 
 上面每一项，都是靠在一台连着热点的真手机上驱动一个真浏览器来证明的。出口地址由两个
 彼此独立的来源抓到，并和配置里点名的那台服务器对上。用了三台不同的服务器，每一台

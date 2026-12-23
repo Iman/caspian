@@ -6,6 +6,7 @@ package tunnel
 import (
 	"encoding/base64"
 	"fmt"
+	"testing"
 )
 
 // protocolCase is one protocol, described from both ends.
@@ -41,6 +42,13 @@ type protocolCase struct {
 	// shareLink builds the text a user pastes. Everything the client will do
 	// is derived from this string and nothing else.
 	shareLink func(port int, secret, pin string) string
+
+	// serve starts a server that is not the engine's, forwarding to the
+	// origin. Nil means inbound describes the server.
+	serve func(t *testing.T, cert serverCert, originPort int) int
+
+	// host is what the client asks for; empty means originHost.
+	host string
 }
 
 // protocolCases is the table.
@@ -353,6 +361,41 @@ func protocolCases() []protocolCase {
   "outbounds": [{"tag": "proxy", "protocol": "freedom", "settings": {}}]
 }]`, port, secret, pin)
 			},
+		},
+		{
+			name:        "tuic",
+			scheme:      "tuic",
+			secret:      credTUIC,
+			wrongSecret: wrongCredential,
+			usesTLS:     true,
+			serve: func(t *testing.T, cert serverCert, originPort int) int {
+				return startTUICServer(t, cert, forwarder{tcp: originPort})
+			},
+			shareLink: func(port int, secret, pin string) string {
+				return fmt.Sprintf("tuic://%s:%s@127.0.0.1:%d?alpn=h3&pcs=%s#Caspian%%20test", credTUICUUID, secret, port, pin)
+			},
+		},
+		{
+			name:        "anytls",
+			scheme:      "anytls",
+			secret:      credAnyTLS,
+			wrongSecret: wrongCredential,
+			usesTLS:     true,
+			serve: func(t *testing.T, cert serverCert, originPort int) int {
+				return startAnyTLSServer(t, cert, forwarder{tcp: originPort})
+			},
+			shareLink: func(port int, secret, pin string) string {
+				return fmt.Sprintf("anytls://%s@127.0.0.1:%d/?pcs=%s#Caspian%%20test", secret, port, pin)
+			},
+		},
+		{
+			name:        "wireguard",
+			scheme:      "wireguard",
+			secret:      wgKeys().clientPriv,
+			wrongSecret: wgKeys().otherPriv,
+			host:        tunnelledHost,
+			inbound:     wireGuardInbound,
+			shareLink:   wireGuardShareLink,
 		},
 	}
 }

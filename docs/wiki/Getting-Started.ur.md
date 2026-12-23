@@ -31,10 +31,9 @@
 اس کے اپنے لائسنس کے ساتھ `third_party/libxray-share/` کے تحت ٹیگ v26.3.27 پر فروخت کیا گیا
 اس کے پاس رکھا.
 
-`supportedSchemes` [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) میں سات اسکیمیں قبول کرتا ہے: `vless`،
-بشمول REALITY، plus `vmess`، `trojan`، `ss`، `socks`، `hysteria2` اور
-`hy2` `tuic`، `ssr`، `wireguard` اور `anytls` سمیت، کچھ بھی ہے
-نام سے انکار کر دیا.
+`supportedSchemes` [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) میں دس اسکیمیں قبول کرتا ہے: `vless`، بشمول REALITY، نیز `vmess`، `trojan`، `ss`، `socks`، `hysteria2`، `hy2`، `tuic`، `anytls` اور `wireguard`۔ `ssr` سمیت باقی ہر چیز نام لے کر رد کی جاتی ہے۔ WireGuard اور AmneziaWG کی `.conf` فائلیں، sing-box JSON اور SIP008 اسی خانے میں پیسٹ ہوتے ہیں۔
+
+نئے طریقے اور فارمیٹ main برانچ میں ہیں، v0.2.14 میں نہیں، اور اگلے ریلیز کے ساتھ آئیں گے۔
 
 <a id="what-it-needs"></a>
 ## اس کی کیا ضرورت ہے۔
@@ -103,4 +102,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: 1ab0e565056a61b09e4151ee4fcdb5fe44486f3ce99d3893135d7b5312112e40 -->
+<!-- English-source-sha256: 99e6e051699c4f855b6d73f64ac61c94bcca194d4c1b9d937827e9c68498b536 -->

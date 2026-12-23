@@ -96,9 +96,24 @@ Komut tamamlandıktan sonra paneli yeniden açın ve gerekirse Caspian'ı açın
 
 Caspian, hy2 takma adı da dahil olmak üzere VLESS, VMess, Shadowsocks, SOCKS, Trojan ve Hysteria2 bağlantılarını kabul eder. Ayrıca desteklenen Clash/Clash.Meta YAML, tam Xray JSON yapılandırmalarını (bir tane ya da xray için sunulan bir BPB aboneliği gibi bunlardan oluşan bir JSON dizisi), bağlantı listeleri ve base64 abonelik içeriğini de kabul eder. Seçtiğiniz listenin hangi girişini kullanır. Yapılandırmanın yanına bir abonelik adresi kaydedilebilir ve tünel aracılığıyla düğmeye bastığınızda yenilenebilir. Sağlayıcınızdan hesap şifresini veya web sayfası bağlantısını değil, desteklenen gerçek yapılandırmayı isteyin.
 
-Desteklenen aktarım adları arasında raw/tcp, ws, grpc, httpupgrade, xhttp/splithttp ve kcp/mkcp bulunur. Protokol, aktarım ve güvenlik ayarları uyumlu olmalıdır; her kombinasyon işe yaramaz. TUIC, WireGuard, SSR, AnyTLS ve Hysteria v1 bağlantıları desteklenmez. Desteklenmeyen bir protokolün doğrulamayı geçmesini sağlamak için yeniden adlandırmayın. Kısıtlamalar ve test kanıtları için protokol kılavuzuna bakın.
+TUIC, AnyTLS ve WireGuard bağlantılarını, WireGuard ve AmneziaWG `.conf` dosyalarını, sing-box JSON ve SIP008 biçimlerini de kabul eder. Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
+
+Desteklenen aktarım adları arasında raw/tcp, ws, grpc, httpupgrade, xhttp/splithttp ve kcp/mkcp bulunur. Protokol, aktarım ve güvenlik ayarları uyumlu olmalıdır; her kombinasyon işe yaramaz. SSR ve Hysteria v1 bağlantıları desteklenmez. Desteklenmeyen bir protokolün doğrulamayı geçmesini sağlamak için yeniden adlandırmayın. Kısıtlamalar ve test kanıtları için protokol kılavuzuna bakın.
 
 <a id="ask-for-help-without-sharing-secrets"></a>
+## Yeni yöntemlerle ilgili iletiler
+
+Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
+
+| Panel şunu söyler | Ne yapmalı |
+|---|---|
+| WireGuard yapılandırmasında birden fazla sunucu var | Tek `[Peer]` içeren bir yapılandırma isteyin |
+| İnternetin yalnızca bir kısmı sunucudan geçiyor | `AllowedIPs` içinde `0.0.0.0/0` olmalı |
+| Bir WireGuard anahtarı eksik | Dosyanın tamamını yeniden kopyalayın |
+| Bir ayar desteklenmiyor | Zincirsiz, eklentisiz ve ek gizlemesiz daha sade bir yapılandırma isteyin |
+| Bir şey eksik veya biçimi yanlış | Yeni bir kopya isteyin |
+| WireGuard, AmneziaWG veya TUIC ile sunucu yanıt vermedi | Önce bir web sayfası deneyin. Denetim TCP kullanır, bu yöntemler UDP kullanır |
+
 ## Sırları paylaşmadan yardım isteyin
 
 Hata raporu formunu kullanın ve bize şunları bildirin: Caspian sürümü, işletim sistemi/dağıtım ve sürüm, Ethernet-Wi-Fi veya Wi-Fi-to-Wi-Fi düzenlemesi, her adaptörün yerleşik mi yoksa harici mi olduğu, internetin başlamadan önce çalışıp çalışmadığı, tam hata ve daha önce denenmiş adımlar. Bağdaştırıcı yonga seti veya sürücü adını biliyorsanız faydalıdır; seri numarası eklemeyin.
@@ -124,4 +139,4 @@ Kusur kaydı, güvenlik ve kurtarma boşluklarını kaydeder. Bu sorun giderme a
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 9a34210ee8a30a02504bad84453f07f2b97ff2859fa7742439a1d79b83f3cfff -->
+<!-- English-source-sha256: 2033cdd940cd292325a28abadeced46fb3c781968459836f04d469181d951470 -->

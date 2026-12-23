@@ -15,6 +15,14 @@
 
 
 
+v0.2.14 将隧道测试中端口冲突时的启动尝试限制为最多五次。此版本增加回归测试，并将主 CI 操作更新为基于 Node.js 24 的版本。这些更改见[拉取请求 #12](https://github.com/Iman/caspian/pull/12)。
+
+每个版本标签都会启动发布工作流。工作流先运行构建门禁检查，再构建 Linux 二进制文件以及 Windows 和 macOS 安装程序。它将这些文件和 `SHA256SUMS` 保存为名为 `release-<tag>` 的 Actions 构建产物。
+
+维护者下载构建产物，并验证校验和与版本。然后，维护者通过自己的 GitHub 账户将所有文件上传到发布草稿，再发布该版本。发布后，GitHub 会锁定标签和发布文件。
+
+带后缀的标签（例如 `v1.2.3-rc.1`）必须作为预发布版本发布。预发布版本不得替换最新的稳定版本。
+
 - [release.yml](https://github.com/Iman/caspian/blob/main/.github/workflows/release.yml)
 - [package.yml](https://github.com/Iman/caspian/blob/main/.github/workflows/package.yml)
 
@@ -25,4 +33,4 @@
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: 36cbe0fa1e02678e9e8d334a063f75e3f54e9a1b4fcb51c50387376bbff0fd79 -->
+<!-- English-source-sha256: a9ab0e86be7d35f94287c908aeec1ca9a0d9077e04d8bc103cab930f647e8798 -->

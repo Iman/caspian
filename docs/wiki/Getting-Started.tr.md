@@ -29,18 +29,9 @@ indirildi. Paylaşım bağlantısı ayrıştırıcısı, XTLS/libXray'den MIT `s
 kendi lisansı ile `third_party/libxray-share/` kapsamında v26.3.27 etiketinde satılmaktadır
 yanında tutuldu.
 
-[`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go)'deki `supportedSchemes` yedi şemayı kabul eder: `vless`,
-içermek
+[`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) içindeki `supportedSchemes` on şemayı kabul eder: REALITY dahil `vless`, ayrıca `vmess`, `trojan`, `ss`, `socks`, `hysteria2`, `hy2`, `tuic`, `anytls` ve `wireguard`. `ssr` dahil başka her şey adıyla reddedilir. WireGuard ve AmneziaWG `.conf` dosyaları, sing-box JSON ve SIP008 aynı kutuya yapıştırılır.
 
-REALITY
-
-, artı
-
-`vmess`, `trojan`, `ss`, `socks`, `hysteria2`
-
-Ve
-`hy2`. `tuic`, `ssr`, `wireguard` ve `anytls` dahil diğer her şey
-ismiyle reddedildi.
+Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
 
 <a id="what-it-needs"></a>
 ## Neye ihtiyacı var
@@ -107,4 +98,4 @@ SNI kimlik sahtekarlığı kredileri: [patterniha/SNI-Spoofing](https://github.c
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 1ab0e565056a61b09e4151ee4fcdb5fe44486f3ce99d3893135d7b5312112e40 -->
+<!-- English-source-sha256: 99e6e051699c4f855b6d73f64ac61c94bcca194d4c1b9d937827e9c68498b536 -->
