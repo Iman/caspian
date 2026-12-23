@@ -9,6 +9,9 @@ import (
 	"strings"
 )
 
+// ErrChannelNotAllowed is Check's refusal of a channel outside the allowed set.
+var ErrChannelNotAllowed = errors.New("hotspot: channel not allowed")
+
 // RadioConstraint is what the radio reported, as measured by internal/netcfg.
 //
 // This package never asks the radio anything. It is given the answer and its
@@ -81,8 +84,8 @@ func (rc RadioConstraint) Check(cfg APConfig) error {
 			}
 		}
 		if !found {
-			return fmt.Errorf("hotspot: channel %d is not one this adapter is allowed to use in %s (allowed: %v)",
-				cfg.Channel, cfg.CountryCode, rc.AllowedChannels)
+			return fmt.Errorf("%w: channel %d is not one this adapter is allowed to use in %s (allowed: %v)",
+				ErrChannelNotAllowed, cfg.Channel, cfg.CountryCode, rc.AllowedChannels)
 		}
 	}
 	return nil

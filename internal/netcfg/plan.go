@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"net/netip"
+	"slices"
 	"strings"
 )
 
@@ -257,6 +258,10 @@ var (
 	// choose is one their devices may not be able to see, and that failure is
 	// invisible from the box.
 	ErrBandUnavailable = errors.New("netcfg: the radio has no usable channel in the band that was asked for")
+
+	// ErrPinnedChannelForbidsAP is returned when a radio limited to one
+	// channel is joined to a network on a channel no access point may use.
+	ErrPinnedChannelForbidsAP = errors.New("netcfg: the radio is pinned to a channel no access point may use")
 
 	// ErrServerFamilyUnreachable is returned when every one of the user's
 	// server addresses is in an address family this machine has no default
@@ -828,6 +833,39 @@ func (p *Plan) refuseBandAgainstPin(phy Phy, station WirelessIface, band RadioBa
 	}
 }
 
+// refusePinnedChannel refuses a pin on a channel the radio does not allow an
+// access point to start on, typically one marked "no IR" or needing radar
+// detection. Measured on 2026-12-23: such a plan failed only at the hotspot
+// start, and the user was told to restart the box.
+//
+// It never refuses on missing knowledge: no usable-channel list or no station
+// channel leaves the pin as it is. Windows chooses the channel of its own
+// hotspot, so there is nothing to refuse there.
+func (p *Plan) refusePinnedChannel(station WirelessIface) error {
+	if p.Platform == PlatformWindows || station.Channel == 0 ||
+		len(p.UsableChannel) == 0 || slices.Contains(p.UsableChannel, station.Channel) {
+		return nil
+	}
+	// With the internet on this radio, a cable replaces it, but the radio
+	// would stay joined and pinned unless that network is also disconnected.
+	remedy := "disconnect that network"
+	if station.Name == p.Uplink {
+		remedy = "connect the internet with a cable and disconnect this WiFi network"
+	}
+	network := station.Name
+	if station.SSID != "" {
+		network = fmt.Sprintf("%q on %s", station.SSID, station.Name)
+	}
+	return &PlanError{
+		Err: fmt.Errorf("%w: %s is joined to a network on channel %d", ErrPinnedChannelForbidsAP,
+			station.Name, station.Channel),
+		User: fmt.Sprintf("This WiFi adapter has to do both jobs on one channel. It is on channel %d for the "+
+			"connection to %s, and that channel does not allow a hotspot. Do any one of these: %s; "+
+			"join a 2.4GHz WiFi network instead; or add a second WiFi adapter that can create a hotspot.",
+			station.Channel, network, remedy),
+	}
+}
+
 // takeOver plans the access point onto the interface a radio already has, by
 // ending the station link on it first.
 //
@@ -1106,6 +1144,11 @@ func (p *Plan) acceptHotspot(f Facts, c apCandidate, o Options) error {
 		case combo.Channels == 1 && c.station.StationLink():
 			p.Channel = c.station.Channel
 			p.ChannelPinned = true
+			// Before the band check, whose advice to choose the pinned
+			// band would be wrong on a channel that forbids an access point.
+			if err := p.refusePinnedChannel(c.station); err != nil {
+				return err
+			}
 			if err := p.refuseBandAgainstPin(c.phy, c.station, o.HotspotBand); err != nil {
 				return err
 			}

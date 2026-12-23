@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"caspianbyoc.org/caspian/internal/engine"
+	"caspianbyoc.org/caspian/internal/hotspot"
 	"caspianbyoc.org/caspian/internal/netcfg"
 	"caspianbyoc.org/caspian/internal/panel"
 )
@@ -86,6 +87,8 @@ func faultOf(err error) panel.Fault {
 	// distinct remedy, which is why that package made them distinct errors.
 	case errors.Is(err, netcfg.ErrNoUplink):
 		return panel.FaultNoInternetInterface
+	case errors.Is(err, netcfg.ErrPinnedChannelForbidsAP), errors.Is(err, hotspot.ErrChannelNotAllowed):
+		return panel.FaultChannelRefused
 	case errors.Is(err, netcfg.ErrNoAPCapableInterface), errors.Is(err, netcfg.ErrAPConflictsWithUplink):
 		return panel.FaultNoAPAdapter
 	case errors.Is(err, netcfg.ErrNoTakeoverCandidate):

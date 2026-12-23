@@ -4,6 +4,7 @@ package netcfg
 
 import (
 	"context"
+	"errors"
 	"net/netip"
 	"strings"
 	"testing"
@@ -293,5 +294,107 @@ func TestChannel_ABlockedRadioDoesNotRefuseAMachineThatHasAFreeOne(t *testing.T)
 	}
 	if p.ChannelPinned {
 		t.Errorf("channel pinned to %d on a radio that carries no connection", p.Channel)
+	}
+}
+
+// MEASURED on Ubuntu with one Intel adapter ("#channels <= 1") joined to a
+// 5GHz network on channel 40 in GB: the radio marks that channel "no IR", so no
+// access point may use it. The plan pinned it anyway, the start failed later in
+// internal/hotspot, and the panel advised a restart. The refusal belongs here,
+// before anything is changed.
+func TestChannel_APinOnAChannelNoAccessPointMayUseIsARefusal(t *testing.T) {
+	// Channels 1 to 13 and 149 to 165 allow an access point; 40 does not.
+	bands := func(noIR40 bool) []Band {
+		var b24, b5 Band
+		for ch := 1; ch <= 13; ch++ {
+			b24.Frequencies = append(b24.Frequencies, Frequency{MHz: 2407 + 5*ch, Channel: ch})
+		}
+		b5.Frequencies = []Frequency{{MHz: 5200, Channel: 40, NoIR: noIR40}}
+		for _, ch := range []int{149, 153, 157, 161, 165} {
+			b5.Frequencies = append(b5.Frequencies, Frequency{MHz: 5000 + 5*ch, Channel: ch})
+		}
+		return []Band{b24, b5}
+	}
+	machine := func(channel int, uplink string, b []Band) Facts {
+		return Facts{
+			Phys: []Phy{{
+				Name: "phy0", Modes: []string{"managed", "AP"}, Bands: b,
+				Combinations: []Combination{{
+					Limits:   []ComboLimit{{Max: 1, Types: []string{"managed"}}, {Max: 1, Types: []string{"AP"}}},
+					Total:    2,
+					Channels: 1,
+				}},
+			}},
+			Wireless: []WirelessIface{{Name: "wlan0", Phy: "phy0", Type: "managed", SSID: "HomeNet",
+				Channel: channel, LinkKnown: true, Associated: true}},
+			Routes: []DefaultRoute{{Family: 4, Dev: uplink, Metric: 100,
+				Gateway: netip.MustParseAddr("192.0.2.1")}},
+			Links: []Link{
+				{Name: "eth0", State: "UP"},
+				{Name: "wlan0", State: "UP"},
+			},
+			Sysctl: map[string]string{},
+		}
+	}
+
+	for _, tc := range []struct {
+		name, uplink   string
+		remedy, absent string
+	}{
+		{"the Wi-Fi is the internet connection", "wlan0", "cable", "disconnect that network"},
+		{"the internet is on a cable", "eth0", "disconnect that network", "cable"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			// A band was asked for too: the answer must not be to choose it.
+			for _, band := range []RadioBand{BandAuto, Band2GHz} {
+				o := DefaultOptions()
+				o.HotspotBand = band
+				p, err := PlanNetwork(machine(40, tc.uplink, bands(true)), []netip.Addr{testServer}, o)
+				if err == nil {
+					t.Fatalf("band %q: planned channel %d, on which no access point may start", band, p.Channel)
+				}
+				if !errors.Is(err, ErrPinnedChannelForbidsAP) {
+					t.Fatalf("band %q: err = %v, want ErrPinnedChannelForbidsAP", band, err)
+				}
+				var pe *PlanError
+				if !errors.As(err, &pe) {
+					t.Fatalf("err = %T, want a PlanError", err)
+				}
+				contains(t, pe.User, "channel 40")
+				contains(t, pe.User, "2.4GHz")
+				contains(t, pe.User, "can create a hotspot")
+				contains(t, pe.User, tc.remedy)
+				notContains(t, pe.User, tc.absent)
+				notContains(t, pe.User, "phy0")
+			}
+		})
+	}
+
+	// Accepted and pinned: an allowed channel, and missing knowledge.
+	noneUsable := []Band{{Frequencies: []Frequency{{MHz: 5200, Channel: 40, NoIR: true}}}}
+	for _, tc := range []struct {
+		name    string
+		channel int
+		bands   []Band
+		os      Platform
+	}{
+		{"channel 10", 10, bands(true), ""},
+		{"channel 149", 149, bands(true), ""},
+		{"no usable channel reported", 40, noneUsable, ""},
+		{"no channel list at all", 40, nil, ""},
+		{"the station's channel is unknown", 0, bands(true), ""},
+		{"Windows chooses the channel itself", 40, bands(true), PlatformWindows},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			o := DefaultOptions()
+			o.Platform = tc.os
+			p, err := PlanNetwork(machine(tc.channel, "wlan0", tc.bands), []netip.Addr{testServer}, o)
+			if err != nil {
+				t.Fatalf("plan: %v", err)
+			}
+			if !p.ChannelPinned || p.Channel != tc.channel {
+				t.Fatalf("channel = %d pinned=%v, want %d pinned", p.Channel, p.ChannelPinned, tc.channel)
+			}
+		})
 	}
 }
