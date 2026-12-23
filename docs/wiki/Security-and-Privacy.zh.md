@@ -110,7 +110,7 @@ DHCPNAK。
 <a id="you-get-your-wifi-back"></a>
 ### 您将恢复 WiFi
 
-每个网络更改都会写入 `/var/lib/caspian/netcfg.journal` 及其
+每个网络更改都会写入 `/var/lib/caspian-service/netcfg.journal` 及其
 **在**制作之前进行反向播放，关闭会反向重播这些内容。这
 记录位于磁盘上而不是内存中，因此进程被终止或断电会导致
 不要失去它。一个在变化过程中死亡的盒子会在查看之前重播记录
@@ -386,4 +386,4 @@ SNI 欺骗来源：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-S
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: cec3c304baae70d78d55833d249b11d8b1e3244db09a2b19b771a5f28b48f892 -->
+<!-- English-source-sha256: 8f4d6ea6b1e22f71404d33f3c75df1cce89daf38d59bf3a858a03473326ac253 -->

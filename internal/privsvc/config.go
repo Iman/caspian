@@ -73,6 +73,11 @@ type Config struct {
 	// account tor runs as, which on macOS is the one that installed it.
 	TorDataDir string
 
+	// CheckStorage says whether the directory holding the journal and, by
+	// default, tor's files can be trusted. While it returns an error nothing is
+	// read from that directory and nothing is applied. nil means no check.
+	CheckStorage func() error
+
 	// CheckTor says whether tor and the transport the bridges need are there
 	// to run. nil means the real look-up in internal/outbound/tor. Tests can
 	// supply a fake.
@@ -108,7 +113,7 @@ type Config struct {
 	HotspotPaths hotspot.Paths
 
 	// JournalPath is the teardown journal. docs/LAYOUT.md fixes
-	// /var/lib/caspian/netcfg.journal, which is netcfg.DefaultJournalPath.
+	// /var/lib/caspian-service/netcfg.journal, which is netcfg.DefaultJournalPath.
 	// Required.
 	JournalPath string
 
@@ -211,7 +216,7 @@ func (c Config) check() error {
 	case c.AccessPoint == nil && c.System == nil:
 		return errors.New("privsvc: Config.System is required when no AccessPoint is given")
 	case c.JournalPath == "":
-		return errors.New("privsvc: Config.JournalPath is required; docs/LAYOUT.md fixes /var/lib/caspian/netcfg.journal")
+		return errors.New("privsvc: Config.JournalPath is required; docs/LAYOUT.md fixes /var/lib/caspian-service/netcfg.journal")
 	case c.AccessPoint == nil && (c.HotspotPaths.HostapdConf == "" || c.HotspotPaths.DnsmasqConf == ""):
 		return errors.New("privsvc: Config.HotspotPaths is required; it decides which processes the supervisor may stop")
 	case c.SocksPort == 0:

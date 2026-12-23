@@ -5,7 +5,7 @@
 # NOT pinned: it changes often and a churning golden trains people to
 # accept diffs unread. A key vanishing is the failure this file catches.
 
-## en: 475 keys
+## en: 476 keys
   action.failed
   action.stale
   action.stoppedremote
@@ -179,6 +179,7 @@
   fault.unavailable
   fault.unknown
   fault.unrecognised
+  fault.unsafefolder
   fault.windowstooold
   footer.developer
   footer.github
@@ -482,7 +483,7 @@
   wifi.qr.caption
   wifi.qr.failed
 
-## fa: 475 keys
+## fa: 476 keys
   action.failed
   action.stale
   action.stoppedremote
@@ -656,6 +657,7 @@
   fault.unavailable
   fault.unknown
   fault.unrecognised
+  fault.unsafefolder
   fault.windowstooold
   footer.developer
   footer.github

@@ -21,7 +21,7 @@ func testDNS() DNSConfig {
 		RangeStart: netip.MustParseAddr("192.168.66.50"),
 		RangeEnd:   netip.MustParseAddr("192.168.66.150"),
 		LeaseTime:  12 * time.Hour,
-		LeaseFile:  "/var/lib/caspian/dnsmasq.leases",
+		LeaseFile:  "/var/lib/caspian-service/dnsmasq.leases",
 		Upstream:   netip.MustParseAddrPort("127.0.0.1:5354"),
 		CacheSize:  1000,
 
@@ -331,19 +331,18 @@ func TestLeaseFileIsWritableByTheDeclaredUser(t *testing.T) {
 	}
 
 	leaseDir := path.Dir(cfg.LeaseFile)
-	// docs/LAYOUT.md: /var/lib/caspian is mode 0700 owned by the service user,
-	// so only a process running as that user can write inside it.
-	if leaseDir != "/var/lib/caspian" {
+	// docs/LAYOUT.md: /var/lib/caspian-service is 0700 root. dnsmasq opens its
+	// lease file there before it drops privileges and keeps it open.
+	if leaseDir != "/var/lib/caspian-service" {
 		t.Fatalf("the lease file moved to %s; check docs/LAYOUT.md for its mode and owner "+
 			"and update this test with the answer", leaseDir)
 	}
 	if !containsDirective(got, "user="+cfg.ServiceUser) {
-		t.Fatalf("the lease file is in %s, which only %s can write, but the configuration "+
-			"does not tell dnsmasq to run as %s", leaseDir, cfg.ServiceUser, cfg.ServiceUser)
+		t.Fatalf("the configuration does not tell dnsmasq to run as %s", cfg.ServiceUser)
 	}
 	if cfg.ServiceUser != DefaultServiceUser {
-		t.Errorf("the lease directory is owned by %s per docs/LAYOUT.md but the configuration "+
-			"runs dnsmasq as %s", DefaultServiceUser, cfg.ServiceUser)
+		t.Errorf("docs/LAYOUT.md says dnsmasq runs as %s but the configuration "+
+			"runs it as %s", DefaultServiceUser, cfg.ServiceUser)
 	}
 }
 

@@ -176,7 +176,7 @@ func DefaultPaths() Paths {
 		HostapdPID:        "/run/caspian/hostapd.pid",
 		DnsmasqPID:        "/run/caspian/dnsmasq/dnsmasq.pid",
 		HostapdControlDir: "/run/hostapd",
-		LeaseFile:         "/var/lib/caspian/dnsmasq.leases",
+		LeaseFile:         "/var/lib/caspian-service/dnsmasq.leases",
 		StateDir:          "/run/caspian",
 	}
 }

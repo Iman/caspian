@@ -48,9 +48,6 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Shortcuts:"; Flags: unchecked
 Name: "startupicon"; Description: "Start Caspian Control when I sign in"; GroupDescription: "Shortcuts:"; Flags: unchecked
 
-[Dirs]
-Name: "{commonappdata}\Caspian"
-
 [Files]
 Source: "payload\{#BuildArchitecture}\caspian.exe"; DestDir: "{app}"; Flags: ignoreversion; BeforeInstall: StopCaspianProcesses
 Source: "payload\{#BuildArchitecture}\caspian-tethering.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -70,6 +67,7 @@ Source: "..\..\..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ig
 Source: "..\..\..\third_party\wintun\PREBUILT-BINARIES-LICENSE.txt"; DestDir: "{app}"; DestName: "WINTUN-LICENSE.txt"; Flags: ignoreversion
 Source: "..\..\..\third_party\dotnet\LICENSE.txt"; DestDir: "{app}"; DestName: "DOTNET-LICENSE.txt"; Flags: ignoreversion
 Source: "..\..\..\third_party\dotnet\ThirdPartyNotices.txt"; DestDir: "{app}"; DestName: "DOTNET-THIRD-PARTY-NOTICES.txt"; Flags: ignoreversion
+Source: "state-folder.ps1"; DestDir: "{tmp}"; Flags: deleteafterinstall
 Source: "service-install.ps1"; DestDir: "{tmp}"; Flags: deleteafterinstall; AfterInstall: InstallServices
 
 [InstallDelete]
@@ -81,18 +79,27 @@ Name: "{group}\Caspian Control"; Filename: "{app}\CaspianControl.exe"; WorkingDi
 Name: "{autodesktop}\Caspian Control"; Filename: "{app}\CaspianControl.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 Name: "{commonstartup}\Caspian Control"; Filename: "{app}\CaspianControl.exe"; WorkingDir: "{app}"; Tasks: startupicon
 
+; The journal in {app}\service stays, as the state folder does: it is there only
+; when a stop could not undo everything, and the next installation replays it.
+[UninstallDelete]
+Type: filesandordirs; Name: "{app}\service\tor"
+Type: dirifempty; Name: "{app}\service"
+Type: dirifempty; Name: "{app}"
+
 [Run]
 Filename: "{app}\CaspianControl.exe"; Description: "Open Caspian Control"; Verb: runas; Flags: shellexec postinstall nowait skipifsilent
 
 [UninstallRun]
-Filename: "{sys}\sc.exe"; Parameters: "stop caspian-panel"; Flags: runhidden waituntilterminated; RunOnceId: "StopPanel"
-Filename: "{sys}\sc.exe"; Parameters: "stop caspian"; Flags: runhidden waituntilterminated; RunOnceId: "StopCore"
+; "net stop" waits until the service has stopped; "sc stop" does not.
+Filename: "{sys}\net.exe"; Parameters: "stop caspian-panel /y"; Flags: runhidden waituntilterminated; RunOnceId: "StopPanel"
+Filename: "{sys}\net.exe"; Parameters: "stop caspian /y"; Flags: runhidden waituntilterminated; RunOnceId: "StopCore"
 Filename: "{sys}\sc.exe"; Parameters: "delete caspian-panel"; Flags: runhidden waituntilterminated; RunOnceId: "DeletePanel"
 Filename: "{sys}\sc.exe"; Parameters: "delete caspian"; Flags: runhidden waituntilterminated; RunOnceId: "DeleteCore"
 
 [Code]
 var
   PasswordPage: TInputQueryWizardPage;
+  StateChecked, StateKept: Boolean;
 
 procedure InitializeWizard;
 begin
@@ -104,9 +111,23 @@ begin
   PasswordPage.Add('Type the password again:', True);
 end;
 
+// Whether saved settings will be kept is decided by the script that keeps them,
+// so that Setup asks for a password exactly when one will be needed.
 function IsFreshInstall: Boolean;
+var
+  ResultCode: Integer;
 begin
-  Result := not FileExists(ExpandConstant('{commonappdata}\Caspian\state.json'));
+  if not StateChecked then
+  begin
+    ExtractTemporaryFile('state-folder.ps1');
+    ExtractTemporaryFile('service-install.ps1');
+    StateKept := Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+      '-NoProfile -ExecutionPolicy Bypass -File "' + ExpandConstant('{tmp}\service-install.ps1') +
+      '" -InstallDirectory "unused" -CheckState', '', SW_HIDE,
+      ewWaitUntilTerminated, ResultCode) and (ResultCode = 0);
+    StateChecked := True;
+  end;
+  Result := not StateKept;
 end;
 
 function ShouldSkipPage(PageID: Integer): Boolean;
@@ -140,14 +161,18 @@ end;
 procedure InstallServices;
 var
   ResultCode: Integer;
+  Notice: AnsiString;
 begin
   WizardForm.StatusLabel.Caption := 'Installing and starting Caspian services...';
   if not Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
     '-NoProfile -ExecutionPolicy Bypass -File "' + ExpandConstant('{tmp}\service-install.ps1') +
     '" -InstallDirectory "' + ExpandConstant('{app}') + '" -PasswordFile "' +
-    ExpandConstant('{tmp}\panel-password.txt') + '"', '', SW_HIDE,
+    ExpandConstant('{tmp}\panel-password.txt') + '" -NoticeFile "' +
+    ExpandConstant('{tmp}\notice.txt') + '"', '', SW_HIDE,
     ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
     RaiseException('Caspian service setup failed with exit code ' + IntToStr(ResultCode) + '.');
+  if LoadStringFromFile(ExpandConstant('{tmp}\notice.txt'), Notice) then
+    SuppressibleMsgBox(String(Notice), mbInformation, MB_OK, IDOK);
 end;
 
 procedure StopCaspianProcesses;
@@ -157,9 +182,10 @@ begin
   Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM CaspianControl.exe', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Exec(ExpandConstant('{sys}\sc.exe'), 'config caspian-panel start= disabled', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Exec(ExpandConstant('{sys}\sc.exe'), 'config caspian start= disabled', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-  Exec(ExpandConstant('{sys}\sc.exe'), 'stop caspian-panel', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-  Exec(ExpandConstant('{sys}\sc.exe'), 'stop caspian', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-  Sleep(5000);
+  // "net stop" waits for the service to finish putting the network back.
+  Exec(ExpandConstant('{sys}\net.exe'), 'stop caspian-panel /y', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Exec(ExpandConstant('{sys}\net.exe'), 'stop caspian /y', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Sleep(1000);
   Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM caspian.exe', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Sleep(1000);
 end;

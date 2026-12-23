@@ -29,13 +29,15 @@
 | <span dir="ltr">`/usr/local/share/doc/caspian`</span> | 0755 | root | مجوزها و انتساب نصب‌شده؛ فایل‌ها 0644 هستند |
 | <span dir="ltr">`/var/lib/caspian`</span> | 0700 | caspian | وضعیت ماندگار. یک اعتبارنامه را نگه می‌دارد |
 | <span dir="ltr">`/var/lib/caspian/state.json`</span> | 0600 | caspian | بستهٔ state آن را اتمی می‌نویسد |
+| <span dir="ltr">`/var/lib/caspian-service`</span> | 0700 | root | پرونده‌های خود سرویس ممتاز. آنچه را که بعد می‌خواند و به آن اعتماد می‌کند فقط اینجا نگه داشته می‌شود |
+| <span dir="ltr">`/var/lib/caspian-service/dnsmasq.leases`</span> | 0644 | root | dnsmasq آن را پیش از کنار گذاشتن دسترسی ممتاز باز می‌کند |
 | <span dir="ltr">`/run/caspian`</span> | 0750 | root:caspian | سوکت‌های زمان اجرا |
 | <span dir="ltr">`/run/caspian/priv.sock`</span> | 0660 | root:caspian | از پنل به سرویس ممتاز |
 | <span dir="ltr">`/run/caspian/hostapd.conf`</span> | 0600 | root | تولیدشده، در هر بار شروع دوباره نوشته می‌شود |
 | <span dir="ltr">`/run/caspian/dnsmasq.conf`</span> | 0600 | root | تولیدشده، در هر بار شروع دوباره نوشته می‌شود |
 | <span dir="ltr">`/run/caspian/dnsmasq/`</span> | 0700 | caspian | پس از آنکه dnsmasq امتیازش را رها می‌کند، مالکش اوست |
 | <span dir="ltr">`/run/caspian/dnsmasq/dnsmasq.pid`</span> | 0644 | caspian | خودِ dnsmasq آن را می‌نویسد |
-| <span dir="ltr">`/var/lib/caspian/netcfg.journal`</span> | 0600 | root | معکوسِ هر تغییر شبکه‌ای که اعمال شده است |
+| <span dir="ltr">`/var/lib/caspian-service/netcfg.journal`</span> | 0600 | root | معکوسِ هر تغییر شبکه‌ای که اعمال شده است |
 
 در 2026-08-30 دو اصلاح انجام شد. در هر دو مورد کد درست بود و این فایل غلط. اول
 اینکه فایل‌های تولیدشدهٔ hostapd و dnsmasq زیر <span dir="ltr">`/run`</span> هستند، نه زیر <span dir="ltr">`/etc`</span>. این
@@ -99,6 +101,7 @@
 |---|---|---|
 | باینری | <span dir="ltr">`/usr/local/bin/caspian`</span> | <span dir="ltr">`%ProgramFiles%\Caspian\caspian.exe`</span>، با <span dir="ltr">`caspian-tethering.exe`</span> و <span dir="ltr">`wintun.dll`</span> کنارش |
 | وضعیت ماندگار | <span dir="ltr">`/Library/Application Support/Caspian`</span> با 0700 برای <span dir="ltr">`_caspian`</span> | <span dir="ltr">`%ProgramData%\Caspian`</span>، ACL: SYSTEM، Administrators، حساب پنل |
+| پرونده‌های خود سرویس ممتاز | <span dir="ltr">`/var/db/caspian`</span> با 0700 برای root | <span dir="ltr">`%ProgramFiles%\Caspian\service`</span>، ACL: SYSTEM، Administrators |
 | دایرکتوری زمان اجرا | <span dir="ltr">`/var/run/caspian`</span> با 0750 و root:<span dir="ltr">`_caspian`</span> | ندارد |
 | پنل به سرویس ممتاز | <span dir="ltr">`/var/run/caspian/priv.sock`</span> با 0660 | named pipe در <span dir="ltr">`\\.\pipe\caspian-priv`</span>، توصیف‌گری که SYSTEM، Administrators و حساب پنل را می‌پذیرد |
 | حساب سرویس | <span dir="ltr">`_caspian`</span>، یک role account (UID از 450 تا 499، بدون شل) | <span dir="ltr">`NT SERVICE\caspian-panel`</span>، یک حساب سرویس مجازی |

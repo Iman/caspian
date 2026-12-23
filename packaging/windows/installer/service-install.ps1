@@ -1,8 +1,12 @@
 param(
     [Parameter(Mandatory = $true)][string]$InstallDirectory,
-    [string]$PasswordFile = ""
+    [string]$PasswordFile = "",
+    [string]$NoticeFile = "",
+    # Changes nothing. Exit 0 when the saved settings would be kept.
+    [switch]$CheckState
 )
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "state-folder.ps1")
 
 function Invoke-SC([string[]]$ServiceArgs) {
     $result = & sc.exe @ServiceArgs 2>&1
@@ -12,7 +16,9 @@ function Invoke-SC([string[]]$ServiceArgs) {
 $executable = Join-Path $InstallDirectory "caspian.exe"
 $state = Join-Path $env:ProgramData "Caspian"
 $panelAccount = "NT SERVICE\caspian-panel"
-New-Item -ItemType Directory -Force -Path $state | Out-Null
+if ($CheckState) { exit [int](-not (Test-CaspianKeptState $state)) }
+$notice = Initialize-CaspianStateFolder $state
+if ($notice -and $NoticeFile) { [IO.File]::WriteAllText($NoticeFile, $notice) }
 
 if (-not (Get-Service caspian-panel -ErrorAction SilentlyContinue)) {
     New-Service -Name caspian-panel -BinaryPathName "`"$executable`" serve --panel" -DisplayName "Caspian-BYOC (panel)" -StartupType Automatic | Out-Null
@@ -27,9 +33,6 @@ if (-not (Get-Service caspian -ErrorAction SilentlyContinue)) {
 }
 Invoke-SC @("config", "caspian", "start=", "auto")
 Invoke-SC @("failure", "caspian", "reset=", "300", "actions=", "restart/2000/restart/2000/restart/2000")
-
-& icacls.exe $state /inheritance:r /grant:r "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F" "${panelAccount}:(OI)(CI)F" | Out-Null
-if ($LASTEXITCODE -ne 0) { throw "icacls.exe failed for $state" }
 
 $stateFile = Join-Path $state "state.json"
 $seed = Join-Path $state "first-run-password"

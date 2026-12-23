@@ -131,6 +131,7 @@ func checkPaths(w io.Writer) {
 		{layout.BinaryPath, 0o755, "root", "the single binary"},
 		{stateDir, 0o700, acct, "persistent state; holds a credential"},
 		{filepath.Join(stateDir, state.FileName), 0o600, acct, "written by the panel"},
+		{serviceDir, 0o700, "root", "the privileged service's own files"},
 		{journalPath, 0o600, "root", "written by the privileged service"},
 		{firstRunPasswordPath, 0o600, acct, "consumed and deleted by the panel on first start"},
 	}

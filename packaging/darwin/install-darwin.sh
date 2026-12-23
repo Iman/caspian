@@ -11,6 +11,7 @@
 #   /usr/local/bin/caspian                            0755 root:wheel
 #   /Library/Application Support/Caspian              0700 _caspian
 #   /Library/Application Support/Caspian/first-run-password  0600 _caspian (fresh install only)
+#   /var/db/caspian                                   0700 root, the privileged half's own files
 #   /var/run/caspian                                  0750 root:_caspian (recreated at every start)
 #   /Library/Logs/Caspian                             0755 root, logs 0640
 #   /Library/LaunchDaemons/org.caspianbyoc.caspian.plist        root half
@@ -25,6 +26,8 @@ BIN_SRC="${CASPIAN_LOCAL_BINARY:-}"
 BIN_DST=/usr/local/bin/caspian
 STATE="/Library/Application Support/Caspian"
 RUN=/var/run/caspian
+# The privileged service's own directory. Only root can write it.
+SERVICE=/var/db/caspian
 LOGS=/Library/Logs/Caspian
 ACCOUNT=_caspian
 HERE="$(cd -- "$(dirname -- "$0")" && pwd)"
@@ -77,11 +80,12 @@ source "$HERE/service-action.sh"
 stop_job org.caspianbyoc.caspian-panel
 stop_job org.caspianbyoc.caspian
 install -m 0755 -o root -g wheel "$BIN_SRC" "$BIN_DST"
+install -d -m 0700 -o root -g wheel "$SERVICE"
 
 fresh=0
 if [ ! -f "$STATE/state.json" ]; then
   fresh=1
-  if [ -f "$STATE/first-run-password" ]; then
+  if [ -f "$STATE/first-run-password" ] && [ ! -L "$STATE/first-run-password" ]; then
     # An interrupted install may have already generated the credential.
     # Display that same credential instead of silently hiding it on retry.
     password="$(<"$STATE/first-run-password")"
@@ -90,9 +94,14 @@ if [ ! -f "$STATE/state.json" ]; then
     password="$(/usr/bin/openssl rand -hex 12)"
     [ "${#password}" -eq 24 ] || refuse "generating the first-run password failed"
     umask 077
-    printf '%s' "$password" >"$STATE/first-run-password"
-    chown "$ACCOUNT:$ACCOUNT" "$STATE/first-run-password"
-    chmod 0600 "$STATE/first-run-password"
+    # The state directory belongs to the panel account, so the file is made
+    # where only root can write and moved in.
+    rm -f "$SERVICE/first-run-password"
+    printf '%s' "$password" >"$SERVICE/first-run-password"
+    chown "$ACCOUNT:$ACCOUNT" "$SERVICE/first-run-password"
+    chmod 0600 "$SERVICE/first-run-password"
+    [ ! -L "$STATE/first-run-password" ] || rm -f "$STATE/first-run-password"
+    mv -f "$SERVICE/first-run-password" "$STATE/first-run-password"
   fi
 fi
 

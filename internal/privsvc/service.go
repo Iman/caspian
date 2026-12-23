@@ -122,6 +122,15 @@ func (s *Service) ReplayJournal(ctx context.Context) (netcfg.Report, error) {
 }
 
 func (s *Service) recoverLocked(ctx context.Context) (netcfg.Report, error) {
+	// Every replay and every start comes through here before it reads the
+	// journal or changes anything.
+	if check := s.cfg.CheckStorage; check != nil {
+		if err := check(); err != nil {
+			s.cfg.Logger.Error("the privileged service's own directory cannot be trusted, "+
+				"so nothing is read from it and nothing is changed", "error", err.Error())
+			return netcfg.Report{}, fail("storage", panel.FaultUnsafeFolder, err)
+		}
+	}
 	rep, err := netcfg.Recover(ctx, s.cfg.Runner, s.cfg.JournalPath)
 	if err != nil {
 		s.cfg.Logger.Error("could not replay the journal left by a previous run",

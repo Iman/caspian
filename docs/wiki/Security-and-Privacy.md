@@ -95,7 +95,7 @@ broadcasting the expected name. Tests:
 
 ### You get your WiFi back
 
-Every network change is written to `/var/lib/caspian/netcfg.journal` with its
+Every network change is written to `/var/lib/caspian-service/netcfg.journal` with its
 inverse **before** it is made, and switching off replays those in reverse. The
 record is on disk rather than in memory, so a killed process or a power cut does
 not lose it. A box that died mid-change replays the record before it looks at

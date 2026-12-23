@@ -276,7 +276,7 @@ NetworkManager, strips the address it holds on the house network, and retypes
 it. The panel and the log say what that costs before it happens. Test:
 `TestTheTakeoverSaysWhatItCost`.
 
-You get it back. Every change is written to `/var/lib/caspian/netcfg.journal`
+You get it back. Every change is written to `/var/lib/caspian-service/netcfg.journal`
 with its inverse before it is made, and switching off replays them in reverse.
 Measured on the target: the four commands went out, and the inverses put the box
 back on its own network with its own address eight seconds later.

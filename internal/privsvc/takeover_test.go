@@ -229,7 +229,7 @@ func TestTheServerAddressNeverAppearsInADiagnosticLine(t *testing.T) {
 	w := newWorld(t, func(w *world) {
 		// This test models Linux commands even when run on Windows. No
 		// daemon starts: the fake runner fails the earlier server route.
-		w.cfg.HotspotPaths.LeaseFile = "/var/lib/caspian/dnsmasq.leases"
+		w.cfg.HotspotPaths.LeaseFile = "/var/lib/caspian-service/dnsmasq.leases"
 		w.cfg.HotspotPaths.HostapdControlDir = "/run/hostapd"
 	})
 	w.runner.SetError(serverRouteCmd, errors.New("RTNETLINK answers: Network is unreachable"))

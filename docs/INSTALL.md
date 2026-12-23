@@ -146,6 +146,7 @@ install`.
 | `/usr/local/bin/caspian` | 0755 | root | The single binary |
 | `/usr/local/bin/caspian-uninstall` | 0755 | root | A local copy of `uninstall.sh` |
 | `/var/lib/caspian` | 0700 | caspian | State. Never removed on upgrade |
+| `/var/lib/caspian-service` | 0700 | root | The privileged service's own files: network journal, lease file, tor data |
 | `/run/caspian` | 0750 | root:caspian | Runtime, recreated at every boot |
 | `/run/caspian/dnsmasq` | 0700 | caspian | dnsmasq's pid file, recreated at every boot |
 | `/etc/systemd/system/caspian.service` | 0644 | root | Privileged unit |
@@ -304,7 +305,9 @@ script.
 
 It stops and disables both units, replays the network journal, removes the units,
 the binary and the runtime directories, and then asks about state. One `rm -rf` of
-`/run/caspian` takes the dnsmasq directory inside it as well.
+`/run/caspian` takes the dnsmasq directory inside it as well. It also removes
+`/var/lib/caspian-service`, unless the replay left entries in the journal there
+and the state is being kept.
 
 | Flag | Effect |
 |---|---|
@@ -324,7 +327,7 @@ that the next account created on the box could inherit.
 
 ### Replaying the journal
 
-The journal is `/var/lib/caspian/netcfg.journal`. `docs/LAYOUT.md` and
+The journal is `/var/lib/caspian-service/netcfg.journal`. `docs/LAYOUT.md` and
 `internal/netcfg/journal.go` (`DefaultJournalPath`) agree on that name; they did
 not until 2026-08-30, when the layout still called it `teardown.journal`. An
 uninstaller that looks for the wrong name silently leaves the routes, rules and

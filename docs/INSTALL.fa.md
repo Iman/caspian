@@ -159,6 +159,7 @@ systemd نسخهٔ 240 همان نسخه‌ای است که <span dir="ltr">`Typ
 | <span dir="ltr">`/usr/local/bin/caspian`</span> | 0755 | root | تنها باینری |
 | <span dir="ltr">`/usr/local/bin/caspian-uninstall`</span> | 0755 | root | یک نسخهٔ محلی از <span dir="ltr">`uninstall.sh`</span> |
 | <span dir="ltr">`/var/lib/caspian`</span> | 0700 | caspian | وضعیت. در ارتقا هرگز حذف نمی‌شود |
+| <span dir="ltr">`/var/lib/caspian-service`</span> | 0700 | root | پرونده‌های خود سرویس ممتاز: ژورنال شبکه، پرونده اجاره‌ها و داده tor |
 | <span dir="ltr">`/run/caspian`</span> | 0750 | root:caspian | زمان اجرا، در هر بوت دوباره ساخته می‌شود |
 | <span dir="ltr">`/run/caspian/dnsmasq`</span> | 0700 | caspian | فایل pid مربوط به dnsmasq، در هر بوت دوباره ساخته می‌شود |
 | <span dir="ltr">`/etc/systemd/system/caspian.service`</span> | 0644 | root | یونیت ممتاز |
@@ -353,9 +354,11 @@ v1 هنوز باید پاسخش را بدهد.
 حالی که فایل‌هایش هنوز آنجایند، آنها را با مالکیت یک شناسهٔ عددی رها می‌کرد که
 حساب بعدیِ ساخته‌شده روی دستگاه می‌توانست آن را به ارث ببرد.
 
+<span dir="ltr">`/var/lib/caspian-service`</span> هم حذف می‌شود، مگر آنکه بازپخش موردهایی را در ژورنال آنجا باقی گذاشته باشد و وضعیت نگه داشته شود.
+
 ### بازپخش ژورنال
 
-ژورنال در <span dir="ltr">`/var/lib/caspian/netcfg.journal`</span> است. <span dir="ltr">`docs/LAYOUT.md`</span> و
+ژورنال در <span dir="ltr">`/var/lib/caspian-service/netcfg.journal`</span> است. <span dir="ltr">`docs/LAYOUT.md`</span> و
 <span dir="ltr">`internal/netcfg/journal.go`</span> (تابع <span dir="ltr">`DefaultJournalPath`</span>) بر سر این نام هم‌نظرند.
 تا 2026-08-30 نبودند، چون چیدمان هنوز آن را <span dir="ltr">`teardown.journal`</span> می‌نامید. یک
 حذف‌کننده که دنبال نام غلط بگردد، مسیرها، قاعده‌ها و فایروال را بی‌صدا سر جایشان

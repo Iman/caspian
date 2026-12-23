@@ -303,7 +303,7 @@ handlerی در <span dir="ltr">`internal/panel`</span> فایلِ آپلودشد
 <span dir="ltr">`TestTheTakeoverSaysWhatItCost`</span>.
 
 آن را پس می‌گیرید. هر تغییر، پیش از آنکه اعمال شود، همراه با وارونه‌اش در
-<span dir="ltr">`/var/lib/caspian/netcfg.journal`</span> نوشته می‌شود، و خاموش کردن آن‌ها را به ترتیبِ
+<span dir="ltr">`/var/lib/caspian-service/netcfg.journal`</span> نوشته می‌شود، و خاموش کردن آن‌ها را به ترتیبِ
 معکوس بازپخش می‌کند. اندازه‌گیری‌شده روی دستگاهِ هدف: 4 فرمان بیرون رفت، و
 وارونه‌هایشان 8 ثانیه بعد دستگاه را با آدرسِ خودش به شبکهٔ خودش برگرداندند.
 

@@ -11,7 +11,8 @@
 #
 # What it creates, and nothing else:
 #   %ProgramFiles%\Caspian\{caspian.exe, caspian-tethering.exe, wintun.dll}
-#   %ProgramData%\Caspian                    owned by the panel's service account
+#   %ProgramFiles%\Caspian\service            made by the privileged service, for its own files
+#   %ProgramData%\Caspian                    the panel's state folder
 #   %ProgramData%\Caspian\first-run-password  (fresh install only)
 #   service "caspian"        LocalSystem, automatic: the privileged half
 #   service "caspian-panel"  NT SERVICE\caspian-panel, automatic: the web panel
@@ -25,6 +26,7 @@
 param([switch]$NoOpen)
 
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "installer\state-folder.ps1")
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\.."))
 $build = Join-Path $repo "out\windows"
 $panelUrl = "http://127.0.0.1:8088/"
@@ -119,7 +121,6 @@ $state = Join-Path $env:ProgramData "Caspian"
 $panelAccount = "NT SERVICE\caspian-panel"
 
 New-Item -ItemType Directory -Force -Path $programs | Out-Null
-New-Item -ItemType Directory -Force -Path $state | Out-Null
 
 # Stop before replacing binaries; Windows keeps an executable locked until its
 # service process has completely exited. Stop-Service only sends the control,
@@ -132,6 +133,11 @@ foreach ($svc in @("caspian-panel", "caspian")) {
         $service.WaitForStatus("Stopped", [TimeSpan]::FromSeconds(30))
     }
 }
+# The panel's state folder, after the services have stopped and before anything
+# is written to it.
+$notice = Initialize-CaspianStateFolder $state
+if ($notice) { Write-Warning $notice }
+
 foreach ($f in @("caspian.exe", "caspian-tethering.exe", "wintun.dll")) {
     $source = Join-Path $src $f
     $destination = Join-Path $programs $f
@@ -155,7 +161,7 @@ if (Test-Path -LiteralPath $wintunLicense) {
 # The two services. A virtual service account is tied to an existing service
 # name. Create the panel service first under the default LocalSystem account,
 # then configure that existing service to use NT SERVICE\caspian-panel. That is
-# also what makes the account resolvable when the state ACL is applied below.
+# also what makes the account resolvable.
 $exe = Join-Path $programs "caspian.exe"
 if (-not (Get-Service -Name "caspian-panel" -ErrorAction SilentlyContinue)) {
     New-Service -Name "caspian-panel" `
@@ -178,11 +184,6 @@ if (-not (Get-Service -Name "caspian" -ErrorAction SilentlyContinue)) {
 }
 Invoke-SC @("description", "caspian", "Caspian-BYOC: routes, firewall, Mobile Hotspot and the tunnel engine")
 Invoke-SC @("failure", "caspian", "reset=", "300", "actions=", "restart/2000/restart/2000/restart/2000")
-
-# State belongs to the panel account: it holds the pasted config. The
-# privileged service (LocalSystem) keeps its own journal beside it, and
-# LocalSystem is always able to write there.
-Invoke-ICACLS @($state, "/inheritance:r", "/grant:r", "*S-1-5-18:(OI)(CI)F", "*S-1-5-32-544:(OI)(CI)F", "${panelAccount}:(OI)(CI)F")
 
 $fresh = $false
 $stateFile = Join-Path $state "state.json"

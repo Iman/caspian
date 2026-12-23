@@ -4,6 +4,7 @@
 package tor
 
 import (
+	"errors"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -48,6 +49,22 @@ func trusted(path string) (string, uint32, error) {
 		return "", 0, ErrUntrustedProgram
 	}
 	return resolved, 0, nil
+}
+
+// PrivateDir reports whether dir is a real directory, not a link or a
+// junction, that only the system, administrators or this account can change.
+func PrivateDir(dir string) error {
+	fi, err := os.Lstat(dir)
+	if err != nil {
+		return err
+	}
+	if fi.Mode().Type() != os.ModeDir {
+		return errors.New(dir + " is not a directory")
+	}
+	if !safeObject(dir, true) {
+		return errors.New(dir + " can be changed by other accounts")
+	}
+	return nil
 }
 
 // safeObject reads the security descriptor for onlyTrustedMayChange.

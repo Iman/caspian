@@ -122,4 +122,4 @@ dhcp-option=option:dns-server,192.168.66.1
 # count, and it is writable only because of the user= line at the top
 # of this file. Change one without the other and the count silently
 # stays at zero.
-dhcp-leasefile=/var/lib/caspian/dnsmasq.leases
+dhcp-leasefile=/var/lib/caspian-service/dnsmasq.leases

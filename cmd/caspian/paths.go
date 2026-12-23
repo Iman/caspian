@@ -41,11 +41,15 @@ type layoutTable struct {
 	// platforms that have such a directory; empty where there is none.
 	RuntimeDir string
 
-	// StateDir is the persistent state directory. FirstRunPasswordPath and
-	// JournalPath are inside it.
+	// StateDir is the panel's persistent state directory, which the panel
+	// account owns. FirstRunPasswordPath is inside it.
 	StateDir             string
 	FirstRunPasswordPath string
-	JournalPath          string
+	// ServiceDir is the privileged service's own directory. Only the
+	// privileged account can write here, so whatever that service reads back
+	// and trusts is kept here and never in StateDir. JournalPath is inside it.
+	ServiceDir  string
+	JournalPath string
 	// TorDataDir is where tor keeps its files. Empty means beside the journal.
 	TorDataDir string
 
@@ -72,6 +76,7 @@ var (
 	socketPath           = layout.PrivEndpoint
 	firstRunPasswordPath = layout.FirstRunPasswordPath
 	stateDir             = layout.StateDir
+	serviceDir           = layout.ServiceDir
 	journalPath          = layout.JournalPath
 )
 
@@ -91,6 +96,7 @@ func linuxLayout() layoutTable {
 		StateDir: state.DefaultDir,
 		// docs/INSTALL.md, "The handoff".
 		FirstRunPasswordPath: "/var/lib/caspian/first-run-password",
+		ServiceDir:           "/var/lib/caspian-service",
 		// internal/netcfg's constant rather than a copy: LAYOUT.md and that
 		// package agreed on the name on 2026-08-30, and a second spelling here
 		// is how they would come to disagree again.

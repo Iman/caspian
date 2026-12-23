@@ -144,7 +144,7 @@ flowchart TB
     end
 
     subgraph privowns["Written only by caspian serve --privileged"]
-        JN["/var/lib/caspian/netcfg.journal<br/>0600 root. The inverse of every change,<br/>written before the change"]
+        JN["/var/lib/caspian-service/netcfg.journal<br/>0600 root. The inverse of every change,<br/>written before the change"]
         HC["/run/caspian/hostapd.conf<br/>0600 root, tmpfs, rewritten every start"]
         DC["/run/caspian/dnsmasq.conf<br/>0600 root, tmpfs, rewritten every start"]
     end
@@ -348,4 +348,4 @@ flowchart LR
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 07a2e0584db74a162eb7938428d733054b00788748889213f96e0e0679d0f650 -->
+<!-- English-source-sha256: 6a4d740f24a08d243a4a2c7eb298f002975b2536e04ba23a779d3ec4542b77d3 -->

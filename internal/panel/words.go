@@ -337,6 +337,8 @@ func (f Fault) Key() Key {
 		return MsgFaultClock
 	case FaultPermissionDenied:
 		return MsgFaultPermission
+	case FaultUnsafeFolder:
+		return MsgFaultUnsafeFolder
 	case FaultSoftwareMissing:
 		return MsgFaultSoftware
 	case FaultUnavailable:
@@ -371,7 +373,7 @@ func (f Fault) Key() Key {
 var faults = []Fault{
 	FaultNoAPAdapter, FaultHotspotInterfaceBusy, FaultNotRunning, FaultRadioBlocked, FaultNoInternetInterface, FaultChannelRefused,
 	FaultHotspotFailed, FaultDHCPFailed, FaultEngineRejectedConfig, FaultServerNoAnswer,
-	FaultClockImplausible, FaultPermissionDenied, FaultSoftwareMissing, FaultUnavailable,
+	FaultClockImplausible, FaultPermissionDenied, FaultUnsafeFolder, FaultSoftwareMissing, FaultUnavailable,
 	FaultIPv6Unsupported, FaultCountryMissing, FaultUnknown,
 	FaultRefreshBadAddress, FaultRefreshNoAnswer, FaultRefreshTooLarge, FaultRefreshNotHTTPS,
 	FaultWindowsTooOld, FaultPortInUse, FaultInsecureRemoved, FaultCipherRemoved,

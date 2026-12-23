@@ -138,7 +138,7 @@ flowchart TB
     end
 
     subgraph privowns["Written only by caspian serve --privileged"]
-        JN["/var/lib/caspian/netcfg.journal<br/>0600 root. The inverse of every change,<br/>written before the change"]
+        JN["/var/lib/caspian-service/netcfg.journal<br/>0600 root. The inverse of every change,<br/>written before the change"]
         HC["/run/caspian/hostapd.conf<br/>0600 root, tmpfs, rewritten every start"]
         DC["/run/caspian/dnsmasq.conf<br/>0600 root, tmpfs, rewritten every start"]
     end

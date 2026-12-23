@@ -27,13 +27,15 @@ here first, not in one package.
 | `/usr/local/share/doc/caspian` | 0755 | root | Installed licenses and credits; files are 0644 |
 | `/var/lib/caspian` | 0700 | caspian | Persistent state. Holds a credential |
 | `/var/lib/caspian/state.json` | 0600 | caspian | Written atomically by package state |
+| `/var/lib/caspian-service` | 0700 | root | The privileged service's own files. What it reads back and trusts is kept only here |
+| `/var/lib/caspian-service/dnsmasq.leases` | 0644 | root | Opened by dnsmasq before it drops privileges |
 | `/run/caspian` | 0750 | root:caspian | Runtime sockets |
 | `/run/caspian/priv.sock` | 0660 | root:caspian | Panel to privileged service |
 | `/run/caspian/hostapd.conf` | 0600 | root | Generated, rewritten every start |
 | `/run/caspian/dnsmasq.conf` | 0600 | root | Generated, rewritten every start |
 | `/run/caspian/dnsmasq/` | 0700 | caspian | Owned by dnsmasq after it drops privileges |
 | `/run/caspian/dnsmasq/dnsmasq.pid` | 0644 | caspian | Written by dnsmasq itself |
-| `/var/lib/caspian/netcfg.journal` | 0600 | root | Inverse of every applied network change |
+| `/var/lib/caspian-service/netcfg.journal` | 0600 | root | Inverse of every applied network change |
 
 Two corrections made on 2026-08-30, both because the code was right and this
 file was not. First, the generated hostapd and dnsmasq files live under `/run`,
@@ -95,6 +97,7 @@ forces; each value below is fixed in `cmd/caspian/paths_darwin.go` and
 |---|---|---|
 | Binary | `/usr/local/bin/caspian` | `%ProgramFiles%\Caspian\caspian.exe`, with `caspian-tethering.exe` and `wintun.dll` beside it |
 | Persistent state | `/Library/Application Support/Caspian` 0700 `_caspian` | `%ProgramData%\Caspian`, ACL: SYSTEM, Administrators, the panel account |
+| Privileged service's own files | `/var/db/caspian` 0700 root | `%ProgramFiles%\Caspian\service`, ACL: SYSTEM, Administrators |
 | Runtime directory | `/var/run/caspian` 0750 root:`_caspian` | none |
 | Panel to privileged service | `/var/run/caspian/priv.sock` 0660 | named pipe `\\.\pipe\caspian-priv`, descriptor admitting SYSTEM, Administrators and the panel account |
 | Service account | `_caspian`, a role account (UID 450 to 499, no shell) | `NT SERVICE\caspian-panel`, a virtual service account |

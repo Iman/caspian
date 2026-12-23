@@ -577,6 +577,7 @@ const (
 	MsgFaultDHCP                  Key = "fault.dhcpfailed"
 	MsgFaultClock                 Key = "fault.clock"
 	MsgFaultPermission            Key = "fault.permission"
+	MsgFaultUnsafeFolder          Key = "fault.unsafefolder"
 	MsgFaultSoftware              Key = "fault.softwaremissing"
 	MsgFaultUnavailable           Key = "fault.unavailable"
 	MsgFaultIPv6Unsupported       Key = "fault.ipv6unsupported"

@@ -47,7 +47,7 @@ ExecStart=/usr/local/bin/caspian serve --privileged
 Restart=on-failure
 RestartSec=2s
 
-# The teardown journal on disk (/var/lib/caspian/netcfg.journal) exists
+# The teardown journal on disk (/var/lib/caspian-service/netcfg.journal) exists
 # because this stop can be a SIGKILL, and a process that has been killed cannot
 # put the routes back (design section 5.5). The generous stop timeout gives the
 # ordinary path a chance to run first.
@@ -81,11 +81,10 @@ TimeoutStopSec=20s
 #                        different-uid signal target, which needs CAP_KILL.
 #   CAP_DAC_OVERRIDE     two directories in docs/LAYOUT.md are 0700 and
 #                        owned by caspian while this service runs as root:
-#                        /var/lib/caspian, where it writes netcfg.journal and
-#                        reads the dnsmasq lease file, and /run/caspian/dnsmasq,
-#                        where it reads the pid file dnsmasq wrote after
-#                        dropping privileges. Without this, root cannot even
-#                        traverse either one.
+#                        /var/lib/caspian, where the panel keeps its state, and
+#                        /run/caspian/dnsmasq, where this service reads the pid
+#                        file dnsmasq wrote after dropping privileges. Without
+#                        this, root cannot even traverse either one.
 # CAP_CHOWN is here because the service gives /run/caspian/priv.sock to
 # root:caspian, and that ownership is what makes mode 0660 a boundary instead of
 # a decoration: it is what lets the unprivileged panel account reach the socket
@@ -106,6 +105,11 @@ NoNewPrivileges=yes
 # writing to /usr, /boot or /etc.
 ProtectSystem=strict
 ReadWritePaths=/var/lib/caspian /run/caspian
+# The service's own directory, for the teardown journal, the lease file and
+# tor's files. Only root can write it, and what this service reads back and
+# trusts is kept nowhere else. systemd makes it and keeps it writable.
+StateDirectory=caspian-service
+StateDirectoryMode=0700
 # hostapd puts its control socket here. Optional with the leading dash so that
 # a box where the directory does not exist yet still starts.
 ReadWritePaths=-/run/hostapd

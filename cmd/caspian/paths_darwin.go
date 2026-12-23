@@ -14,6 +14,7 @@ package main
 // one statement of these values.
 func platformLayout() layoutTable {
 	const stateDir = "/Library/Application Support/Caspian"
+	const serviceDir = "/var/db/caspian"
 	return layoutTable{
 		ServiceAccount:       "_caspian",
 		ServiceGroup:         "_caspian",
@@ -21,7 +22,8 @@ func platformLayout() layoutTable {
 		RuntimeDir:           "/var/run/caspian",
 		StateDir:             stateDir,
 		FirstRunPasswordPath: stateDir + "/first-run-password",
-		JournalPath:          stateDir + "/netcfg.journal",
+		ServiceDir:           serviceDir,
+		JournalPath:          serviceDir + "/netcfg.journal",
 		// Not under stateDir: tor installed by Homebrew runs as the person
 		// who installed it, and stateDir lets nobody but _caspian through.
 		TorDataDir:            "/var/db/caspian-tor",

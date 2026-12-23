@@ -17,8 +17,9 @@ import (
 // DefaultJournalPath is where the record of applied changes lives on the
 // appliance. It is under /var/lib rather than /run on purpose: /run is cleared
 // at boot, and a journal that does not survive a reboot cannot undo a change
-// that did.
-const DefaultJournalPath = "/var/lib/caspian/netcfg.journal"
+// that did. The privileged service replays it, so it is kept in that service's
+// own directory, which only the privileged account can write.
+const DefaultJournalPath = "/var/lib/caspian-service/netcfg.journal"
 
 // Phase is which half of a step a journal line records.
 type Phase string

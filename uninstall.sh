@@ -41,6 +41,7 @@ set -euo pipefail
 
 readonly CASPIAN_BIN_PATH="/usr/local/bin/caspian"
 readonly CASPIAN_STATE_DIR="/var/lib/caspian"
+readonly CASPIAN_SERVICE_DIR="/var/lib/caspian-service"
 readonly CASPIAN_RUN_DIR="/run/caspian"
 readonly CASPIAN_USER="caspian"
 readonly CASPIAN_GROUP="caspian"
@@ -56,7 +57,10 @@ readonly CASPIAN_UNINSTALL_PATH="/usr/local/bin/caspian-uninstall"
 # that guesses the name is one that silently leaves the box's routes, rules and
 # firewall in place while telling the user the network was restored. If the
 # name ever moves again, it moves in both places at once.
-readonly CASPIAN_NETCFG_JOURNAL="/var/lib/caspian/netcfg.journal"
+readonly CASPIAN_NETCFG_JOURNAL="/var/lib/caspian-service/netcfg.journal"
+# Where earlier versions kept it, in the panel's state directory. It is never
+# read from there.
+readonly CASPIAN_OLD_JOURNAL="/var/lib/caspian/netcfg.journal"
 
 CASPIAN_SYSROOT="${CASPIAN_SYSROOT:-}"
 CASPIAN_ASSUME_YES="${CASPIAN_ASSUME_YES:-0}"
@@ -71,6 +75,8 @@ REPLAY_PARTIAL="0"
 
 DEST_BIN=""
 DEST_STATE_DIR=""
+DEST_SERVICE_DIR=""
+DEST_OLD_JOURNAL=""
 DEST_RUN_DIR=""
 DEST_UNIT_DIR=""
 DEST_TMPFILES=""
@@ -177,7 +183,7 @@ require_root() {
 
 # --- replaying the network journal -----------------------------------------
 
-# The journal at /var/lib/caspian/netcfg.journal holds the inverse of every
+# The journal at /var/lib/caspian-service/netcfg.journal holds the inverse of every
 # network change the privileged service applied, written to disk as it went
 # (design section 5.5). Replaying it in reverse is what returns the box to how
 # it was found, and it has to work after a crash, which is exactly why the
@@ -453,6 +459,31 @@ it is."
   esac
 }
 
+# drop_old_journal removes a journal left where earlier versions kept it. It
+# runs after the services have stopped, so one that is still there holds changes
+# that were not undone.
+drop_old_journal() {
+  if [ -L "$DEST_STATE_DIR" ] || { [ ! -e "$DEST_OLD_JOURNAL" ] && [ ! -L "$DEST_OLD_JOURNAL" ]; }; then
+    return 0
+  fi
+  warn "${CASPIAN_OLD_JOURNAL} was left by an earlier version. It was not replayed."
+  REPLAY_PARTIAL="1"
+  run_tolerant rm -f "$DEST_OLD_JOURNAL"
+}
+
+# remove_service_dir takes the privileged service's own directory. It stays only
+# when its journal still holds changes and the saved state is being kept.
+remove_service_dir() {
+  if [ ! -d "$DEST_SERVICE_DIR" ]; then
+    return 0
+  fi
+  if [ "$STATE_CHOICE" != "purge" ] && [ "$REPLAY_PARTIAL" = "1" ] && [ -f "$DEST_JOURNAL" ]; then
+    step "Keeping ${CASPIAN_SERVICE_DIR}, because its journal holds changes that were not undone."
+    return 0
+  fi
+  run_tolerant rm -rf "$DEST_SERVICE_DIR"
+}
+
 # --- removal ---------------------------------------------------------------
 
 unit_installed() {
@@ -636,6 +667,8 @@ setup_dest_paths() {
   DEST_MODULES="${CASPIAN_SYSROOT}${CASPIAN_MODULES_PATH}"
   DEST_UNINSTALL="${CASPIAN_SYSROOT}${CASPIAN_UNINSTALL_PATH}"
   DEST_JOURNAL="${CASPIAN_SYSROOT}${CASPIAN_NETCFG_JOURNAL}"
+  DEST_SERVICE_DIR="${CASPIAN_SYSROOT}${CASPIAN_SERVICE_DIR}"
+  DEST_OLD_JOURNAL="${CASPIAN_SYSROOT}${CASPIAN_OLD_JOURNAL}"
 }
 
 make_work_dir() {
@@ -666,10 +699,12 @@ caspian_uninstall_main() {
   # journal is still readable, and only then remove the files.
   stop_services
   replay_teardown_journal
+  drop_old_journal
   remove_units
   remove_binaries
   remove_runtime_dirs
   decide_state_choice
+  remove_service_dir
   remove_state
   remove_account
 

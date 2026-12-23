@@ -538,6 +538,8 @@ check_contains "fresh run says it is fresh" "$out" "fresh install"
 check_contains "fresh run creates the group" "$out" "groupadd --system caspian"
 check_contains "fresh run creates the user" "$out" "useradd --system"
 check_contains "fresh run creates the state directory at 0700" "$out" "install -d -m 0700 -o caspian -g caspian"
+check_contains "fresh run creates the service directory for root only" "$out" \
+  "install -d -m 0700 -o root -g root ${FAKE_ROOT}/sysroot/var/lib/caspian-service"
 check_contains "fresh run creates the run directory at 0750" "$out" "install -d -m 0750 -o root -g caspian"
 check_contains "fresh run creates the dnsmasq run directory at 0700 caspian" "$out" \
   "install -d -m 0700 -o caspian -g caspian ${FAKE_ROOT}/sysroot/run/caspian/dnsmasq"
@@ -584,14 +586,14 @@ drop_fake_machine
 
 section "uninstall dry run"
 make_fake_machine aarch64
-mkdir -p "${FAKE_ROOT}/sysroot/var/lib/caspian" \
+mkdir -p "${FAKE_ROOT}/sysroot/var/lib/caspian" "${FAKE_ROOT}/sysroot/var/lib/caspian-service" \
   "${FAKE_ROOT}/sysroot/run/caspian/dnsmasq"
 printf 'not a real binary\n' >"${FAKE_ROOT}/sysroot/usr/local/bin/caspian"
 printf '{"version":1}\n' >"${FAKE_ROOT}/sysroot/var/lib/caspian/state.json"
 printf 'placeholder\n' >"${FAKE_ROOT}/sysroot/etc/systemd/system/caspian.service"
 printf 'placeholder\n' >"${FAKE_ROOT}/sysroot/etc/systemd/system/caspian-panel.service"
 printf '%s\n' '{"seq":1,"phase":"begin","op":"route","do":{"path":"ip","args":["route","add","203.0.113.7","via","192.168.4.1"]},"undo":{"path":"ip","args":["route","del","203.0.113.7","via","192.168.4.1"]}}' \
-  >"${FAKE_ROOT}/sysroot/var/lib/caspian/netcfg.journal"
+  >"${FAKE_ROOT}/sysroot/var/lib/caspian-service/netcfg.journal"
 
 doc_dir="${FAKE_ROOT}/sysroot/usr/local/share/doc/caspian"
 mkdir -p "$doc_dir"
@@ -600,6 +602,7 @@ for name in LICENSE NOTICE SNI-SPOOFING-LICENSE.txt SNI-SPOOFING-CREDITS.md loca
 done
 
 out="$(run_uninstaller --keep-state)"
+check_contains "uninstall removes the service directory" "$out" "rm -rf ${FAKE_ROOT}/sysroot/var/lib/caspian-service"
 check_contains "uninstall disables the panel first" "$out" "systemctl disable --now caspian-panel.service"
 check_contains "uninstall replays the journal" "$out" "would replay entry 1 (route)"
 check_not_contains "uninstall does not print the server address" "$out" "203.0.113.7"
@@ -615,11 +618,17 @@ check_contains "uninstall removes the run directory" "$out" "rm -rf ${FAKE_ROOT}
 check_not_contains "uninstall does not look for /etc/caspian" "$out" "/etc/caspian"
 check_contains "uninstall keeps state when told to" "$out" "Keeping /var/lib/caspian."
 check_contains "uninstall keeps the account with the state" "$out" "Keeping the caspian account"
-check_not_contains "uninstall does not delete state when told to keep it" "$out" "rm -rf ${FAKE_ROOT}/sysroot/var/lib/caspian"
+if printf '%s\n' "$out" | grep -qx "would run: rm -rf ${FAKE_ROOT}/sysroot/var/lib/caspian"; then
+  fail "uninstall does not delete state when told to keep it"
+else
+  pass "uninstall does not delete state when told to keep it"
+fi
 
 out="$(env CASPIAN_FAKE_GETENT_STATUS=0 PATH="${FAKE_ROOT}/bin:${PATH}" \
   CASPIAN_SYSROOT="${FAKE_ROOT}/sysroot" bash "$UNINSTALL_SH" --dry-run --purge 2>&1)"
-check_contains "purge deletes the state directory" "$out" "rm -rf ${FAKE_ROOT}/sysroot/var/lib/caspian"
+check_contains "purge deletes the state directory" "$out" "rm -rf ${FAKE_ROOT}/sysroot/var/lib/caspian
+"
+check_contains "purge deletes the service directory" "$out" "rm -rf ${FAKE_ROOT}/sysroot/var/lib/caspian-service"
 check_contains "purge removes the account" "$out" "userdel caspian"
 
 # Without a flag and with no terminal, the answer to silence is keep.
@@ -633,12 +642,82 @@ check_contains "with no answer available, state is kept" "$out" "Keeping /var/li
 # place while telling the user the network was restored.
 journal_const="$(grep -o 'CASPIAN_NETCFG_JOURNAL="[^"]*"' "$UNINSTALL_SH" | head -1)"
 check_eq "the uninstaller looks for the name the code writes" \
-  'CASPIAN_NETCFG_JOURNAL="/var/lib/caspian/netcfg.journal"' "$journal_const"
-rm -f "${FAKE_ROOT}/sysroot/var/lib/caspian/netcfg.journal"
+  'CASPIAN_NETCFG_JOURNAL="/var/lib/caspian-service/netcfg.journal"' "$journal_const"
+rm -f "${FAKE_ROOT}/sysroot/var/lib/caspian-service/netcfg.journal"
 out="$(run_uninstaller --keep-state)"
 check_contains "no journal is not an error" "$out" "No journal"
 
+# An earlier version kept the journal in the panel's state directory. It is
+# never replayed from there; it is removed and the fact is said.
+printf '%s\n' '{"seq":1,"phase":"begin","op":"route","do":{"path":"ip","args":["route","add","x"]},"undo":{"path":"ip","args":["route","del","x"]}}' \
+  >"${FAKE_ROOT}/sysroot/var/lib/caspian/netcfg.journal"
+out="$(run_uninstaller --keep-state)"
+check_not_contains "a journal at the old place is not replayed" "$out" "would replay"
+check_contains "a journal at the old place is removed" "$out" \
+  "rm -f ${FAKE_ROOT}/sysroot/var/lib/caspian/netcfg.journal"
+check_contains "and the user is told" "$out" "was not replayed"
+
 drop_fake_machine
+
+# ---------------------------------------------------------------------------
+# 11. The privileged service's own files
+# ---------------------------------------------------------------------------
+
+section "privileged directory"
+unit="$(< "${REPO_ROOT}/packaging/caspian.service")"
+check_contains "systemd makes the service directory" "$unit" "StateDirectory=caspian-service"
+check_contains "for root only" "$unit" "StateDirectoryMode=0700"
+
+# The panel account owns the directory the first password is written into, so a
+# link that is already there must be replaced and never written through.
+seed_dir="$(mktemp -d "${TMPDIR:-/tmp}/caspian-seed.XXXXXX")"
+mkdir "${seed_dir}/state" "${seed_dir}/service" "${seed_dir}/elsewhere"
+printf 'untouched\n' >"${seed_dir}/victim"
+for target in "${seed_dir}/victim" "${seed_dir}/elsewhere" "${seed_dir}/missing"; do
+  rm -f "${seed_dir}/state/first-run-password"
+  ln -s "$target" "${seed_dir}/state/first-run-password"
+  CASPIAN_SOURCE_ONLY=1 bash -c '
+    source "$1"
+    DRY_RUN=0
+    DEST_STATE_DIR="$2/state"
+    DEST_SERVICE_DIR="$2/service"
+    DEST_PASSWORD_SEED="$2/state/first-run-password"
+    # The account names are fixed in the script, so the change of owner, which
+    # needs root, is left out here.
+    chown() { :; }
+    seed_first_run_password
+  ' _ "$INSTALL_SH" "$seed_dir" >/dev/null 2>&1 <<<""
+  seed="${seed_dir}/state/first-run-password"
+  if [ -f "$seed" ] && [ ! -L "$seed" ]; then
+    pass "the password file replaces a link to $(basename "$target")"
+  else
+    fail "the password file replaces a link to $(basename "$target")"
+  fi
+done
+check_eq "the target of the link is untouched" "untouched" "$(< "${seed_dir}/victim")"
+check_eq "nothing was written into a linked directory" "" "$(ls "${seed_dir}/elsewhere")"
+if [ -e "${seed_dir}/missing" ]; then fail "nothing was made through a dangling link"; else pass "nothing was made through a dangling link"; fi
+rm -rf "$seed_dir"
+
+mac_install="$(< "${REPO_ROOT}/packaging/darwin/install-darwin.sh")"
+mac_uninstall="$(< "${REPO_ROOT}/packaging/darwin/uninstall-darwin.sh")"
+check_contains "macOS install makes the service directory for root only" "$mac_install" \
+  'install -d -m 0700 -o root -g wheel "$SERVICE"'
+check_contains "macOS install names it" "$mac_install" "SERVICE=/var/db/caspian"
+check_contains "macOS uninstall removes it" "$mac_uninstall" "/var/db/caspian "
+
+# The Windows scripts cannot run here. These hold the two installers to the one
+# implementation of the state folder.
+win="${REPO_ROOT}/packaging/windows"
+for f in install.ps1 installer/service-install.ps1 uninstall.ps1; do
+  check_contains "${f} loads state-folder.ps1" "$(< "${win}/${f}")" "state-folder.ps1"
+done
+iss="$(< "${win}/installer/Caspian.iss")"
+check_contains "Setup ships state-folder.ps1" "$iss" 'Source: "state-folder.ps1"'
+check_not_contains "Setup does not create the state folder itself" "$iss" 'Name: "{commonappdata}\Caspian"'
+for f in "${win}/install.ps1" "${win}/uninstall.ps1" "${win}"/installer/*.ps1 "${win}/installer/Caspian.iss"; do
+  if LC_ALL=C grep -q "$(printf '\r')" "$f"; then fail "LF only in $(basename "$f")"; else pass "LF only in $(basename "$f")"; fi
+done
 
 # ---------------------------------------------------------------------------
 

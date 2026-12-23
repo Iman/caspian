@@ -102,7 +102,7 @@ Beklenen isim yayınlanıyor. Testler:
 <a id="you-get-your-wifi-back"></a>
 ### WiFi'nizi geri alırsınız
 
-Her ağ değişikliği, `/var/lib/caspian/netcfg.journal`'ye kendi koduyla birlikte yazılır.
+Her ağ değişikliği, `/var/lib/caspian-service/netcfg.journal`'ye kendi koduyla birlikte yazılır.
 ters **yapılmadan önce** ve kapatıldığında bunlar tersten tekrar oynatılır.
 kayıt bellekte değil diskte olduğundan, sonlandırılan bir işlem veya elektrik kesintisi
 onu kaybetme. Değişimin ortasında ölen bir kutu, plağa bakmadan önce kaydı tekrar oynatıyor
@@ -379,4 +379,4 @@ SNI kimlik sahtekarlığı kredileri: Windows x64'te WinDivert (LGPL-3.0) ile [p
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: cec3c304baae70d78d55833d249b11d8b1e3244db09a2b19b771a5f28b48f892 -->
+<!-- English-source-sha256: 8f4d6ea6b1e22f71404d33f3c75df1cce89daf38d59bf3a858a03473326ac253 -->

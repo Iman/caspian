@@ -251,7 +251,7 @@ func TestLayoutPortsMatchTheDocument(t *testing.T) {
 func TestLayoutPathsMatchTheDocument(t *testing.T) {
 	doc := readLayout(t)
 	l := linuxLayout()
-	for _, p := range []string{l.PrivEndpoint, l.StateDir, l.JournalPath} {
+	for _, p := range []string{l.PrivEndpoint, l.StateDir, l.ServiceDir, l.JournalPath} {
 		if !strings.Contains(doc, "`"+p+"`") {
 			t.Errorf("docs/LAYOUT.md does not name %s, which this command uses", p)
 		}
@@ -306,13 +306,14 @@ func between(t *testing.T, doc, from, to string) string {
 // files inside the state directory, and a service manager named.
 func TestThisPlatformsLayoutIsWellFormed(t *testing.T) {
 	l := layout
-	for name, p := range map[string]string{"state": l.StateDir, "journal": l.JournalPath, "first-run": l.FirstRunPasswordPath, "binary": l.BinaryPath} {
+	for name, p := range map[string]string{"state": l.StateDir, "service": l.ServiceDir, "journal": l.JournalPath, "first-run": l.FirstRunPasswordPath, "binary": l.BinaryPath} {
 		if !filepath.IsAbs(p) {
 			t.Errorf("%s path %q is not absolute", name, p)
 		}
 	}
-	if !strings.HasPrefix(l.JournalPath, l.StateDir) || !strings.HasPrefix(l.FirstRunPasswordPath, l.StateDir) {
-		t.Errorf("the journal and the first-run file must live in the state directory: %q %q in %q", l.JournalPath, l.FirstRunPasswordPath, l.StateDir)
+	if filepath.Dir(l.JournalPath) != filepath.Clean(l.ServiceDir) || !strings.HasPrefix(l.FirstRunPasswordPath, l.StateDir) {
+		t.Errorf("the journal lives in the service directory and the first-run file in the state directory: %q in %q, %q in %q",
+			l.JournalPath, l.ServiceDir, l.FirstRunPasswordPath, l.StateDir)
 	}
 	if l.PrivEndpoint == "" || l.ServiceAccount == "" || l.ServiceManager == "" || l.StartPrivilegedAdvice == "" || l.StopPrivilegedAdvice == "" {
 		t.Errorf("layout has an empty field: %+v", l)

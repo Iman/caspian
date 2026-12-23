@@ -49,6 +49,8 @@ set -euo pipefail
 
 readonly CASPIAN_BIN_PATH="/usr/local/bin/caspian"
 readonly CASPIAN_STATE_DIR="/var/lib/caspian"
+# The privileged service's own directory. Only root can write it.
+readonly CASPIAN_SERVICE_DIR="/var/lib/caspian-service"
 readonly CASPIAN_RUN_DIR="/run/caspian"
 readonly CASPIAN_DNSMASQ_RUN_DIR="/run/caspian/dnsmasq"
 readonly CASPIAN_USER="caspian"
@@ -124,6 +126,7 @@ GENERATED_PASSWORD=""
 # prefixed. On a real run the prefix is empty and these are the fixed paths.
 DEST_BIN=""
 DEST_STATE_DIR=""
+DEST_SERVICE_DIR=""
 DEST_RUN_DIR=""
 DEST_DNSMASQ_RUN_DIR=""
 DEST_UNIT_DIR=""
@@ -201,8 +204,12 @@ run() {
 # write_file writes stdin to a path with an exact mode and owner. It writes to a
 # temporary file in the same directory and renames, so an interrupted install
 # never leaves a half-written unit file that systemd would then try to parse.
+#
+# When the destination directory belongs to another account, a fifth argument
+# names a directory only root can write. The file is made there, so nothing is
+# ever written, or given away, through a name that account controls.
 write_file() {
-  local path="$1" mode="$2" owner="$3" group="$4"
+  local path="$1" mode="$2" owner="$3" group="$4" stage="${5:-}"
   local content tmp lines
   content="$(cat)"
   lines="$(printf '%s\n' "$content" | wc -l | tr -d ' ')"
@@ -211,10 +218,14 @@ write_file() {
       "$path" "$mode" "$owner" "$group" "$lines"
     return 0
   fi
-  tmp="$(mktemp "${path}.XXXXXX")"
+  tmp="$path"
+  [ -z "$stage" ] || tmp="${stage}/${path##*/}"
+  tmp="$(mktemp "${tmp}.XXXXXX")"
   printf '%s\n' "$content" >"$tmp"
   chmod "$mode" "$tmp"
   chown "${owner}:${group}" "$tmp"
+  # mv would move the file into the directory a link points to.
+  [ ! -L "$path" ] || rm -f "$path"
   mv -f "$tmp" "$path"
 }
 
@@ -650,6 +661,9 @@ ensure_directories() {
   # inside happen to be.
   run install -d -m 0700 -o "$CASPIAN_USER" -g "$CASPIAN_GROUP" "$DEST_STATE_DIR"
 
+  # 0700 root:root, for what the privileged service trusts.
+  run install -d -m 0700 -o root -g root "$DEST_SERVICE_DIR"
+
   # 0750 root:caspian. Root owns it and the panel's group can traverse it to
   # reach the socket. Nothing else can. It is on a tmpfs, so it is gone after a
   # reboot; /etc/tmpfiles.d/caspian.conf is what brings it back.
@@ -749,7 +763,7 @@ ExecStart=/usr/local/bin/caspian serve --privileged
 Restart=on-failure
 RestartSec=2s
 
-# The teardown journal on disk (/var/lib/caspian/netcfg.journal) exists
+# The teardown journal on disk (/var/lib/caspian-service/netcfg.journal) exists
 # because this stop can be a SIGKILL, and a process that has been killed cannot
 # put the routes back (design section 5.5). The generous stop timeout gives the
 # ordinary path a chance to run first.
@@ -783,11 +797,10 @@ TimeoutStopSec=20s
 #                        different-uid signal target, which needs CAP_KILL.
 #   CAP_DAC_OVERRIDE     two directories in docs/LAYOUT.md are 0700 and
 #                        owned by caspian while this service runs as root:
-#                        /var/lib/caspian, where it writes netcfg.journal and
-#                        reads the dnsmasq lease file, and /run/caspian/dnsmasq,
-#                        where it reads the pid file dnsmasq wrote after
-#                        dropping privileges. Without this, root cannot even
-#                        traverse either one.
+#                        /var/lib/caspian, where the panel keeps its state, and
+#                        /run/caspian/dnsmasq, where this service reads the pid
+#                        file dnsmasq wrote after dropping privileges. Without
+#                        this, root cannot even traverse either one.
 # CAP_CHOWN is here because the service gives /run/caspian/priv.sock to
 # root:caspian, and that ownership is what makes mode 0660 a boundary instead of
 # a decoration: it is what lets the unprivileged panel account reach the socket
@@ -808,6 +821,11 @@ NoNewPrivileges=yes
 # writing to /usr, /boot or /etc.
 ProtectSystem=strict
 ReadWritePaths=/var/lib/caspian /run/caspian
+# The service's own directory, for the teardown journal, the lease file and
+# tor's files. Only root can write it, and what this service reads back and
+# trusts is kept nowhere else. systemd makes it and keeps it writable.
+StateDirectory=caspian-service
+StateDirectoryMode=0700
 # hostapd puts its control socket here. Optional with the leading dash so that
 # a box where the directory does not exist yet still starts.
 ReadWritePaths=-/run/hostapd
@@ -2883,7 +2901,7 @@ seed_first_run_password() {
     GENERATED_PASSWORD="$(generate_password)"
   fi
   printf '%s' "$GENERATED_PASSWORD" |
-    write_file "$DEST_PASSWORD_SEED" 0600 "$CASPIAN_USER" "$CASPIAN_GROUP"
+    write_file "$DEST_PASSWORD_SEED" 0600 "$CASPIAN_USER" "$CASPIAN_GROUP" "$DEST_SERVICE_DIR"
 }
 
 # --- the uninstaller -------------------------------------------------------
@@ -3010,6 +3028,7 @@ setup_dest_paths() {
   fi
   DEST_BIN="${CASPIAN_SYSROOT}${CASPIAN_BIN_PATH}"
   DEST_STATE_DIR="${CASPIAN_SYSROOT}${CASPIAN_STATE_DIR}"
+  DEST_SERVICE_DIR="${CASPIAN_SYSROOT}${CASPIAN_SERVICE_DIR}"
   DEST_RUN_DIR="${CASPIAN_SYSROOT}${CASPIAN_RUN_DIR}"
   DEST_DNSMASQ_RUN_DIR="${CASPIAN_SYSROOT}${CASPIAN_DNSMASQ_RUN_DIR}"
   DEST_UNIT_DIR="${CASPIAN_SYSROOT}${CASPIAN_UNIT_DIR}"

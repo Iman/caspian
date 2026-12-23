@@ -56,7 +56,7 @@ func resetPanelPassword(args []string, in io.Reader, out, errOut io.Writer) int 
 		fmt.Fprintln(errOut, "caspian: no existing installation; use first-run setup")
 		return exitError
 	}
-	fi, err := os.Stat(filepath.Join(stateDir, state.FileName))
+	fi, err := os.Lstat(filepath.Join(stateDir, state.FileName))
 	if err != nil {
 		fmt.Fprintln(errOut, "caspian: cannot read state ownership:", err)
 		return exitError

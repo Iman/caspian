@@ -49,6 +49,7 @@ func servePrivileged(ctx context.Context, log *slog.Logger) error {
 		Country:      plat.country,
 		JournalPath:  journalPath,
 		TorDataDir:   layout.TorDataDir,
+		CheckStorage: func() error { return prepareServiceDir(serviceDir) },
 		SocksPort:    socksPort,
 		LocalDNSPort: localDNSPort,
 		DNSPort:      dnsPort,
@@ -71,6 +72,8 @@ func servePrivileged(ctx context.Context, log *slog.Logger) error {
 	// else's box. Doing it before the socket is opened means no caller can ask
 	// for anything while the machine is in that state.
 	// ---------------------------------------------------------------------
+	dropOldJournal(stateDir, log)
+
 	rep, err := svc.ReplayJournal(ctx)
 	if err != nil {
 		// Not fatal, and the reasoning is worth writing down. An error here is

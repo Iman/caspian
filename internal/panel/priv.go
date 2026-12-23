@@ -268,6 +268,9 @@ const (
 	// FaultPermissionDenied means the privileged side was not allowed to do
 	// something it needs to do.
 	FaultPermissionDenied Fault = "permission-denied"
+	// FaultUnsafeFolder means another account can change the privileged
+	// service's own directory, so the service reads and applies nothing.
+	FaultUnsafeFolder Fault = "unsafe-folder"
 
 	// FaultSoftwareMissing means a program the box depends on is not
 	// installed.
