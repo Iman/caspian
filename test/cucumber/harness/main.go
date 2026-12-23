@@ -1016,7 +1016,7 @@ func (noCloseReader) Close() error { return nil }
 var exportedKeys = []panel.Key{
 	panel.MsgParseKey, panel.MsgParsePeers, panel.MsgParseRoute, panel.MsgParseSetting,
 	panel.MsgFaultWindowsTooOld,
-	panel.MsgTorStartNote, panel.MsgTorMissing, panel.MsgParseValue, panel.MsgUnencryptedNote,
+	panel.MsgTorStartNote, panel.MsgTorMissing, panel.MsgParseValue, panel.MsgParseSnowflake, panel.MsgUnencryptedNote,
 	panel.MsgCountryMissing, panel.MsgCountryAdvice,
 	panel.MsgAppName,
 	panel.MsgSkipToMain,

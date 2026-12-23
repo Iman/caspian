@@ -43,19 +43,19 @@ Feature: Pasting the newer methods and formats over HTTP
     Then response body should carry the message "<message>"
 
     Examples:
-      | paste                                 | message                      |
-      | a WireGuard file with two peers       | problem.parse.peers.advice   |
-      | a WireGuard file with a truncated key | problem.parse.key.advice     |
-      | a chained sing-box server             | problem.parse.setting.advice |
-      | a SIP008 server with a plugin         | problem.parse.setting.advice |
-      | a ShadowTLS version 1 pair                 | problem.parse.setting.advice |
-      | a NaiveProxy link without a password       | problem.parse.value.advice   |
-      | a mieru link with an unknown setting       | problem.parse.setting.advice |
-      | a Juicity link with a broken id            | problem.parse.value.advice   |
-      | a Hysteria 1 faketcp link                  | problem.parse.setting.advice |
-      | a ShadowsocksR link with an unknown cipher | problem.parse.value.advice   |
-      | a snowflake bridge line                    | problem.parse.value.advice   |
-      | a DNS tunnel object without a key          | problem.parse.value.advice   |
+      | paste                                      | message                        |
+      | a WireGuard file with two peers            | problem.parse.peers.advice     |
+      | a WireGuard file with a truncated key      | problem.parse.key.advice       |
+      | a chained sing-box server                  | problem.parse.setting.advice   |
+      | a SIP008 server with a plugin              | problem.parse.setting.advice   |
+      | a ShadowTLS version 1 pair                 | problem.parse.setting.advice   |
+      | a NaiveProxy link without a password       | problem.parse.value.advice     |
+      | a mieru link with an unknown setting       | problem.parse.setting.advice   |
+      | a Juicity link with a broken id            | problem.parse.value.advice     |
+      | a Hysteria 1 faketcp link                  | problem.parse.setting.advice   |
+      | a ShadowsocksR link with an unknown cipher | problem.parse.value.advice     |
+      | a snowflake bridge line                    | problem.parse.snowflake.advice |
+      | a DNS tunnel object without a key          | problem.parse.value.advice     |
 
   @ready @api-paste-persian
   Scenario: in Persian a two-peer file is refused in Persian
