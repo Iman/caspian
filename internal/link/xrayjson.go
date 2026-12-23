@@ -181,7 +181,10 @@ func checkStreamOptions(raw []byte) error {
 	if json.Unmarshal(raw, &options) != nil {
 		return ErrNoLink
 	}
-	return options.check()
+	if err := options.check(); err != nil {
+		return err
+	}
+	return checkLocalUse(raw)
 }
 
 func (o *streamOptions) check() error {

@@ -410,5 +410,8 @@ func loadConfig(configJSON []byte) (*coreConfig, error) {
 	if err := restore(cfg); err != nil {
 		return nil, err
 	}
+	if namesLocalFile(cfg) {
+		return nil, errLocalFile
+	}
 	return cfg, own.Install(cfg)
 }
