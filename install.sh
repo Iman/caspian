@@ -1914,6 +1914,7 @@ noted in brackets.
     github.com/pion/logging                     MIT
     github.com/pion/stun/v3                     MIT
     github.com/pion/transport/v4                MIT
+    github.com/pion/transport/v5                MIT
     github.com/pires/go-proxyproto              Apache-2.0
     github.com/pkg/errors                       BSD-2-Clause
     github.com/quic-go/qpack                    MIT
