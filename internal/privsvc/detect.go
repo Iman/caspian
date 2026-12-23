@@ -4,6 +4,7 @@
 package privsvc
 
 import (
+	"net/netip"
 	"time"
 
 	"caspianbyoc.org/caspian/internal/hotspot"
@@ -91,10 +92,16 @@ func detectionFrom(f netcfg.Facts, plan *netcfg.Plan, country string, fault pane
 	// back from the interface is what makes that true by measurement rather
 	// than by this package remembering to blank it.
 	d.HotspotAddress = firstIPv4(f, plan.Hotspot)
-	if plan.Platform == netcfg.PlatformDarwin {
+	switch plan.Platform {
+	case netcfg.PlatformDarwin:
 		// Internet Sharing puts the gateway on its bridge, never on en0.
 		// en0 can retain an upstream DHCP address even while sharing.
 		d.HotspotAddress = firstIPv4(f, "bridge100")
+	case netcfg.PlatformWindows:
+		// plan.Hotspot names the physical radio, which holds the address of
+		// the network it is joined to. Mobile Hotspot puts the gateway on a
+		// virtual adapter, so only the gateway itself counts, wherever it is.
+		d.HotspotAddress = presentAddress(f, plan.HotspotGateway)
 	}
 	return d
 }
@@ -112,6 +119,18 @@ func firstIPv4(f netcfg.Facts, name string) string {
 		a := p.Addr().Unmap()
 		if a.Is4() && !a.IsLoopback() && !a.IsLinkLocalUnicast() {
 			return a.String()
+		}
+	}
+	return ""
+}
+
+// presentAddress returns want when some interface holds it, or "".
+func presentAddress(f netcfg.Facts, want netip.Addr) string {
+	for _, l := range f.Links {
+		for _, p := range l.Prefixes {
+			if p.Addr() == want {
+				return want.String()
+			}
 		}
 	}
 	return ""

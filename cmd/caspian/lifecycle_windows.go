@@ -9,6 +9,7 @@ import (
 	"context"
 	"os"
 	"os/signal"
+	"time"
 
 	"golang.org/x/sys/windows/svc"
 )
@@ -26,42 +27,35 @@ func serviceContext(role string) (context.Context, context.CancelFunc) {
 		return signal.NotifyContext(context.Background(), os.Interrupt)
 	}
 	ctx, cancel := context.WithCancel(context.Background())
-	h := &scmHandler{cancel: cancel, done: make(chan struct{})}
+	stop := newServiceStop(cancel)
 	go func() {
-		// svc.Run blocks until the handler's Execute returns, which it does
-		// once the role has exited (Wait is called from main via cancel).
-		_ = svc.Run(role, h)
+		// svc.Run returns after the handler's Execute has returned and Stopped
+		// has been reported, or at once if it could not reach the dispatcher.
+		_ = svc.Run(role, &scmHandler{stop})
+		close(stop.returned)
 	}()
-	return ctx, func() {
-		cancel()
-		close(h.done)
-	}
+	return ctx, func() { stop.finish(stoppedReportLimit) }
 }
 
-type scmHandler struct {
-	cancel context.CancelFunc
-	done   chan struct{}
-}
+// stoppedReportLimit bounds the wait for Stopped to reach the service manager.
+const stoppedReportLimit = 10 * time.Second
+
+type scmHandler struct{ stop *serviceStop }
 
 func (h *scmHandler) Execute(_ []string, r <-chan svc.ChangeRequest, s chan<- svc.Status) (bool, uint32) {
 	const accepted = svc.AcceptStop | svc.AcceptShutdown
 	s <- svc.Status{State: svc.Running, Accepts: accepted}
-	for {
-		select {
-		case c := <-r:
-			switch c.Cmd {
-			case svc.Interrogate:
-				s <- c.CurrentStatus
-			case svc.Stop, svc.Shutdown:
-				s <- svc.Status{State: svc.StopPending}
-				h.cancel()
-				<-h.done
-				s <- svc.Status{State: svc.Stopped}
-				return false, 0
-			}
-		case <-h.done:
-			s <- svc.Status{State: svc.Stopped}
+	for c := range r {
+		switch c.Cmd {
+		case svc.Interrogate:
+			s <- c.CurrentStatus
+		case svc.Stop, svc.Shutdown:
+			s <- svc.Status{State: svc.StopPending}
+			h.stop.request()
+			<-h.stop.done
+			// svc.Run reports Stopped when this returns.
 			return false, 0
 		}
 	}
+	return false, 0
 }
