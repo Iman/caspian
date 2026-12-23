@@ -32,7 +32,7 @@ AGPL-3.0-or-later، با سه عبارت اضافی تحت بخش 7. هر سه �
 هدف از جمله تجاری کاری که ممکن است انجام ندهید جمع آوری پول در این است
 نام نویسندگان
 
-دلیل انتخاب AGPL به جای GPL این است که این برنامه معمولاً به صورت سرویسی اجرا می‌شود که دیگران به آن وصل می‌شوند، و بخش 13 فاصله‌ای را می‌بندد که GPL ساده باز می‌گذارد. مجوز آسان‌گیر هم ممکن نیست، چون فایل اجرایی کد GPL-3.0-or-later را به صورت ایستا پیوند می‌دهد: `github.com/sagernet/sing`، `github.com/sagernet/sing-quic` و `github.com/anytls/sing-anytls`. پس اثر ترکیبی باید با شرایط خانواده GPL باشد و MIT یا Apache-2.0 برای آن در دسترس نیست. روش‌ها و قالب‌های تازه در شاخه main هستند، در v0.2.14 نیستند و با انتشار بعدی می‌آیند.
+دلیل انتخاب AGPL به جای GPL این است که این برنامه معمولاً به صورت سرویسی اجرا می‌شود که دیگران به آن وصل می‌شوند، و بخش 13 فاصله‌ای را می‌بندد که GPL ساده باز می‌گذارد. مجوز آسان‌گیر هم ممکن نیست، چون فایل اجرایی کد GPL-3.0-or-later را به صورت ایستا پیوند می‌دهد: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`، `github.com/sagernet/sing-quic` و `github.com/anytls/sing-anytls`. پس اثر ترکیبی باید با شرایط خانواده GPL باشد و MIT یا Apache-2.0 برای آن در دسترس نیست. روش‌ها و قالب‌های تازه در شاخه main هستند، در v0.2.14 نیستند و با انتشار بعدی می‌آیند.
 
 <a id="built-on"></a>
 ## ساخته شده بر روی
@@ -51,6 +51,13 @@ xray-core، و تجزیه کننده اشتراک لینک XTLS است. هیچک
 | [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 و AnyTLS، و دلیل کپی‌لفت بودن این پروژه |
 | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | پشته QUIC که TUIC روی آن اجرا می‌شود |
+| [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
+| [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
+| [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) | GPL-3.0-or-later | ShadowTLS |
+| [vaydns](https://github.com/net2share/vaydns) | CC0-1.0 | DNS (dnstt, VayDNS) |
+| [kcp-go](https://github.com/xtaci/kcp-go), [smux](https://github.com/xtaci/smux) | MIT | DNS (dnstt, VayDNS) |
+| [juicity](https://github.com/juicity/juicity) v0.5.0, Copyright (c) 2023 juicity | AGPL-3.0 | Juicity |
+| [daeuniverse/outbound](https://github.com/daeuniverse/outbound) c607702d1c85, Copyright (c) 2022-2024 daeuniverse Organization | AGPL-3.0 | Juicity |
 | [netlink](https://github.com/vishvananda/netlink) | Apache-2.0 | رابط ها، آدرس ها و مسیرها |
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | مدیریت پیام DNS |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | حمل و نقل WebSocket |
@@ -109,4 +116,4 @@ xray-core، و تجزیه کننده اشتراک لینک XTLS است. هیچک
 </div>
 
 
-<!-- English-source-sha256: d9583f8f9ce4f73724308bae46e32450b1e54eab2b7ec40f80e3b43e942b6e13 -->
+<!-- English-source-sha256: 7db296f4ff6601bb0bece24d76b6d00102ee5b984048325e16267d9860c056a5 -->

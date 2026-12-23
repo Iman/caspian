@@ -6,6 +6,7 @@ package xcfg
 import (
 	"bytes"
 	"encoding/json"
+	"net"
 	"net/netip"
 
 	"caspianbyoc.org/caspian/internal/link"
@@ -303,7 +304,18 @@ func Build(o Options) ([]byte, error) {
 		OutboundTag: TagProxy,
 	})
 
-	return assemble(o, outbounds, rules, hosts)
+	if !o.Link.CarriesUDP() {
+		// A resolver asked over UDP would never answer: these methods carry
+		// TCP only. "tcp://" is routed like any other query, through the
+		// tunnel; "tcp+local://" would not be.
+		servers := make([]string, len(o.DNS.Servers))
+		for i, s := range o.DNS.Servers {
+			servers[i] = "tcp://" + net.JoinHostPort(s, "53")
+		}
+		return assemble(o, outbounds, rules, hosts, servers)
+	}
+
+	return assemble(o, outbounds, rules, hosts, o.DNS.Servers)
 }
 
 // BuildFailClosed composes the configuration for when there is no usable
@@ -332,14 +344,14 @@ func BuildFailClosed(o Options) ([]byte, error) {
 		Network:     "tcp,udp",
 		OutboundTag: TagBlock,
 	}}
-	return assemble(o, outbounds, rules, nil)
+	return assemble(o, outbounds, rules, nil, o.DNS.Servers)
 }
 
 // assemble marshals the parts into the final document.
 //
 // hosts is the dns.hosts mapping, nil for every document except one whose link
 // names its server by a domain and was given the pinned addresses for it.
-func assemble(o Options, outbounds []any, rules []rule, hosts map[string][]string) ([]byte, error) {
+func assemble(o Options, outbounds []any, rules []rule, hosts map[string][]string, servers []string) ([]byte, error) {
 	inbounds := []any{}
 	if !o.TUN.Disabled {
 		inbounds = append(inbounds, tunInbound{
@@ -379,7 +391,7 @@ func assemble(o Options, outbounds []any, rules []rule, hosts map[string][]strin
 			DNSLog:   false,
 		},
 		DNS: dnsSection{
-			Servers:       o.DNS.Servers,
+			Servers:       servers,
 			Hosts:         hosts,
 			QueryStrategy: string(o.DNS.Strategy),
 			// Set explicitly so a routing rule can name the DNS app's own

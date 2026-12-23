@@ -26,14 +26,18 @@
 یک گزارش را بخوانید یا یک فایل را ویرایش کنید. پس از نصب، هر عملی در قسمت انجام می شود
 پانل. به [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md)، بخش‌های 5.1 و 5.2 مراجعه کنید.
 
-موتور xray-core v26.4.15 (نسخه ماژول Go نسخه `v1.260327.1-0.20260415235634-c5edc122b70e`) است، به جای اینکه به باینری متصل شود
+موتور xray-core v26.11.9 (نسخه ماژول Go نسخه `v1.260327.1-0.20261109052709-676eaf66f8f0`) است، به جای اینکه به باینری متصل شود
 دانلود شده است. تجزیه کننده پیوند اشتراکی، بسته MIT `share` از XTLS/libXray است،
 عرضه شده در برچسب v26.3.27 تحت `third_party/libxray-share/` با مجوز خاص خود
 در کنار آن نگه داشته شد
 
-`supportedSchemes` در [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) ده طرح را می‌پذیرد: `vless`، از جمله REALITY، به علاوه `vmess`، `trojan`، `ss`، `socks`، `hysteria2`، `hy2`، `tuic`، `anytls` و `wireguard`. هر چیز دیگری، از جمله `ssr`، با نام رد می‌شود. فایل‌های `.conf` از WireGuard و AmneziaWG، sing-box JSON و SIP008 در همان کادر پیست می‌شوند.
+`supportedSchemes` در [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) شانزده طرح را می‌پذیرد: `vless`، از جمله REALITY، به علاوه `vmess`، `trojan`، `ss`، `socks`، `hysteria2`، `hy2`، `naive+https`, `mierus`, `mieru`, `juicity`, `hysteria`, `ssr`, `tuic`، `anytls` و `wireguard`. هر چیز دیگری، از جمله `snell`، با نام رد می‌شود. فایل‌های `.conf` از WireGuard و AmneziaWG، sing-box JSON و SIP008 در همان کادر پیست می‌شوند.
 
 روش‌ها و قالب‌های تازه در شاخه main هستند، در v0.2.14 نیستند و با انتشار بعدی می‌آیند.
+
+هشت روش دیگر هم پیست و اجرا می‌شوند: NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، Tor با پل و تونل DNS. این روش‌ها فقط روی loopback اثبات شده‌اند، نه روی سخت‌افزار، هات‌اسپات واقعی یا با ارائه‌دهنده واقعی. Tor را خودتان باید نصب کنید؛ کاسپین آن را همراه ندارد و دانلود نمی‌کند. ShadowTLS، NaiveProxy، تونل DNS و Tor ترافیک UDP را حمل نمی‌کنند. Mieru به ساعت درست نیاز دارد. ShadowsocksR حفاظت امروزی ندارد و رمز `none` در آن هیچ چیز را رمز نمی‌کند. NaiveProxy در اینجا Chromium نیست و راحت‌تر شناخته می‌شود. `juicity-server` بسته‌های UDP را به 2048 بایت کوتاه می‌کند.
+
+کانفیگ بدون رمزگذاری هم اجرا می‌شود: VLESS به سرور عمومی بدون TLS، REALITY یا VLESS Encryption، SOCKS به سرور عمومی، و ShadowsocksR با رمز `none`. پنل هشدار می‌دهد که ارائه‌دهنده اینترنت می‌تواند نام و نشانی سایت‌هایی را که باز می‌کنید ببیند، اطلاعات ورود داخل کانفیگ را کپی کند و هر صفحه‌ای را که HTTPS نیست بخواند. کانفیگی با TLS یا REALITY بخواهید. جعل SNI و تقسیم TLS برای چنین کانفیگی رد می‌شوند.
 
 <a id="what-it-needs"></a>
 ## آنچه نیاز دارد
@@ -102,4 +106,4 @@ WiFi.** درایور `brcmfmac` `iw phy phy0 interface add ap0 type __ap` را �
 </div>
 
 
-<!-- English-source-sha256: 99e6e051699c4f855b6d73f64ac61c94bcca194d4c1b9d937827e9c68498b536 -->
+<!-- English-source-sha256: 72a3587e0f911df841df2216d3c5e1435738221c6d3be4f035317e1bf1943098 -->

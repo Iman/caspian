@@ -127,6 +127,11 @@ func parseOutbounds(raw string) (*parsed, error) {
 		p.add("", ob, err)
 		return p, nil
 	}
+	// Before the scheme and JSON tests: an IPv6 bridge line starts like an
+	// array, and several bridge lines are one entry.
+	if lines := bridgeLines(text); len(lines) != 0 {
+		return parseBridges(lines), nil
+	}
 	if err := checkScheme(text); err != nil {
 		return nil, err
 	}
@@ -140,6 +145,9 @@ func parseOutbounds(raw string) (*parsed, error) {
 			return p, nil
 		}
 		if p, ok := readSIP008(text); ok {
+			return p, nil
+		}
+		if p, ok := readOwnJSON(text); ok {
 			return p, nil
 		}
 		return parseXrayJSON(text)
@@ -166,6 +174,9 @@ func parseShareText(text string) (*parsed, error) {
 	// refused is filled by the vendored parser, one slot per accepted URI. It
 	// stays empty for a Clash profile.
 	var refused []error
+	// restore undoes the parser's second decoding of a password, one slot per
+	// accepted URI, nil where there is nothing to undo.
+	var restore []func(*conf.OutboundDetourConfig)
 	dropped := 0
 	if rest != "" {
 		// The vendored parser's errors quote the user's input, so its error
@@ -177,9 +188,15 @@ func parseShareText(text string) (*parsed, error) {
 				err = checkStreamOptions([]byte(q.Get("extra")))
 			}
 			refused = append(refused, err)
+			restore = append(restore, passwordOfLink(u))
 		})
 		if err == nil && cfg != nil {
 			outbounds = cfg.OutboundConfigs
+		}
+		for i := range outbounds {
+			if i < len(restore) && restore[i] != nil {
+				restore[i](&outbounds[i])
+			}
 		}
 		dropped = droppedLines(rest, len(outbounds))
 	}
@@ -202,6 +219,24 @@ func parseShareText(text string) (*parsed, error) {
 		p.add(extra.names[i], ob, extra.refused[i])
 	}
 	return p, nil
+}
+
+// passwordOfLink returns what puts back the password of a trojan or hysteria2
+// link, or nil for any other. url has already decoded the user part, so a "+"
+// in it is a "+"; see restorePassword.
+func passwordOfLink(u *url.URL) func(*conf.OutboundDetourConfig) {
+	kind := strings.ToLower(u.Scheme)
+	if kind == "hy2" {
+		kind = "hysteria2"
+	}
+	if (kind != "trojan" && kind != "hysteria2") || u.User == nil {
+		return nil
+	}
+	password := u.User.Username()
+	if rest, ok := u.User.Password(); ok {
+		password += ":" + rest
+	}
+	return func(ob *conf.OutboundDetourConfig) { restorePassword(ob, kind, password) }
 }
 
 // linkAt builds the Link for outbound i, applying the corrections this package

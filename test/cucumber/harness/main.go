@@ -392,6 +392,23 @@ func (h *harness) control(w http.ResponseWriter, r *http.Request) {
 		app.priv.FailStartWith(fault)
 		writeJSON(w, 200, map[string]bool{"ok": true})
 
+	case "/__control/start-fault":
+		var body struct {
+			Fault panel.Fault `json:"fault"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil || body.Fault == "" {
+			writeJSON(w, 400, map[string]string{"error": "a fault is required"})
+			return
+		}
+		h.mu.RLock()
+		app := h.cur
+		h.mu.RUnlock()
+		if app.defect.startFaultLost {
+			body.Fault = panel.FaultNone
+		}
+		app.priv.FailStartWith(body.Fault)
+		writeJSON(w, 200, map[string]bool{"ok": true})
+
 	case "/__control/state":
 		var body controlState
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
@@ -520,6 +537,7 @@ func writeJSON(w http.ResponseWriter, code int, body any) {
 
 type defect struct {
 	windowsSupportReversed bool
+	startFaultLost         bool
 	anyPasswordAccepted    bool
 	everyPasswordRejected  bool
 	alwaysEnglish          bool
@@ -568,6 +586,7 @@ type defect struct {
 var defectsByName = map[string]defect{
 	"":                         {},
 	"windows-support-reversed": {windowsSupportReversed: true},
+	"start-fault-lost":         {startFaultLost: true},
 
 	"any-password-accepted":   {anyPasswordAccepted: true},
 	"every-password-rejected": {everyPasswordRejected: true},
@@ -997,6 +1016,7 @@ func (noCloseReader) Close() error { return nil }
 var exportedKeys = []panel.Key{
 	panel.MsgParseKey, panel.MsgParsePeers, panel.MsgParseRoute, panel.MsgParseSetting,
 	panel.MsgFaultWindowsTooOld,
+	panel.MsgTorStartNote, panel.MsgTorMissing, panel.MsgParseValue, panel.MsgUnencryptedNote,
 	panel.MsgCountryMissing, panel.MsgCountryAdvice,
 	panel.MsgAppName,
 	panel.MsgSkipToMain,

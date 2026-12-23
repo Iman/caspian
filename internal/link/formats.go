@@ -18,8 +18,8 @@ import (
 
 // Three documents that list servers: sing-box JSON
 // (https://sing-box.sagernet.org/configuration/), SIP008
-// (https://shadowsocks.org/doc/sip008.html) and the wireguard, tuic and anytls
-// proxies of a Clash profile (https://wiki.metacubex.one/en/config/proxies/),
+// (https://shadowsocks.org/doc/sip008.html) and the wireguard, tuic, anytls,
+// mieru, ssr, hysteria and shadow-tls of a Clash profile (https://wiki.metacubex.one/en/config/proxies/),
 // which the vendored Clash reader skips.
 //
 // From each only the servers are taken. Routing, DNS, inbounds and groups are
@@ -94,7 +94,23 @@ func readSingBox(text string) (*parsed, bool) {
 		return nil, false
 	}
 	p := &parsed{}
+	// A shadowsocks outbound that detours through a shadowtls one describes
+	// one server with it, so the pair is one entry.
+	shadowTLS, joined := map[string]map[string]any{}, map[string]bool{}
 	for _, o := range all {
+		if tag, ok := o["tag"].(string); ok && o["type"] == "shadowtls" {
+			shadowTLS[tag] = o
+		}
+	}
+	for _, o := range all {
+		if tag, ok := o["detour"].(string); ok && o["type"] == "shadowsocks" && shadowTLS[tag] != nil {
+			joined[tag] = true
+		}
+	}
+	for _, o := range all {
+		if tag, ok := o["tag"].(string); ok && o["type"] == "shadowtls" && joined[tag] {
+			continue
+		}
 		f := newFields(o)
 		kind := f.str("type")
 		switch kind {
@@ -105,7 +121,17 @@ func readSingBox(text string) (*parsed, bool) {
 		// How sing-box itself resolves and dials; this box does its own.
 		f.ignore("domain_resolver", "domain_strategy", "connect_timeout",
 			"tcp_fast_open", "tcp_multi_path", "udp_fragment", "udp_timeout")
-		ob, err := singBoxOutbound(kind, f)
+		var ob conf.OutboundDetourConfig
+		var err error
+		if tag, _ := o["detour"].(string); kind == "shadowsocks" && shadowTLS[tag] != nil {
+			f.ignore("detour", "type", "tag")
+			through := newFields(shadowTLS[tag])
+			through.ignore("type", "tag", "domain_resolver", "domain_strategy", "connect_timeout",
+				"tcp_fast_open", "tcp_multi_path", "udp_fragment", "udp_timeout")
+			ob, err = singBoxShadowTLS(f, through)
+		} else {
+			ob, err = singBoxOutbound(kind, f)
+		}
 		p.add(name, ob, err)
 	}
 	return p, true
@@ -117,6 +143,12 @@ func singBoxOutbound(kind string, f *fields) (conf.OutboundDetourConfig, error) 
 		return singBoxWireGuard(f)
 	}
 	host, port := f.str("server"), f.num("server_port", 65535)
+	switch kind {
+	case "naive":
+		return singBoxNaive(f, host, port)
+	case "hysteria":
+		return singBoxHysteria(f, host, port)
+	}
 	q := url.Values{}
 	var scheme, user string
 	switch kind {
@@ -198,6 +230,7 @@ func singBoxOutbound(kind string, f *fields) (conf.OutboundDetourConfig, error) 
 // The vendored parser reads both with QueryUnescape after url has decoded them
 // (third_party/libxray-share/parse_share.go, trojanOutbound and
 // hysteriaOutbound), so a "+" comes out as a space however it was escaped.
+// Pasted links (list.go) and sing-box documents both come through here.
 func restorePassword(ob *conf.OutboundDetourConfig, kind, password string) {
 	switch kind {
 	case "trojan":
@@ -414,6 +447,9 @@ func clashOwn(text string) *parsed {
 	}
 	for _, m := range d.Proxies {
 		kind, _ := m["type"].(string)
+		if kind == "ss" && m["plugin"] == "shadow-tls" {
+			kind = "shadow-tls"
+		}
 		var build func(*fields) (conf.OutboundDetourConfig, error)
 		switch kind {
 		case "wireguard":
@@ -422,6 +458,14 @@ func clashOwn(text string) *parsed {
 			build = clashTUIC
 		case "anytls":
 			build = clashAnyTLS
+		case "shadow-tls":
+			build = clashShadowTLS
+		case "mieru":
+			build = clashMieru
+		case "ssr":
+			build = clashSSR
+		case "hysteria":
+			build = clashHysteria
 		default:
 			continue
 		}

@@ -313,7 +313,7 @@ func (b *bind) socket() (net.Conn, error) {
 	}
 	ctx, cancel := context.WithTimeout(b.h.ctx, dialTimeout)
 	defer cancel()
-	conn, err := b.h.open(ctx, xnet.Network_UDP)
+	conn, err := b.h.open(ctx, b.h.serverDest(xnet.Network_UDP))
 	if err != nil {
 		return nil, err
 	}

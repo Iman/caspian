@@ -131,7 +131,7 @@ func (t tuicTunnel) Close() error { return t.client.CloseWithError(os.ErrClosed)
 type sockets struct{ h *Handler }
 
 func (s sockets) DialContext(ctx context.Context, _ string, _ M.Socksaddr) (net.Conn, error) {
-	return s.h.open(ctx, xnet.Network_UDP)
+	return s.h.open(ctx, s.h.serverDest(xnet.Network_UDP))
 }
 
 func (s sockets) ListenPacket(context.Context, M.Socksaddr) (net.PacketConn, error) {
@@ -178,7 +178,7 @@ func parseAnyTLS(o outbound) (*method, error) {
 			DialOut: func(context.Context) (net.Conn, error) {
 				ctx, cancel := context.WithTimeout(h.ctx, dialTimeout)
 				defer cancel()
-				return h.open(ctx, xnet.Network_TCP)
+				return h.open(ctx, h.serverDest(xnet.Network_TCP))
 			},
 		})
 		if err != nil {

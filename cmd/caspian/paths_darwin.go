@@ -15,13 +15,16 @@ package main
 func platformLayout() layoutTable {
 	const stateDir = "/Library/Application Support/Caspian"
 	return layoutTable{
-		ServiceAccount:        "_caspian",
-		ServiceGroup:          "_caspian",
-		PrivEndpoint:          "/var/run/caspian/priv.sock",
-		RuntimeDir:            "/var/run/caspian",
-		StateDir:              stateDir,
-		FirstRunPasswordPath:  stateDir + "/first-run-password",
-		JournalPath:           stateDir + "/netcfg.journal",
+		ServiceAccount:       "_caspian",
+		ServiceGroup:         "_caspian",
+		PrivEndpoint:         "/var/run/caspian/priv.sock",
+		RuntimeDir:           "/var/run/caspian",
+		StateDir:             stateDir,
+		FirstRunPasswordPath: stateDir + "/first-run-password",
+		JournalPath:          stateDir + "/netcfg.journal",
+		// Not under stateDir: tor installed by Homebrew runs as the person
+		// who installed it, and stateDir lets nobody but _caspian through.
+		TorDataDir:            "/var/db/caspian-tor",
 		BinaryPath:            "/usr/local/bin/caspian",
 		ServiceManager:        "launchd",
 		StartPrivilegedAdvice: "sudo launchctl kickstart -k system/org.caspianbyoc.caspian",

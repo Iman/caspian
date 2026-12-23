@@ -110,10 +110,13 @@ func (s *Service) netOptionsFor(req panel.StartRequest, socksPort uint16) (netcf
 // SNI forwarder's loopback link, which is one.
 //
 // tunnel carries 2 more facts from the same plan. See tunnelFacts.
-func (s *Service) engineDocument(l *link.Link, req panel.StartRequest, netOpts netcfg.Options, pinned []netip.Addr, tunnel tunnelFacts) ([]byte, error) {
+func (s *Service) engineDocument(l *link.Link, req panel.StartRequest, netOpts netcfg.Options, pinned []netip.Addr, tunnel tunnelFacts, pinnedHosts ...map[string][]netip.Addr) ([]byte, error) {
 	o := xcfg.Defaults()
 	o.Link = l
 	o.PinnedServer = pinned
+	if len(pinnedHosts) != 0 {
+		o.PinnedHosts = pinnedHosts[0]
+	}
 	o.TUN.Disabled = s.cfg.TUNDisabled
 	o.TUN.Name = netOpts.TunName
 	o.TUN.Subnet = tunnel.subnet

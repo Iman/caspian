@@ -45,6 +45,24 @@ internal/link          ^TestEmittedConfigPassesEngineValidate$
 # One accepted and one refused paste for each of WireGuard, AmneziaWG, TUIC,
 # AnyTLS, sing-box JSON and SIP008.
 internal/link          ^TestEachNewInputHasAnAcceptedAndARefusedCase$
+# And for ShadowTLS, NaiveProxy, mieru, Juicity, Hysteria 1, the DNS tunnel,
+# ShadowsocksR and Tor.
+internal/link          ^TestEachClientMethodHasAnAcceptedAndARefusedCase$
+
+# A config with no encryption still loads, with its own address, and is named.
+internal/engine        ^TestUnencryptedProxiesLoadWithTheirOwnAddress$
+internal/link          ^TestUnencryptedNamesTheConfigsAnyoneCanRead$
+
+# The client packages under internal/outbound: each one refuses a broken
+# configuration before it would open a socket.
+internal/outbound/dnstunnel  ^TestValidate$
+internal/outbound/hysteria1  ^TestValidate$
+internal/outbound/juicity    ^TestValidate$
+internal/outbound/mieru      ^TestValidate$
+internal/outbound/naive      ^TestValidate$
+internal/outbound/shadowtls  ^TestValidate$
+internal/outbound/ssr        ^TestValidate$
+internal/outbound/tor        ^TestValidate$
 
 # The engine's own lifecycle. If this fails the appliance cannot start at all.
 internal/engine        ^TestStartAndStop$|^TestStopBeforeStartIsNotAnError$

@@ -46,6 +46,8 @@ type layoutTable struct {
 	StateDir             string
 	FirstRunPasswordPath string
 	JournalPath          string
+	// TorDataDir is where tor keeps its files. Empty means beside the journal.
+	TorDataDir string
 
 	// BinaryPath is where the installer puts this binary.
 	BinaryPath string

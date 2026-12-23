@@ -48,6 +48,7 @@ func servePrivileged(ctx context.Context, log *slog.Logger) error {
 		TunName:      plat.tunName,
 		Country:      plat.country,
 		JournalPath:  journalPath,
+		TorDataDir:   layout.TorDataDir,
 		SocksPort:    socksPort,
 		LocalDNSPort: localDNSPort,
 		DNSPort:      dnsPort,

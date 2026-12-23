@@ -8,12 +8,15 @@ import (
 	"crypto/x509"
 	"errors"
 	"log/slog"
+	"net"
 	"net/netip"
+	"path/filepath"
 	"time"
 
 	"caspianbyoc.org/caspian/internal/engine"
 	"caspianbyoc.org/caspian/internal/hotspot"
 	"caspianbyoc.org/caspian/internal/netcfg"
+	"caspianbyoc.org/caspian/internal/outbound/tor"
 	"caspianbyoc.org/caspian/internal/snispoof"
 	"caspianbyoc.org/caspian/internal/xcfg"
 )
@@ -65,6 +68,16 @@ type Reachability interface {
 // environment: cmd/caspian reads docs/LAYOUT.md and passes the values in, so
 // that no package hardcodes a value it does not own.
 type Config struct {
+	// TorDataDir is where tor keeps its files. Empty means a "tor" directory
+	// beside the journal. Every directory above it must let through the
+	// account tor runs as, which on macOS is the one that installed it.
+	TorDataDir string
+
+	// CheckTor says whether tor and the transport the bridges need are there
+	// to run. nil means the real look-up in internal/outbound/tor. Tests can
+	// supply a fake.
+	CheckTor func(tor.Config) error
+
 	// StartSNI owns the optional raw-packet forwarder. Tests can supply a fake.
 	StartSNI SNIStarter
 	// Runner executes the network commands. Required.
@@ -214,6 +227,12 @@ func (c Config) check() error {
 }
 
 func (c Config) withDefaults() Config {
+	if c.TorDataDir == "" {
+		c.TorDataDir = filepath.Join(filepath.Dir(c.JournalPath), "tor")
+	}
+	if c.CheckTor == nil {
+		c.CheckTor = checkTor
+	}
 	if c.StartSNI == nil {
 		c.StartSNI = func(remote netip.AddrPort, iface string, options snispoof.Options) (SNIForwarder, error) {
 			return snispoof.StartWithOptions(remote, iface, options)
@@ -250,6 +269,18 @@ func (c Config) withDefaults() Config {
 		c.DetectTTL = DefaultDetectTTL
 	}
 	return c
+}
+
+// checkTor is the package's own look-up, the one a start of tor makes. It
+// starts nothing.
+func checkTor(c tor.Config) error {
+	client, err := tor.New(c, func(context.Context, string, string) (net.Conn, error) {
+		return nil, errors.New("privsvc: no dialling while checking")
+	})
+	if err != nil {
+		return err
+	}
+	return client.Close()
 }
 
 // netOptions builds the netcfg options from the ports this service was given,

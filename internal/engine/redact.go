@@ -106,7 +106,7 @@ func Redact(msg string) string {
 // shortIds[N] because the server-side loop at
 // infra/conf/transport_internet.go:890 and :894 indexes the key name.
 var keyedTail = regexp.MustCompile(
-	`(?i)("(?:privateKey|publicKey|secretKey|preSharedKey|uuid|password|mldsa65Seed|mldsa65Verify|shortIds\[\d+\]|shortIds|shortId|id)"\s*:\s*)(\S.*)$`)
+	`(?i)("(?:privateKey|publicKey|secretKey|preSharedKey|uuid|password|mldsa65Seed|mldsa65Verify|shortIds\[\d+\]|shortIds|shortId|id|key|auth|obfs|obfsParam|protocolParam|username|bridges|pinnedCertChainSha256)"\s*:\s*)(\S.*)$`)
 
 // unkeyedTail matches the two engine messages that print a secret without the
 // JSON key immediately in front of it.

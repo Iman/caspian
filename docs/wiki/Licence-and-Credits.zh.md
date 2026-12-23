@@ -30,7 +30,7 @@ AGPL-3.0-or-later，第 7 条下有三个附加条款。所有三个条款均属
 目的包括商业目的。你不可以做的就是筹集资金
 作者姓名。
 
-选择 AGPL 而不是 GPL，是因为本程序通常作为供他人连接的服务运行，第 13 条弥补了普通 GPL 留下的缺口。不能使用宽松许可证，因为二进制文件静态链接了 GPL-3.0-or-later 代码：`github.com/sagernet/sing`、`github.com/sagernet/sing-quic` 和 `github.com/anytls/sing-anytls`。因此组合作品必须采用 GPL 系列条款，不能使用 MIT 或 Apache-2.0。新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
+选择 AGPL 而不是 GPL，是因为本程序通常作为供他人连接的服务运行，第 13 条弥补了普通 GPL 留下的缺口。不能使用宽松许可证，因为二进制文件静态链接了 GPL-3.0-or-later 代码：`github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`、`github.com/sagernet/sing-quic` 和 `github.com/anytls/sing-anytls`。因此组合作品必须采用 GPL 系列条款，不能使用 MIT 或 Apache-2.0。新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
 
 <a id="built-on"></a>
 ## 建立在
@@ -49,6 +49,13 @@ xray-core，共享链接解析器是 XTLS 的。两个项目都不认可这一�
 | [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 和 AnyTLS，以及本项目采用 copyleft 的原因 |
 | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | TUIC 所用的 QUIC 协议栈 |
+| [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
+| [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
+| [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) | GPL-3.0-or-later | ShadowTLS |
+| [vaydns](https://github.com/net2share/vaydns) | CC0-1.0 | DNS (dnstt, VayDNS) |
+| [kcp-go](https://github.com/xtaci/kcp-go), [smux](https://github.com/xtaci/smux) | MIT | DNS (dnstt, VayDNS) |
+| [juicity](https://github.com/juicity/juicity) v0.5.0, Copyright (c) 2023 juicity | AGPL-3.0 | Juicity |
+| [daeuniverse/outbound](https://github.com/daeuniverse/outbound) c607702d1c85, Copyright (c) 2022-2024 daeuniverse Organization | AGPL-3.0 | Juicity |
 | [netlink](https://github.com/vishvananda/netlink) | Apache-2.0 | 接口、地址和路线 |
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | DNS 消息处理 |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | WebSocket 传输 |
@@ -113,4 +120,4 @@ Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/
 [WinDivert — 巴兹尔 (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2)：Windows x64、LGPL-3.0。
 
 
-<!-- English-source-sha256: d9583f8f9ce4f73724308bae46e32450b1e54eab2b7ec40f80e3b43e942b6e13 -->
+<!-- English-source-sha256: 7db296f4ff6601bb0bece24d76b6d00102ee5b984048325e16267d9860c056a5 -->

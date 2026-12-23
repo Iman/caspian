@@ -248,6 +248,13 @@ const (
 	// the same reason as FaultInsecureRemoved.
 	FaultCipherRemoved Fault = "cipher-not-supported"
 
+	// FaultTorMissing, FaultTorTransportMissing and FaultTorUntrusted are a
+	// Tor config on a box whose tor install cannot be used. Caspian ships no
+	// tor, so each has steps the user takes.
+	FaultTorMissing          Fault = "tor-not-installed"
+	FaultTorTransportMissing Fault = "tor-transport-not-installed"
+	FaultTorUntrusted        Fault = "tor-not-trusted"
+
 	// FaultServerNoAnswer means the config loaded and the server did not
 	// answer. The third of the three states.
 	FaultServerNoAnswer Fault = "server-no-answer"

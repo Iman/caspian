@@ -25,7 +25,7 @@
 
 |  | إنه يعمل | تم رفضه |
 |---|---|---|
-| مشاركة الروابط | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` `tuic://` `anytls://` `wireguard://` | `ssr://` `naive+https://` `hysteria://` (الإصدار 1) |
+| مشاركة الروابط | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` `tuic://` `anytls://` `wireguard://` `naive+https://` `mierus://` `mieru://` `juicity://` `hysteria://` `ssr://` | `naive+quic://` `snell://` `ssh://` |
 | المستندات الملصقة | Clash and Clash.Meta YAML، إعداد xray JSON كامل أو مصفوفة JSON منها (إعداد "Custom" من v2rayN أو v2rayNG، أو اشتراك BPB يُقدَّم لـ xray)، قائمة الروابط واحدة لكل سطر، اشتراك base64 blob, sing-box JSON, SIP008, WireGuard / AmneziaWG `.conf` | عنوان URL للاشتراك، ومستند Clash مغلف بقاعدة 64، وإعداد xray JSON يتصل الوكيل فيه عبر outbound آخر، ونص يكون سطره الأول عبارة عن تعليق |
 | وسائل النقل | `raw` (مكتوب أيضًا `tcp`)، `ws`، `grpc`، `httpupgrade`، `xhttp` (أيضًا `splithttp`)، `kcp` و `mkcp` | `h2`، `h3`، `http`، `quic`، `gun` |
 | الأمن | `none`، `tls`، `reality` | `xtls` (النوع القديم)، `allowInsecure` |
@@ -38,17 +38,7 @@
 
 ستة أشياء تفاجئ الناس، لذا فهي هنا وليس في الحاشية:
 
-يتم استخدام الرابط الأول فقط. قم بلصق أربعين خادمًا وقمت بتكوين واحد؛ ال
-تخبرك اللوحة بعدد ما وجدته. يحتاج `ss://` و`socks://` إلى نموذج base64
-معلومات المستخدم الخاصة بهم، والتهجئة البسيطة `method:password@host` هي
-رفض. يعمل REALITY على `raw` و`xhttp` و`grpc` فقط، لذلك يتم إقرانه مع
-يتم رفض WebSocket بواسطة المحرك في وقت اللصق بدلاً من الفشل لاحقًا.
-`security=` يجب أن يكون صغيرًا هنا على الرغم من أن المحرك نفسه ليس كذلك
-الرعاية، ويتم إبلاغك بالحرف الكبير `TLS` كـ `none`. `plugin=`
-يتم تجاهل المعلمة الموجودة على رابط `ss://` دون ذكر ذلك. والاشتراك
-تم رفض عنوان URL الذي تم لصقه في مربع التكوين، لأن هذا المربع يأخذ التكوينات: the
-يتم إدخال العنوان في حقل الاشتراك بجانبه، ويقوم Caspian بجلبه فقط
-عند الضغط على الزر، من خلال النفق.
+كل عنصر في القائمة متاح. الصق أربعين خادمًا فتعرضها اللوحة كلها لتختار واحدًا؛ ويُستخدم الأول إلى أن تختار. `ss://` و`socks://` إلى نموذج base64 معلومات المستخدم الخاصة بهم، والتهجئة البسيطة `method:password@host` هي رفض. يعمل REALITY على `raw` و`xhttp` و`grpc` فقط، لذلك يتم إقرانه مع يتم رفض WebSocket بواسطة المحرك في وقت اللصق بدلاً من الفشل لاحقًا. `security=` يجب أن يكون صغيرًا هنا على الرغم من أن المحرك نفسه ليس كذلك الرعاية، ويتم إبلاغك بالحرف الكبير `TLS` كـ `none`. `plugin=` يتم تجاهل المعلمة الموجودة على رابط `ss://` دون ذكر ذلك. والاشتراك تم رفض عنوان URL الذي تم لصقه في مربع التكوين، لأن هذا المربع يأخذ التكوينات: the يتم إدخال العنوان في حقل الاشتراك بجانبه، ويقوم Caspian بجلبه فقط عند الضغط على الزر، من خلال النفق.
 
 يُقرأ إعداد xray JSON الكامل من أجل الوكيل فقط ولا شيء غيره. كل كائن هو إدخال واحد في
 القائمة، ويُسمّى بحقل remarks الخاص به. من كل كائن يؤخذ الـ outbound الموسوم proxy، وإلا
@@ -153,7 +143,37 @@ anytls://PASSWORD@192.0.2.1:443/?sni=example.com
 
 ### القيود
 
-تزوير SNI لا ينطبق على هذه الطرق الأربع. تتحقق اللوحة من رد الخادم بفتح اتصال TCP. تستخدم WireGuard وAmneziaWG وTUIC بروتوكول UDP، لذا قد تقول اللوحة إن الخادم لم يرد بينما النفق يعمل. يتصرف Hysteria2 بالطريقة نفسها اليوم.
+تزوير SNI لا ينطبق على أي من هذه الطرق. تتحقق اللوحة من رد الخادم بفتح اتصال TCP. ولا تفعل ذلك مع خادم يُوصل إليه عبر UDP (WireGuard وAmneziaWG وTUIC v5 وJuicity وHysteria 1 وHysteria2 وMieru عبر UDP)، ولا مع نفق DNS أو Tor. لذلك لا يُبلَّغ عند التشغيل عن خادم من هذا النوع إذا كان متوقفًا.
+
+### ثماني طرق أخرى
+
+يمكن أيضًا لصق ثماني طرق أخرى وتشغيلها: NaiveProxy وShadowTLS وMieru وJuicity وHysteria 1 وShadowsocksR وTor مع الجسور ونفق DNS. لم يثبت عملها إلا على loopback، لا على عتاد ولا على نقطة اتصال حقيقية ولا مع مزود حقيقي.
+
+| الطريقة | ما الذي يُلصق |
+|---|---|
+| NaiveProxy | رابط `naive+https://`، أو ملف `config.json` الخاص بـ naiveproxy، أو sing-box من نوع `naive` |
+| ShadowTLS | sing-box من نوع `shadowsocks` مع `detour` إلى `shadowtls`، أو Clash من نوع `ss` مع `shadow-tls` |
+| Mieru | رابط `mierus://` أو `mieru://`، أو Clash من نوع `mieru` |
+| Juicity | رابط `juicity://` |
+| Hysteria 1 | رابط `hysteria://`، أو إعداد العميل بصيغة JSON، أو Clash أو sing-box من نوع `hysteria` |
+| ShadowsocksR | رابط `ssr://` أو Clash من نوع `ssr` |
+| Tor | أسطر الجسور، جسر في كل سطر: `obfs4` أو `webtunnel` أو `meek_lite` أو عادي. عدة أسطر تُعد عنصرًا واحدًا |
+| نفق DNS | كائن JSON معروض أدناه |
+
+ليس لنفق DNS رابط مشاركة قياسي لا في dnstt ولا في VayDNS، لذلك يقبل Caspian كائن JSON خاصًا به. قيمة `transport` هي `udp` أو `dot` أو `doh`. ويكون `resolver` بصيغة `host:port`، أو عنوان `https` مع `doh`. أما `username` و`password` فاختياريان ويخصان وكيل SOCKS5 خلف خادم النفق. وتختار `vaydns` بالقيمة `true` صيغة VayDNS. ويوجّه الجهاز المحلّل خارج النفق.
+
+```json
+{"dnstunnel":{"domain":"t.example.com","publicKey":"SERVER_PUBLIC_KEY_64_HEX",
+  "transport":"doh","resolver":"https://doh.example.com/dns-query"}}
+```
+
+عليك تثبيت Tor بنفسك؛ فـ Caspian لا يتضمنه ولا ينزّله. لا تحمل ShadowTLS وNaiveProxy ونفق DNS وTor حركة UDP. يحتاج Mieru إلى ساعة صحيحة. لا يوفّر ShadowsocksR حماية حديثة، وشيفرته `none` لا تشفّر شيئًا. NaiveProxy هنا ليس Chromium وتمييزه أسهل. يقطع `juicity-server` حزم UDP عند 2048 بايتًا.
+
+مع ShadowTLS وNaiveProxy ونفق DNS وTor تُسقَط حركة UDP القادمة من أجهزتك ولا تُرسل مباشرة أبدًا. ويظل البحث عن الأسماء يعمل لأن الجهاز يسأل محلّلاته عبر TCP من خلال الوكيل. إذا كان UDP معطلًا في خادم Hysteria 1 أو ShadowsocksR يتعطل البحث عن الأسماء، لأن الجهاز يسأل محلّلاته عبر UDP مع هاتين الطريقتين.
+
+يُرفض: `faketcp` و`wechat-video` في Hysteria 1؛ وجسور `snowflake` وأي سطر جسر فيه `proxy=` أو `targets=`؛ وShadowTLS الإصدار 1؛ وأي إعداد يعطّل التحقق من الشهادة.
+
+ثبّت Tor قبل التشغيل: `apt install tor obfs4proxy` على Debian وUbuntu وRaspberry Pi OS (من مستودع Tor Project)، و`dnf install tor obfs4` على Fedora، و`brew install tor obfs4proxy` أو `sudo port install tor` على macOS، وعلى Windows فك Tor Expert Bundle في `C:\Program Files\Tor`. لا يوجد `obfs4proxy` في MacPorts، فلا تعمل هناك إلا الجسور العادية. وتحتاج جسور `webtunnel` إلى `lyrebird`. وإذا نقص شيء تعرض اللوحة الخطوات. قد يستغرق بدء Tor حتى ثلاث دقائق.
 
 ## البروتوكولات ووسائل النقل
 
@@ -269,6 +289,14 @@ TCP، لأن طريقته بأكملها هي استعارة مصافحة TLS ل
 | الجوارب | برنامج التعاون الفني (الخام) | لا شيء | نعم |
 | Trojan | برنامج التعاون الفني (الخام) | TLS، مثبت بواسطة الملخص | نعم |
 | Hysteria2، والاسم المستعار `hy2` | كويك | TLS، مثبت بواسطة الملخص | نعم |
+| NaiveProxy | HTTP/2 | TLS | نعم |
+| ShadowTLS v3 | tcp (raw) | TLS + Shadowsocks | نعم |
+| Mieru | tcp (raw) | Mieru | نعم |
+| Juicity | QUIC | TLS | نعم |
+| Hysteria 1 | QUIC | TLS | نعم |
+| ShadowsocksR | tcp (raw) | aes-256-ctr | نعم |
+| نفق DNS (dnstt) | DNS / UDP | Noise | نعم |
+| Tor | tcp (raw) | Tor | نعم |
 | TUIC v5 | QUIC | TLS، مثبت بواسطة الملخص | نعم |
 | AnyTLS | برنامج التعاون الفني (الخام) | TLS، مثبت بواسطة الملخص | نعم |
 | WireGuard | UDP | WireGuard | نعم |
@@ -292,6 +320,8 @@ aes-256-gcm فقط، لأن شفرات 2022 تأخذ مسارًا برمجيًا
 
 الصفوف الأربعة الأخيرة أحدث وتختلف عن الفقرة أعلاه. تصل TUIC وWireGuard وAmneziaWG إلى الخادم عبر UDP، وقد اختُبرت الأربعة أيضًا بحزم UDP. تُختبر TUIC وAnyTLS على خوادم مبنية من مكتباتها الخاصة لا من xray-core.
 
+الصفوف الثمانية فوق TUIC v5 هي الأحدث. وقد اختُبرت Mieru وJuicity وHysteria 1 وShadowsocksR أيضًا بحزم UDP. يعمل صف نفق DNS أمام خادم `dnstt` العام. ويستخدم صف Tor برنامجًا بديلًا عن `tor`، فلم يعمل أي Tor حقيقي.
+
 يقرأ `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` المخطط المقبول
 قائمة من مصدر `internal/link`، لذلك لا يمكن إضافة مخطط آخر
 بدون صف هنا.
@@ -309,7 +339,7 @@ aes-256-gcm فقط، لأن شفرات 2022 تأخذ مسارًا برمجيًا
 | ليس | دبليو إس (ويب سوكيت) | TLS | نعم، من خلال CDN |
 | ليس | httpupgrade | TLS | نعم، من خلال CDN |
 | ليس | xhttp | TLS | نعم |
-| VMess، Trojan، Shadowsocks، الجوارب، الهستيريا2، TUIC، AnyTLS، WireGuard، AmneziaWG | أي | أي | لا |
+| VMess، Trojan، Shadowsocks، الجوارب، الهستيريا2، TUIC، AnyTLS، WireGuard، AmneziaWG, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor, DNS | أي | أي | لا |
 
 تم إثبات كل هذه الأشياء من خلال تشغيل متصفح حقيقي على هاتف حقيقي متصل بـ
 نقطة اتصال. تم الحصول على عنوان الخروج من مصدرين مستقلين ومطابقته
@@ -344,7 +374,9 @@ TLS. رابط VLESS عبر WebSocket مع `security=none` ولن يكون هنا
 وليس تحتها. لذلك يتم تشفير حركة المرور، ويتم تشفيرها بواسطة
 شيء مصمم للبقاء آمنًا ضد المهاجم الذي يسجله اليوم و
 لديه جهاز كمبيوتر الكم في وقت لاحق. رابط يحمل `encryption=none` AND
-`security=none` ليس لديه أي منهما، وهذا هو المزيج الذي يجب رفضه.
+`security=none` ليس لديه أي منهما، ولا شيء آخر يشفّره.
+
+يعمل أيضًا الإعداد غير المشفَّر: VLESS إلى خادم عام بلا TLS ولا REALITY ولا VLESS Encryption، وSOCKS إلى خادم عام، وShadowsocksR بالشيفرة `none`. وتحذّر اللوحة من أن مزود الإنترنت يستطيع رؤية أسماء المواقع التي تزورها وعناوينها، ونسخ بيانات الدخول الموجودة في الإعداد، وقراءة أي صفحة ليست HTTPS. اطلب إعدادًا فيه TLS أو REALITY. ويُرفض تزييف SNI وتقسيم TLS مع مثل هذا الإعداد.
 
 هذا ليس إطار عمل بروتوكول الضوضاء (noiseprotocol.org). لا شيء في هذا
 الجهاز، في محلل ارتباط المشاركة المباع، أو في المحرك الذي ينفذ الضوضاء.
@@ -425,4 +457,4 @@ sni=example.com host=cdn.example.com
 </div>
 
 
-<!-- English-source-sha256: c8c8c9ab5cc0600d76fcb2f57e049dd6367e0ff3f253631cf7ac0047b3ff48af -->
+<!-- English-source-sha256: 61154eb6944226295d9c77cad3d9090f5c292946306d29a3830f1aba8963eaa9 -->

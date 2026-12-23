@@ -24,14 +24,18 @@
 прочитать журнал или отредактировать файл. После установки все действия происходят в
 панель. См. [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md), разделы 5.1 и 5.2.
 
-Движок — xray-core v26.4.15 (версия модуля Go `v1.260327.1-0.20260415235634-c5edc122b70e`), связанный с двоичным файлом, а не с
+Используемый движок: xray-core v26.11.9 (версия модуля Go `v1.260327.1-0.20261109052709-676eaf66f8f0`), связанный с двоичным файлом, а не с
 скачал. Анализатор общих ссылок — это пакет MIT `share` из XTLS/libXray,
 продается по тегу v26.3.27 под `third_party/libxray-share/` с собственной лицензией
 держался рядом с ним.
 
-`supportedSchemes` в [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) принимает десять схем: `vless`, включая REALITY, а также `vmess`, `trojan`, `ss`, `socks`, `hysteria2`, `hy2`, `tuic`, `anytls` и `wireguard`. Всё остальное, включая `ssr`, отклоняется по имени. Файлы `.conf` WireGuard и AmneziaWG, sing-box JSON и SIP008 вставляются в то же поле.
+`supportedSchemes` в [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) принимает шестнадцать схем: `vless`, включая REALITY, а также `vmess`, `trojan`, `ss`, `socks`, `hysteria2`, `hy2`, `naive+https`, `mierus`, `mieru`, `juicity`, `hysteria`, `ssr`, `tuic`, `anytls` и `wireguard`. Всё остальное, включая `snell`, отклоняется по имени. Файлы `.conf` WireGuard и AmneziaWG, sing-box JSON и SIP008 вставляются в то же поле.
 
 Новые методы и форматы есть в ветке main, их нет в v0.2.14, они выйдут в следующем релизе.
+
+Можно также вставить и запустить ещё восемь методов: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor с мостами и DNS-туннель. Они проверены только на loopback: не на оборудовании, не на настоящей точке доступа и не с настоящим провайдером. Tor вы устанавливаете сами: Caspian его не поставляет и не скачивает. ShadowTLS, NaiveProxy, DNS-туннель и Tor не передают UDP. Mieru нужны точные часы. ShadowsocksR не даёт современной защиты, а его шифр `none` ничего не шифрует. NaiveProxy здесь не является Chromium, и его легче распознать. `juicity-server` обрезает UDP-пакеты до 2048 байт.
+
+Конфигурация без шифрования тоже работает: VLESS к публичному серверу без TLS, REALITY и VLESS Encryption, SOCKS к публичному серверу и ShadowsocksR с шифром `none`. Панель предупреждает, что интернет-провайдер видит названия и адреса посещаемых сайтов, может скопировать данные входа из конфигурации и прочитать любую страницу без HTTPS. Попросите конфигурацию с TLS или REALITY. Подмена SNI и разделение TLS для такой конфигурации отклоняются.
 
 <a id="what-it-needs"></a>
 ## Что ему нужно
@@ -98,4 +102,4 @@ WiFi.** Драйвер `brcmfmac` отказывается от `iw phy phy0 int
 Caspianские гиды: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
 
-<!-- English-source-sha256: 99e6e051699c4f855b6d73f64ac61c94bcca194d4c1b9d937827e9c68498b536 -->
+<!-- English-source-sha256: 72a3587e0f911df841df2216d3c5e1435738221c6d3be4f035317e1bf1943098 -->

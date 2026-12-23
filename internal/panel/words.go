@@ -5,6 +5,7 @@ package panel
 
 import (
 	"errors"
+	"runtime"
 	"time"
 
 	"caspianbyoc.org/caspian/internal/engine"
@@ -248,6 +249,9 @@ func StartProblem(f Fault) Problem {
 		return insecureProblem()
 	case FaultCipherRemoved:
 		return cipherProblem()
+	case FaultTorMissing, FaultTorTransportMissing, FaultTorUntrusted:
+		// The config is fine and this machine's tor is not.
+		return torProblem(f, runtime.GOOS)
 	case FaultPortInUse:
 		// Not a config state: the link is fine and another program holds the
 		// port. StageNone, so nothing on the page points at the config.
@@ -259,6 +263,29 @@ func StartProblem(f Fault) Problem {
 	default:
 		return Problem{Stage: StageNone, Headline: f.Key()}
 	}
+}
+
+// torProblem is the message for a tor install that cannot be used, with the
+// steps for the operating system the box runs, which is this program's own.
+func torProblem(f Fault, goos string) Problem {
+	p := Problem{Stage: StageNone, Headline: f.Key()}
+	switch {
+	case f == FaultTorUntrusted:
+		p.Advice = MsgTorUntrustedAdvice
+	case goos == "darwin" && f == FaultTorMissing:
+		p.Advice = MsgTorMissingDarwin
+	case goos == "darwin":
+		p.Advice = MsgTorTransportMissingMac
+	case goos == "windows" && f == FaultTorMissing:
+		p.Advice = MsgTorMissingWindows
+	case goos == "windows":
+		p.Advice = MsgTorTransportMissingWin
+	case f == FaultTorMissing:
+		p.Advice = MsgTorMissingLinux
+	default:
+		p.Advice = MsgTorTransportMissingLinux
+	}
+	return p
 }
 
 // Key is the message for a fault.
@@ -296,6 +323,12 @@ func (f Fault) Key() Key {
 		return MsgEngineCipherHeadline
 	case FaultPortInUse:
 		return MsgFaultPortInUse
+	case FaultTorMissing:
+		return MsgTorMissing
+	case FaultTorTransportMissing:
+		return MsgTorTransportMissing
+	case FaultTorUntrusted:
+		return MsgTorUntrusted
 	case FaultServerNoAnswer:
 		return MsgServerHeadline
 	case FaultClockImplausible:
@@ -340,6 +373,7 @@ var faults = []Fault{
 	FaultIPv6Unsupported, FaultCountryMissing, FaultUnknown,
 	FaultRefreshBadAddress, FaultRefreshNoAnswer, FaultRefreshTooLarge, FaultRefreshNotHTTPS,
 	FaultWindowsTooOld, FaultPortInUse, FaultInsecureRemoved, FaultCipherRemoved,
+	FaultTorMissing, FaultTorTransportMissing, FaultTorUntrusted,
 }
 
 // Key is what to call an interface kind on screen.

@@ -31,7 +31,8 @@ func validateSpoof(l *link.Link, name string, splitting ...bool) error {
 	if err != nil || name != normalized {
 		return fail("SNI spoofing", panel.FaultSNISpoofInvalid, snispoof.ErrName)
 	}
-	if ((name != "" || split) && !snispoof.SupportsTransport(l.Protocol, l.Network)) || (split && l.Security != link.SecurityTLS) {
+	// An unencrypted config has no TLS handshake to rewrite.
+	if ((name != "" || split) && (!snispoof.SupportsTransport(l.Protocol, l.Network) || l.Unencrypted())) || (split && l.Security != link.SecurityTLS) {
 		return fail("SNI spoofing", panel.FaultSNISpoofUnsupported, snispoof.ErrUnsupported)
 	}
 	return nil

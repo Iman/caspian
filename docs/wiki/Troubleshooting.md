@@ -91,7 +91,7 @@ Caspian accepts VLESS, VMess, Shadowsocks, SOCKS, Trojan, and Hysteria2 links, i
 
 It also accepts TUIC, AnyTLS and WireGuard links, WireGuard and AmneziaWG `.conf` files, sing-box JSON and SIP008. The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
 
-Supported transport names include raw/tcp, ws, grpc, httpupgrade, xhttp/splithttp, and kcp/mkcp. Protocol, transport, and security settings must be compatible; not every combination works. SSR and Hysteria v1 links are not supported. Do not rename an unsupported protocol to make it pass validation. See the protocol guide for restrictions and test evidence.
+Supported transport names include raw/tcp, ws, grpc, httpupgrade, xhttp/splithttp, and kcp/mkcp. Protocol, transport, and security settings must be compatible; not every combination works. Do not rename an unsupported protocol to make it pass validation. See the protocol guide for restrictions and test evidence.
 
 ## Messages about the new methods
 
@@ -104,7 +104,14 @@ The new methods and formats are in the main branch, not in v0.2.14, and arrive w
 | A WireGuard key is missing or incomplete | Copy the whole file again |
 | A setting is not supported | Ask for a plainer config, without chains, plugins or extra obfuscation |
 | Something is missing or has the wrong shape | Ask for a fresh copy |
-| The server did not answer, with WireGuard, AmneziaWG or TUIC | Try a web page first. The check uses TCP and these methods use UDP |
+| It switched on with a server reached over UDP, but nothing loads | The start check is not made for these servers, so one that is down is not reported. Ask your provider whether it is up |
+| Tor, or the program its bridges need, is not installed | Follow the steps in the panel, then switch on again |
+| Tor was found, but another user could change the program | Install it again the usual way |
+| A Tor config is on and pages do not load yet | Wait up to three minutes while Tor starts |
+
+Eight further methods can be pasted and run: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor with bridges and a DNS tunnel. They are proven on loopback only, not on hardware, on a real hotspot or with a real provider. Tor must be installed by you; Caspian ships none and downloads none. ShadowTLS, NaiveProxy, the DNS tunnel and Tor carry no UDP. Mieru needs a correct clock. ShadowsocksR gives no modern protection, and its cipher `none` encrypts nothing. NaiveProxy here is not Chromium and is easier to recognise. `juicity-server` cuts UDP packets to 2048 bytes.
+
+A config with no encryption also runs: VLESS to a public server without TLS, REALITY or VLESS Encryption, SOCKS to a public server, and ShadowsocksR with the cipher `none`. The panel warns that the internet provider can see the names and addresses of the sites visited, can copy the login in the config, and can read any page that is not HTTPS. Ask for a TLS or REALITY config. Fake SNI and TLS splitting are refused for such a config.
 
 ## Ask for help without sharing secrets
 

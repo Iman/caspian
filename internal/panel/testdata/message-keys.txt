@@ -5,7 +5,7 @@
 # NOT pinned: it changes often and a churning golden trains people to
 # accept diffs unread. A key vanishing is the failure this file catches.
 
-## en: 462 keys
+## en: 474 keys
   action.failed
   action.stale
   action.stoppedremote
@@ -106,6 +106,8 @@
   config.subscription.hint
   config.subscription.label
   config.subscription.set
+  config.tor.start
+  config.unencrypted
   connections.apply
   connections.heading
   connections.hint
@@ -163,6 +165,16 @@
   fault.portinuse.advice
   fault.radioblocked
   fault.softwaremissing
+  fault.tor.missing
+  fault.tor.missing.darwin
+  fault.tor.missing.linux
+  fault.tor.missing.windows
+  fault.tor.transport
+  fault.tor.transport.darwin
+  fault.tor.transport.linux
+  fault.tor.transport.windows
+  fault.tor.untrusted
+  fault.tor.untrusted.advice
   fault.tunnelnohotspot
   fault.unavailable
   fault.unknown
@@ -469,7 +481,7 @@
   wifi.qr.caption
   wifi.qr.failed
 
-## fa: 462 keys
+## fa: 474 keys
   action.failed
   action.stale
   action.stoppedremote
@@ -570,6 +582,8 @@
   config.subscription.hint
   config.subscription.label
   config.subscription.set
+  config.tor.start
+  config.unencrypted
   connections.apply
   connections.heading
   connections.hint
@@ -627,6 +641,16 @@
   fault.portinuse.advice
   fault.radioblocked
   fault.softwaremissing
+  fault.tor.missing
+  fault.tor.missing.darwin
+  fault.tor.missing.linux
+  fault.tor.missing.windows
+  fault.tor.transport
+  fault.tor.transport.darwin
+  fault.tor.transport.linux
+  fault.tor.transport.windows
+  fault.tor.untrusted
+  fault.tor.untrusted.advice
   fault.tunnelnohotspot
   fault.unavailable
   fault.unknown

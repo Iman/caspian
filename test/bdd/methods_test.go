@@ -167,6 +167,81 @@ func theRefusalIsAboutTheKey(w *World) error        { return w.theRefusalSays(pa
 func theRefusalIsAboutTheSetting(w *World) error    { return w.theRefusalSays(panel.MsgParseSetting) }
 func theRefusalIsAboutTheIdentifier(w *World) error { return w.theRefusalSays(panel.MsgParseUUID) }
 
+// --- ShadowTLS, NaiveProxy, mieru, Juicity, Hysteria 1, the DNS tunnel,
+// ShadowsocksR and Tor ---
+
+type clientPaste struct {
+	protocol, name string
+	good, broken   string
+	advice         panel.Key
+}
+
+func clientPastes() []clientPaste {
+	b64 := base64.RawURLEncoding.EncodeToString
+	pair := `{"outbounds":[{"type":"shadowsocks","detour":"st","method":"aes-128-gcm","password":"not-a-real-password"},` +
+		`{"type":"shadowtls","tag":"st","server":"` + entryHostA + `","server_port":443,"version":3,"password":"not-a-real-password",` +
+		`"tls":{"enabled":true,"server_name":"www.example.com"}}]}`
+	tunnel := `{"dnstunnel":{"domain":"t.example.com","publicKey":"` + strings.Repeat("1", 64) +
+		`","transport":"doh","resolver":"https://` + entryHostA + `/dns-query"}}`
+	hysteria := "hysteria://" + entryHostA + ":36712?upmbps=10&downmbps=50"
+	return []clientPaste{
+		{"shadowtls", "a ShadowTLS pair", pair, strings.Replace(pair, `"version":3`, `"version":1`, 1), panel.MsgParseSetting},
+		{"naive", "a NaiveProxy link", "naive+https://user:not-a-real-password@" + entryHostA,
+			"naive+https://user@" + entryHostA, panel.MsgParseValue},
+		{"mieru", "a mieru link", "mierus://user:not-a-real-password@" + entryHostA + "?port=2000&protocol=TCP",
+			"mierus://user:not-a-real-password@" + entryHostA + "?port=2000&protocol=TCP&detour=x", panel.MsgParseSetting},
+		{"juicity", "a Juicity link", "juicity://" + fakeUUID + ":not-a-real-password@" + entryHostA + ":443",
+			"juicity://1111111:not-a-real-password@" + entryHostA + ":443", panel.MsgParseValue},
+		{"hysteria1", "a Hysteria 1 link", hysteria, hysteria + "&protocol=faketcp", panel.MsgParseSetting},
+		{"ssr", "a ShadowsocksR link", "ssr://" + b64([]byte(entryHostA+":8388:origin:aes-256-cfb:plain:"+b64([]byte("pw")))),
+			"ssr://" + b64([]byte(entryHostA+":8388:origin:aes-256-gcm:plain:"+b64([]byte("pw")))), panel.MsgParseValue},
+		{"tor", "Tor bridge lines", "webtunnel 192.0.2.7:443 url=https://" + entryHostA + "/path\n",
+			"snowflake 192.0.2.3:80\n", panel.MsgParseValue},
+		{"dnstunnel", "a DNS tunnel object", tunnel, strings.Replace(tunnel, strings.Repeat("1", 64), "", 1), panel.MsgParseValue},
+	}
+}
+
+// theSwitchFindsNoTor models the privileged side's look-up, which comes after
+// the text is read and before the machine is looked at. internal/privsvc's own
+// tests hold the real order.
+func theSwitchFindsNoTor(w *World) error {
+	_ = w.classify(panel.StageNone, &panel.FaultError{Fault: panel.FaultTorMissing})
+	return nil
+}
+
+func thePanelSaysTorIsMissing(w *World) error {
+	if w.problem.Headline != panel.MsgTorMissing || w.problem.Advice == "" {
+		return fmt.Errorf("the panel says %q / %q", w.problem.Headline, w.problem.Advice)
+	}
+	for _, lang := range []panel.Lang{panel.LangEN, panel.LangFA} {
+		if !strings.Contains(panel.T(lang, w.problem.Advice), "tor") {
+			return fmt.Errorf("the advice has no install step: %s", panel.T(lang, w.problem.Advice))
+		}
+	}
+	return nil
+}
+
+// --- a config with no encryption ---
+
+const publicAddress = "192.0.2.1"
+
+func unencryptedPaste() string {
+	// An address: the engine counts a ".invalid" name as private.
+	return "vless://" + fakeUUID + "@" + publicAddress + ":443?security=none&type=ws&path=%2Fx&encryption=none"
+}
+
+func thePanelWarnsThatItIsNotEncrypted(w *World) error {
+	if w.lnk == nil || !w.lnk.Unencrypted() {
+		return errors.New("the box started on this config and nothing marks it as unencrypted")
+	}
+	for _, lang := range []panel.Lang{panel.LangEN, panel.LangFA} {
+		if got := panel.T(lang, panel.MsgUnencryptedNote); got == "" || got == string(panel.MsgUnencryptedNote) {
+			return fmt.Errorf("the warning is not written in %s", lang)
+		}
+	}
+	return nil
+}
+
 func methodBehaviours() []*scenario {
 	connects := func(name string, given, then stepFunc) *scenario {
 		return Scenario(name).
@@ -180,7 +255,8 @@ func methodBehaviours() []*scenario {
 				func(d *defects) {
 					d.engineCfg = func(b []byte) []byte {
 						s := string(b)
-						for _, p := range []string{"wireguard", "amneziawg", "tuic", "anytls", "trojan", "shadowsocks"} {
+						for _, p := range []string{"wireguard", "amneziawg", "tuic", "anytls", "trojan", "shadowsocks",
+							"shadowtls", "naive", "mieru", "juicity", "hysteria1", "dnstunnel", "ssr", "tor"} {
 							s = strings.Replace(s, `"protocol": "`+p+`"`, `"protocol": "vless"`, 1)
 						}
 						return []byte(s)
@@ -196,7 +272,40 @@ func methodBehaviours() []*scenario {
 			BreaksWhen("the reason for the refusal is lost on the way to the page",
 				func(d *defects) { d.swallowRefusals = true })
 	}
-	return []*scenario{
+	var clients []*scenario
+	for _, c := range clientPastes() {
+		c := c
+		clients = append(clients,
+			connects(c.name+" connects the box by that method",
+				func(w *World) error { return w.pasteForTheSwitch(c.good) },
+				func(w *World) error { return documentNamesOnly(w, entryHostA, c.protocol) }),
+			refused(c.name+" that is broken is refused in words",
+				func(w *World) error { w.refusedPaste(c.broken); return nil },
+				func(w *World) error { return w.theRefusalSays(c.advice) }))
+	}
+	clients = append(clients, Scenario("a Tor config on a box without tor shows the install note").
+		Given(aFreshBox).
+		And(func(w *World) error { return w.pasteForTheSwitch("192.0.2.8:9001") }).
+		When(theSwitchFindsNoTor).
+		Then(thePanelSaysTorIsMissing).
+		And(theMachineWasNotTouched).
+		BreaksWhen("the reason for the refusal is lost on the way to the page",
+			func(d *defects) { d.swallowRefusals = true }))
+	clients = append(clients, Scenario("a public VLESS link without TLS connects and is marked unencrypted").
+		Given(aFreshBox).
+		And(func(w *World) error { return w.pasteForTheSwitch(unencryptedPaste()) }).
+		When(theUserPressesConnect).
+		Then(theBoxConnects).
+		And(theEngineIsRunning).
+		And(func(w *World) error { return documentNamesOnly(w, publicAddress, "vless") }).
+		And(thePanelWarnsThatItIsNotEncrypted).
+		BreaksWhen("the engine is handed a different kind of outbound from the one pasted",
+			func(d *defects) {
+				d.engineCfg = func(b []byte) []byte {
+					return []byte(strings.Replace(string(b), `"protocol": "vless"`, `"protocol": "trojan"`, 1))
+				}
+			}))
+	return append(clients, []*scenario{
 		connects("a pasted WireGuard file connects the box by WireGuard", aWireGuardFileHasBeenPasted, theDocumentUsesWireGuard),
 		connects("a pasted AmneziaWG file connects the box by AmneziaWG", anAmneziaWGFileHasBeenPasted, theDocumentUsesAmneziaWG),
 		connects("a pasted TUIC link connects the box by TUIC", aTUICLinkHasBeenPasted, theDocumentUsesTUIC),
@@ -228,7 +337,7 @@ func methodBehaviours() []*scenario {
 		refused("an AnyTLS link with an unknown setting is refused", theUserPastesAnAnyTLSLinkWithAnUnknownSetting, theRefusalIsAboutTheSetting),
 		refused("a chained sing-box server is refused rather than dialled directly", theUserPastesASingBoxDocumentThatChainsItsServer, theRefusalIsAboutTheSetting),
 		refused("a SIP008 server that needs a plugin is refused", theUserPastesASIP008ServerThatNeedsAPlugin, theRefusalIsAboutTheSetting),
-	}
+	}...)
 }
 
 func TestMethodBehaviour(t *testing.T) {

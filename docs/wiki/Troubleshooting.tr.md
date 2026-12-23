@@ -98,7 +98,7 @@ Caspian, hy2 takma adı da dahil olmak üzere VLESS, VMess, Shadowsocks, SOCKS, 
 
 TUIC, AnyTLS ve WireGuard bağlantılarını, WireGuard ve AmneziaWG `.conf` dosyalarını, sing-box JSON ve SIP008 biçimlerini de kabul eder. Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
 
-Desteklenen aktarım adları arasında raw/tcp, ws, grpc, httpupgrade, xhttp/splithttp ve kcp/mkcp bulunur. Protokol, aktarım ve güvenlik ayarları uyumlu olmalıdır; her kombinasyon işe yaramaz. SSR ve Hysteria v1 bağlantıları desteklenmez. Desteklenmeyen bir protokolün doğrulamayı geçmesini sağlamak için yeniden adlandırmayın. Kısıtlamalar ve test kanıtları için protokol kılavuzuna bakın.
+Desteklenen aktarım adları arasında raw/tcp, ws, grpc, httpupgrade, xhttp/splithttp ve kcp/mkcp bulunur. Protokol, aktarım ve güvenlik ayarları uyumlu olmalıdır; her kombinasyon işe yaramaz. Desteklenmeyen bir protokolün doğrulamayı geçmesini sağlamak için yeniden adlandırmayın. Kısıtlamalar ve test kanıtları için protokol kılavuzuna bakın.
 
 <a id="ask-for-help-without-sharing-secrets"></a>
 ## Yeni yöntemlerle ilgili iletiler
@@ -112,7 +112,14 @@ Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir so
 | Bir WireGuard anahtarı eksik | Dosyanın tamamını yeniden kopyalayın |
 | Bir ayar desteklenmiyor | Zincirsiz, eklentisiz ve ek gizlemesiz daha sade bir yapılandırma isteyin |
 | Bir şey eksik veya biçimi yanlış | Yeni bir kopya isteyin |
-| WireGuard, AmneziaWG veya TUIC ile sunucu yanıt vermedi | Önce bir web sayfası deneyin. Denetim TCP kullanır, bu yöntemler UDP kullanır |
+| UDP ile erişilen bir sunucuyla açıldı ama hiçbir şey yüklenmiyor | Bu sunucular için açılış denetimi yapılmaz, bu yüzden kapalı olan bildirilmez. Sağlayıcınıza sunucunun açık olup olmadığını sorun |
+| Tor veya köprülerin istediği program kurulu değil | Paneldeki adımları izleyip yeniden açın |
+| Tor bulundu ama başka bir kullanıcı programı değiştirebiliyor | Her zamanki yolla yeniden kurun |
+| Tor yapılandırması açık ve sayfalar henüz yüklenmiyor | Tor başlarken üç dakikaya kadar bekleyin |
+
+Sekiz yöntem daha yapıştırılıp çalıştırılabilir: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, köprülerle Tor ve DNS tüneli. Yalnızca loopback üzerinde kanıtlanmışlardır; donanımda, gerçek bir erişim noktasında veya gerçek bir sağlayıcıyla denenmemiştir. Tor tarafınızdan kurulmalıdır; Caspian onu birlikte sunmaz ve indirmez. ShadowTLS, NaiveProxy, DNS tüneli ve Tor UDP taşımaz. Mieru doğru bir saat ister. ShadowsocksR çağdaş bir koruma vermez ve `none` şifresi hiçbir şeyi şifrelemez. Buradaki NaiveProxy Chromium değildir ve tanınması daha kolaydır. `juicity-server` UDP paketlerini 2048 bayta keser.
+
+Şifrelemesiz bir yapılandırma da çalışır: TLS, REALITY veya VLESS Encryption olmadan herkese açık bir sunucuya VLESS, herkese açık bir sunucuya SOCKS ve `none` şifresiyle ShadowsocksR. Panel, internet sağlayıcınızın ziyaret ettiğiniz sitelerin adlarını ve adreslerini görebileceği, yapılandırmadaki giriş bilgisini kopyalayabileceği ve HTTPS olmayan her sayfayı okuyabileceği uyarısını verir. TLS veya REALITY içeren bir yapılandırma isteyin. Böyle bir yapılandırmada sahte SNI ve TLS bölme reddedilir.
 
 ## Sırları paylaşmadan yardım isteyin
 
@@ -139,4 +146,4 @@ Kusur kaydı, güvenlik ve kurtarma boşluklarını kaydeder. Bu sorun giderme a
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 2033cdd940cd292325a28abadeced46fb3c781968459836f04d469181d951470 -->
+<!-- English-source-sha256: 32f46eedde56ad71a55835be20ab68245cb71fc11d63e81328433201e5503074 -->

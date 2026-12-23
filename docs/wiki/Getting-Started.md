@@ -22,18 +22,22 @@ and who wants the devices in the room to work. They will not open a terminal,
 read a log, or edit a file. After the install, every action happens in the
 panel. See [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md), sections 5.1 and 5.2.
 
-The engine is xray-core v26.4.15 (Go module version `v1.260327.1-0.20260415235634-c5edc122b70e`), linked into the binary rather than
+The engine is xray-core v26.11.9 (Go module version `v1.260327.1-0.20261109052709-676eaf66f8f0`), linked into the binary rather than
 downloaded. The share-link parser is the MIT `share` package from XTLS/libXray,
 vendored at tag v26.3.27 under `third_party/libxray-share/` with its own licence
 kept beside it.
 
-`supportedSchemes` in [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) accepts ten schemes: `vless`,
+`supportedSchemes` in [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) accepts sixteen schemes: `vless`,
 including REALITY, plus `vmess`, `trojan`, `ss`, `socks`, `hysteria2`, `hy2`,
-`tuic`, `anytls` and `wireguard`. Anything else, including `ssr`, is refused by
+`naive+https`, `mierus`, `mieru`, `juicity`, `hysteria`, `ssr`, `tuic`, `anytls` and `wireguard`. Anything else, including `snell`, is refused by
 name. WireGuard and AmneziaWG `.conf` files, sing-box JSON and SIP008 go in the
 same box.
 
 The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
+
+Eight further methods can be pasted and run: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor with bridges and a DNS tunnel. They are proven on loopback only, not on hardware, on a real hotspot or with a real provider. Tor must be installed by you; Caspian ships none and downloads none. ShadowTLS, NaiveProxy, the DNS tunnel and Tor carry no UDP. Mieru needs a correct clock. ShadowsocksR gives no modern protection, and its cipher `none` encrypts nothing. NaiveProxy here is not Chromium and is easier to recognise. `juicity-server` cuts UDP packets to 2048 bytes.
+
+A config with no encryption also runs: VLESS to a public server without TLS, REALITY or VLESS Encryption, SOCKS to a public server, and ShadowsocksR with the cipher `none`. The panel warns that the internet provider can see the names and addresses of the sites visited, can copy the login in the config, and can read any page that is not HTTPS. Ask for a TLS or REALITY config. Fake SNI and TLS splitting are refused for such a config.
 
 ## What it needs
 

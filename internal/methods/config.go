@@ -2,7 +2,8 @@
 // Copyright (C) 2026 Iman Samizadeh
 
 // Package methods holds the outbounds the engine does not have: AmneziaWG,
-// TUIC v5 and AnyTLS.
+// TUIC v5, AnyTLS, ShadowTLS, NaiveProxy, mieru, Juicity, Hysteria 1, a DNS
+// tunnel, ShadowsocksR and Tor.
 //
 // The engine's JSON loader does not know their names, so internal/engine calls
 // Extract before loading a document and Install after it. Extract puts a
@@ -68,7 +69,8 @@ func Extract(configJSON []byte) ([]byte, Extracted, error) {
 			continue
 		}
 		switch o.Protocol {
-		case "amneziawg", "tuic", "anytls":
+		case "amneziawg", "tuic", "anytls",
+			"shadowtls", "naive", "mieru", "juicity", "hysteria1", "dnstunnel", "ssr", "tor":
 		default:
 			continue
 		}

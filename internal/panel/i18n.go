@@ -433,6 +433,21 @@ const (
 	MsgEngineCipherHeadline   Key = "problem.engine.cipher.headline"
 	MsgEngineCipherAdvice     Key = "problem.engine.cipher.advice"
 
+	// A Tor config: how long a start takes, and what to do when the tor
+	// install cannot be used. The advice differs by operating system.
+	MsgTorStartNote             Key = "config.tor.start"
+	MsgUnencryptedNote          Key = "config.unencrypted"
+	MsgTorMissing               Key = "fault.tor.missing"
+	MsgTorMissingLinux          Key = "fault.tor.missing.linux"
+	MsgTorMissingDarwin         Key = "fault.tor.missing.darwin"
+	MsgTorMissingWindows        Key = "fault.tor.missing.windows"
+	MsgTorTransportMissing      Key = "fault.tor.transport"
+	MsgTorTransportMissingLinux Key = "fault.tor.transport.linux"
+	MsgTorTransportMissingMac   Key = "fault.tor.transport.darwin"
+	MsgTorTransportMissingWin   Key = "fault.tor.transport.windows"
+	MsgTorUntrusted             Key = "fault.tor.untrusted"
+	MsgTorUntrustedAdvice       Key = "fault.tor.untrusted.advice"
+
 	// Why a link would not parse.
 	MsgParseEmpty       Key = "problem.parse.empty.headline"
 	MsgParseEmptyAdvice Key = "problem.parse.empty.advice"

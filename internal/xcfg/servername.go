@@ -79,55 +79,66 @@ import (
 // timeout. The set is the one the network plan pins, so every address in it
 // is one this box can route to outside the tunnel.
 func pinServerName(o Options, proxy json.RawMessage) (json.RawMessage, map[string][]string, error) {
-	name := serverNameOf(o)
-	if name == "" || len(o.PinnedServer) == 0 {
-		// An IP literal needs nothing: the dial is already to an address, and
-		// the document stays byte-identical to the one built before this
-		// existed. A domain with no pinned addresses is a caller that did not
-		// resolve. internal/privsvc/plans.go is the only caller outside a test,
-		// and its guard is
-		// TestTheEngineDocumentPinsTheServerNameToThePlannedAddresses.
-		return proxy, nil, nil
+	pinned := o.PinnedHosts
+	if len(pinned) == 0 {
+		name := serverNameOf(o)
+		if name == "" || len(o.PinnedServer) == 0 {
+			// An IP literal needs nothing: the dial is already to an address,
+			// and the document stays byte-identical to the one built before
+			// this existed. A domain with no pinned addresses is a caller that
+			// did not resolve. internal/privsvc/plans.go is the only caller
+			// outside a test, and its guard is
+			// TestTheEngineDocumentPinsTheServerNameToThePlannedAddresses.
+			return proxy, nil, nil
+		}
+		pinned = map[string][]netip.Addr{name: o.PinnedServer}
 	}
 
-	var addrs []string
-	seen := map[netip.Addr]bool{}
-	usable := false
-	for _, a := range o.PinnedServer {
-		if !a.IsValid() {
-			return nil, nil, ErrPinnedServerAddress
-		}
-		a = a.Unmap()
-		if seen[a] {
+	hosts := map[string][]string{}
+	for name, list := range pinned {
+		name = hostName(name)
+		if name == "" {
 			continue
 		}
-		seen[a] = true
-		addrs = append(addrs, a.String())
-		if (a.Is4() && o.DNS.Strategy != QueryUseIPv6) || (a.Is6() && o.DNS.Strategy != QueryUseIPv4) {
-			usable = true
+		var addrs []string
+		seen := map[netip.Addr]bool{}
+		usable := false
+		for _, a := range list {
+			if !a.IsValid() {
+				return nil, nil, ErrPinnedServerAddress
+			}
+			a = a.Unmap()
+			if seen[a] {
+				continue
+			}
+			seen[a] = true
+			addrs = append(addrs, a.String())
+			if (a.Is4() && o.DNS.Strategy != QueryUseIPv6) || (a.Is6() && o.DNS.Strategy != QueryUseIPv4) {
+				usable = true
+			}
 		}
+		if !usable {
+			// The DNS app filters static hosts by its own query strategy
+			// (app/dns/dns.go:227-233 and hosts.go:119), so every pinned
+			// address would be dropped and every ForceIP dial would fail.
+			// Refusing here names the cause; the engine would only have said
+			// "empty response".
+			return nil, nil, ErrPinnedServerFamily
+		}
+		// "full:" is the engine's default for a hosts key (infra/conf/dns.go:258,
+		// ParseDomainRule with Domain_Full) and is written out so that a name
+		// can never be read as a "domain:", "regexp:" or "geosite:" rule.
+		hosts["full:"+name] = addrs
 	}
-	if !usable {
-		// The DNS app filters static hosts by its own query strategy
-		// (app/dns/dns.go:227-233 and hosts.go:119), so every pinned address
-		// would be dropped and every ForceIP dial would fail. Refusing here
-		// names the cause; the engine would only have said "empty response".
-		return nil, nil, ErrPinnedServerFamily
+	if len(hosts) == 0 {
+		return proxy, nil, nil
 	}
 
 	forced, err := forceIPDial(proxy)
 	if err != nil {
 		return nil, nil, err
 	}
-	// "full:" is the engine's default for a hosts key (infra/conf/dns.go:258,
-	// ParseDomainRule with Domain_Full) and is written out so that a name can
-	// never be read as a "domain:", "regexp:" or "geosite:" rule. Lower case
-	// and no trailing dot because the lookup side does both to the query
-	// (app/dns/dns.go:217, hosts.go:98) and the matcher lowercases the rule
-	// (common/geodata/domain_matcher.go:168); normalising here keeps the key
-	// readable as the name that will actually match.
-	key := "full:" + name
-	return forced, map[string][]string{key: addrs}, nil
+	return forced, hosts, nil
 }
 
 // serverNameOf returns the link's server name in the form the engine's static
@@ -136,7 +147,16 @@ func serverNameOf(o Options) string {
 	if o.Link == nil {
 		return ""
 	}
-	host := strings.TrimSuffix(o.Link.Address, ".")
+	return hostName(o.Link.Address)
+}
+
+// hostName puts a server name in the form the engine's static hosts match, or
+// "" for an IP literal. Lower case and no trailing dot because the lookup side
+// does both to the query (app/dns/dns.go:217, hosts.go:98) and the matcher
+// lowercases the rule (common/geodata/domain_matcher.go:168); normalising here
+// keeps the key readable as the name that will actually match.
+func hostName(address string) string {
+	host := strings.TrimSuffix(address, ".")
 	if _, err := netip.ParseAddr(strings.Trim(host, "[]")); err == nil || host == "" {
 		return ""
 	}

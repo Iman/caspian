@@ -98,7 +98,7 @@ Caspian 接受 VLESS、VMess、Shadowsocks、SOCKS、Trojan 和 Hysteria2 链接
 
 它还接受 TUIC、AnyTLS 和 WireGuard 链接，WireGuard 和 AmneziaWG 的 `.conf` 文件，sing-box JSON 和 SIP008。 新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
 
-支持的传输名称包括 raw/tcp、ws、grpc、httpupgrade、xhttp/splithttp 和 kcp/mkcp。协议、传输和安全设置必须兼容；并非所有组合都有效。不支持 SSR 和 Hysteria v1 链接。不要重命名不受支持的协议以使其通过验证。有关限制和测试证据，请参阅方案指南。
+支持的传输名称包括 raw/tcp、ws、grpc、httpupgrade、xhttp/splithttp 和 kcp/mkcp。协议、传输和安全设置必须兼容；并非所有组合都有效。不要重命名不受支持的协议以使其通过验证。有关限制和测试证据，请参阅方案指南。
 
 <a id="ask-for-help-without-sharing-secrets"></a>
 ## 关于新方式的提示
@@ -112,7 +112,14 @@ Caspian 接受 VLESS、VMess、Shadowsocks、SOCKS、Trojan 和 Hysteria2 链接
 | WireGuard 密钥缺失或不完整 | 重新复制整个文件 |
 | 某项设置不受支持 | 索取更简单的配置，不带链式代理、插件或额外混淆 |
 | 内容缺失或格式错误 | 索取新的副本 |
-| 使用 WireGuard、AmneziaWG 或 TUIC 时提示服务器没有应答 | 先试着打开网页。检查使用 TCP，而这些方式使用 UDP |
+| 使用经 UDP 访问的服务器时已开启，但什么都打不开 | 开启时不对这类服务器做检查，因此服务器停机不会有提示。请向服务商确认它是否在运行 |
+| 未安装 Tor 或网桥所需的程序 | 按面板中的步骤操作后重新开启 |
+| 找到了 Tor，但其他用户可以改动该程序 | 按常规方式重新安装 |
+| 已开启 Tor 配置但网页仍打不开 | 最多等待三分钟让 Tor 启动 |
+
+另有八种方式可以粘贴并运行：NaiveProxy、ShadowTLS、Mieru、Juicity、Hysteria 1、ShadowsocksR、使用网桥的 Tor 和 DNS 隧道。它们仅在本机回环上验证过，未在硬件、真实热点或真实服务商上验证。 Tor 需要您自行安装，Caspian 不附带也不下载。ShadowTLS、NaiveProxy、DNS 隧道和 Tor 不传输 UDP。Mieru 要求时钟准确。ShadowsocksR 不提供现代意义上的保护，其 `none` 加密方式不加密任何内容。这里的 NaiveProxy 并非 Chromium，更容易被识别。`juicity-server` 会把 UDP 数据包截断到 2048 字节。
+
+没有加密的配置也能运行：不带 TLS、REALITY 或 VLESS Encryption 连接公网服务器的 VLESS，连接公网服务器的 SOCKS，以及加密方式为 `none` 的 ShadowsocksR。面板会警告：网络服务商能看到您访问的网站名称和地址，能复制配置中的登录信息，并能读取任何非 HTTPS 的页面。请索取 TLS 或 REALITY 配置。对这类配置，SNI 伪装和 TLS 分片会被拒绝。
 
 ## 寻求帮助而不分享秘密
 
@@ -139,4 +146,4 @@ Caspian 接受 VLESS、VMess、Shadowsocks、SOCKS、Trojan 和 Hysteria2 链接
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: 2033cdd940cd292325a28abadeced46fb3c781968459836f04d469181d951470 -->
+<!-- English-source-sha256: 32f46eedde56ad71a55835be20ab68245cb71fc11d63e81328433201e5503074 -->

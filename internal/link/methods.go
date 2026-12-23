@@ -31,7 +31,9 @@ const (
 
 func isOwnProtocol(p string) bool {
 	switch p {
-	case protoWireGuard, protoAmneziaWG, protoTUIC, protoAnyTLS:
+	case protoWireGuard, protoAmneziaWG, protoTUIC, protoAnyTLS,
+		protoShadowTLS, protoNaive, protoMieru, protoJuicity, protoHysteria1,
+		protoDNSTunnel, protoSSR, protoTor:
 		return true
 	}
 	return false
@@ -39,6 +41,10 @@ func isOwnProtocol(p string) bool {
 
 // SecurityNoise is WireGuard's and AmneziaWG's own encryption.
 const SecurityNoise Security = "noise"
+
+// SecurityOwn is a method's own encryption, without TLS to the server: mieru,
+// ShadowsocksR, the DNS tunnel and Tor.
+const SecurityOwn Security = "own"
 
 // WireGuardSettings is the settings object of a wireguard or amneziawg
 // outbound. The keys are the engine's own (infra/conf/wireguard.go); the
@@ -140,12 +146,17 @@ func strictDecode(raw *json.RawMessage, into any) error {
 	return nil
 }
 
-// fillOwn validates one of the four outbounds, writes its settings back in
+// fillOwn validates one of this program's outbounds, writes its settings back in
 // canonical form and sets the display fields.
 func (l *Link) fillOwn() error {
 	ob := l.outbound
 	if ob.MuxSettings != nil && ob.MuxSettings.Enabled || ob.TargetStrategy != "" {
 		return ErrUnsupportedSetting
+	}
+	switch l.Protocol {
+	case protoWireGuard, protoAmneziaWG, protoTUIC, protoAnyTLS:
+	default:
+		return l.fillWave2()
 	}
 	var settings any
 	var err error

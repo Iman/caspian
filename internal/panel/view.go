@@ -152,6 +152,9 @@ type pageData struct {
 	AntiDPISplits string
 	ConfigName    string
 	ConfigSummary LTR
+	// ConfigNote is what the person should know about the chosen method
+	// before switching on, or empty for none.
+	ConfigNote string
 	// ConfigEntries is the list the person chooses from when the pasted text
 	// holds more than one usable entry; empty otherwise, so the page draws no
 	// list for a single link. ConfigDroppedLine is the sentence about lines
@@ -532,6 +535,12 @@ func (d *pageData) fillConfig(proxy state.ProxyConfig) {
 	}
 	d.ConfigEntryReset = clamped
 	d.ConfigSummary = LTR(fmt.Sprintf("%s %s", l.Protocol, l.Address))
+	if l.Protocol == "tor" {
+		d.ConfigNote = T(d.Lang, MsgTorStartNote)
+	}
+	if l.Unencrypted() {
+		d.ConfigNote = T(d.Lang, MsgUnencryptedNote)
+	}
 	d.fillEntries(list, l.Index)
 	d.fillConfigFacts(l)
 }

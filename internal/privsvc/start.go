@@ -12,11 +12,15 @@ import (
 	"errors"
 	"fmt"
 	"net/netip"
+	"slices"
 	"time"
 
 	"caspianbyoc.org/caspian/internal/engine"
 	"caspianbyoc.org/caspian/internal/hotspot"
+	"caspianbyoc.org/caspian/internal/link"
 	"caspianbyoc.org/caspian/internal/netcfg"
+	outbound "caspianbyoc.org/caspian/internal/outbound"
+	"caspianbyoc.org/caspian/internal/outbound/tor"
 	"caspianbyoc.org/caspian/internal/panel"
 )
 
@@ -120,6 +124,15 @@ func (s *Service) applyLocked(ctx context.Context, req panel.StartRequest, fp st
 		return err
 	}
 
+	// Tor is the user's own install, so whether it is there is asked before
+	// anything on the machine is changed.
+	if l.Protocol == "tor" {
+		settings := outbound.TorSettings{Bridges: l.TorBridges()}
+		if err := s.cfg.CheckTor(settings.Config(s.cfg.TorDataDir)); err != nil {
+			return fail("tor", torFault(err), err)
+		}
+	}
+
 	// -----------------------------------------------------------------------
 	// 3. Clean up after a previous run that was killed. Nothing is applied at
 	//    this point, so the machine can be put back to the state the detection
@@ -150,9 +163,21 @@ func (s *Service) applyLocked(ctx context.Context, req panel.StartRequest, fp st
 	//    before the tunnel exists. See the Resolver documentation for what
 	//    that discloses.
 	// -----------------------------------------------------------------------
-	servers, err = s.cfg.Resolver.Resolve(ctx, l.Address)
-	if err != nil {
-		return fail("resolve", panel.FaultServerNoAnswer, err)
+	// Every host the engine may dial: one, or every bridge and front of a Tor
+	// link. One that did not get a route would be dialled into the tunnel.
+	hosts := l.ServerHosts()
+	resolved := map[string][]netip.Addr{}
+	for _, host := range hosts {
+		addrs, err := s.cfg.Resolver.Resolve(ctx, host)
+		if err != nil {
+			return fail("resolve", panel.FaultServerNoAnswer, err)
+		}
+		resolved[host] = addrs
+		for _, a := range addrs {
+			if !slices.Contains(servers, a) {
+				servers = append(servers, a)
+			}
+		}
 	}
 
 	// -----------------------------------------------------------------------
@@ -227,7 +252,11 @@ func (s *Service) applyLocked(ctx context.Context, req panel.StartRequest, fp st
 	// fallback in step 8 copies the plan and keeps its server addresses and
 	// uplink (netcfg.Plan.HotspotTakeover), so the set this document was built
 	// from is still the pinned one after a fallback.
-	doc, err := s.engineDocument(l, req, netOpts, plan.PinnedServers(), tunnelFactsOf(plan))
+	pinnedHosts, err := pinHosts(resolved, plan.PinnedServers())
+	if err != nil {
+		return fail("plan", faultOf(err), err)
+	}
+	doc, err := s.engineDocument(l, req, netOpts, plan.PinnedServers(), tunnelFactsOf(plan), pinnedHosts)
 	if err != nil {
 		return err
 	}
@@ -375,6 +404,7 @@ func (s *Service) applyLocked(ctx context.Context, req panel.StartRequest, fp st
 	s.running = true
 	s.fingerprint = fp
 	s.serverPortValue = l.Port
+	s.serverProbed = probedByTCP(l)
 	// The cached detection describes a machine that has just changed: the
 	// hotspot interface now exists and holds an address. Invalidating it means
 	// the next status poll reports the box as it is now rather than as it was
@@ -460,8 +490,11 @@ func (s *Service) probeServer(ctx context.Context) error {
 	if plan == nil || len(plan.ServerAddr) == 0 {
 		return nil
 	}
+	s.mu.RLock()
+	probed := s.serverProbed
+	s.mu.RUnlock()
 	port := s.serverPort()
-	if port == 0 {
+	if port == 0 || !probed {
 		return nil
 	}
 	var last error
@@ -474,6 +507,48 @@ func (s *Service) probeServer(ctx context.Context) error {
 	}
 	s.cfg.Logger.Warn("the proxy server did not answer", "addresses", len(plan.ServerAddr))
 	return fail("server", panel.FaultServerNoAnswer, last)
+}
+
+// pinHosts is what each name in a link with several servers resolved to, less
+// the addresses the plan could not route. It is nil for a link with one host,
+// whose addresses are the plan's own list.
+func pinHosts(resolved map[string][]netip.Addr, pinned []netip.Addr) (map[string][]netip.Addr, error) {
+	if len(resolved) < 2 {
+		return nil, nil
+	}
+	out := map[string][]netip.Addr{}
+	for host, addrs := range resolved {
+		for _, a := range addrs {
+			if slices.Contains(pinned, a.Unmap()) {
+				out[host] = append(out[host], a)
+			}
+		}
+		if len(out[host]) == 0 {
+			return nil, netcfg.ErrServerFamilyUnreachable
+		}
+	}
+	return out, nil
+}
+
+// probedByTCP reports whether a TCP connection to the server's address says
+// anything. Over UDP it does not, and a DNS tunnel's resolver and a Tor bridge
+// or front are not the proxy.
+func probedByTCP(l *link.Link) bool {
+	// The engine's name for Hysteria2 is "hysteria", and it is QUIC.
+	return l.Network != "udp" && l.Protocol != "hysteria" && l.Protocol != "dnstunnel" && l.Protocol != "tor"
+}
+
+// torFault says which of the three things is wrong with the tor install.
+func torFault(err error) panel.Fault {
+	switch {
+	case errors.Is(err, tor.ErrTorNotInstalled):
+		return panel.FaultTorMissing
+	case errors.Is(err, tor.ErrTransportNotInstalled):
+		return panel.FaultTorTransportMissing
+	case errors.Is(err, tor.ErrUntrustedProgram):
+		return panel.FaultTorUntrusted
+	}
+	return panel.FaultEngineRejectedConfig
 }
 
 // Stop takes the tunnel and the hotspot down and returns the machine to how it

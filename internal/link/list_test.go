@@ -253,7 +253,7 @@ func TestParseAllRefusesWhatParseRefuses(t *testing.T) {
 		want error
 	}{
 		{"empty", "   \n ", ErrEmpty},
-		{"unsupported scheme", "ssr://key@" + fakeHost + ":51820#WG", ErrUnsupportedScheme},
+		{"unsupported scheme", "snell://key@" + fakeHost + ":51820#WG", ErrUnsupportedScheme},
 		{"removed transport", "vless://" + fakeUUID + "@" + fakeHost + ":443?security=tls&type=quic#q", ErrUnsupportedTransport},
 		{"nothing usable", "just some notes", ErrNoLink},
 		{"every line dropped by the parser", "vless://" + fakeUUID + "@" + fakeHost + ":99999#a\nvless://" + fakeUUID + "@" + fakeHost + ":70000#b", ErrNoLink},

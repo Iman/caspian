@@ -438,7 +438,7 @@ func startUDPEcho(t *testing.T) int {
 	return pc.LocalAddr().(*net.UDPAddr).Port
 }
 
-// --- the four methods, as one table ---
+// --- every method of this program, as one table ---
 
 type ownMethod struct {
 	name string
@@ -454,6 +454,8 @@ type ownMethod struct {
 	config func(address, pin string, wrong bool) string
 	// silent is the transport a mute server listens on.
 	silent string
+	// noUDP marks a method that carries TCP only.
+	noUDP bool
 }
 
 func ownMethods() []ownMethod {
@@ -469,7 +471,7 @@ func ownMethods() []ownMethod {
 		_, _ = fmt.Sscan(p, &n)
 		return h, n
 	}
-	return []ownMethod{
+	return append([]ownMethod{
 		{
 			name: "wireguard", host: tunnelledHost, tcpPort: 80, udpPort: 7, silent: "udp",
 			serve: func(t *testing.T, _ serverCert, tcp, udp int) int {
@@ -515,7 +517,7 @@ func ownMethods() []ownMethod {
 				return fmt.Sprintf("anytls://%s@%s?pcs=%s", pick(wrong, credAnyTLS, wrongCredential), address, pin)
 			},
 		},
-	}
+	}, wave2Methods()...)
 }
 
 // ownDocument is the appliance's own path from pasted text to engine document,
@@ -628,7 +630,7 @@ func TestNewMethodsCarryTCPAndUDPAndStartAgain(t *testing.T) {
 				}
 			}
 			get()
-			if m.name != "wireguard" {
+			if m.name != "wireguard" && !m.noUDP {
 				if err := socksUDPEcho(proxy, m.host, m.udpPort, 10*time.Second,
 					[]byte("first"), []byte("second"), bytes.Repeat([]byte("x"), 1100)); err != nil {
 					t.Fatalf("udp did not carry: %v\n%v", err, e.Logs())
@@ -726,6 +728,8 @@ type rewritingDialer struct {
 
 	mu         sync.Mutex
 	used, open int
+	// elsewhere is every dial that was not to from.
+	elsewhere []string
 }
 
 type countedConn struct {
@@ -747,6 +751,10 @@ func (d *rewritingDialer) Dial(ctx context.Context, src xnet.Address, dest xnet.
 	toServer := dest.Address == d.from.Address && dest.Port == d.from.Port
 	if toServer {
 		dest.Address, dest.Port = d.to.Address, d.to.Port
+	} else {
+		d.mu.Lock()
+		d.elsewhere = append(d.elsewhere, dest.NetAddr())
+		d.mu.Unlock()
 	}
 	conn, err := d.DefaultSystemDialer.Dial(ctx, src, dest, sockopt)
 	if err != nil || !toServer {

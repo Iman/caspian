@@ -24,14 +24,18 @@
 读取日志或编辑文件。安装后，每个操作都发生在
 面板。参见 [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md)，第 5.1 节和 5.2 节。
 
-引擎是 xray-core v26.4.15（Go 模块版本 `v1.260327.1-0.20260415235634-c5edc122b70e`），链接到二进制文件而不是
+引擎是 xray-core v26.11.9（Go 模块版本 `v1.260327.1-0.20261109052709-676eaf66f8f0`），链接到二进制文件而不是
 下载了。共享链接解析器是 XTLS/libXray 中的 MIT `share` 包，
 在 `third_party/libxray-share/` 下以 v26.3.27 标签出售，并拥有自己的许可证
 放在它旁边。
 
-[`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go)中的`supportedSchemes`接受十种方案：`vless`（包括 REALITY），以及 `vmess`、`trojan`、`ss`、`socks`、`hysteria2`、`hy2`、`tuic`、`anytls` 和 `wireguard`。其他任何内容，包括 `ssr`，都会按名称拒绝。WireGuard 和 AmneziaWG 的 `.conf` 文件、sing-box JSON 和 SIP008 粘贴到同一个输入框。
+[`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go)中的`supportedSchemes`接受十六种方案：`vless`（包括 REALITY），以及 `vmess`、`trojan`、`ss`、`socks`、`hysteria2`、`hy2`、`naive+https`, `mierus`, `mieru`, `juicity`, `hysteria`, `ssr`, `tuic`、`anytls` 和 `wireguard`。其他任何内容，包括 `snell`，都会按名称拒绝。WireGuard 和 AmneziaWG 的 `.conf` 文件、sing-box JSON 和 SIP008 粘贴到同一个输入框。
 
 新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。
+
+另有八种方式可以粘贴并运行：NaiveProxy、ShadowTLS、Mieru、Juicity、Hysteria 1、ShadowsocksR、使用网桥的 Tor 和 DNS 隧道。它们仅在本机回环上验证过，未在硬件、真实热点或真实服务商上验证。 Tor 需要您自行安装，Caspian 不附带也不下载。ShadowTLS、NaiveProxy、DNS 隧道和 Tor 不传输 UDP。Mieru 要求时钟准确。ShadowsocksR 不提供现代意义上的保护，其 `none` 加密方式不加密任何内容。这里的 NaiveProxy 并非 Chromium，更容易被识别。`juicity-server` 会把 UDP 数据包截断到 2048 字节。
+
+没有加密的配置也能运行：不带 TLS、REALITY 或 VLESS Encryption 连接公网服务器的 VLESS，连接公网服务器的 SOCKS，以及加密方式为 `none` 的 ShadowsocksR。面板会警告：网络服务商能看到您访问的网站名称和地址，能复制配置中的登录信息，并能读取任何非 HTTPS 的页面。请索取 TLS 或 REALITY 配置。对这类配置，SNI 伪装和 TLS 分片会被拒绝。
 
 <a id="what-it-needs"></a>
 ## 它需要什么
@@ -98,4 +102,4 @@ SNI 欺骗来源：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-S
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: 99e6e051699c4f855b6d73f64ac61c94bcca194d4c1b9d937827e9c68498b536 -->
+<!-- English-source-sha256: 72a3587e0f911df841df2216d3c5e1435738221c6d3be4f035317e1bf1943098 -->

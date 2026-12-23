@@ -23,7 +23,7 @@
 
 |  | 它有效 | 被拒绝了 |
 |---|---|---|
-| 分享链接 | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` `tuic://` `anytls://` `wireguard://` | `ssr://` `naive+https://` `hysteria://`（版本 1） |
+| 分享链接 | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` `tuic://` `anytls://` `wireguard://` `naive+https://` `mierus://` `mieru://` `juicity://` `hysteria://` `ssr://` | `naive+quic://` `snell://` `ssh://` |
 | 粘贴文档 | Clash 和 Clash.Meta YAML、完整的 xray JSON 配置或由其组成的 JSON 数组（v2rayN 或 v2rayNG 的“Custom”配置、为 xray 提供的 BPB 订阅）、每行一个链接列表、base64 订阅 blob, sing-box JSON, SIP008, WireGuard / AmneziaWG `.conf` | 订阅 URL、base64 包装的 Clash 文档、代理经由另一个 outbound 拨号的 xray JSON 配置、第一行是注释的文本 |
 | 交通 | `raw`（也写为 `tcp`）、`ws`、`grpc`、`httpupgrade`、`xhttp`（也写为 `splithttp`）、`kcp` 和`mkcp` | `h2`、`h3`、`http`、`quic`、`gun` |
 | 安全 | `none`、`tls`、`reality` | `xtls`（传统类型）、`allowInsecure` |
@@ -36,17 +36,7 @@
 
 有六件事让人们感到惊讶，所以它们在这里而不是在脚注中：
 
-仅使用第一个链接。粘贴四十台服务器并配置一台；的
-面板会告诉您找到了多少个。 `ss://`和`socks://`需要base64形式
-他们的用户信息，简单的 `method:password@host` 拼写是
-拒绝了。 REALITY 仅适用于 `raw`、`xhttp` 和 `grpc`，因此将其与
-WebSocket 在粘贴时被引擎拒绝，而不是稍后失败。
-`security=` 在这里必须是小写，即使引擎本身不是
-注意，大写的 `TLS` 将返回给您 `none`。 `plugin=`
-`ss://` 链路上的参数将被忽略，无需说明。以及订阅
-粘贴到配置框中的 URL 被拒绝，因为该框采用配置：
-地址放在它旁边的订阅字段中，Caspian 只获取它
-当你按下按钮时，穿过隧道。
+列表中的每一项都可以使用。粘贴四十台服务器后，面板会全部列出供您选择；在您选择之前使用第一项。 `ss://`和`socks://`需要base64形式 他们的用户信息，简单的 `method:password@host` 拼写是 拒绝了。 REALITY 仅适用于 `raw`、`xhttp` 和 `grpc`，因此将其与 WebSocket 在粘贴时被引擎拒绝，而不是稍后失败。 `security=` 在这里必须是小写，即使引擎本身不是 注意，大写的 `TLS` 将返回给您 `none`。 `plugin=` `ss://` 链路上的参数将被忽略，无需说明。以及订阅 粘贴到配置框中的 URL 被拒绝，因为该框采用配置： 地址放在它旁边的订阅字段中，Caspian 只获取它 当你按下按钮时，穿过隧道。
 
 完整的 xray JSON 配置只读取其中的代理，其他一概不读。每个对象是列表中的一个条目，
 以其 remarks 字段命名。从每个对象中取标记为 proxy 的 outbound，否则取第一个使用代理协议的
@@ -150,7 +140,37 @@ anytls://PASSWORD@192.0.2.1:443/?sni=example.com
 
 ### 限制
 
-SNI 欺骗不适用于这四种方式。面板通过建立 TCP 连接来检查服务器是否应答。WireGuard、AmneziaWG 和 TUIC 使用 UDP，因此即使隧道工作正常，面板也可能提示服务器没有应答。Hysteria2 目前也是如此。
+SNI 欺骗不适用于以上任何方式。面板通过建立 TCP 连接检查服务器是否应答。对经 UDP 访问的服务器（WireGuard、AmneziaWG、TUIC v5、Juicity、Hysteria 1、Hysteria2 以及基于 UDP 的 Mieru）以及 DNS 隧道和 Tor，不做此检查。因此这类服务器即使已经停机，开启时也不会有任何提示。
+
+### 另外八种方式
+
+另有八种方式可以粘贴并运行：NaiveProxy、ShadowTLS、Mieru、Juicity、Hysteria 1、ShadowsocksR、使用网桥的 Tor 和 DNS 隧道。它们仅在本机回环上验证过，未在硬件、真实热点或真实服务商上验证。
+
+| 方式 | 粘贴内容 |
+|---|---|
+| NaiveProxy | `naive+https://` 链接、naiveproxy 的 `config.json`，或 sing-box `naive` |
+| ShadowTLS | 带 `detour` 指向 `shadowtls` 的 sing-box `shadowsocks`，或带 `shadow-tls` 的 Clash `ss` |
+| Mieru | `mierus://` 或 `mieru://` 链接，或 Clash `mieru` |
+| Juicity | `juicity://` 链接 |
+| Hysteria 1 | `hysteria://` 链接、客户端 JSON 配置，或 Clash、sing-box 的 `hysteria` |
+| ShadowsocksR | `ssr://` 链接或 Clash `ssr` |
+| Tor | 网桥行，每行一个：`obfs4`、`webtunnel`、`meek_lite` 或普通网桥。多行算作一个条目 |
+| DNS 隧道 | 一个 JSON 对象，见下文 |
+
+DNS 隧道没有标准分享链接，dnstt 和 VayDNS 都没有，因此 Caspian 接受自定义的 JSON 对象。`transport` 为 `udp`、`dot` 或 `doh`。`resolver` 写作 `host:port`，`doh` 时为 `https` 地址。`username` 和 `password` 可选，用于隧道服务器后面的 SOCKS5 代理。`vaydns` 设为 `true` 时使用 VayDNS 格式。设备让 resolver 走隧道之外的路由。
+
+```json
+{"dnstunnel":{"domain":"t.example.com","publicKey":"SERVER_PUBLIC_KEY_64_HEX",
+  "transport":"doh","resolver":"https://doh.example.com/dns-query"}}
+```
+
+Tor 需要您自行安装，Caspian 不附带也不下载。ShadowTLS、NaiveProxy、DNS 隧道和 Tor 不传输 UDP。Mieru 要求时钟准确。ShadowsocksR 不提供现代意义上的保护，其 `none` 加密方式不加密任何内容。这里的 NaiveProxy 并非 Chromium，更容易被识别。`juicity-server` 会把 UDP 数据包截断到 2048 字节。
+
+使用 ShadowTLS、NaiveProxy、DNS 隧道和 Tor 时，来自您设备的 UDP 会被丢弃，绝不直接发出。域名查询仍然有效，因为设备通过代理以 TCP 询问其解析器。 如果 Hysteria 1 或 ShadowsocksR 服务器关闭了 UDP，域名查询会失败，因为使用这两种方式时设备以 UDP 询问其解析器。
+
+以下会被拒绝：Hysteria 1 的 `faketcp` 和 `wechat-video`；`snowflake` 网桥以及任何带 `proxy=` 或 `targets=` 的网桥行；ShadowTLS 第 1 版；关闭证书校验的配置。
+
+开启前请先安装 Tor：Debian、Ubuntu 和 Raspberry Pi OS 运行 `apt install tor obfs4proxy`（使用 Tor Project 软件源），Fedora 运行 `dnf install tor obfs4`，macOS 运行 `brew install tor obfs4proxy` 或 `sudo port install tor`，Windows 把 Tor Expert Bundle 解压到 `C:\Program Files\Tor`。MacPorts 没有 `obfs4proxy`，因此只能用普通网桥。`webtunnel` 网桥需要 `lyrebird`。缺少组件时面板会显示步骤。Tor 启动最多可能需要三分钟。
 
 ## 协议和传输
 
@@ -266,6 +286,14 @@ XHTTP 的存在看起来就像普通的 Web 流量一样，用于检查
 | 袜子 | TCP（原始） | 无 | 是的 |
 | Trojan | TCP（原始） | TLS，由摘要固定 | 是的 |
 | Hysteria2 和 `hy2` 别名 | 奎克 | TLS，由摘要固定 | 是的 |
+| NaiveProxy | HTTP/2 | TLS | 是的 |
+| ShadowTLS v3 | tcp (raw) | TLS + Shadowsocks | 是的 |
+| Mieru | tcp (raw) | Mieru | 是的 |
+| Juicity | QUIC | TLS | 是的 |
+| Hysteria 1 | QUIC | TLS | 是的 |
+| ShadowsocksR | tcp (raw) | aes-256-ctr | 是的 |
+| DNS 隧道 (dnstt) | DNS / UDP | Noise | 是的 |
+| Tor | tcp (raw) | Tor | 是的 |
 | TUIC v5 | QUIC | TLS，由摘要固定 | 是的 |
 | AnyTLS | TCP（原始） | TLS，由摘要固定 | 是的 |
 | WireGuard | UDP | WireGuard | 是的 |
@@ -289,6 +317,8 @@ REALITY，其服务器端需要一个真正的握手目标。 Shadowsocks 是
 
 最后四行是新增的，与上一段的说明不同。TUIC、WireGuard 和 AmneziaWG 通过 UDP 到达服务器，四种方式也都用 UDP 数据报测试过。TUIC 和 AnyTLS 的测试服务器用各自的库搭建，而不是 xray-core。
 
+TUIC v5 上方的八行是最新增加的。Mieru、Juicity、Hysteria 1 和 ShadowsocksR 也用 UDP 数据报测试过。DNS 隧道一行使用公开的 `dnstt` 服务器。Tor 一行用替身程序代替 `tor`，因此没有运行过真正的 Tor。
+
 `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` 读取已接受的方案
 列出了 `internal/link` 的源，因此无法添加其他方案
 这里没有争论。
@@ -306,7 +336,7 @@ REALITY，其服务器端需要一个真正的握手目标。 Shadowsocks 是
 | VLESS | ws（WebSocket） | 传输层安全协议 | 是的，通过 CDN |
 | VLESS | http升级 | 传输层安全协议 | 是的，通过 CDN |
 | VLESS | xhttp | 传输层安全协议 | 是的 |
-| VMess、Trojan、Shadowsocks、袜子、Hysteria2、TUIC、AnyTLS、WireGuard、AmneziaWG | 任何 | 任何 | 不 |
+| VMess、Trojan、Shadowsocks、袜子、Hysteria2、TUIC、AnyTLS、WireGuard、AmneziaWG, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor, DNS | 任何 | 任何 | 不 |
 
 每一个都通过在连接到网络的真实手机上驱动真实的浏览器来证明。
 热点。退出地址是从两个独立的来源捕获并匹配的
@@ -341,7 +371,9 @@ TLS。通过 WebSocket 与 `security=none` 进行 VLESS 链接，仅此而已
 而不是在它下面。所以流量是加密的，加密方式是
 旨在防止今天记录它的攻击者的安全的东西
 后来有了量子计算机。带有 `encryption=none` AND 的链接
-`security=none` 两者都没有，那就是拒绝的组合。
+`security=none` 两者都没有，也没有别的东西为它加密。
+
+没有加密的配置也能运行：不带 TLS、REALITY 或 VLESS Encryption 连接公网服务器的 VLESS，连接公网服务器的 SOCKS，以及加密方式为 `none` 的 ShadowsocksR。面板会警告：网络服务商能看到您访问的网站名称和地址，能复制配置中的登录信息，并能读取任何非 HTTPS 的页面。请索取 TLS 或 REALITY 配置。对这类配置，SNI 伪装和 TLS 分片会被拒绝。
 
 这不是噪声协议框架 (noiseprotocol.org)。这里面什么都没有
 设备、供应商的共享链接解析器或引擎中实现了噪声。
@@ -420,4 +452,4 @@ sni=example.com 主机=cdn.example.com
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: c8c8c9ab5cc0600d76fcb2f57e049dd6367e0ff3f253631cf7ac0047b3ff48af -->
+<!-- English-source-sha256: 61154eb6944226295d9c77cad3d9090f5c292946306d29a3830f1aba8963eaa9 -->

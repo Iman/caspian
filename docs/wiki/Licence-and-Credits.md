@@ -31,7 +31,7 @@ authors' name.
 The AGPL rather than the GPL, because this program is normally operated as a
 service other people connect to, and section 13 closes the gap the plain GPL
 leaves. Not a permissive licence, because the binary statically links
-GPL-3.0-or-later code: `github.com/sagernet/sing`,
+GPL-3.0-or-later code: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`,
 `github.com/sagernet/sing-quic` and `github.com/anytls/sing-anytls`. So the
 combined work must be on GPL-family terms, and MIT or Apache-2.0 are not
 available for it. The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
@@ -52,6 +52,13 @@ one; they are credited because the work is theirs.
 | [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 and AnyTLS, and the reason this project is copyleft |
 | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | The QUIC stack TUIC runs on |
+| [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
+| [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
+| [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) | GPL-3.0-or-later | ShadowTLS |
+| [vaydns](https://github.com/net2share/vaydns) | CC0-1.0 | DNS (dnstt, VayDNS) |
+| [kcp-go](https://github.com/xtaci/kcp-go), [smux](https://github.com/xtaci/smux) | MIT | DNS (dnstt, VayDNS) |
+| [juicity](https://github.com/juicity/juicity) v0.5.0, Copyright (c) 2023 juicity | AGPL-3.0 | Juicity |
+| [daeuniverse/outbound](https://github.com/daeuniverse/outbound) c607702d1c85, Copyright (c) 2022-2024 daeuniverse Organization | AGPL-3.0 | Juicity |
 | [netlink](https://github.com/vishvananda/netlink) | Apache-2.0 | Interfaces, addresses and routes |
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | DNS message handling |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | The WebSocket transport |

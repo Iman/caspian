@@ -80,12 +80,16 @@ Caspian آن پروژه‌های دیگر را توزیع نمی‌کند و م�
 
 ### چه نوع لینکی می‌توانم پیست کنم؟
 
-ده schema، از <span dir="ltr">`supportedSchemes`</span> در <span dir="ltr">`internal/link/link.go`</span>: <span dir="ltr">`vless`</span> که REALITY را هم شامل می‌شود، به‌علاوه <span dir="ltr">`vmess`</span>، <span dir="ltr">`trojan`</span>، <span dir="ltr">`ss`</span>، <span dir="ltr">`socks`</span>، <span dir="ltr">`hysteria2`</span>، <span dir="ltr">`hy2`</span>، <span dir="ltr">`tuic`</span>، <span dir="ltr">`anytls`</span> و <span dir="ltr">`wireguard`</span>.
+شانزده schema، از <span dir="ltr">`supportedSchemes`</span> در <span dir="ltr">`internal/link/link.go`</span>: <span dir="ltr">`vless`</span> که REALITY را هم شامل می‌شود، به‌علاوه <span dir="ltr">`vmess`</span>، <span dir="ltr">`trojan`</span>، <span dir="ltr">`ss`</span>، <span dir="ltr">`socks`</span>، <span dir="ltr">`hysteria2`</span>، <span dir="ltr">`hy2`</span>، <span dir="ltr">`naive+https`</span>، <span dir="ltr">`mierus`</span>، <span dir="ltr">`mieru`</span>، <span dir="ltr">`juicity`</span>، <span dir="ltr">`hysteria`</span>، <span dir="ltr">`ssr`</span>، <span dir="ltr">`tuic`</span>، <span dir="ltr">`anytls`</span> و <span dir="ltr">`wireguard`</span>.
 
 فایل‌های <span dir="ltr">`.conf`</span> از WireGuard و AmneziaWG، sing-box JSON و SIP008 در همان کادر پیست می‌شوند. هر چهار روش تازه TCP و UDP را حمل می‌کنند و فقط روی loopback اثبات شده‌اند، نه روی سخت‌افزار یا با ارائه‌دهنده واقعی.
 روش‌ها و قالب‌های تازه در شاخه main هستند، در v0.2.14 نیستند و با انتشار بعدی می‌آیند.
 
-هر لینک دیگری پیش از اجرای پارسر رد می‌شود، از جمله <span dir="ltr">`ssr`</span>.
+هشت روش دیگر هم پیست و اجرا می‌شوند: NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، Tor با پل و تونل DNS. این روش‌ها فقط روی loopback اثبات شده‌اند، نه روی سخت‌افزار، هات‌اسپات واقعی یا با ارائه‌دهنده واقعی. Tor را خودتان باید نصب کنید؛ کاسپین آن را همراه ندارد و دانلود نمی‌کند. ShadowTLS، NaiveProxy، تونل DNS و Tor ترافیک UDP را حمل نمی‌کنند. Mieru به ساعت درست نیاز دارد. ShadowsocksR حفاظت امروزی ندارد و رمز `none` در آن هیچ چیز را رمز نمی‌کند. NaiveProxy در اینجا Chromium نیست و راحت‌تر شناخته می‌شود. `juicity-server` بسته‌های UDP را به 2048 بایت کوتاه می‌کند.
+
+کانفیگ بدون رمزگذاری هم اجرا می‌شود: VLESS به سرور عمومی بدون TLS، REALITY یا VLESS Encryption، SOCKS به سرور عمومی، و ShadowsocksR با رمز `none`. پنل هشدار می‌دهد که ارائه‌دهنده اینترنت می‌تواند نام و نشانی سایت‌هایی را که باز می‌کنید ببیند، اطلاعات ورود داخل کانفیگ را کپی کند و هر صفحه‌ای را که HTTPS نیست بخواند. کانفیگی با TLS یا REALITY بخواهید. جعل SNI و تقسیم TLS برای چنین کانفیگی رد می‌شوند.
+
+هر لینک دیگری پیش از اجرای پارسر رد می‌شود، از جمله <span dir="ltr">`snell`</span>.
 <span dir="ltr">`checkScheme`</span> نامِ schemaای را که پیدا کرده می‌گوید، و پنل به‌جای آنکه
 بعداً شکست بخورد، همان اول می‌گوید این دستگاه چه نوع لینک‌هایی را می‌تواند به کار
 ببرد.
@@ -156,6 +160,8 @@ handlerی در <span dir="ltr">`internal/panel`</span> فایلِ آپلودشد
 ### پنل می‌گوید سرور جواب نداد
 
 این حالت سوم است، و رایج‌ترینشان. لینک سالم است.
+
+بررسی هنگام روشن کردن یک اتصال TCP است، پس برای سروری که با UDP در دسترس است، از جمله Hysteria2، انجام نمی‌شود. اگر چنین سروری از کار افتاده باشد، هنگام روشن کردن گزارش نمی‌شود.
 
 1. مطمئن شوید که خودِ دستگاه هنوز اینترنت خودش را دارد.
 2. دوباره امتحان کنید.

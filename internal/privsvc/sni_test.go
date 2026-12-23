@@ -207,24 +207,46 @@ func TestSplitServiceRejectsRealityBeforeMutation(t *testing.T) {
 	}
 }
 
-// A local forwarder changes the dial address to loopback. Validate the
-// provider's public destination before that rewrite can affect policy.
+// Spoofing rewrites a TLS handshake, and an unencrypted config has none. It is
+// refused before the forwarder starts or anything on the machine changes.
 func TestPlainPublicVLESSRefusedBeforeForwarding(t *testing.T) {
+	for _, set := range []func(*panel.StartRequest){
+		func(r *panel.StartRequest) { r.SpoofSNI = "cover.example.invalid" },
+		func(r *panel.StartRequest) { r.TCPSplit = true },
+		func(r *panel.StartRequest) { r.TLSRecordSplit = true },
+	} {
+		w := newWorld(t)
+		req := requestFor(t, "vless://"+fakeUUID+"@192.0.2.1:443?security=none&type=tcp&encryption=none")
+		set(&req)
+		w.svc.cfg.StartSNI = func(netip.AddrPort, string, snispoof.Options) (SNIForwarder, error) {
+			t.Fatal("forwarder started before validation")
+			return nil, nil
+		}
+		if fault := faultOf(w.svc.Start(t.Context(), req)); fault != panel.FaultSNISpoofUnsupported {
+			t.Fatalf("unexpected refusal: %v", fault)
+		}
+		if len(w.mutatingCommands()) != 0 || len(w.eng.documents()) != 0 {
+			t.Fatal("refused endpoint changed the running system")
+		}
+	}
+}
+
+// Without a DPI option the same config starts.
+func TestAPlainPublicVLESSConfigStarts(t *testing.T) {
 	w := newWorld(t)
-	req := startRequest(t)
-	l, err := link.Parse("vless://" + fakeUUID + "@192.0.2.1:443?security=none&type=tcp&encryption=none")
-	if err != nil {
+	req := requestFor(t, "vless://"+fakeUUID+"@192.0.2.1:443?security=none&type=tcp&encryption=none")
+	if err := w.svc.Start(t.Context(), req); err != nil {
 		t.Fatal(err)
 	}
-	req.ConfigJSON, err = l.XrayConfig()
-	if err != nil {
-		t.Fatal(err)
+	if len(w.eng.documents()) != 1 {
+		t.Fatal("the engine was not started")
 	}
-	req.SpoofSNI = "cover.example.invalid"
-	w.svc.cfg.StartSNI = func(netip.AddrPort, string, snispoof.Options) (SNIForwarder, error) {
-		t.Fatal("forwarder started before validation")
-		return nil, nil
-	}
+}
+
+// What the engine still refuses changes nothing on the machine.
+func TestARefusedConfigChangesNothing(t *testing.T) {
+	w := newWorld(t)
+	req := requestFor(t, "vless://"+fakeUUID+"@192.0.2.1:443?security=tls&insecure=1&encryption=none")
 	if fault := faultOf(w.svc.Start(t.Context(), req)); fault != panel.FaultEngineRejectedConfig {
 		t.Fatalf("unexpected refusal: %v", fault)
 	}

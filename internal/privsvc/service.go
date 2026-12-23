@@ -14,6 +14,7 @@ import (
 
 	"caspianbyoc.org/caspian/internal/engine"
 	"caspianbyoc.org/caspian/internal/hotspot"
+	"caspianbyoc.org/caspian/internal/methods"
 	"caspianbyoc.org/caspian/internal/netcfg"
 	"caspianbyoc.org/caspian/internal/panel"
 )
@@ -60,6 +61,8 @@ type Service struct {
 	// the only part of the user's configuration this struct retains, it is
 	// not a credential, and it is never logged beside the address.
 	serverPortValue uint16
+	// serverProbed is false when a TCP dial to the server says nothing.
+	serverProbed bool
 
 	// socksPort is the loopback port this run's SOCKS inbound binds. It is
 	// chosen by chooseSocksPort (socksport.go) at the start of a run, read by
@@ -80,6 +83,7 @@ func New(cfg Config) (*Service, error) {
 		return nil, err
 	}
 	cfg = cfg.withDefaults()
+	methods.SetTorDataDir(cfg.TorDataDir)
 	var fingerprintKey [32]byte
 	if _, err := rand.Read(fingerprintKey[:]); err != nil {
 		return nil, fmt.Errorf("create request fingerprint key: %w", err)

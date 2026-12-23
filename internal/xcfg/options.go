@@ -311,6 +311,12 @@ type Options struct {
 	// to for the link's server. See servername.go for what it does to the
 	// document and why the engine must never look the server name up itself.
 	PinnedServer []netip.Addr
+
+	// PinnedHosts is the same for a link that dials more than one server (Tor
+	// with several bridges or fronts): each name to the pinned addresses it
+	// resolved to. When set it is used instead of PinnedServer. A host given as
+	// an address needs no entry.
+	PinnedHosts map[string][]netip.Addr
 }
 
 // DefaultSocksPort is the loopback proxy and diagnostics port.

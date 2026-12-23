@@ -30,7 +30,7 @@ AGPL kapsamındaki yazılımı herhangi bir amaçla çalıştırın, inceleyin, 
 Ticari bir amacı da içeren bir amaç. Yapamayacağınız şey para toplamaktır
 yazarların adı.
 
-GPL yerine AGPL seçilmiştir, çünkü bu program genellikle başkalarının bağlandığı bir hizmet olarak çalıştırılır ve 13. bölüm yalın GPL'in bıraktığı boşluğu kapatır. Serbest bir lisans kullanılamaz, çünkü ikili dosya GPL-3.0-or-later kodunu statik olarak bağlar: `github.com/sagernet/sing`, `github.com/sagernet/sing-quic` ve `github.com/anytls/sing-anytls`. Bu yüzden birleşik eser GPL ailesi koşullarında olmalıdır; MIT veya Apache-2.0 kullanılamaz. Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
+GPL yerine AGPL seçilmiştir, çünkü bu program genellikle başkalarının bağlandığı bir hizmet olarak çalıştırılır ve 13. bölüm yalın GPL'in bıraktığı boşluğu kapatır. Serbest bir lisans kullanılamaz, çünkü ikili dosya GPL-3.0-or-later kodunu statik olarak bağlar: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`, `github.com/sagernet/sing-quic` ve `github.com/anytls/sing-anytls`. Bu yüzden birleşik eser GPL ailesi koşullarında olmalıdır; MIT veya Apache-2.0 kullanılamaz. Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
 
 <a id="built-on"></a>
 ## Üzerine inşa edildi
@@ -49,6 +49,13 @@ bir; iş kendilerine ait olduğu için kredilendirilirler.
 | [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 ve AnyTLS ile bu projenin copyleft olmasının nedeni |
 | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | TUIC'in üzerinde çalıştığı QUIC yığını |
+| [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
+| [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
+| [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) | GPL-3.0-or-later | ShadowTLS |
+| [vaydns](https://github.com/net2share/vaydns) | CC0-1.0 | DNS (dnstt, VayDNS) |
+| [kcp-go](https://github.com/xtaci/kcp-go), [smux](https://github.com/xtaci/smux) | MIT | DNS (dnstt, VayDNS) |
+| [juicity](https://github.com/juicity/juicity) v0.5.0, Copyright (c) 2023 juicity | AGPL-3.0 | Juicity |
+| [daeuniverse/outbound](https://github.com/daeuniverse/outbound) c607702d1c85, Copyright (c) 2022-2024 daeuniverse Organization | AGPL-3.0 | Juicity |
 | [netlink](https://github.com/vishvananda/netlink) | Apache-2.0 | Arayüzler, adresler ve rotalar |
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | DNS mesajı işleme |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | WebSocket aktarımı |
@@ -105,4 +112,4 @@ Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/I
 [WinDivert — Fesleğen (fesleğen00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0.
 
 
-<!-- English-source-sha256: d9583f8f9ce4f73724308bae46e32450b1e54eab2b7ec40f80e3b43e942b6e13 -->
+<!-- English-source-sha256: 7db296f4ff6601bb0bece24d76b6d00102ee5b984048325e16267d9860c056a5 -->

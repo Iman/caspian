@@ -200,6 +200,8 @@ TestEveryIsolatedValueIsIsolated fails if a value of that kind is rendered bare.
   </p>
   {{if .ConfigEntryReset}}<p class="hint">{{.T "config.entries.reset"}}</p>{{end}}
   {{if .ConfigDroppedLine}}<p class="hint">{{.ConfigDroppedLine}}</p>{{end}}
+  {{- if .ConfigNote}}
+  <p class="hint">{{.ConfigNote}}</p>{{end}}
   {{if .ConfigEntries}}
   <form method="post" action="/select" class="stack entries">
     <input type="hidden" name="csrf" value="{{.CSRF}}">

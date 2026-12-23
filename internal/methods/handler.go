@@ -12,6 +12,7 @@ import (
 
 	"github.com/xtls/xray-core/common"
 	"github.com/xtls/xray-core/common/buf"
+	"github.com/xtls/xray-core/common/errors"
 	xnet "github.com/xtls/xray-core/common/net"
 	"github.com/xtls/xray-core/common/session"
 	"github.com/xtls/xray-core/common/signal"
@@ -49,6 +50,8 @@ type method struct {
 	server   xnet.Address
 	port     xnet.Port
 	start    func(h *Handler) (tunnel, error)
+	// timeout bounds one dial through the tunnel; zero means dialTimeout.
+	timeout time.Duration
 }
 
 func parse(o outbound) (*method, error) {
@@ -59,8 +62,10 @@ func parse(o outbound) (*method, error) {
 		m, err = parseTUIC(o)
 	case "anytls":
 		m, err = parseAnyTLS(o)
-	default:
+	case "amneziawg":
 		return parseAmneziaWG(o)
+	default:
+		return parseWave2(o)
 	}
 	if err != nil {
 		return nil, err
@@ -76,7 +81,7 @@ func parse(o outbound) (*method, error) {
 	return m, nil
 }
 
-// Handler is the engine outbound for all three methods.
+// Handler is the engine outbound for every method here.
 type Handler struct {
 	*method
 	policy policy.Manager
@@ -137,15 +142,19 @@ func (s *socket) Close() error {
 }
 
 // open is the only place this package reaches the network.
-func (h *Handler) open(ctx context.Context, network xnet.Network) (net.Conn, error) {
+func (h *Handler) open(ctx context.Context, dest xnet.Destination) (net.Conn, error) {
 	h.mu.Lock()
 	dialer, closed := h.dialer, h.closed
 	h.mu.Unlock()
 	if closed {
 		return nil, net.ErrClosed
 	}
-	conn, err := dialer.Dial(ctx, xnet.Destination{Network: network, Address: h.server, Port: h.port})
+	conn, err := dialer.Dial(ctx, dest)
 	if err != nil {
+		// Logged here because the client packages report their own words only,
+		// and the engine's log would otherwise not say why nothing carried. The
+		// engine redacts it.
+		errors.LogInfoInner(ctx, err, "could not open a socket to the server")
 		return nil, err
 	}
 	s := &socket{Conn: conn, h: h}
@@ -157,6 +166,11 @@ func (h *Handler) open(ctx context.Context, network xnet.Network) (net.Conn, err
 	}
 	h.sockets[s] = struct{}{}
 	return s, nil
+}
+
+// serverDest is the one server of a method that has one.
+func (h *Handler) serverDest(network xnet.Network) xnet.Destination {
+	return xnet.Destination{Network: network, Address: h.server, Port: h.port}
 }
 
 // use returns the running tunnel, starting it on first use.
@@ -232,7 +246,7 @@ func (h *Handler) Process(ctx context.Context, link *transport.Link, dialer inte
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	timer := signal.CancelAfterInactivity(ctx, cancel, timeouts.ConnectionIdle)
-	dialCtx, done := context.WithTimeout(ctx, dialTimeout)
+	dialCtx, done := context.WithTimeout(ctx, max(h.timeout, dialTimeout))
 	defer done()
 
 	var reader buf.Reader

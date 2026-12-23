@@ -58,7 +58,7 @@ type protocolCase struct {
 // as the others is what stops "vless works" being a claim resting on a
 // different kind of proof from the rest of the table.
 func protocolCases() []protocolCase {
-	return []protocolCase{
+	return append([]protocolCase{
 		{
 			name:        "vless",
 			scheme:      "vless",
@@ -397,7 +397,7 @@ func protocolCases() []protocolCase {
 			inbound:     wireGuardInbound,
 			shareLink:   wireGuardShareLink,
 		},
-	}
+	}, wave2ProtocolCases()...)
 }
 
 // hysteriaInbound is shared by the hysteria2 and hy2 rows: one server, two

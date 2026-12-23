@@ -73,7 +73,9 @@ func TestOriginalVLESSDestinationSecurity(t *testing.T) {
 		name, addr, security string
 		accept               bool
 	}{
-		{"clear public", "192.0.2.1", "none", false},
+		// xray-core 26.11 refuses this one; internal/engine loads it, as
+		// earlier releases ran it, and the panel warns. See Unencrypted.
+		{"clear public", "192.0.2.1", "none", true},
 		{"clear private", "10.0.0.1", "none", true},
 		{"TLS public", "192.0.2.1", "tls", true},
 	} {

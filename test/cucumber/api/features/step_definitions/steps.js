@@ -316,3 +316,11 @@ Then('no entry name should appear in the response', async function () {
 Given('Windows reports build {int}', async function (build) {
  await this.control('windows-build', { build });
 });
+
+Given('the next start fails with {string}', async function (fault) {
+  await this.control('start-fault', { fault });
+});
+
+Then('response body should not carry the message {string}', async function (key) {
+  assert.ok(!this.responseBody.includes(this.msg(key)), 'the response carries the message for ' + key);
+});

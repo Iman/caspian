@@ -68,15 +68,20 @@ Building it yourself is still fully supported and needs no download at all. See
 
 ### What kind of link can I paste?
 
-Ten schemes, from `supportedSchemes` in `internal/link/link.go`: `vless`,
+Sixteen schemes, from `supportedSchemes` in `internal/link/link.go`: `vless`,
 including REALITY, plus `vmess`, `trojan`, `ss`, `socks`, `hysteria2`, `hy2`,
+`naive+https`, `mierus`, `mieru`, `juicity`, `hysteria`, `ssr`,
 `tuic`, `anytls` and `wireguard`.
 
 The same box takes WireGuard and AmneziaWG `.conf` files, sing-box JSON and
 SIP008. All four new methods carry TCP and UDP, and are proven on loopback only, not on hardware or with a real provider.
 The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
 
-Any other link is refused before the parser runs, including `ssr`.
+Eight further methods can be pasted and run: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor with bridges and a DNS tunnel. They are proven on loopback only, not on hardware, on a real hotspot or with a real provider. Tor must be installed by you; Caspian ships none and downloads none. ShadowTLS, NaiveProxy, the DNS tunnel and Tor carry no UDP. Mieru needs a correct clock. ShadowsocksR gives no modern protection, and its cipher `none` encrypts nothing. NaiveProxy here is not Chromium and is easier to recognise. `juicity-server` cuts UDP packets to 2048 bytes.
+
+A config with no encryption also runs: VLESS to a public server without TLS, REALITY or VLESS Encryption, SOCKS to a public server, and ShadowsocksR with the cipher `none`. The panel warns that the internet provider can see the names and addresses of the sites visited, can copy the login in the config, and can read any page that is not HTTPS. Ask for a TLS or REALITY config. Fake SNI and TLS splitting are refused for such a config.
+
+Any other link is refused before the parser runs, including `snell`.
 `checkScheme` names the scheme it found, and the panel
 says which kinds of link this box can use rather than failing later.
 
@@ -146,6 +151,8 @@ boot.
 ### The panel says the server did not answer
 
 That is the third state, and it is the commonest. The link is fine.
+
+The start check is a TCP connection, so it is not made for a server reached over UDP, Hysteria2 among them. Such a server that is down is not reported at start.
 
 1. Make sure that the box still has its own internet connection.
 2. Try again.

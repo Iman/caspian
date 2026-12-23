@@ -6,6 +6,7 @@ package link
 import (
 	"net"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -28,7 +29,7 @@ var ownSchemes = []string{"tuic://", "anytls://", "wireguard://"}
 
 func ownScheme(line string) bool {
 	line = strings.ToLower(strings.TrimSpace(line))
-	for _, s := range ownSchemes {
+	for _, s := range slices.Concat(ownSchemes, wave2Schemes) {
 		if strings.HasPrefix(line, s) {
 			return true
 		}
@@ -69,8 +70,13 @@ func splitOwnLines(text string) (rest string, own []string) {
 	return strings.TrimSpace(strings.Join(others, "\n")), own
 }
 
-// parseOwnLink reads one tuic, anytls or wireguard link.
+// parseOwnLink reads one link of an ownSchemes or wave2Schemes scheme.
 func parseOwnLink(line string) (name string, ob conf.OutboundDetourConfig, err error) {
+	for _, s := range wave2Schemes {
+		if strings.HasPrefix(strings.ToLower(line), s) {
+			return parseWave2Link(line)
+		}
+	}
 	u, uerr := url.Parse(line)
 	if uerr != nil || u.User == nil {
 		return "", ob, ErrNoLink

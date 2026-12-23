@@ -25,7 +25,7 @@
 
 |  | کار می کند | رد می شود |
 |---|---|---|
-| پیوندها را به اشتراک بگذارید | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` `tuic://` `anytls://` `wireguard://` | `ssr://` `naive+https://` `hysteria://` (نسخه 1) |
+| پیوندها را به اشتراک بگذارید | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` `tuic://` `anytls://` `wireguard://` `naive+https://` `mierus://` `mieru://` `juicity://` `hysteria://` `ssr://` | `naive+quic://` `snell://` `ssh://` |
 | اسناد چسبانده شده | Clash و Clash.Meta YAML، یک کانفیگ کامل JSON برای xray یا یک آرایه JSON از آنها (یک کانفیگ "Custom" در v2rayN یا v2rayNG، یک اشتراک BPB که برای xray ارائه شده)، فهرستی از پیوندها در هر خط، یک حباب اشتراک base64, sing-box JSON, SIP008, WireGuard / AmneziaWG `.conf` | یک URL اشتراک، یک سند Clash با پایه 64، یک کانفیگ JSON برای xray که پراکسی آن از راه یک outbound دیگر وصل می‌شود، متنی که خط اول آن یک نظر است |
 | حمل و نقل | `raw` (همچنین نوشته شده است `tcp`), `ws`, `grpc`, `httpupgrade`, `xhttp` (همچنین `splithttp`), `kcp` و `mkcp` | `h2`، `h3`، `http`، `quic`، `gun` |
 | امنیت | `none`، `tls`، `reality` | `xtls` (نوع قدیمی)، `allowInsecure` |
@@ -38,17 +38,7 @@
 
 شش چیز مردم را شگفت زده می کند، بنابراین آنها به جای یک پاورقی اینجا هستند:
 
-فقط از پیوند FIRST استفاده می شود. چهل سرور را بچسبانید و یکی را پیکربندی کنید. را
-پانل به شما می گوید که چند مورد پیدا کرده است. `ss://` و `socks://` به فرم base64 نیاز دارند
-از اطلاعات کاربری آنها و املای ساده `method:password@host` است
-امتناع کرد. REALITY فقط روی `raw`، `xhttp` و `grpc` کار می کند، بنابراین آن را با
-WebSocket به جای اینکه بعداً خراب شود، توسط موتور در زمان چسباندن رد می شود.
-`security=` در اینجا باید با حروف کوچک باشد، حتی اگر خود موتور اینطور نباشد
-مراقبت، و یک `TLS` با حروف بزرگ به عنوان `none` به شما گزارش می شود. یک `plugin=`
-پارامتر در پیوند `ss://` بدون ذکر این مورد نادیده گرفته می شود. و یک اشتراک
-URL چسبانده شده در جعبه پیکربندی رد می شود، زیرا آن کادر تنظیمات زیر را می گیرد: the
-آدرس در قسمت اشتراک کنار آن می رود و کاسپین فقط آن را واکشی می کند
-وقتی دکمه را فشار می دهید، از طریق تونل.
+از یک فهرست همه موارد در دسترس‌اند. چهل سرور را پیست کنید و پنل آنها را فهرست می‌کند تا یکی را انتخاب کنید؛ تا پیش از انتخاب، اولی به کار می‌رود. `ss://` و `socks://` به فرم base64 نیاز دارند از اطلاعات کاربری آنها و املای ساده `method:password@host` است امتناع کرد. REALITY فقط روی `raw`، `xhttp` و `grpc` کار می کند، بنابراین آن را با WebSocket به جای اینکه بعداً خراب شود، توسط موتور در زمان چسباندن رد می شود. `security=` در اینجا باید با حروف کوچک باشد، حتی اگر خود موتور اینطور نباشد مراقبت، و یک `TLS` با حروف بزرگ به عنوان `none` به شما گزارش می شود. یک `plugin=` پارامتر در پیوند `ss://` بدون ذکر این مورد نادیده گرفته می شود. و یک اشتراک URL چسبانده شده در جعبه پیکربندی رد می شود، زیرا آن کادر تنظیمات زیر را می گیرد: the آدرس در قسمت اشتراک کنار آن می رود و کاسپین فقط آن را واکشی می کند وقتی دکمه را فشار می دهید، از طریق تونل.
 
 یک کانفیگ کامل JSON برای xray فقط برای پراکسی آن خوانده می‌شود و نه چیز دیگر. هر شیء
 یک ورودی در فهرست است و با فیلد remarks آن نام‌گذاری می‌شود. از هر کدام، outboundی که
@@ -155,7 +145,37 @@ anytls://PASSWORD@192.0.2.1:443/?sni=example.com
 
 ### محدودیت‌ها
 
-جعل SNI برای این چهار روش به کار نمی‌رود. پنل پاسخ دادن سرور را با باز کردن یک اتصال TCP بررسی می‌کند. WireGuard، AmneziaWG و TUIC از UDP استفاده می‌کنند، پس ممکن است پنل بگوید سرور پاسخ نداد در حالی که تونل کار می‌کند. Hysteria2 امروز همین رفتار را دارد.
+جعل SNI برای هیچ‌کدام از این روش‌ها به کار نمی‌رود. پنل پاسخ دادن سرور را با باز کردن یک اتصال TCP بررسی می‌کند. این کار را برای سروری که با UDP در دسترس است (WireGuard، AmneziaWG، TUIC v5، Juicity، Hysteria 1، Hysteria2 و Mieru روی UDP) و برای تونل DNS یا Tor انجام نمی‌دهد. پس اگر چنین سروری از کار افتاده باشد، هنگام روشن کردن گزارش نمی‌شود.
+
+### هشت روش دیگر
+
+هشت روش دیگر هم پیست و اجرا می‌شوند: NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، Tor با پل و تونل DNS. این روش‌ها فقط روی loopback اثبات شده‌اند، نه روی سخت‌افزار، هات‌اسپات واقعی یا با ارائه‌دهنده واقعی.
+
+| روش | چه چیزی پیست شود |
+|---|---|
+| NaiveProxy | لینک `naive+https://`، فایل `config.json` از naiveproxy، یا sing-box از نوع `naive` |
+| ShadowTLS | sing-box از نوع `shadowsocks` با `detour` به `shadowtls`، یا Clash از نوع `ss` با `shadow-tls` |
+| Mieru | لینک `mierus://` یا `mieru://`، یا Clash از نوع `mieru` |
+| Juicity | لینک `juicity://` |
+| Hysteria 1 | لینک `hysteria://`، کانفیگ JSON کلاینت، یا Clash یا sing-box از نوع `hysteria` |
+| ShadowsocksR | لینک `ssr://` یا Clash از نوع `ssr` |
+| Tor | خط‌های پل، هر کدام در یک سطر: `obfs4`، `webtunnel`، `meek_lite` یا ساده. چند سطر یک مورد حساب می‌شود |
+| تونل DNS | یک شیء JSON که در پایین آمده |
+
+تونل DNS لینک استانداردی ندارد، نه در dnstt و نه در VayDNS، برای همین کاسپین یک شیء JSON مخصوص خود می‌پذیرد. `transport` یکی از `udp`، `dot` یا `doh` است. `resolver` به شکل `host:port` است، یا برای `doh` یک نشانی `https`. `username` و `password` اختیاری‌اند و برای پروکسی SOCKS5 پشت سرور تونل‌اند. اگر `vaydns` برابر `true` باشد قالب VayDNS به کار می‌رود. دستگاه مسیر resolver را بیرون از تونل قرار می‌دهد.
+
+```json
+{"dnstunnel":{"domain":"t.example.com","publicKey":"SERVER_PUBLIC_KEY_64_HEX",
+  "transport":"doh","resolver":"https://doh.example.com/dns-query"}}
+```
+
+Tor را خودتان باید نصب کنید؛ کاسپین آن را همراه ندارد و دانلود نمی‌کند. ShadowTLS، NaiveProxy، تونل DNS و Tor ترافیک UDP را حمل نمی‌کنند. Mieru به ساعت درست نیاز دارد. ShadowsocksR حفاظت امروزی ندارد و رمز `none` در آن هیچ چیز را رمز نمی‌کند. NaiveProxy در اینجا Chromium نیست و راحت‌تر شناخته می‌شود. `juicity-server` بسته‌های UDP را به 2048 بایت کوتاه می‌کند.
+
+در ShadowTLS، NaiveProxy، تونل DNS و Tor، ترافیک UDP دستگاه‌های شما کنار گذاشته می‌شود و هرگز مستقیم فرستاده نمی‌شود. جست‌وجوی نام‌ها همچنان کار می‌کند، چون دستگاه از resolverهای خود روی TCP و از درون پروکسی می‌پرسد. اگر UDP در سرور Hysteria 1 یا ShadowsocksR خاموش باشد، جست‌وجوی نام‌ها کار نمی‌کند، چون دستگاه در این روش‌ها از resolverهای خود روی UDP می‌پرسد.
+
+رد می‌شوند: `faketcp` و `wechat-video` در Hysteria 1؛ پل‌های `snowflake` و هر خط پلی با `proxy=` یا `targets=`؛ ShadowTLS نسخه 1؛ و کانفیگی که بررسی گواهی را خاموش کند.
+
+Tor را پیش از روشن کردن نصب کنید: `apt install tor obfs4proxy` در Debian، Ubuntu و Raspberry Pi OS (از مخزن پروژه Tor)، `dnf install tor obfs4` در Fedora، `brew install tor obfs4proxy` یا `sudo port install tor` در macOS، و در ویندوز Tor Expert Bundle را در `C:\Program Files\Tor` باز کنید. در MacPorts برنامه `obfs4proxy` نیست، پس آنجا فقط پل‌های ساده کار می‌کنند. پل‌های `webtunnel` به `lyrebird` نیاز دارند. اگر چیزی کم باشد، پنل مراحل را نشان می‌دهد. راه‌اندازی Tor ممکن است تا سه دقیقه طول بکشد.
 
 ## پروتکل ها و حمل و نقل
 
@@ -271,6 +291,14 @@ XHTTP وجود دارد که شبیه ترافیک وب معمولی به چیز
 | جوراب | tcp (خام) | هیچ کدام | بله |
 | Trojan | tcp (خام) | TLS، پین شده توسط خلاصه | بله |
 | Hysteria2 و نام مستعار `hy2` | QUIC | TLS، پین شده توسط خلاصه | بله |
+| NaiveProxy | HTTP/2 | TLS | بله |
+| ShadowTLS v3 | tcp (raw) | TLS + Shadowsocks | بله |
+| Mieru | tcp (raw) | Mieru | بله |
+| Juicity | QUIC | TLS | بله |
+| Hysteria 1 | QUIC | TLS | بله |
+| ShadowsocksR | tcp (raw) | aes-256-ctr | بله |
+| تونل DNS (dnstt) | DNS / UDP | Noise | بله |
+| Tor | tcp (raw) | Tor | بله |
 | TUIC v5 | QUIC | TLS، پین شده توسط خلاصه | بله |
 | AnyTLS | tcp (خام) | TLS، پین شده توسط خلاصه | بله |
 | WireGuard | UDP | WireGuard | بله |
@@ -294,6 +322,8 @@ REALITY که سمت سرور آن به یک هدف دست دادن واقعی ن
 
 چهار ردیف آخر تازه‌ترند و با بند بالا فرق دارند. TUIC، WireGuard و AmneziaWG روی UDP به سرور می‌رسند و هر چهار روش با بسته‌های UDP نیز آزموده شده‌اند. TUIC و AnyTLS در برابر سرورهایی اجرا می‌شوند که با کتابخانه‌های خودشان ساخته شده‌اند، نه با xray-core.
 
+هشت ردیف بالای TUIC v5 از همه تازه‌ترند. Mieru، Juicity، Hysteria 1 و ShadowsocksR با بسته‌های UDP نیز آزموده شده‌اند. ردیف تونل DNS در برابر سرور عمومی `dnstt` اجرا می‌شود. ردیف Tor به جای `tor` از یک برنامه جایگزین استفاده می‌کند، پس هیچ Tor واقعی اجرا نشده است.
+
 `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` طرح پذیرفته شده را می خواند
 فهرستی خارج از منبع `internal/link`، بنابراین طرح دیگری نمی تواند اضافه شود
 بدون ردیف اینجا
@@ -311,7 +341,7 @@ REALITY که سمت سرور آن به یک هدف دست دادن واقعی ن
 | VLESS | ws (WebSocket) | TLS | بله، از طریق CDN |
 | VLESS | http ارتقا دهید | TLS | بله، از طریق CDN |
 | VLESS | xhttp | TLS | بله |
-| VMess, Trojan, Shadowsocks, SOCKS, Hysteria2، TUIC، AnyTLS، WireGuard، AmneziaWG | هر | هر | نه |
+| VMess, Trojan, Shadowsocks, SOCKS, Hysteria2، TUIC، AnyTLS، WireGuard، AmneziaWG, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor, DNS | هر | هر | نه |
 
 هر یک از این موارد با راندن یک مرورگر واقعی بر روی یک تلفن واقعی متصل به آن ثابت شد
 کانون. آدرس خروجی از دو منبع مستقل گرفته شده و مطابقت داده شده است
@@ -346,7 +376,9 @@ TLS. پیوند VLESS از طریق WebSocket با `security=none` و هیچ چ�
 به جای زیر آن بنابراین ترافیک رمزگذاری می شود و توسط آن رمزگذاری می شود
 چیزی طراحی شده برای ایمن ماندن در برابر مهاجمی که امروز آن را ضبط می کند و
 بعداً یک کامپیوتر کوانتومی دارد. پیوندی حاوی `encryption=none` AND
-`security=none` هیچ کدام را ندارد و این ترکیبی است که باید رد کرد.
+`security=none` هیچ کدام را ندارد و چیز دیگری هم آن را رمز نمی‌کند.
+
+کانفیگ بدون رمزگذاری هم اجرا می‌شود: VLESS به سرور عمومی بدون TLS، REALITY یا VLESS Encryption، SOCKS به سرور عمومی، و ShadowsocksR با رمز `none`. پنل هشدار می‌دهد که ارائه‌دهنده اینترنت می‌تواند نام و نشانی سایت‌هایی را که باز می‌کنید ببیند، اطلاعات ورود داخل کانفیگ را کپی کند و هر صفحه‌ای را که HTTPS نیست بخواند. کانفیگی با TLS یا REALITY بخواهید. جعل SNI و تقسیم TLS برای چنین کانفیگی رد می‌شوند.
 
 این چارچوب پروتکل نویز نیست (noiseprotocol.org). هیچی در این
 دستگاه، در تجزیه‌کننده پیوند اشتراکی عرضه‌شده، یا در نویز پیاده‌سازی موتور.
@@ -427,4 +459,4 @@ sni نام TLS گواهی را در مقابل تایید می کند
 </div>
 
 
-<!-- English-source-sha256: c8c8c9ab5cc0600d76fcb2f57e049dd6367e0ff3f253631cf7ac0047b3ff48af -->
+<!-- English-source-sha256: 61154eb6944226295d9c77cad3d9090f5c292946306d29a3830f1aba8963eaa9 -->

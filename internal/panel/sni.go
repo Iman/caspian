@@ -30,7 +30,7 @@ func (p *Panel) handleSNI(w http.ResponseWriter, r *http.Request) {
 		p.home(w, r)
 		return
 	}
-	if ((name != "" || tcpSplit != "" || tlsSplit != "") && !snispoof.SupportsTransport(l.Protocol, l.Network)) || ((tcpSplit != "" || tlsSplit != "") && l.Security != link.SecurityTLS) {
+	if ((name != "" || tcpSplit != "" || tlsSplit != "") && (!snispoof.SupportsTransport(l.Protocol, l.Network) || l.Unencrypted())) || ((tcpSplit != "" || tlsSplit != "") && l.Security != link.SecurityTLS) {
 		sess.setFlash(StartProblem(FaultSNISpoofUnsupported), "")
 		p.home(w, r)
 		return

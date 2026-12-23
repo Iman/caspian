@@ -28,6 +28,7 @@ import (
 
 	"caspianbyoc.org/caspian/internal/engine"
 	"caspianbyoc.org/caspian/internal/link"
+	"caspianbyoc.org/caspian/internal/outbound/tor/torfake"
 	"caspianbyoc.org/caspian/internal/xcfg"
 
 	"github.com/xtls/xray-core/core"
@@ -93,8 +94,17 @@ func TestMain(m *testing.M) {
 		serveAmneziaWG(spec)
 		return
 	}
+	if torfake.Main() {
+		return
+	}
 	internet.UseAlternativeSystemDialer(systemDialer)
 	_ = engine.New()
+	remove, err := torStandIns()
+	if err != nil {
+		panic(err)
+	}
+	defer remove()
+	defer func() { _ = os.RemoveAll(dnsttDir) }()
 	m.Run()
 }
 
@@ -239,13 +249,14 @@ func makeServerCert(t *testing.T) serverCert {
 		t.Fatalf("generating a server key: %v", err)
 	}
 	tmpl := &x509.Certificate{
-		SerialNumber:          big.NewInt(1),
-		Subject:               pkix.Name{CommonName: certCommonName},
-		NotBefore:             time.Now().Add(-time.Hour),
-		NotAfter:              time.Now().Add(24 * time.Hour),
-		KeyUsage:              x509.KeyUsageDigitalSignature | x509.KeyUsageCertSign,
-		ExtKeyUsage:           []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth},
-		DNSNames:              []string{certCommonName},
+		SerialNumber: big.NewInt(1),
+		Subject:      pkix.Name{CommonName: certCommonName},
+		NotBefore:    time.Now().Add(-time.Hour),
+		NotAfter:     time.Now().Add(24 * time.Hour),
+		KeyUsage:     x509.KeyUsageDigitalSignature | x509.KeyUsageCertSign,
+		ExtKeyUsage:  []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth},
+		// serverName too, for the rows that verify by name rather than by pin.
+		DNSNames:              []string{certCommonName, serverName},
 		IPAddresses:           []net.IP{net.ParseIP("127.0.0.1")},
 		BasicConstraintsValid: true,
 	}

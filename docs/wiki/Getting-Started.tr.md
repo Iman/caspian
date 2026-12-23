@@ -24,14 +24,18 @@ ve odadaki cihazların çalışmasını kim ister? Terminal açmayacaklar,
 bir günlüğü okuyun veya bir dosyayı düzenleyin. Kurulumdan sonra her eylem
 paneli. Bkz. [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md), bölüm 5.1 ve 5.2.
 
-Motor, xray-core v26.4.15'tir (Go modülü sürümü `v1.260327.1-0.20260415235634-c5edc122b70e`), ikili dosyaya bağlanmıştır.
+Motor, xray-core v26.11.9'tir (Go modülü sürümü `v1.260327.1-0.20261109052709-676eaf66f8f0`), ikili dosyaya bağlanmıştır.
 indirildi. Paylaşım bağlantısı ayrıştırıcısı, XTLS/libXray'den MIT `share` paketidir,
 kendi lisansı ile `third_party/libxray-share/` kapsamında v26.3.27 etiketinde satılmaktadır
 yanında tutuldu.
 
-[`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) içindeki `supportedSchemes` on şemayı kabul eder: REALITY dahil `vless`, ayrıca `vmess`, `trojan`, `ss`, `socks`, `hysteria2`, `hy2`, `tuic`, `anytls` ve `wireguard`. `ssr` dahil başka her şey adıyla reddedilir. WireGuard ve AmneziaWG `.conf` dosyaları, sing-box JSON ve SIP008 aynı kutuya yapıştırılır.
+[`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) içindeki `supportedSchemes` on altı şemayı kabul eder: REALITY dahil `vless`, ayrıca `vmess`, `trojan`, `ss`, `socks`, `hysteria2`, `hy2`, `naive+https`, `mierus`, `mieru`, `juicity`, `hysteria`, `ssr`, `tuic`, `anytls` ve `wireguard`. `snell` dahil başka her şey adıyla reddedilir. WireGuard ve AmneziaWG `.conf` dosyaları, sing-box JSON ve SIP008 aynı kutuya yapıştırılır.
 
 Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
+
+Sekiz yöntem daha yapıştırılıp çalıştırılabilir: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, köprülerle Tor ve DNS tüneli. Yalnızca loopback üzerinde kanıtlanmışlardır; donanımda, gerçek bir erişim noktasında veya gerçek bir sağlayıcıyla denenmemiştir. Tor tarafınızdan kurulmalıdır; Caspian onu birlikte sunmaz ve indirmez. ShadowTLS, NaiveProxy, DNS tüneli ve Tor UDP taşımaz. Mieru doğru bir saat ister. ShadowsocksR çağdaş bir koruma vermez ve `none` şifresi hiçbir şeyi şifrelemez. Buradaki NaiveProxy Chromium değildir ve tanınması daha kolaydır. `juicity-server` UDP paketlerini 2048 bayta keser.
+
+Şifrelemesiz bir yapılandırma da çalışır: TLS, REALITY veya VLESS Encryption olmadan herkese açık bir sunucuya VLESS, herkese açık bir sunucuya SOCKS ve `none` şifresiyle ShadowsocksR. Panel, internet sağlayıcınızın ziyaret ettiğiniz sitelerin adlarını ve adreslerini görebileceği, yapılandırmadaki giriş bilgisini kopyalayabileceği ve HTTPS olmayan her sayfayı okuyabileceği uyarısını verir. TLS veya REALITY içeren bir yapılandırma isteyin. Böyle bir yapılandırmada sahte SNI ve TLS bölme reddedilir.
 
 <a id="what-it-needs"></a>
 ## Neye ihtiyacı var
@@ -98,4 +102,4 @@ SNI kimlik sahtekarlığı kredileri: [patterniha/SNI-Spoofing](https://github.c
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 99e6e051699c4f855b6d73f64ac61c94bcca194d4c1b9d937827e9c68498b536 -->
+<!-- English-source-sha256: 72a3587e0f911df841df2216d3c5e1435738221c6d3be4f035317e1bf1943098 -->

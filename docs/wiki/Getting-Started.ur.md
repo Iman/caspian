@@ -26,14 +26,18 @@
 لاگ پڑھیں، یا فائل میں ترمیم کریں۔ انسٹال ہونے کے بعد، ہر عمل میں ہوتا ہے۔
 پینل دیکھیں [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md)، سیکشن 5.1 اور 5.2۔
 
-انجن xray-core v26.4.15 (Go ماڈیول ورژن `v1.260327.1-0.20260415235634-c5edc122b70e`) ہے، بجائے بائنری سے منسلک
+انجن xray-core v26.11.9 (Go ماڈیول ورژن `v1.260327.1-0.20261109052709-676eaf66f8f0`) ہے، بجائے بائنری سے منسلک
 ڈاؤن لوڈ شیئر لنک پارسر XTLS/libXray سے MIT `share` پیکیج ہے،
 اس کے اپنے لائسنس کے ساتھ `third_party/libxray-share/` کے تحت ٹیگ v26.3.27 پر فروخت کیا گیا
 اس کے پاس رکھا.
 
-`supportedSchemes` [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) میں دس اسکیمیں قبول کرتا ہے: `vless`، بشمول REALITY، نیز `vmess`، `trojan`، `ss`، `socks`، `hysteria2`، `hy2`، `tuic`، `anytls` اور `wireguard`۔ `ssr` سمیت باقی ہر چیز نام لے کر رد کی جاتی ہے۔ WireGuard اور AmneziaWG کی `.conf` فائلیں، sing-box JSON اور SIP008 اسی خانے میں پیسٹ ہوتے ہیں۔
+`supportedSchemes` [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) میں سولہ اسکیمیں قبول کرتا ہے: `vless`، بشمول REALITY، نیز `vmess`، `trojan`، `ss`، `socks`، `hysteria2`، `hy2`، `naive+https`, `mierus`, `mieru`, `juicity`, `hysteria`, `ssr`, `tuic`، `anytls` اور `wireguard`۔ `snell` سمیت باقی ہر چیز نام لے کر رد کی جاتی ہے۔ WireGuard اور AmneziaWG کی `.conf` فائلیں، sing-box JSON اور SIP008 اسی خانے میں پیسٹ ہوتے ہیں۔
 
 نئے طریقے اور فارمیٹ main برانچ میں ہیں، v0.2.14 میں نہیں، اور اگلے ریلیز کے ساتھ آئیں گے۔
+
+آٹھ مزید طریقے بھی پیسٹ اور چلائے جا سکتے ہیں: NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، پلوں کے ساتھ Tor اور DNS ٹنل۔ یہ صرف loopback پر ثابت ہوئے ہیں، ہارڈ ویئر، اصلی ہاٹ سپاٹ یا اصلی فراہم کنندہ پر نہیں۔ Tor آپ کو خود نصب کرنا ہوگا؛ Caspian نہ اسے ساتھ دیتا ہے نہ ڈاؤن لوڈ کرتا ہے۔ ShadowTLS، NaiveProxy، DNS ٹنل اور Tor کوئی UDP نہیں لے جاتے۔ Mieru کو درست گھڑی چاہیے۔ ShadowsocksR جدید تحفظ نہیں دیتا، اور اس کا `none` سائفر کچھ بھی خفیہ نہیں کرتا۔ یہاں NaiveProxy Chromium نہیں ہے اور آسانی سے پہچانا جاتا ہے۔ `juicity-server` UDP پیکٹ 2048 بائٹ پر کاٹ دیتا ہے۔
+
+بغیر خفیہ کاری والا کنفیگ بھی چلتا ہے: TLS، REALITY یا VLESS Encryption کے بغیر عوامی سرور تک VLESS، عوامی سرور تک SOCKS، اور `none` سائفر والا ShadowsocksR۔ پینل خبردار کرتا ہے کہ انٹرنیٹ فراہم کنندہ آپ کی دیکھی ہوئی سائٹوں کے نام اور پتے دیکھ سکتا ہے، کنفیگ میں موجود لاگ اِن کاپی کر سکتا ہے، اور ہر وہ صفحہ پڑھ سکتا ہے جو HTTPS نہیں۔ TLS یا REALITY والا کنفیگ مانگیں۔ ایسے کنفیگ کے لیے جعلی SNI اور TLS تقسیم رد کی جاتی ہیں۔
 
 <a id="what-it-needs"></a>
 ## اس کی کیا ضرورت ہے۔
@@ -102,4 +106,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: 99e6e051699c4f855b6d73f64ac61c94bcca194d4c1b9d937827e9c68498b536 -->
+<!-- English-source-sha256: 72a3587e0f911df841df2216d3c5e1435738221c6d3be4f035317e1bf1943098 -->

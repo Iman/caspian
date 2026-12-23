@@ -26,14 +26,18 @@
 قراءة سجل، أو تحرير ملف. بعد التثبيت، يحدث كل إجراء في الملف
 لوحة. راجع [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md)، الأقسام 5.1 و5.2.
 
-المحرك هو xray-core v26.4.15 (إصدار وحدة Go `v1.260327.1-0.20260415235634-c5edc122b70e`)، مرتبط بالثنائي بدلاً من
+المحرك هو xray-core v26.11.9 (إصدار وحدة Go `v1.260327.1-0.20261109052709-676eaf66f8f0`)، مرتبط بالثنائي بدلاً من
 تم تنزيله. محلل ارتباط المشاركة هو حزمة MIT `share` من XTLS/libXray،
 يتم بيعها في العلامة v26.3.27 تحت `third_party/libxray-share/` بترخيصها الخاص
 أبقى بجانبه.
 
-يقبل `supportedSchemes` في [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) عشرة مخططات: `vless`، بما في ذلك REALITY، بالإضافة إلى `vmess` و`trojan` و`ss` و`socks` و`hysteria2` و`hy2` و`tuic` و`anytls` و`wireguard`. أي شيء آخر، بما في ذلك `ssr`، يُرفض بالاسم. ملفات `.conf` الخاصة بـ WireGuard وAmneziaWG وsing-box JSON وSIP008 تُلصق في المربع نفسه.
+يقبل `supportedSchemes` في [`internal/link/link.go`](https://github.com/Iman/caspian/blob/main/internal/link/link.go) ستة عشر مخططًا: `vless`، بما في ذلك REALITY، بالإضافة إلى `vmess` و`trojan` و`ss` و`socks` و`hysteria2` و`hy2` و`naive+https`, `mierus`, `mieru`, `juicity`, `hysteria`, `ssr`, `tuic` و`anytls` و`wireguard`. أي شيء آخر، بما في ذلك `snell`، يُرفض بالاسم. ملفات `.conf` الخاصة بـ WireGuard وAmneziaWG وsing-box JSON وSIP008 تُلصق في المربع نفسه.
 
 الطرق والصيغ الجديدة موجودة في الفرع main وليست في v0.2.14، وستأتي مع الإصدار القادم.
+
+يمكن أيضًا لصق ثماني طرق أخرى وتشغيلها: NaiveProxy وShadowTLS وMieru وJuicity وHysteria 1 وShadowsocksR وTor مع الجسور ونفق DNS. لم يثبت عملها إلا على loopback، لا على عتاد ولا على نقطة اتصال حقيقية ولا مع مزود حقيقي. عليك تثبيت Tor بنفسك؛ فـ Caspian لا يتضمنه ولا ينزّله. لا تحمل ShadowTLS وNaiveProxy ونفق DNS وTor حركة UDP. يحتاج Mieru إلى ساعة صحيحة. لا يوفّر ShadowsocksR حماية حديثة، وشيفرته `none` لا تشفّر شيئًا. NaiveProxy هنا ليس Chromium وتمييزه أسهل. يقطع `juicity-server` حزم UDP عند 2048 بايتًا.
+
+يعمل أيضًا الإعداد غير المشفَّر: VLESS إلى خادم عام بلا TLS ولا REALITY ولا VLESS Encryption، وSOCKS إلى خادم عام، وShadowsocksR بالشيفرة `none`. وتحذّر اللوحة من أن مزود الإنترنت يستطيع رؤية أسماء المواقع التي تزورها وعناوينها، ونسخ بيانات الدخول الموجودة في الإعداد، وقراءة أي صفحة ليست HTTPS. اطلب إعدادًا فيه TLS أو REALITY. ويُرفض تزييف SNI وتقسيم TLS مع مثل هذا الإعداد.
 
 <a id="what-it-needs"></a>
 ## ما يحتاجه
@@ -102,4 +106,4 @@ WiFi.** يرفض برنامج التشغيل `brcmfmac` `iw phy phy0 interface a
 </div>
 
 
-<!-- English-source-sha256: 99e6e051699c4f855b6d73f64ac61c94bcca194d4c1b9d937827e9c68498b536 -->
+<!-- English-source-sha256: 72a3587e0f911df841df2216d3c5e1435738221c6d3be4f035317e1bf1943098 -->

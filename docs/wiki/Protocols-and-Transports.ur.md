@@ -25,7 +25,7 @@
 
 |  | یہ کام کرتا ہے۔ | اس سے انکار کیا جاتا ہے۔ |
 |---|---|---|
-| لنکس کا اشتراک کریں | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` `tuic://` `anytls://` `wireguard://` | `ssr://` `naive+https://` `hysteria://` (ورژن 1) |
+| لنکس کا اشتراک کریں | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` `tuic://` `anytls://` `wireguard://` `naive+https://` `mierus://` `mieru://` `juicity://` `hysteria://` `ssr://` | `naive+quic://` `snell://` `ssh://` |
 | چسپاں شدہ دستاویزات | Clash and Clash.Meta YAML، ایک مکمل xray JSON کنفیگ یا ان کی ایک JSON سرنی (v2rayN یا v2rayNG کا "Custom" کنفیگ، xray کے لیے پیش کی گئی BPB سبسکرپشن)، لنکس کی فہرست ایک فی لائن، ایک base64 سبسکرپشن بلاب, sing-box JSON, SIP008, WireGuard / AmneziaWG `.conf` | ایک سبسکرپشن یو آر ایل، ایک بیس 64 لپیٹے ہوئے تصادم دستاویز، ایسا xray JSON کنفیگ جس کی پراکسی کسی دوسرے outbound کے ذریعے جڑتی ہے، متن جس کی پہلی لائن ایک تبصرہ ہے۔ |
 | ٹرانسپورٹ | `raw` (بھی لکھا ہے۔ `tcp`), `ws`, `grpc`, `httpupgrade`, `xhttp` (بھی `splithttp`), `kcp` اور `mkcp` | `h2`, `h3`, `http`, `quic`, `gun` |
 | سیکورٹی | `none`, `tls`, `reality` | `xtls` (وراثت کی قسم)، `allowInsecure` |
@@ -38,17 +38,7 @@
 
 چھ چیزیں لوگوں کو حیران کرتی ہیں، لہذا وہ فوٹ نوٹ کے بجائے یہاں ہیں:
 
-صرف پہلا لنک استعمال کیا جاتا ہے۔ چالیس سرورز چسپاں کریں اور آپ ایک کو ترتیب دیں؛ دی
-پینل آپ کو بتاتا ہے کہ اسے کتنے ملے۔ `ss://` اور `socks://` کو بیس64 فارم کی ضرورت ہے
-ان کی صارف کی معلومات کا، اور سادہ `method:password@host` ہجے ہے۔
-انکار کر دیا REALITY صرف `raw`، `xhttp` اور `grpc` پر کام کرتا ہے، لہذا اس کا جوڑا بنانا
-WebSocket بعد میں ناکام ہونے کے بجائے پیسٹ کے وقت انجن کے ذریعہ انکار کر دیا جاتا ہے۔
-`security=` یہاں چھوٹا ہونا ضروری ہے حالانکہ انجن خود ایسا نہیں کرتا ہے۔
-دیکھ بھال، اور ایک بڑے `TLS` کی اطلاع آپ کو `none` کے طور پر دی جاتی ہے۔ ایک `plugin=`
-`ss://` لنک پر پیرامیٹر کو بغیر کہے نظر انداز کر دیا جاتا ہے۔ اور سبسکرپشن
-کنفگ باکس میں چسپاں یو آر ایل کو رد کر دیا گیا ہے، کیونکہ وہ باکس کنفیگرز لیتا ہے: the
-پتہ اس کے ساتھ سبسکرپشن فیلڈ میں جاتا ہے، اور Caspian اسے صرف لاتا ہے۔
-جب آپ بٹن دباتے ہیں، سرنگ کے ذریعے۔
+فہرست کا ہر اندراج دستیاب ہے۔ چالیس سرور پیسٹ کریں تو پینل انتخاب کے لیے سب دکھاتا ہے؛ جب تک آپ نہ چنیں پہلا استعمال ہوتا ہے۔ `ss://` اور `socks://` کو بیس64 فارم کی ضرورت ہے ان کی صارف کی معلومات کا، اور سادہ `method:password@host` ہجے ہے۔ انکار کر دیا REALITY صرف `raw`، `xhttp` اور `grpc` پر کام کرتا ہے، لہذا اس کا جوڑا بنانا WebSocket بعد میں ناکام ہونے کے بجائے پیسٹ کے وقت انجن کے ذریعہ انکار کر دیا جاتا ہے۔ `security=` یہاں چھوٹا ہونا ضروری ہے حالانکہ انجن خود ایسا نہیں کرتا ہے۔ دیکھ بھال، اور ایک بڑے `TLS` کی اطلاع آپ کو `none` کے طور پر دی جاتی ہے۔ ایک `plugin=` `ss://` لنک پر پیرامیٹر کو بغیر کہے نظر انداز کر دیا جاتا ہے۔ اور سبسکرپشن کنفگ باکس میں چسپاں یو آر ایل کو رد کر دیا گیا ہے، کیونکہ وہ باکس کنفیگرز لیتا ہے: the پتہ اس کے ساتھ سبسکرپشن فیلڈ میں جاتا ہے، اور Caspian اسے صرف لاتا ہے۔ جب آپ بٹن دباتے ہیں، سرنگ کے ذریعے۔
 
 ایک مکمل xray JSON کنفیگ صرف اس کی پراکسی کے لیے پڑھا جاتا ہے، اور کچھ نہیں۔ ہر آبجیکٹ
 فہرست میں ایک اندراج ہے، جس کا نام اس کے remarks فیلڈ سے رکھا جاتا ہے۔ ہر ایک سے proxy
@@ -155,7 +145,37 @@ sing-box دستاویز سے صرف سرور لیے جاتے ہیں: outbound ا
 
 ### حدود
 
-SNI spoofing ان چار طریقوں پر لاگو نہیں ہوتی۔ پینل TCP کنکشن کھول کر دیکھتا ہے کہ سرور جواب دیتا ہے یا نہیں۔ WireGuard، AmneziaWG اور TUIC UDP استعمال کرتے ہیں، اس لیے ٹنل چلتے ہوئے بھی پینل کہہ سکتا ہے کہ سرور نے جواب نہیں دیا۔ Hysteria2 کا آج یہی رویہ ہے۔
+SNI spoofing ان میں سے کسی طریقے پر لاگو نہیں ہوتی۔ پینل TCP کنکشن کھول کر دیکھتا ہے کہ سرور جواب دیتا ہے یا نہیں۔ UDP سے پہنچنے والے سرور (WireGuard، AmneziaWG، TUIC v5، Juicity، Hysteria 1، Hysteria2 اور UDP پر Mieru) اور DNS ٹنل یا Tor کے لیے وہ ایسا نہیں کرتا۔ اس لیے ایسا سرور بند ہو تو آن کرتے وقت اس کی اطلاع نہیں دی جاتی۔
+
+### آٹھ مزید طریقے
+
+آٹھ مزید طریقے بھی پیسٹ اور چلائے جا سکتے ہیں: NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، پلوں کے ساتھ Tor اور DNS ٹنل۔ یہ صرف loopback پر ثابت ہوئے ہیں، ہارڈ ویئر، اصلی ہاٹ سپاٹ یا اصلی فراہم کنندہ پر نہیں۔
+
+| طریقہ | کیا پیسٹ کریں |
+|---|---|
+| NaiveProxy | `naive+https://` لنک، naiveproxy کی `config.json`، یا sing-box کا `naive` |
+| ShadowTLS | sing-box کا `shadowsocks` جس میں `shadowtls` کی طرف `detour` ہو، یا Clash کا `ss` مع `shadow-tls` |
+| Mieru | `mierus://` یا `mieru://` لنک، یا Clash کا `mieru` |
+| Juicity | `juicity://` لنک |
+| Hysteria 1 | `hysteria://` لنک، کلائنٹ کی JSON کنفیگ، یا Clash یا sing-box کا `hysteria` |
+| ShadowsocksR | `ssr://` لنک یا Clash کا `ssr` |
+| Tor | پل کی سطریں، ہر سطر میں ایک: `obfs4`، `webtunnel`، `meek_lite` یا سادہ۔ کئی سطریں ایک ہی اندراج ہیں |
+| DNS ٹنل | ایک JSON آبجیکٹ، نیچے دکھایا گیا |
+
+DNS ٹنل کا کوئی معیاری شیئر لنک نہ dnstt میں ہے نہ VayDNS میں، اس لیے Caspian اپنا ایک JSON آبجیکٹ لیتا ہے۔ `transport` میں `udp`، `dot` یا `doh` ہوتا ہے۔ `resolver` کی شکل `host:port` ہے، یا `doh` کے لیے `https` پتہ۔ `username` اور `password` اختیاری ہیں اور ٹنل سرور کے پیچھے SOCKS5 پراکسی کے لیے ہیں۔ `vaydns` کی قدر `true` ہو تو VayDNS فارمیٹ چنا جاتا ہے۔ ڈیوائس resolver کو ٹنل سے باہر راستہ دیتی ہے۔
+
+```json
+{"dnstunnel":{"domain":"t.example.com","publicKey":"SERVER_PUBLIC_KEY_64_HEX",
+  "transport":"doh","resolver":"https://doh.example.com/dns-query"}}
+```
+
+Tor آپ کو خود نصب کرنا ہوگا؛ Caspian نہ اسے ساتھ دیتا ہے نہ ڈاؤن لوڈ کرتا ہے۔ ShadowTLS، NaiveProxy، DNS ٹنل اور Tor کوئی UDP نہیں لے جاتے۔ Mieru کو درست گھڑی چاہیے۔ ShadowsocksR جدید تحفظ نہیں دیتا، اور اس کا `none` سائفر کچھ بھی خفیہ نہیں کرتا۔ یہاں NaiveProxy Chromium نہیں ہے اور آسانی سے پہچانا جاتا ہے۔ `juicity-server` UDP پیکٹ 2048 بائٹ پر کاٹ دیتا ہے۔
+
+ShadowTLS، NaiveProxy، DNS ٹنل اور Tor کے ساتھ آپ کے آلات کا UDP گرا دیا جاتا ہے اور کبھی براہ راست نہیں بھیجا جاتا۔ ناموں کی تلاش پھر بھی کام کرتی ہے کیونکہ ڈیوائس اپنے resolvers سے پراکسی کے ذریعے TCP پر پوچھتی ہے۔ اگر Hysteria 1 یا ShadowsocksR سرور پر UDP بند ہو تو ناموں کی تلاش کام نہیں کرتی، کیونکہ ان طریقوں میں ڈیوائس اپنے resolvers سے UDP پر پوچھتی ہے۔
+
+رد ہوتے ہیں: Hysteria 1 کے لیے `faketcp` اور `wechat-video`؛ `snowflake` پل اور `proxy=` یا `targets=` والی ہر پل سطر؛ ShadowTLS ورژن 1؛ اور وہ کنفیگ جو سرٹیفکیٹ کی جانچ بند کرے۔
+
+آن کرنے سے پہلے Tor نصب کریں: Debian، Ubuntu اور Raspberry Pi OS پر (Tor Project ریپوزٹری سے) `apt install tor obfs4proxy`، Fedora پر `dnf install tor obfs4`، macOS پر `brew install tor obfs4proxy` یا `sudo port install tor`، اور Windows پر Tor Expert Bundle کو `C:\Program Files\Tor` میں کھولیں۔ MacPorts میں `obfs4proxy` نہیں ہے، اس لیے وہاں صرف سادہ پل کام کرتے ہیں۔ `webtunnel` پلوں کو `lyrebird` چاہیے۔ کچھ کم ہو تو پینل مراحل دکھاتا ہے۔ Tor کو شروع ہونے میں تین منٹ تک لگ سکتے ہیں۔
 
 ## پروٹوکول اور ٹرانسپورٹ
 
@@ -271,6 +291,14 @@ XHTTP کسی چیز کا معائنہ کرنے کے لیے عام ویب ٹری�
 | جرابیں | ٹی سی پی (خام) | کوئی نہیں | ہاں |
 | Trojan | ٹی سی پی (خام) | TLS، ڈائجسٹ کے ذریعے پن کردہ | ہاں |
 | Hysteria2، اور `hy2` عرف | QUIC | TLS، ڈائجسٹ کے ذریعے پن کردہ | ہاں |
+| NaiveProxy | HTTP/2 | TLS | ہاں |
+| ShadowTLS v3 | tcp (raw) | TLS + Shadowsocks | ہاں |
+| Mieru | tcp (raw) | Mieru | ہاں |
+| Juicity | QUIC | TLS | ہاں |
+| Hysteria 1 | QUIC | TLS | ہاں |
+| ShadowsocksR | tcp (raw) | aes-256-ctr | ہاں |
+| DNS ٹنل (dnstt) | DNS / UDP | Noise | ہاں |
+| Tor | tcp (raw) | Tor | ہاں |
 | TUIC v5 | QUIC | TLS، ڈائجسٹ کے ذریعے پن کردہ | ہاں |
 | AnyTLS | ٹی سی پی (خام) | TLS، ڈائجسٹ کے ذریعے پن کردہ | ہاں |
 | WireGuard | UDP | WireGuard | ہاں |
@@ -294,6 +322,8 @@ TCP کی درخواست لے جاتا ہے، اور UDP ایسوسی ایٹ بن
 
 آخری چار قطاریں نئی ہیں اور اوپر والے پیراگراف سے مختلف ہیں۔ TUIC، WireGuard اور AmneziaWG سرور تک UDP سے پہنچتے ہیں، اور چاروں کو UDP datagram سے بھی آزمایا گیا۔ TUIC اور AnyTLS اپنی لائبریریوں سے بنے سرورز کے ساتھ چلتے ہیں، xray-core کے نہیں۔
 
+TUIC v5 کے اوپر والی آٹھ قطاریں سب سے نئی ہیں۔ Mieru، Juicity، Hysteria 1 اور ShadowsocksR کو UDP ڈیٹاگرام کے ساتھ بھی آزمایا گیا۔ DNS ٹنل والی قطار عوامی `dnstt` سرور کے خلاف چلتی ہے۔ Tor والی قطار `tor` کی جگہ ایک متبادل پروگرام استعمال کرتی ہے، اس لیے کوئی اصلی Tor نہیں چلا۔
+
 `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` قبول شدہ اسکیم کو پڑھتا ہے۔
 `internal/link` کے ماخذ سے باہر کی فہرست، لہذا کسی اور سکیم کو شامل نہیں کیا جا سکتا
 یہاں ایک قطار کے بغیر.
@@ -311,7 +341,7 @@ TCP کی درخواست لے جاتا ہے، اور UDP ایسوسی ایٹ بن
 | VLESS | ws (ویب ساکٹ) | TLS | ہاں، CDN کے ذریعے |
 | VLESS | http اپ گریڈ | TLS | ہاں، CDN کے ذریعے |
 | VLESS | xhttp | TLS | ہاں |
-| VMess, Trojan, Shadowsocks, SOCKS, Hysteria2، TUIC، AnyTLS، WireGuard، AmneziaWG | کوئی بھی | کوئی بھی | نہیں |
+| VMess, Trojan, Shadowsocks, SOCKS, Hysteria2، TUIC، AnyTLS، WireGuard، AmneziaWG, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor, DNS | کوئی بھی | کوئی بھی | نہیں |
 
 ان میں سے ہر ایک حقیقی فون پر ایک حقیقی براؤزر چلا کر ثابت ہوا تھا۔
 ہاٹ سپاٹ ایگزٹ ایڈریس دو آزاد ذرائع سے حاصل کیا گیا اور ملاپ کیا گیا۔
@@ -346,7 +376,9 @@ X25519 کے ساتھ مل کر پوسٹ کوانٹم مزاحمت، VLESS پرت
 بجائے اس کے نیچے۔ لہذا ٹریفک کو خفیہ کیا گیا ہے، اور اس کے ذریعے انکرپٹ کیا گیا ہے۔
 کسی حملہ آور کے خلاف محفوظ رہنے کے لیے ڈیزائن کیا گیا ہے جو اسے آج ریکارڈ کرتا ہے۔
 بعد میں ایک کوانٹم کمپیوٹر ہے۔ `encryption=none` اور لے جانے والا ایک لنک
-`security=none` میں کوئی بھی نہیں ہے، اور یہ انکار کرنے کا مجموعہ ہے۔
+`security=none` میں کوئی بھی نہیں ہے، اور کوئی اور چیز اسے خفیہ نہیں کرتی۔
+
+بغیر خفیہ کاری والا کنفیگ بھی چلتا ہے: TLS، REALITY یا VLESS Encryption کے بغیر عوامی سرور تک VLESS، عوامی سرور تک SOCKS، اور `none` سائفر والا ShadowsocksR۔ پینل خبردار کرتا ہے کہ انٹرنیٹ فراہم کنندہ آپ کی دیکھی ہوئی سائٹوں کے نام اور پتے دیکھ سکتا ہے، کنفیگ میں موجود لاگ اِن کاپی کر سکتا ہے، اور ہر وہ صفحہ پڑھ سکتا ہے جو HTTPS نہیں۔ TLS یا REALITY والا کنفیگ مانگیں۔ ایسے کنفیگ کے لیے جعلی SNI اور TLS تقسیم رد کی جاتی ہیں۔
 
 یہ شور پروٹوکول فریم ورک نہیں ہے (noiseprotocol.org)۔ اس میں کچھ نہیں۔
 ایپلائینس، فروخت شدہ شیئر لنک پارسر میں، یا انجن میں شور کو نافذ کرتا ہے۔
@@ -427,4 +459,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: c8c8c9ab5cc0600d76fcb2f57e049dd6367e0ff3f253631cf7ac0047b3ff48af -->
+<!-- English-source-sha256: 61154eb6944226295d9c77cad3d9090f5c292946306d29a3830f1aba8963eaa9 -->

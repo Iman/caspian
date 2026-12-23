@@ -83,6 +83,8 @@
     "@api-paste-method": { "defect": "paste-ignored", "expect": "red" },
     "@api-paste-refused": { "defect": "paste-ignored", "expect": "red" },
     "@api-paste-persian": { "defect": "paste-ignored", "expect": "red" },
+    "@api-unencrypted": { "defect": "paste-ignored", "expect": "red" },
+    "@api-tor-missing": { "defect": "start-fault-lost", "expect": "red" },
     "@api-paste-mixed": { "defect": "select-ignored", "expect": "red" }
   }
 }

@@ -400,8 +400,14 @@ func loadConfig(configJSON []byte) (*coreConfig, error) {
 	if err != nil {
 		return nil, err
 	}
+	// An unencrypted VLESS or Trojan proxy is loaded past the engine's refusal
+	// of it. See plaintext.go.
+	document, restore := swapPlaintext(document)
 	cfg, err := confserial.LoadJSONConfig(bytes.NewReader(document))
 	if err != nil {
+		return nil, err
+	}
+	if err := restore(cfg); err != nil {
 		return nil, err
 	}
 	return cfg, own.Install(cfg)

@@ -1821,10 +1821,11 @@ closes that.
 Why not a permissive licence: the binary statically links code under the GNU GPL
 version 3 or later, so the combined work must be licensed on GPL-family terms.
 MIT and Apache-2.0 are not available for the work as a whole. The GPL-3.0-or-later
-modules are github.com/sagernet/sing, github.com/sagernet/sing-quic and
-github.com/anytls/sing-anytls. GPL-3.0-or-later is one-way compatible with the
-AGPL, which is why AGPL-3.0-or-later is available and a permissive licence is
-not.
+modules include github.com/sagernet/sing, github.com/sagernet/sing-quic,
+github.com/anytls/sing-anytls, github.com/enfein/mieru and
+github.com/metacubex/mihomo; the full list is below. GPL-3.0 is one-way
+compatible with the AGPL, which is why AGPL-3.0-or-later is available and a
+permissive licence is not.
 
 THIRD-PARTY CODE
 ----------------
@@ -1851,10 +1852,22 @@ noted in brackets.
 
     github.com/anytls/sing-anytls               GPL-3.0-or-later
         AnyTLS.
+    github.com/enfein/mieru/v3                  GPL-3.0-or-later
+        Mieru.
+    github.com/metacubex/mihomo                 GPL-3.0
+        The ShadowsocksR ciphers, protocols and obfuscations.
+    github.com/metacubex/randv2                 GPL-3.0
+        Reached through mihomo.
+    github.com/metacubex/sing                   GPL-3.0-or-later
+        Reached through mihomo.
     github.com/sagernet/sing                    GPL-3.0-or-later
-        Shared by sing-anytls and sing-quic.
+        Shared by the sing libraries here.
     github.com/sagernet/sing-quic               GPL-3.0-or-later
-        TUIC v5.
+        TUIC v5 and Hysteria 1.
+    github.com/sagernet/sing-shadowsocks        GPL-3.0-or-later
+        The Shadowsocks connection inside ShadowTLS.
+    github.com/sagernet/sing-shadowtls          GPL-3.0-or-later
+        ShadowTLS.
     github.com/juju/ratelimit                   LGPL-3.0 WITH linking exception
         Token-bucket rate limiting, reached through github.com/xtls/reality
         rather than through xray-core. The linking exception waives the
@@ -1874,8 +1887,11 @@ noted in brackets.
         AmneziaWG.
     github.com/andybalholm/brotli               MIT
     github.com/apernet/quic-go                  MIT
+    github.com/flynn/noise                      BSD-3-Clause
+        The DNS tunnel encryption.
     github.com/ghodss/yaml                      MIT (portions BSD-3-Clause)
     github.com/gofrs/uuid/v5                    MIT
+    github.com/google/btree                     Apache-2.0
     github.com/google/gopacket                  BSD-3-Clause
     github.com/google/uuid                      BSD-3-Clause
     github.com/gorilla/websocket                BSD-2-Clause
@@ -1883,27 +1899,37 @@ noted in brackets.
     github.com/jackpal/go-nat-pmp               Apache-2.0
     github.com/klauspost/compress               BSD-3-Clause (portions Apache-2.0, MIT)
     github.com/klauspost/cpuid/v2               MIT
+    github.com/klauspost/reedsolomon            MIT
     github.com/koron/go-ssdp                    MIT
     github.com/libp2p/go-nat                    Apache-2.0
     github.com/libp2p/go-netroute               BSD-3-Clause
+    github.com/metacubex/chacha                 MIT
     github.com/metacubex/utls                   BSD-3-Clause
     github.com/miekg/dns                        BSD-3-Clause
     github.com/molecule-man/go-brrr             MIT
+    github.com/net2share/vaydns                 CC0-1.0
+        DNS tunnel.
     github.com/pelletier/go-toml                MIT (two files Apache-2.0)
     github.com/pion/dtls/v3                     MIT
     github.com/pion/logging                     MIT
     github.com/pion/stun/v3                     MIT
     github.com/pion/transport/v4                MIT
     github.com/pires/go-proxyproto              Apache-2.0
+    github.com/pkg/errors                       BSD-2-Clause
     github.com/quic-go/qpack                    MIT
     github.com/refraction-networking/utls       BSD-3-Clause
     github.com/robfig/cron/v3                   MIT
     github.com/sagernet/quic-go                 MIT
+    github.com/sirupsen/logrus                  MIT
     github.com/tevino/abool                     MIT
+    github.com/tjfoc/gmsm                       Apache-2.0
     github.com/vishvananda/netlink              Apache-2.0
     github.com/vishvananda/netns                Apache-2.0
     github.com/wlynxg/anet                      BSD-3-Clause
+    github.com/xtaci/kcp-go/v5                  MIT
+    github.com/xtaci/smux                       MIT
     github.com/yuin/gopher-lua                  MIT
+    gitlab.com/go-extension/aes-ccm             MIT
     go.uber.org/atomic                          MIT
     go4.org/netipx                              BSD-3-Clause
     golang.org/x/crypto                         BSD-3-Clause
@@ -1913,6 +1939,7 @@ noted in brackets.
     golang.org/x/sync                           BSD-3-Clause
     golang.org/x/sys                            BSD-3-Clause
     golang.org/x/text                           BSD-3-Clause
+    golang.org/x/time                           BSD-3-Clause
     golang.zx2c4.com/wintun                     MIT (Windows runtime binding)
     golang.zx2c4.com/wireguard                  MIT
     golang.zx2c4.com/wireguard/windows          MIT
@@ -1970,6 +1997,20 @@ WINDOWS DISTRIBUTION FILES
     Microsoft.Windows.SDK.NET.Ref           build input only
         The Mobile Hotspot helper uses this reference package at build time.
         Caspian does not distribute it as a separate DLL.
+
+JUICITY ATTRIBUTION
+-------------------
+
+    The Juicity client in internal/outbound/juicity was written after reading,
+    and is in parts adapted from, these two sources. No file was copied.
+
+    juicity v0.5.0
+    https://github.com/juicity/juicity
+    AGPL-3.0, Copyright (c) 2023 juicity
+
+    daeuniverse/outbound c607702d1c85
+    https://github.com/daeuniverse/outbound
+    AGPL-3.0, Copyright (c) 2022-2024 daeuniverse Organization
 
 SNI SPOOFING ATTRIBUTION
 ------------------------

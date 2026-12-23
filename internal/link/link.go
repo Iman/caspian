@@ -57,8 +57,9 @@ type Reality struct {
 // bytes by XrayConfig.
 type Link struct {
 	// Protocol is the engine's name for the protocol: vless, vmess,
-	// shadowsocks, trojan, socks, hysteria, wireguard, amneziawg, tuic or
-	// anytls.
+	// shadowsocks, trojan, socks, hysteria, wireguard, amneziawg, tuic,
+	// anytls, shadowtls, naive, mieru, juicity, hysteria1, dnstunnel, ssr or
+	// tor.
 	Protocol string `json:"protocol"`
 
 	// Address and Port are the server the engine will dial.
@@ -110,6 +111,10 @@ type Link struct {
 	Count int `json:"count"`
 	Index int `json:"index"`
 
+	// Hosts is every host the engine may dial, set only when there is more
+	// than Address. See ServerHosts.
+	Hosts []string `json:"-"`
+
 	// outbound holds the credential material. It is unexported so that
 	// encoding/json cannot reach it, and it is a pointer so that the fmt
 	// verbs that walk a struct print an address rather than its contents.
@@ -124,7 +129,7 @@ var schemeRE = regexp.MustCompile(`^([a-zA-Z][a-zA-Z0-9+.\-]*)://`)
 
 // supportedSchemes is the set the vendored parser handles, from
 // third_party/libxray-share/parse_share.go:74-77 and the switch at :127-142,
-// and the three uri.go reads itself.
+// and the ones uri.go reads itself.
 var supportedSchemes = map[string]bool{
 	"vless":     true,
 	"vmess":     true,
@@ -136,6 +141,13 @@ var supportedSchemes = map[string]bool{
 	"tuic":      true,
 	"anytls":    true,
 	"wireguard": true,
+
+	"naive+https": true,
+	"mierus":      true,
+	"mieru":       true,
+	"juicity":     true,
+	"hysteria":    true,
+	"ssr":         true,
 }
 
 // Parse reads one share link, several separated by newlines, or a base64
