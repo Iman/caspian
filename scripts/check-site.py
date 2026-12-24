@@ -24,7 +24,7 @@ SPEC.loader.exec_module(BUILD)
 LANGUAGES = {code: BUILD.LANGUAGES[code][1] for code in BUILD.PUBLISHED}
 # Any other tag means that text such as <address> in a wiki page was read as HTML.
 TAGS = set("""html head meta title link script body a header div main nav h1 h2 h3 h4 h5 h6 ul ol li
-    footer p br hr em strong code pre blockquote table thead tbody tr th td img s span""".split())
+    footer p br hr em strong code pre blockquote table thead tbody tr th td img s span svg path""".split())
 
 
 class Page(HTMLParser):
