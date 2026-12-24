@@ -162,7 +162,7 @@ func TestAHeldFirewallIsReplayedOnceTheRestSucceeds(t *testing.T) {
 	delete(r.Errors, held)
 	r.Reset()
 
-	rep, err := Recover(ctx, r, journal)
+	rep, err := Recover(ctx, r, journal, RemoveForwardBlock)
 	if err != nil {
 		t.Fatalf("recover: %v", err)
 	}

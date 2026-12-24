@@ -619,7 +619,19 @@ func (s *Service) recoverToCleanMachine(ctx context.Context) error {
 func (s *Service) Stop(ctx context.Context) error {
 	s.opMu.Lock()
 	defer s.opMu.Unlock()
-	return s.stopLocked(ctx)
+
+	s.mu.RLock()
+	idle := s.applier == nil
+	s.mu.RUnlock()
+	err := s.stopLocked(ctx)
+	// An earlier stop may have kept the filters. With nothing running, only a
+	// replay of the journal can remove them.
+	if idle && err == nil && s.holdsForwardBlock() {
+		if _, rerr := s.recoverLocked(ctx); rerr != nil {
+			return fail("stop", faultOf(rerr), rerr)
+		}
+	}
+	return err
 }
 
 func (s *Service) stopLocked(ctx context.Context) error {
@@ -638,9 +650,10 @@ func (s *Service) stopLocked(ctx context.Context) error {
 		}
 		s.sniForwarder = nil
 	}
-	if err := s.sup.Stop(ctx); err != nil {
-		s.cfg.Logger.Warn("the hotspot complained while stopping", "error", err.Error())
-		errs = append(errs, err)
+	apErr := s.sup.Stop(ctx)
+	if apErr != nil {
+		s.cfg.Logger.Warn("the hotspot complained while stopping", "error", apErr.Error())
+		errs = append(errs, apErr)
 	}
 
 	s.mu.Lock()
@@ -656,6 +669,9 @@ func (s *Service) stopLocked(ctx context.Context) error {
 	s.mu.Unlock()
 
 	if ap != nil {
+		if apErr != nil && s.holdsForwardBlock() {
+			ap.SetForwardBlock(netcfg.KeepForwardBlock)
+		}
 		rep, err := ap.Teardown(ctx)
 		if err != nil {
 			errs = append(errs, err)
@@ -675,6 +691,12 @@ func (s *Service) stopLocked(ctx context.Context) error {
 	}
 	return nil
 }
+
+// hotspotStopLimit bounds the wait for the hotspot before a replay, which runs
+// before the service socket opens. No normal time for the helper is recorded;
+// 15 seconds is what cmd/caspian gives a whole clean stop, this call included.
+// A variable only so that a test can shorten it.
+var hotspotStopLimit = 15 * time.Second
 
 // rollbackGrace bounds the undo of a start that failed.
 const rollbackGrace = 30 * time.Second

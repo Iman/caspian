@@ -114,7 +114,7 @@ func TestTeardown_IsIdempotent(t *testing.T) {
 	}
 
 	r.Reset()
-	rep, err := Recover(context.Background(), r, path)
+	rep, err := Recover(context.Background(), r, path, RemoveForwardBlock)
 	if err != nil {
 		t.Fatalf("a second teardown must succeed: %v", err)
 	}
@@ -150,7 +150,7 @@ func TestRecover_UndoesAJournalLeftByAKilledProcess(t *testing.T) {
 
 	// Second process: a fresh runner and no memory of the first.
 	r2 := NewRecordingRunner()
-	rep, err := Recover(context.Background(), r2, path)
+	rep, err := Recover(context.Background(), r2, path, RemoveForwardBlock)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -189,7 +189,7 @@ func TestRecover_CoversRoutesRulesAndFirewall(t *testing.T) {
 	}()
 
 	r2 := NewRecordingRunner()
-	if _, err := Recover(context.Background(), r2, path); err != nil {
+	if _, err := Recover(context.Background(), r2, path, RemoveForwardBlock); err != nil {
 		t.Fatal(err)
 	}
 
@@ -344,7 +344,7 @@ func TestRecover_AnUndoForAStepThatNeverTookEffectConverges(t *testing.T) {
 	}
 	a.Close()
 
-	rep, err := Recover(ctx, k, path)
+	rep, err := Recover(ctx, k, path, RemoveForwardBlock)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -159,6 +159,9 @@ func luidForAlias(alias string) (netLUID, error) {
 	}
 	var luid netLUID
 	if err := call(procConvertInterfaceAliasToLuid, uintptr(unsafe.Pointer(p)), uintptr(unsafe.Pointer(&luid))); err != nil {
+		if gone := windowsAbsent("adapter "+alias, err, windows.ERROR_INVALID_PARAMETER); gone != nil {
+			return 0, gone
+		}
 		return 0, classify("adapter "+alias, err)
 	}
 	return luid, nil
@@ -401,6 +404,9 @@ func ifaceCommand(args []string) error {
 	row.Family = afInet
 	row.InterfaceLUID = luid
 	if err := call(procGetIpInterfaceEntry, uintptr(unsafe.Pointer(&row))); err != nil {
+		if gone := windowsAbsent("GetIpInterfaceEntry "+args[1], err, windows.ERROR_FILE_NOT_FOUND); gone != nil {
+			return gone
+		}
 		return classify("GetIpInterfaceEntry "+args[1], err)
 	}
 	// GetIpInterfaceEntry returns 255 in SitePrefixLength for IPv4 and

@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 )
 
@@ -83,6 +84,14 @@ func (r Report) Lines() []string {
 	return out
 }
 
+// ForwardBlock says what a replay does with the forwarding filters.
+type ForwardBlock bool
+
+const (
+	RemoveForwardBlock ForwardBlock = false
+	KeepForwardBlock   ForwardBlock = true
+)
+
 // Applier runs steps and records how to undo them.
 //
 // The contract is that the inverse reaches the disk before the change reaches
@@ -94,7 +103,13 @@ func (r Report) Lines() []string {
 type Applier struct {
 	r Runner
 	j *Journal
+
+	block ForwardBlock
 }
+
+// SetForwardBlock says what the next Teardown does with the forwarding filters.
+// Kept filters stay in the journal, so a later replay removes them.
+func (a *Applier) SetForwardBlock(b ForwardBlock) { a.block = b }
 
 // NewApplier opens the journal at path and returns an applier writing to it.
 func NewApplier(r Runner, path string) (*Applier, error) {
@@ -276,7 +291,7 @@ func (a *Applier) Teardown(ctx context.Context) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
-	rep, remaining := replay(ctx, a.r, entries, a.j)
+	rep, remaining := replay(ctx, a.r, entries, a.j, a.block)
 	if err := a.j.Close(); err != nil {
 		return rep, err
 	}
@@ -293,7 +308,7 @@ func (a *Applier) Teardown(ctx context.Context) (Report, error) {
 // It is deliberately a package function rather than a method, because the
 // caller has no Applier yet at the point it needs this: recovery happens
 // before the new plan is applied, not after.
-func Recover(ctx context.Context, r Runner, path string) (Report, error) {
+func Recover(ctx context.Context, r Runner, path string, block ForwardBlock) (Report, error) {
 	entries, err := LoadJournal(path)
 	if err != nil {
 		return Report{}, err
@@ -301,7 +316,7 @@ func Recover(ctx context.Context, r Runner, path string) (Report, error) {
 	if len(entries) == 0 {
 		return Report{}, nil
 	}
-	rep, remaining := replay(ctx, r, entries, nil)
+	rep, remaining := replay(ctx, r, entries, nil, block)
 	if err := RewriteJournal(path, remaining); err != nil {
 		return rep, err
 	}
@@ -337,7 +352,7 @@ func Recover(ctx context.Context, r Runner, path string) (Report, error) {
 // sweep is clean the table comes out.
 //
 // TestTheFirewallIsNotRemovedWhenAnEarlierInverseFailed is the guard.
-func replay(ctx context.Context, r Runner, entries []Entry, j *Journal) (Report, []Entry) {
+func replay(ctx context.Context, r Runner, entries []Entry, j *Journal, block ForwardBlock) (Report, []Entry) {
 	var rep Report
 	var remaining []Entry
 
@@ -347,7 +362,26 @@ func replay(ctx context.Context, r Runner, entries []Entry, j *Journal) (Report,
 		if !e.NeedsUndo() || e.Op == OpNft {
 			continue
 		}
-		undoOne(ctx, r, e, j, &rep, &remaining)
+		run := r
+		if block == KeepForwardBlock {
+			if removesForwardBlock(e.Undo) {
+				rep.Results = append(rep.Results, StepResult{
+					Step:    Step{Op: e.Op, Why: e.Why, Do: e.Undo, Undo: e.Do},
+					Skipped: true,
+					Reason: "held: the hotspot would not stop, so the forwarding filters stay. " +
+						"They stay in the journal and the next replay retries them",
+				})
+				rep.Skipped++
+				remaining = append(remaining, e)
+				continue
+			}
+			// Removing all the filters would have been a second chance to
+			// take off the ones that act on this computer. Give them their own.
+			if removesDNSFilters(e.Undo) {
+				run = oneRetry{r}
+			}
+		}
+		undoOne(ctx, run, e, j, &rep, &remaining)
 	}
 	// Pass two: the firewall, only if pass one left nothing behind.
 	for i := len(entries) - 1; i >= 0; i-- {
@@ -383,6 +417,35 @@ func replay(ctx context.Context, r Runner, entries []Entry, j *Journal) (Report,
 	return rep, remaining
 }
 
+func removesForwardBlock(c Command) bool {
+	return c.Path == BinWFP && len(c.Args) == 1 && c.Args[0] == "flush"
+}
+
+func removesDNSFilters(c Command) bool {
+	return c.Path == BinWFP && len(c.Args) == 1 && c.Args[0] == "dns-clear"
+}
+
+// oneRetry runs a command that failed once more.
+type oneRetry struct{ Runner }
+
+func (o oneRetry) Run(ctx context.Context, c Command) (Result, error) {
+	res, err := o.Runner.Run(ctx, c)
+	if err != nil {
+		return o.Runner.Run(ctx, c)
+	}
+	return res, nil
+}
+
+// HoldsForwardBlock reports whether the journal at path still has forwarding
+// filters that KeepForwardBlock would keep.
+func HoldsForwardBlock(path string) bool {
+	entries, err := LoadJournal(path)
+	if err != nil {
+		return false
+	}
+	return slices.ContainsFunc(entries, func(e Entry) bool { return e.NeedsUndo() && removesForwardBlock(e.Undo) })
+}
+
 // undoOne replays a single inverse and records what happened. It is shared by
 // both passes of replay so that the firewall's inverse is handled by exactly
 // the same code as every other one; the only thing the second pass changes is
@@ -402,7 +465,7 @@ func undoOne(ctx context.Context, r Runner, e Entry, j *Journal, rep *Report, re
 	// find device" there means the interface is gone and the address was never
 	// put back. Reading that as nothing-to-undo drops the entry and loses the
 	// restoration silently, which is the opposite of what a teardown promises.
-	if err != nil && commandRemoves(e.Undo) && IsNotFound(res, err) {
+	if err != nil && (commandRemoves(e.Undo) || resetsTunnel(e.Undo)) && IsNotFound(res, err) {
 		rep.Results = append(rep.Results, StepResult{Step: step, Stderr: res.Stderr, Skipped: true,
 			Reason: "nothing to undo: the object was already gone"})
 		rep.Skipped++

@@ -186,7 +186,7 @@ func theProcessIsKilledAndTheBoxRestarts(w *World) error {
 	w.supervis = nil
 	w.event("process: killed; only the journal on disk survives")
 
-	rep, err := netcfg.Recover(w.ctx, w.tracedNetRunner(), w.journalPath())
+	rep, err := netcfg.Recover(w.ctx, w.tracedNetRunner(), w.journalPath(), netcfg.RemoveForwardBlock)
 	w.recovered = rep
 	if err != nil {
 		return fmt.Errorf("the restarted process could not replay the journal: %w", err)

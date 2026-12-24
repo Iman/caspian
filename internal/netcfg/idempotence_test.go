@@ -376,7 +376,7 @@ func TestRecover_AfterACrashMidApplyReturnsTheMachine(t *testing.T) {
 		}
 	}()
 
-	rep, err := Recover(ctx, k, path)
+	rep, err := Recover(ctx, k, path, RemoveForwardBlock)
 	if err != nil {
 		t.Fatal(err)
 	}

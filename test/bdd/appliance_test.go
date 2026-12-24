@@ -77,7 +77,7 @@ func (w *World) connect() error {
 			}
 			w.applier = nil
 		}
-		rep, err := netcfg.Recover(w.ctx, w.tracedNetRunner(), w.journalPath())
+		rep, err := netcfg.Recover(w.ctx, w.tracedNetRunner(), w.journalPath(), netcfg.RemoveForwardBlock)
 		w.recovered = rep
 		if err != nil {
 			return w.classify(panel.StageNone, w.fail(fmt.Errorf("clean up the previous run: %w", err)))

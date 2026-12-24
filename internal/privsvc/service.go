@@ -121,6 +121,28 @@ func (s *Service) ReplayJournal(ctx context.Context) (netcfg.Report, error) {
 	return s.recoverLocked(ctx)
 }
 
+// holdsForwardBlock reports whether this platform keeps its forwarding filters
+// while the hotspot is on.
+func (s *Service) holdsForwardBlock() bool {
+	h, ok := s.cfg.Backend.(interface{ HoldsForwardBlockForHotspot() bool })
+	return ok && h.HoldsForwardBlockForHotspot()
+}
+
+// forwardBlockBeforeReplay turns off a hotspot that may have outlived the
+// process that started it, and says whether the filters can then go.
+func (s *Service) forwardBlockBeforeReplay(ctx context.Context) netcfg.ForwardBlock {
+	if !s.holdsForwardBlock() || !netcfg.HoldsForwardBlock(s.cfg.JournalPath) {
+		return netcfg.RemoveForwardBlock
+	}
+	stopCtx, cancel := context.WithTimeout(ctx, hotspotStopLimit)
+	defer cancel()
+	if err := s.sup.Stop(stopCtx); err != nil {
+		s.cfg.Logger.Warn("the hotspot would not stop, so the forwarding filters stay", "error", err.Error())
+		return netcfg.KeepForwardBlock
+	}
+	return netcfg.RemoveForwardBlock
+}
+
 func (s *Service) recoverLocked(ctx context.Context) (netcfg.Report, error) {
 	// Every replay and every start comes through here before it reads the
 	// journal or changes anything.
@@ -131,7 +153,7 @@ func (s *Service) recoverLocked(ctx context.Context) (netcfg.Report, error) {
 			return netcfg.Report{}, fail("storage", panel.FaultUnsafeFolder, err)
 		}
 	}
-	rep, err := netcfg.Recover(ctx, s.cfg.Runner, s.cfg.JournalPath)
+	rep, err := netcfg.Recover(ctx, s.cfg.Runner, s.cfg.JournalPath, s.forwardBlockBeforeReplay(ctx))
 	if err != nil {
 		s.cfg.Logger.Error("could not replay the journal left by a previous run",
 			"journal", s.cfg.JournalPath, "error", err.Error())

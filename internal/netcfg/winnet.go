@@ -11,6 +11,7 @@ import (
 	"net/netip"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 )
 
@@ -356,6 +357,32 @@ func (p *Plan) windowsServerRouteSteps() []Step {
 		})
 	}
 	return steps
+}
+
+// HoldsForwardBlockForHotspot is read by internal/privsvc. Mobile Hotspot can
+// stay on after the service that started it, and these filters act only on
+// forwarded traffic, so they can stay until it is off.
+func (windowsBackend) HoldsForwardBlockForHotspot() bool { return true }
+
+// resetsTunnel reports whether an inverse only puts a setting on the tunnel
+// adapter back. The adapter goes with the engine, so "not found" means there is
+// nothing left to restore. This backend applies "iface set" and "dns set" to the
+// tunnel adapter and to no other; a step on a physical adapter must not be
+// spelled this way, because that adapter can come back.
+func resetsTunnel(c Command) bool {
+	if c.Path != BinIPHelper || len(c.Args) < 2 {
+		return false
+	}
+	return c.Args[0] == "iface" || c.Args[0] == "dns" && c.Args[1] == "clear"
+}
+
+// windowsAbsent words err as "not found" when it carries the code Windows
+// documents for an adapter that is not there, and is nil otherwise.
+func windowsAbsent(what string, err error, absent syscall.Errno) error {
+	if errors.Is(err, absent) {
+		return fmt.Errorf("%s: not in table", what)
+	}
+	return nil
 }
 
 // WindowsFilterSet is what "wfp load" reads on stdin: enough for the runner to
