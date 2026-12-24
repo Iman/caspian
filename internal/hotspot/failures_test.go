@@ -39,6 +39,7 @@ type faultySystem struct {
 	failWrite  func(path string) error
 	failRead   func(path string) error
 	failRemove func(path string) error
+	failChmod  func(path string) error
 	failAlive  func(pid int) error
 	failSignal func(pid int) error
 	failSleep  func() error
@@ -68,6 +69,15 @@ func (f *faultySystem) WriteFile(path string, data []byte, perm fs.FileMode) err
 		}
 	}
 	return f.Recorder.WriteFile(path, data, perm)
+}
+
+func (f *faultySystem) Chmod(path string, perm fs.FileMode) error {
+	if f.failChmod != nil {
+		if err := f.failChmod(path); err != nil {
+			return err
+		}
+	}
+	return f.Recorder.Chmod(path, perm)
 }
 
 func (f *faultySystem) ReadFile(path string) ([]byte, error) {

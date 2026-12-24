@@ -160,9 +160,8 @@ func (s *InternetSharing) Start(ctx context.Context, plan Plan) (Status, error) 
 		return Status{Reason: "The internet interface is not a network service macOS knows."}, err
 	}
 
-	// 3. The preferences. Written as a whole file every time, 0644 as the
-	//    Sharing pane leaves it: the passphrase in it is the one the pane
-	//    itself stores there, in the same form.
+	// 3. The preferences. Written as a whole file every time, and for the
+	//    system account only (natPrefsMode): the passphrase is in it.
 	rendered := renderNATPrefs(plan, service, true)
 	// A live bridge can belong to the previous SSID/password. Commit an off
 	// transition and observe it before applying changed credentials; otherwise
@@ -176,7 +175,8 @@ func (s *InternetSharing) Start(ctx context.Context, plan Plan) (Status, error) 
 			if err := s.nudge(ctx); err != nil {
 				return Status{}, err
 			}
-			if err := s.awaitBridge(ctx, netip.Addr{}, false); err != nil {
+			err := s.awaitBridge(ctx, netip.Addr{}, false)
+			if err = errors.Join(err, s.protectPrefs()); err != nil {
 				return Status{Reason: "The previous Wi-Fi network did not stop. The new Wi-Fi password has not been applied."}, err
 			}
 		}
@@ -186,7 +186,7 @@ func (s *InternetSharing) Start(ctx context.Context, plan Plan) (Status, error) 
 	s.mu.Unlock()
 	changed, err := s.writeIfChanged(s.paths.NATPrefs, rendered)
 	if err != nil {
-		return Status{Reason: "The Internet Sharing preferences could not be written."}, err
+		return Status{Reason: "The Internet Sharing preferences could not be written for the system account only."}, err
 	}
 
 	// 4. Already up with these preferences: nothing to do, and saying so is
@@ -205,15 +205,23 @@ func (s *InternetSharing) Start(ctx context.Context, plan Plan) (Status, error) 
 
 	// 6. Read it back. The bridge carrying the gateway is the kernel's word
 	//    that the network exists.
-	if err := s.awaitBridge(ctx, plan.DNS.Gateway, true); err != nil {
+	err = s.awaitBridge(ctx, plan.DNS.Gateway, true)
+	if err != nil {
 		// One kickstart of the daemon, then one more wait. This is the
 		// fallback every published toggle of Internet Sharing ends with.
 		if _, kerr := s.sys.Run(ctx, s.paths.Launchctl, "kickstart", "-k", networkSharingJob); kerr == nil {
 			err = s.awaitBridge(ctx, plan.DNS.Gateway, true)
 		}
-		if err != nil {
-			return Status{Reason: "Internet Sharing did not bring the network up. The preferences were written and macOS was asked twice."}, err
-		}
+	}
+	// configd may re-save the file after scutil has returned, so the mode is
+	// set again once the wait is over.
+	perr := s.protectPrefs()
+	if err != nil {
+		return Status{Reason: "Internet Sharing did not bring the network up. The preferences were written and macOS was asked twice."}, errors.Join(err, perr)
+	}
+	if perr != nil {
+		// An error makes the service roll the start back, which calls Stop.
+		return Status{Reason: "The Internet Sharing preferences, which hold the Wi-Fi password, could not be restricted to the system account."}, perr
 	}
 	return s.Status(ctx, dev)
 }
@@ -258,6 +266,9 @@ func (s *InternetSharing) Stop(ctx context.Context) error {
 			if err != nil {
 				errs = append(errs, err)
 			}
+		}
+		if err := s.protectPrefs(); err != nil {
+			errs = append(errs, err)
 		}
 	}
 
@@ -427,11 +438,15 @@ func ServiceForInterface(prefsJSON, iface string) (string, error) {
 func (s *InternetSharing) nudge(ctx context.Context) error {
 	script := "get NAT\nset NAT\ncommit\napply\nquit\n"
 	res, err := s.sys.RunInput(ctx, script, s.paths.Scutil, "--prefs", natPrefsName)
+	// The re-save may have widened the mode, whether or not scutil succeeded.
+	// Every caller that gets nil here sets it again after its wait, and that
+	// call reports a failure.
+	perr := s.protectPrefs()
 	if err != nil {
-		return fmt.Errorf("hotspot: internet sharing: telling configd about the preferences: %w", err)
+		return errors.Join(fmt.Errorf("hotspot: internet sharing: telling configd about the preferences: %w", err), perr)
 	}
 	if res.ExitCode != 0 {
-		return fmt.Errorf("hotspot: internet sharing: scutil exited %d: %s", res.ExitCode, strings.TrimSpace(res.Stderr))
+		return errors.Join(fmt.Errorf("hotspot: internet sharing: scutil exited %d: %s", res.ExitCode, strings.TrimSpace(res.Stderr)), perr)
 	}
 	return nil
 }
@@ -510,11 +525,23 @@ func ParseIfconfigBrief(out string) (up bool, addrs []netip.Addr) {
 	return up, addrs
 }
 
+// natPrefsMode: the preferences hold the hotspot passphrase, and every process
+// that needs them runs as the system account.
+const natPrefsMode = 0o600
+
+func (s *InternetSharing) protectPrefs() error {
+	if err := s.sys.Chmod(s.paths.NATPrefs, natPrefsMode); err != nil {
+		return fmt.Errorf("hotspot: internet sharing: restricting %s to the system account: %w", s.paths.NATPrefs, err)
+	}
+	return nil
+}
+
 func (s *InternetSharing) writeIfChanged(path, content string) (bool, error) {
 	if cur, err := s.sys.ReadFile(path); err == nil && string(cur) == content {
-		return false, nil
+		// An older version, or macOS, may have left it wider.
+		return false, s.protectPrefs()
 	}
-	if err := s.sys.WriteFile(path, []byte(content), 0o644); err != nil {
+	if err := s.sys.WriteFile(path, []byte(content), natPrefsMode); err != nil {
 		return false, fmt.Errorf("hotspot: internet sharing: writing %s: %w", path, err)
 	}
 	return true, nil

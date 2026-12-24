@@ -88,6 +88,10 @@ func (execSystem) WriteFile(path string, data []byte, perm fs.FileMode) error {
 	return nil
 }
 
+func (execSystem) Chmod(path string, perm fs.FileMode) error {
+	return os.Chmod(path, perm)
+}
+
 func (execSystem) ReadFile(path string) ([]byte, error) {
 	return os.ReadFile(path)
 }

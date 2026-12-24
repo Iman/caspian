@@ -7,6 +7,7 @@ import (
 	"context"
 	"encoding/base64"
 	"errors"
+	"io/fs"
 	"net/netip"
 	"strings"
 	"testing"
@@ -120,8 +121,8 @@ func TestInternetSharing_StartWritesThePreferencesAndReadsTheBridgeBack(t *testi
 	if !strings.Contains(prefs, "<data>"+want+"</data>") {
 		t.Fatalf("passphrase encoding is not UTF-16LE base64:\n%s", prefs)
 	}
-	if rec.Perms[DefaultInternetSharingPaths().NATPrefs] != 0o644 {
-		t.Fatalf("mode = %o, want 0644 as the Sharing pane leaves it", rec.Perms[DefaultInternetSharingPaths().NATPrefs])
+	if got := rec.Perms[DefaultInternetSharingPaths().NATPrefs]; got != 0o600 {
+		t.Fatalf("mode = %o, want 0600: the file holds the passphrase", got)
 	}
 
 	// The nudge went through scutil --prefs with the commit and apply script.
@@ -585,4 +586,117 @@ func TestInternetSharing_TheLastBranches(t *testing.T) {
 	if err := s.awaitBridge(context.Background(), netip.MustParseAddr("10.83.51.1"), true); err == nil || err.Error() != "no sleep" {
 		t.Fatalf("err = %v", err)
 	}
+}
+
+// The preferences hold the hotspot passphrase, so they are the system
+// account's alone, whoever widened them last.
+func TestInternetSharing_PreferencesStayPrivate(t *testing.T) {
+	path := DefaultInternetSharingPaths().NATPrefs
+	wantPrivate := func(t *testing.T, rec *Recorder) {
+		t.Helper()
+		if got := rec.Perms[path]; got != 0o600 {
+			t.Fatalf("mode = %o, want 0600", got)
+		}
+	}
+	// widen plays macOS re-saving the file readable by all: once per scutil
+	// run, seen at the first call to the named tool from then on.
+	widen := func(rec *Recorder, m *macResponder, tool string) {
+		pending := false
+		rec.Responder = func(r *Recorder, name string, args []string) (Result, error) {
+			res, err := m.respond(r, name, args)
+			pending = pending || strings.HasSuffix(name, "scutil")
+			if pending && strings.HasSuffix(name, tool) {
+				r.Perms[path], pending = 0o644, false
+			}
+			return res, err
+		}
+	}
+
+	t.Run("a wide file with the right contents is tightened without a restart", func(t *testing.T) {
+		m := &macResponder{radioOn: true, bridgeUp: true, bridgeGW: "10.83.51.1"}
+		s, rec := newMac(t, m)
+		plan := macPlan(t)
+		rec.Files[path] = []byte(renderNATPrefs(plan, "AAAA-1111", true))
+		rec.Perms[path] = 0o644
+		if _, err := s.Start(context.Background(), plan); err != nil {
+			t.Fatal(err)
+		}
+		wantPrivate(t, rec)
+		if n := rec.CountCalls(s.paths.Scutil) + rec.CountCalls(s.paths.Launchctl); n != 0 {
+			t.Fatalf("tightening restarted the hotspot: %v", rec.CommandLines())
+		}
+	})
+
+	// scutil: the re-save is done when it returns. ifconfig: it lands later,
+	// while the bridge is being waited for.
+	for _, tool := range []string{"scutil", "ifconfig"} {
+		t.Run("widened at "+tool+" during start and stop", func(t *testing.T) {
+			m := &macResponder{radioOn: true, bridgeGW: "10.83.51.1"}
+			s, rec := newMac(t, m)
+			widen(rec, m, tool)
+			if _, err := s.Start(context.Background(), macPlan(t)); err != nil {
+				t.Fatal(err)
+			}
+			wantPrivate(t, rec)
+			if err := s.Stop(context.Background()); err != nil {
+				t.Fatal(err)
+			}
+			wantPrivate(t, rec)
+		})
+	}
+
+	t.Run("the file is private again before the wait for the bridge", func(t *testing.T) {
+		m := &macResponder{radioOn: true, bridgeGW: "10.83.51.1"}
+		s, rec := newMac(t, m)
+		resaved := false
+		var seen []fs.FileMode
+		rec.Responder = func(r *Recorder, name string, args []string) (Result, error) {
+			switch {
+			case strings.HasSuffix(name, "scutil"):
+				r.Perms[path], resaved = 0o644, true
+			case strings.HasSuffix(name, "ifconfig") && resaved:
+				seen = append(seen, r.Perms[path])
+			}
+			return m.respond(r, name, args)
+		}
+		if _, err := s.Start(context.Background(), macPlan(t)); err != nil {
+			t.Fatal(err)
+		}
+		if len(seen) == 0 || seen[0] != 0o600 {
+			t.Fatalf("modes while waiting = %o, want 0600 from the first", seen)
+		}
+	})
+
+	t.Run("start reports a mode it cannot set", func(t *testing.T) {
+		m := &macResponder{radioOn: true, bridgeGW: "10.83.51.1"}
+		f := newFaultySystem()
+		f.Responder = m.respond
+		f.failChmod = func(string) error { return errMachine }
+		s := NewInternetSharing(f, DefaultInternetSharingPaths())
+		s.StartSettle, s.StartTries = 0, 3
+		st, err := s.Start(context.Background(), macPlan(t))
+		if !errors.Is(err, errMachine) || st.Running || st.Reason == "" {
+			t.Fatalf("start = %+v, %v; want a clear failure", st, err)
+		}
+		// The caller rolls back with Stop, which must still switch sharing off.
+		if err := s.Stop(context.Background()); !errors.Is(err, errMachine) {
+			t.Fatalf("stop = %v, want the failure reported", err)
+		}
+		if m.bridgeUp {
+			t.Fatal("stop must still switch sharing off")
+		}
+	})
+
+	t.Run("start reports it for a running hotspot too", func(t *testing.T) {
+		m := &macResponder{radioOn: true, bridgeUp: true, bridgeGW: "10.83.51.1"}
+		f := newFaultySystem()
+		f.Responder = m.respond
+		f.failChmod = func(string) error { return errMachine }
+		plan := macPlan(t)
+		f.Files[path] = []byte(renderNATPrefs(plan, "AAAA-1111", true))
+		s := NewInternetSharing(f, DefaultInternetSharingPaths())
+		if _, err := s.Start(context.Background(), plan); !errors.Is(err, errMachine) {
+			t.Fatalf("start = %v, want the failure reported", err)
+		}
+	})
 }

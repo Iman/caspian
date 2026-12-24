@@ -61,6 +61,9 @@ type System interface {
 	// WriteFile writes a file, creating parent directories as needed.
 	WriteFile(path string, data []byte, perm fs.FileMode) error
 
+	// Chmod sets the mode of an existing file and leaves its contents alone.
+	Chmod(path string, perm fs.FileMode) error
+
 	// ReadFile reads a file. A missing file must come back as an error
 	// satisfying errors.Is(err, fs.ErrNotExist).
 	ReadFile(path string) ([]byte, error)

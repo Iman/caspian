@@ -243,6 +243,17 @@ func (r *Recorder) WriteFile(path string, data []byte, perm fs.FileMode) error {
 	return nil
 }
 
+// Chmod implements System.
+func (r *Recorder) Chmod(path string, perm fs.FileMode) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if _, ok := r.Files[path]; !ok {
+		return &fs.PathError{Op: "chmod", Path: path, Err: fs.ErrNotExist}
+	}
+	r.Perms[path] = perm
+	return nil
+}
+
 func (r *Recorder) ReadFile(path string) ([]byte, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
