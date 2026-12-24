@@ -10,7 +10,8 @@ ADDITIONAL TERMS under section 7 of the AGPL
 --------------------------------------------
 
 These are the only additional terms, all three are of a kind section 7 permits,
-and nothing here restricts what you may do with the software.
+and nothing here restricts what you may do with the software. One additional
+permission, which only widens what you may do, follows them.
 
   (a) Under section 7(b), you must preserve the copyright notice above, this
       NOTICE file, and the attribution it carries, in all copies and in all
@@ -39,6 +40,23 @@ and nothing here restricts what you may do with the software.
       lets you remove it from your copy; what you cannot do is remove the
       obligations it protects, because the project name and logo are not
       licensed to you by this licence at all. See TRADEMARK.md.
+
+ADDITIONAL PERMISSION under section 7, for caspian-tethering only
+-----------------------------------------------------------------
+
+Additional permission under GNU AGPL version 3 section 7
+
+This permission applies to caspian-tethering (tools/caspian-tethering), the
+Windows Mobile Hotspot helper, and to no other part of Caspian.
+
+If you modify this Program, or any covered work, by linking or combining it
+with Microsoft.Windows.SDK.NET.dll and WinRT.Runtime.dll, unmodified, from the
+Microsoft.Windows.SDK.NET.Ref package, containing parts covered by the terms of
+the Microsoft Windows SDK licence, the licensors of this Program grant you
+additional permission to convey the resulting work.
+
+Those two files keep Microsoft's terms (https://aka.ms/WinSDKLicenseURL). When
+you modify the helper you may keep this permission or remove it from your copy.
 
 Why the AGPL rather than the GPL: this program is normally operated as a
 service that other people connect to. Under the plain GPL, someone could modify
@@ -293,6 +311,7 @@ WINDOWS DISTRIBUTION FILES
         The Mobile Hotspot helper is built with this package and carries
         Microsoft.Windows.SDK.NET.dll and WinRT.Runtime.dll from it inside its
         single file. Terms: https://aka.ms/WinSDKLicenseURL
+        See ADDITIONAL PERMISSION above.
 
     Inno Setup                              Inno Setup License
         The Windows Setup program contains Inno Setup code.

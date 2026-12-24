@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Iman Samizadeh
 //
+// Additional permission under GNU AGPL version 3 section 7
+//
+// This permission applies to caspian-tethering (tools/caspian-tethering) only.
+// If you modify this Program, or any covered work, by linking or combining it
+// with Microsoft.Windows.SDK.NET.dll and WinRT.Runtime.dll, unmodified, from
+// the Microsoft.Windows.SDK.NET.Ref package, containing parts covered by the
+// terms of the Microsoft Windows SDK licence, the licensors of this Program
+// grant you additional permission to convey the resulting work.
+//
 // caspian-tethering: the one piece of the Windows appliance that is not Go.
 //
 // Windows exposes Mobile Hotspot only through WinRT
