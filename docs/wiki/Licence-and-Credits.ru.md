@@ -62,7 +62,7 @@ xray-core, а анализатор общих ссылок — XTLS. Ни оди
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | обработка DNS-сообщений |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | Транспорт WebSocket |
 | [Wintun](https://www.wintun.net/) | Лицензия на готовые двоичные файлы Wintun | Подписанный драйвер туннеля `wintun.dll` в Windows. |
-| [Среда выполнения .NET и Windows Forms](https://github.com/dotnet/runtime) | MIT | Автономный помощник Windows и среда выполнения приложений в трее |
+| [Среда выполнения .NET и Windows Forms](https://github.com/dotnet/runtime) | MIT; некоторые файлы: .NET Library License | Автономный помощник Windows и среда выполнения приложений в трее |
 | `System.ServiceProcess.ServiceController` | MIT | Управление службами Windows из `CaspianControl.exe` |
 
 Установка Windows включает `wintun.dll`. Сборка SNI также включает WinDivert для Windows x64.
@@ -114,4 +114,4 @@ Caspian.
 [WinDivert, Василий (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0.
 
 
-<!-- English-source-sha256: 237ace24bdbc53cc809c441a69f4032c04c0e7b1effbd4e33d743f5161b7f86e -->
+<!-- English-source-sha256: a2b7a9b41aca0d8dc990151b877d281200120d73fb414805b1d037d4032eac24 -->

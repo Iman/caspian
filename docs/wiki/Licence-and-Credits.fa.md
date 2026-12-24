@@ -51,7 +51,7 @@ AGPL-3.0-or-later، با سه شرط اضافی بر پایه بخش 7. هر س�
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | پردازش پیام‌های DNS |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | ترابری WebSocket |
 | [Wintun](https://www.wintun.net/) | Wintun Prebuilt Binaries License | راه‌انداز تونل امضاشده `wintun.dll` در Windows |
-| [.NET runtime and Windows Forms](https://github.com/dotnet/runtime) | MIT | محیط اجرای مستقل برنامه کمکی و برنامه tray در Windows |
+| [.NET runtime and Windows Forms](https://github.com/dotnet/runtime) | MIT؛ برخی فایل‌ها .NET Library License | محیط اجرای مستقل برنامه کمکی و برنامه tray در Windows |
 | `System.ServiceProcess.ServiceController` | MIT | کنترل سرویس Windows از `CaspianControl.exe` |
 
 نصب Windows شامل `wintun.dll` است. ساخت دارای SNI در Windows x64 شامل WinDivert هم هست.
@@ -96,4 +96,4 @@ AGPL-3.0-or-later، با سه شرط اضافی بر پایه بخش 7. هر س�
 
 </div>
 
-<!-- English-source-sha256: 237ace24bdbc53cc809c441a69f4032c04c0e7b1effbd4e33d743f5161b7f86e -->
+<!-- English-source-sha256: a2b7a9b41aca0d8dc990151b877d281200120d73fb414805b1d037d4032eac24 -->

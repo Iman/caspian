@@ -64,7 +64,7 @@ xray-core، ومحلل ارتباط المشاركة هو XTLS. ولا يؤيد 
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | التعامل مع رسائل DNS |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | النقل WebSocket |
 | [Wintun](https://www.wintun.net/) | ترخيص Wintun للثنائيات المُصممة مسبقًا | برنامج تشغيل النفق `wintun.dll` الموقع على نظام التشغيل Windows |
-| [وقت تشغيل .NET ونماذج Windows](https://github.com/dotnet/runtime) | MIT | مساعد Windows المستقل ووقت تشغيل تطبيق الدرج |
+| [وقت تشغيل .NET ونماذج Windows](https://github.com/dotnet/runtime) | MIT؛ بعض الملفات .NET Library License | مساعد Windows المستقل ووقت تشغيل تطبيق الدرج |
 | `System.ServiceProcess.ServiceController` | MIT | التحكم في خدمة Windows من `CaspianControl.exe` |
 
 يتضمن تثبيت Windows `wintun.dll`. يتضمن إصدار SNI أيضًا WinDivert على نظام التشغيل Windows x64.
@@ -118,4 +118,4 @@ Caspian.
 </div>
 
 
-<!-- English-source-sha256: 237ace24bdbc53cc809c441a69f4032c04c0e7b1effbd4e33d743f5161b7f86e -->
+<!-- English-source-sha256: a2b7a9b41aca0d8dc990151b877d281200120d73fb414805b1d037d4032eac24 -->

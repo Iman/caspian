@@ -65,7 +65,7 @@ one; they are credited because the work is theirs.
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | DNS message handling |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | The WebSocket transport |
 | [Wintun](https://www.wintun.net/) | Wintun Prebuilt Binaries License | The signed `wintun.dll` tunnel driver on Windows |
-| [.NET runtime and Windows Forms](https://github.com/dotnet/runtime) | MIT | The self-contained Windows helper and tray app runtime |
+| [.NET runtime and Windows Forms](https://github.com/dotnet/runtime) | MIT; some files .NET Library License | The self-contained Windows helper and tray app runtime |
 | `System.ServiceProcess.ServiceController` | MIT | Windows service control from `CaspianControl.exe` |
 
 The Windows installation includes `wintun.dll`. The SNI build also includes WinDivert on Windows x64.

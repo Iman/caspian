@@ -62,7 +62,7 @@ bir; iş kendilerine ait olduğu için kredilendirilirler.
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | DNS mesajı işleme |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | WebSocket aktarımı |
 | [Wintun](https://www.wintun.net/) | Wintun Önceden Oluşturulmuş İkili Lisans | Windows'ta imzalı `wintun.dll` tünel sürücüsü |
-| [.NET çalışma zamanı ve Windows Forms](https://github.com/dotnet/runtime) | MIT | Bağımsız Windows yardımcısı ve tepsi uygulaması çalışma zamanı |
+| [.NET çalışma zamanı ve Windows Forms](https://github.com/dotnet/runtime) | MIT; bazı dosyalar .NET Library License | Bağımsız Windows yardımcısı ve tepsi uygulaması çalışma zamanı |
 | `System.ServiceProcess.ServiceController` | MIT | `CaspianControl.exe`'den Windows hizmet kontrolü |
 
 Windows kurulumu `wintun.dll`'yi içerir. SNI yapısı ayrıca Windows x64'te WinDivert'i de içerir.
@@ -114,4 +114,4 @@ Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/I
 [WinDivert — Fesleğen (fesleğen00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0.
 
 
-<!-- English-source-sha256: 237ace24bdbc53cc809c441a69f4032c04c0e7b1effbd4e33d743f5161b7f86e -->
+<!-- English-source-sha256: a2b7a9b41aca0d8dc990151b877d281200120d73fb414805b1d037d4032eac24 -->

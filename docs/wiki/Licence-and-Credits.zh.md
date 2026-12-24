@@ -62,7 +62,7 @@ xray-core，共享链接解析器是 XTLS 的。两个项目都不认可这一�
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | DNS 消息处理 |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | WebSocket 传输 |
 | [Wintun](https://www.wintun.net/) | Wintun 预构建二进制文件许可证 | Windows 上签名的 `wintun.dll` 隧道驱动程序 |
-| [.NET 运行时和 Windows 窗体](https://github.com/dotnet/runtime) | MIT | 独立的 Windows 帮助程序和托盘应用程序运行时 |
+| [.NET 运行时和 Windows 窗体](https://github.com/dotnet/runtime) | MIT；部分文件适用 .NET Library License | 独立的 Windows 帮助程序和托盘应用程序运行时 |
 | `System.ServiceProcess.ServiceController` | MIT | 来自 `CaspianControl.exe` 的 Windows 服务控制 |
 
 Windows 安装包括 `wintun.dll`。 SNI 版本还包括 Windows x64 上的 WinDivert。
@@ -122,4 +122,4 @@ Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/
 [WinDivert，巴兹尔 (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2)：Windows x64、LGPL-3.0。
 
 
-<!-- English-source-sha256: 237ace24bdbc53cc809c441a69f4032c04c0e7b1effbd4e33d743f5161b7f86e -->
+<!-- English-source-sha256: a2b7a9b41aca0d8dc990151b877d281200120d73fb414805b1d037d4032eac24 -->

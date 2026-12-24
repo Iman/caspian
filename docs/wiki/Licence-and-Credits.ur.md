@@ -64,7 +64,7 @@ xray-core، اور شیئر لنک پارسر XTLS کا ہے۔ کوئی بھی �
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | ڈی این ایس میسج ہینڈلنگ |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | ویب ساکٹ ٹرانسپورٹ |
 | [Wintun](https://www.wintun.net/) | ونٹن پری بلٹ بائنریز لائسنس | ونڈوز پر دستخط شدہ `wintun.dll` ٹنل ڈرائیور |
-| [.NET رن ٹائم اور ونڈوز فارمز](https://github.com/dotnet/runtime) | MIT | خود ساختہ ونڈوز مددگار اور ٹرے ایپ رن ٹائم |
+| [.NET رن ٹائم اور ونڈوز فارمز](https://github.com/dotnet/runtime) | MIT؛ کچھ فائلیں .NET Library License | خود ساختہ ونڈوز مددگار اور ٹرے ایپ رن ٹائم |
 | `System.ServiceProcess.ServiceController` | MIT | `CaspianControl.exe` سے ونڈوز سروس کنٹرول |
 
 ونڈوز انسٹالیشن میں `wintun.dll` شامل ہے۔ SNI کی تعمیر میں Windows x64 پر WinDivert بھی شامل ہے۔
@@ -118,4 +118,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: 237ace24bdbc53cc809c441a69f4032c04c0e7b1effbd4e33d743f5161b7f86e -->
+<!-- English-source-sha256: a2b7a9b41aca0d8dc990151b877d281200120d73fb414805b1d037d4032eac24 -->
