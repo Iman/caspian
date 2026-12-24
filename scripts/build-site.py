@@ -29,6 +29,12 @@ NAME = "Caspian-BYOC"
 # The languages the site publishes. Add one here to publish it: it also needs an
 # entry in HOME (its README) and in LANGUAGES below.
 PUBLISHED = ("en", "fa")
+
+# The sign beside the language links: a Chinese character and a Latin letter.
+LANGUAGE_ICON = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+    'stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5h11M7.5 3v2.5M11 5.5c-1 4.5-4.5 8-8.5 10M4.5 5.5'
+    'c1 3.5 3.5 6.3 6.5 8"/><path d="M11.5 21.5l5-12 5 12M13.2 17.5h6.6"/></svg>')
 # code: (name of the language, direction, label of the release link, Open Graph locale, menu title)
 LANGUAGES = {
     "en": ("English", "ltr", "Latest release", "en_GB", "Caspian guides"),
@@ -349,7 +355,8 @@ def load(wiki):
             else:
                 name = f"{topic}.md" if lang == "en" else f"{topic}.{lang}.md"
                 tokens = drop_language_bar(md.parse((wiki / name).read_text(encoding="utf-8")))
-            label = {"en": "See this diagram on GitHub", "fa": "دیدن این نمودار در GitHub"}[lang]
+            label = {"en": "See this diagram on GitHub", "fa": "دیدن این نمودار در GitHub",
+                     "ru": "Посмотреть эту схему на GitHub", "zh": "在 GitHub 上查看此图"}[lang]
             note = md.parse(f"[{label}]({REPO}/blob/main/docs/wiki/{name})")
             tokens, diagrams = drop_blocks(tokens, note)
             omitted += [f"{name}, under '{heading}'" for heading in diagrams]
@@ -470,6 +477,7 @@ def render(topic, lang, pages, navigation, body):
 {outbound}
 </div>
 <div class="languages">
+{LANGUAGE_ICON}
 {switcher}
 </div>
 </header>
