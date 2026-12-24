@@ -63,6 +63,10 @@ AGPL-3.0-or-later، با سه شرط اضافی بر پایه بخش 7. هر س�
 اجزای .NET آن‌ها درون خود فایل اجرایی است و به صورت DLL جداگانه در کنارشان نیست. مجوز و اعلان‌های .NET در `third_party/dotnet/` قرار دارد.
 برنامه کمکی Mobile Hotspot، یعنی `caspian-tethering.exe`، همراه کاسپین نصب می‌شود و `Microsoft.Windows.SDK.NET.dll` و `WinRT.Runtime.dll` را از Windows SDK projection در خود دارد. شرایط Microsoft برای این فایل‌ها بازتوزیع آن‌ها را به عنوان بخشی از یک برنامه مجاز می‌داند.
 
+متن کامل پروانه‌ها در `THIRD-PARTY-LICENSES.txt` است. Windows آن را همراه `LICENSE.txt` و `NOTICE.txt` در `C:\Program Files\Caspian` نصب می‌کند. فایل دیسک macOS همین سه فایل را دارد و `Caspian.app` آن‌ها را در `Contents/Resources` نگه می‌دارد. در Linux، نصب‌کننده `LICENSE`، `NOTICE` و `THIRD-PARTY-LICENSES.txt` را در `/usr/local/share/doc/caspian/` می‌نویسد و دستور `caspian licenses` متن‌ها را چاپ می‌کند.
+
+کد Juicity که از پروژه‌های دیگر اقتباس شده و در `internal/outbound/juicity/juicity.go` قرار دارد، فقط زیر AGPL-3.0-only است. برنامه کمکی هات‌اسپات، `caspian-tethering`، برای `Microsoft.Windows.SDK.NET.dll` و `WinRT.Runtime.dll` یک اجازه افزوده بر پایه بند 7 پروانه AGPL دارد. این دو فایل زیر شرایط Microsoft می‌مانند.
+
 کاسپین به `hostapd`، `dnsmasq`، `nftables`، `iw` و `iproute2` روی دستگاه نیز نیاز دارد. این‌ها برنامه‌های جداگانه‌اند و با کاسپین پیوند نمی‌خورند. بنابراین مجوزشان بر مجوز کاسپین اثر ندارد، ولی کاسپین بدون آن‌ها هیچ کاری نمی‌کند.
 
 فایل [`NOTICE`](https://github.com/Iman/caspian/blob/main/NOTICE) سابقه کامل را دارد: همه ماژول‌های درون فایل اجرایی، مجوزی که از فایل مجوز خود هر ماژول خوانده شده و دلیل سازگاری مجوزها.
@@ -96,4 +100,4 @@ AGPL-3.0-or-later، با سه شرط اضافی بر پایه بخش 7. هر س�
 
 </div>
 
-<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->
+<!-- English-source-sha256: e0b8888795b2f111168e7ff666d10a0a8e852355f6c8df8d114344aa753f2f75 -->

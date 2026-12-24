@@ -76,6 +76,10 @@ programlar. .NET bileşenleri yürütülebilir dosyaların içindedir, yanında 
 bunları ekstra DLL'ler olarak kullanın. .NET lisansı ve bildirimleri `third_party/dotnet/`'de bulunmaktadır.
 Mobile Hotspot yardımcı programı `caspian-tethering.exe`, Caspian ile birlikte yüklenir ve Windows SDK projeksiyonundan `Microsoft.Windows.SDK.NET.dll` ile `WinRT.Runtime.dll` dosyalarını içerir. Microsoft'un bu dosyalara ilişkin koşulları, bir programın parçası olarak yeniden dağıtılmalarına izin verir.
 
+Lisans metinlerinin tamamı `THIRD-PARTY-LICENSES.txt` dosyasındadır. Windows bu dosyayı `LICENSE.txt` ve `NOTICE.txt` ile birlikte `C:\Program Files\Caspian` klasörüne kurar. macOS disk görüntüsünde aynı üç dosya bulunur; `Caspian.app` bunları `Contents/Resources` içinde tutar. Linux'ta yükleyici `LICENSE`, `NOTICE` ve `THIRD-PARTY-LICENSES.txt` dosyalarını `/usr/local/share/doc/caspian/` dizinine yazar; `caspian licenses` metinleri yazdırır.
+
+Başka projelerden uyarlanan ve `internal/outbound/juicity/juicity.go` dosyasında bulunan Juicity kodu AGPL-3.0-only lisanslıdır. Erişim noktası yardımcı programı `caspian-tethering`, `Microsoft.Windows.SDK.NET.dll` ve `WinRT.Runtime.dll` için AGPL'nin 7. bölümü uyarınca ek bir izne sahiptir; bu iki dosya Microsoft'un koşullarına tabi kalır.
+
 Ayrıca `hostapd`, `dnsmasq`, `nftables`, `iw` ve `iproute2`'ye de ihtiyacı vardır.
 makine. Bunlar bağlantılı olmak yerine ayrı programlar olarak çalışırlar, dolayısıyla
 lisanslar bunu etkilemez, ancak onlar olmadan cihaz bir hiçtir.
@@ -113,4 +117,4 @@ Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/I
 [WinDivert — Fesleğen (fesleğen00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0.
 
 
-<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->
+<!-- English-source-sha256: e0b8888795b2f111168e7ff666d10a0a8e852355f6c8df8d114344aa753f2f75 -->

@@ -78,6 +78,10 @@ Caspian سرکاری دستخط شدہ Wintun 0.14.1 بائنری کو بغیر 
 انہیں اضافی DLLs کے طور پر۔ .NET لائسنس اور نوٹسز `third_party/dotnet/` میں ہیں۔
 Mobile Hotspot مددگار پروگرام `caspian-tethering.exe` کو Caspian کے ساتھ انسٹال کیا جاتا ہے اور اس میں Windows SDK projection کی `Microsoft.Windows.SDK.NET.dll` اور `WinRT.Runtime.dll` شامل ہیں۔ ان فائلوں کے لیے Microsoft کی شرائط انہیں کسی پروگرام کے حصے کے طور پر دوبارہ تقسیم کرنے کی اجازت دیتی ہیں۔
 
+لائسنس کے مکمل متن `THIRD-PARTY-LICENSES.txt` میں ہیں۔ Windows اسے `LICENSE.txt` اور `NOTICE.txt` کے ساتھ `C:\Program Files\Caspian` میں انسٹال کرتا ہے۔ macOS کی ڈسک امیج میں یہی تین فائلیں ہیں، اور `Caspian.app` انہیں `Contents/Resources` میں رکھتا ہے۔ Linux پر انسٹالر `LICENSE`، `NOTICE` اور `THIRD-PARTY-LICENSES.txt` کو `/usr/local/share/doc/caspian/` میں لکھتا ہے، اور `caspian licenses` یہ متن دکھاتا ہے۔
+
+دوسرے منصوبوں سے اخذ کیا گیا Juicity کوڈ، جو `internal/outbound/juicity/juicity.go` میں ہے، AGPL-3.0-only کے تحت ہے۔ ہاٹ اسپاٹ کے مددگار پروگرام `caspian-tethering` کو `Microsoft.Windows.SDK.NET.dll` اور `WinRT.Runtime.dll` کے لیے AGPL کے سیکشن 7 کے تحت ایک اضافی اجازت حاصل ہے، اور یہ دونوں فائلیں Microsoft کی شرائط کے تحت ہی رہتی ہیں۔
+
 اسے `hostapd`، `dnsmasq`، `nftables`، `iw` اور `iproute2` کی بھی ضرورت ہے
 مشین وہ منسلک ہونے کے بجائے الگ الگ پروگراموں کے طور پر چلتے ہیں، لہذا ان کا
 لائسنس اس کو متاثر نہیں کرتے ہیں، لیکن آلات ان کے بغیر کچھ بھی نہیں ہے۔
@@ -117,4 +121,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->
+<!-- English-source-sha256: e0b8888795b2f111168e7ff666d10a0a8e852355f6c8df8d114344aa753f2f75 -->

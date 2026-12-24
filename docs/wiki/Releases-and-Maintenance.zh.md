@@ -11,6 +11,8 @@
 
 下载校验、更新和现有的卸载步骤，请参阅安装指南。打包和发布自动化脚本仍保存在代码库中。
 
+版本 v0.3.1：在 Windows 上，Caspian 会先关闭热点，再删除自己的防火墙规则；已不存在的网络适配器所留下的记录会自行清除。Windows 安装程序可以在不提问的情况下完成安装，之后 Caspian Control 会提示生成面板密码。每个安装包都包含所有内置组件的许可证文本，在 Linux 上可用 `caspian licenses` 打印这些文本。
+
 版本 v0.3.0 新增十二种连接方式：WireGuard、AmneziaWG、TUIC v5、AnyTLS、NaiveProxy、ShadowTLS、Mieru、Juicity、Hysteria 1、ShadowsocksR、使用网桥的 Tor 和 DNS 隧道。它还能读取 sing-box JSON 和 SIP008。
 
 版本 v0.2.14 将隧道测试端口冲突的重试次数限制为五次。它增加了回归测试，并将主 CI 使用的 actions 更新到 Node.js 24。[Pull request #12](https://github.com/Iman/caspian/pull/12) 包含这些更改。
@@ -29,4 +31,4 @@
 Caspian 指南：[安装设置与支持的协议](https://github.com/Iman/caspian/wiki/Home.zh) · [用 SNI 欺骗绕过 DPI：设置与限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: 086208cb00e1b83de9af7f1b5a74a77af2b90466de7d2d2fb65132f9b2343f29 -->
+<!-- English-source-sha256: 388d05ff550895c3c364d4f02872d429ca03191be3574a3a512884e32121cc2e -->

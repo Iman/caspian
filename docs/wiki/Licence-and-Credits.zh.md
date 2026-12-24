@@ -56,6 +56,10 @@ Windows 安装包中包含 `wintun.dll`。在 Windows x64 上，SNI 构建还包
 
 `caspian-tethering.exe` 和 `CaspianControl.exe` 是独立部署的 .NET 程序。它们的 .NET 组件包含在可执行文件内部，而不是作为额外的 DLL 放在旁边。.NET 的许可证和声明位于 `third_party/dotnet/`。移动热点辅助程序 `caspian-tethering.exe` 随 Caspian 一起安装，其中包含来自 Windows SDK 投影的 `Microsoft.Windows.SDK.NET.dll` 和 `WinRT.Runtime.dll`。Microsoft 针对这些文件的条款允许将其作为程序的一部分再分发。
 
+完整的许可证文本在 `THIRD-PARTY-LICENSES.txt` 中。Windows 将它与 `LICENSE.txt`、`NOTICE.txt` 一起安装到 `C:\Program Files\Caspian`。macOS 磁盘映像包含同样的三个文件，`Caspian.app` 则将它们放在 `Contents/Resources` 中。在 Linux 上，安装脚本把 `LICENSE`、`NOTICE` 和 `THIRD-PARTY-LICENSES.txt` 写入 `/usr/local/share/doc/caspian/`，`caspian licenses` 可打印这些文本。
+
+`internal/outbound/juicity/juicity.go` 中改编自其他项目的 Juicity 代码仅按 AGPL-3.0-only 授权。热点辅助程序 `caspian-tethering` 依据 AGPL 第 7 条，对 `Microsoft.Windows.SDK.NET.dll` 和 `WinRT.Runtime.dll` 附有一项额外许可，这两个文件仍适用 Microsoft 的条款。
+
 运行本程序的机器上还需要 `hostapd`、`dnsmasq`、`nftables`、`iw` 和 `iproute2`。它们作为单独的程序运行，并未链接进本程序，因此它们的许可证不影响本程序的许可证；但没有它们，Caspian 无法工作。
 
 [`NOTICE`](https://github.com/Iman/caspian/blob/main/NOTICE) 载有完整记录：程序文件中的每个模块、从各模块自身许可证文件中读出的许可证，以及兼容性分析。
@@ -85,4 +89,4 @@ Caspian 指南：[安装设置与支持的协议](https://github.com/Iman/caspia
 [WinDivert, Basil (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2)：Windows x64，LGPL-3.0。
 
 
-<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->
+<!-- English-source-sha256: e0b8888795b2f111168e7ff666d10a0a8e852355f6c8df8d114344aa753f2f75 -->

@@ -78,6 +78,10 @@ xray-core، ومحلل ارتباط المشاركة هو XTLS. ولا يؤيد 
 لهم كمكتبات DLL إضافية. ترخيص .NET والإشعارات موجودة في `third_party/dotnet/`.
 يُثبَّت البرنامج المساعد لـ Mobile Hotspot، وهو `caspian-tethering.exe`، مع Caspian ويحتوي على `Microsoft.Windows.SDK.NET.dll` و`WinRT.Runtime.dll` من إسقاط Windows SDK. تسمح شروط Microsoft لهذه الملفات بإعادة توزيعها كجزء من برنامج.
 
+توجد نصوص التراخيص الكاملة في `THIRD-PARTY-LICENSES.txt`. يثبّته Windows مع `LICENSE.txt` و`NOTICE.txt` في `C:\Program Files\Caspian`. تحتوي صورة قرص macOS على الملفات الثلاثة نفسها، ويحتفظ بها `Caspian.app` في `Contents/Resources`. على Linux يكتب المثبّت `LICENSE` و`NOTICE` و`THIRD-PARTY-LICENSES.txt` في `/usr/local/share/doc/caspian/`، ويطبع الأمر `caspian licenses` هذه النصوص.
+
+شيفرة Juicity المقتبسة من مشاريع أخرى، في `internal/outbound/juicity/juicity.go`، مرخّصة بموجب AGPL-3.0-only. وللبرنامج المساعد لنقطة الاتصال `caspian-tethering` إذن إضافي بموجب القسم 7 من AGPL يخص `Microsoft.Windows.SDK.NET.dll` و`WinRT.Runtime.dll`، ويبقى هذان الملفان خاضعين لشروط Microsoft.
+
 كما أنها تحتاج إلى `hostapd` و`dnsmasq` و`nftables` و`iw` و`iproute2` على
 آلة. يتم تشغيل هذه البرامج كبرامج منفصلة بدلاً من ربطها ببعضها البعض
 التراخيص لا تؤثر على هذا، ولكن الجهاز لا شيء بدونها.
@@ -117,4 +121,4 @@ xray-core، ومحلل ارتباط المشاركة هو XTLS. ولا يؤيد 
 </div>
 
 
-<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->
+<!-- English-source-sha256: e0b8888795b2f111168e7ff666d10a0a8e852355f6c8df8d114344aa753f2f75 -->

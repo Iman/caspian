@@ -69,6 +69,17 @@ Windows installers also contain official Wintun binaries and self-contained .NET
 Their notices remain under [third_party](../third_party) and are installed beside the application.
 The Go Wintun binding is an MIT runtime dependency on Windows.
 
+## Licence texts in each package
+
+[THIRD-PARTY-LICENSES.txt](../THIRD-PARTY-LICENSES.txt) holds the version, source, copyright lines and licence text of every component.
+
+- Windows: `THIRD-PARTY-LICENSES.txt`, `LICENSE.txt` and `NOTICE.txt` in `C:\Program Files\Caspian`.
+- macOS: the same three files on the disk image and in `Caspian.app/Contents/Resources`.
+- Linux: `THIRD-PARTY-LICENSES.txt`, `LICENSE` and `NOTICE` in `/usr/local/share/doc/caspian/`. `caspian licenses` prints the texts.
+
+The adapted Juicity code, in `internal/outbound/juicity/juicity.go`, is AGPL-3.0-only.
+The hotspot helper, `caspian-tethering`, has an additional permission under section 7 of the AGPL for `Microsoft.Windows.SDK.NET.dll` and `WinRT.Runtime.dll`. Those two files keep Microsoft's terms. [NOTICE](../NOTICE) has the text of the permission.
+
 <!-- Caspian guide navigation -->
 
 Caspian guides: [setup and supported protocols](../README.md) · [SNI spoofing for DPI circumvention: setup and limits](SNI.md).

@@ -54,12 +54,12 @@ PowerShell، Go، یا .NET SDK۔
 
 زیادہ تر Intel اور AMD کمپیوٹرز x64 انسٹالر استعمال کرتے ہیں:
 
-- `CaspianSetup-0.3.0-windows-x64.exe`
+- `CaspianSetup-0.3.1-windows-x64.exe`
 
 اسنیپ ڈریگن یا دوسرے ARM پروسیسر والے ونڈوز کمپیوٹرز ARM64 استعمال کرتے ہیں۔
 انسٹالر:
 
-- `CaspianSetup-0.3.0-windows-arm64.exe`
+- `CaspianSetup-0.3.1-windows-arm64.exe`
 
 اگر آپ اپنے کمپیوٹر کی قسم نہیں جانتے تو **سیٹنگز** کھولیں۔ **سسٹم** کو منتخب کریں،
 پھر **کے بارے میں**۔ **سسٹم کی قسم** لائن پڑھیں۔
@@ -94,6 +94,21 @@ PowerShell، Go، یا .NET SDK۔
 جاری رکھنے سے پہلے صفحہ جاری کریں۔
 
 ![Caspian Control on Windows](https://github.com/Iman/caspian/blob/main/docs/images/caspian-control-windows.png)
+
+<a id="silent-installation-for-administrators"></a>
+#### منتظمین کے لیے خاموش تنصیب
+
+یہ کمانڈ منتظم کی حیثیت سے اس فولڈر میں چلائیں جس میں انسٹالر موجود ہے۔ ARM64 کمپیوٹر پر ARM64 فائل کا نام استعمال کریں۔
+
+<div dir="ltr" align="left">
+
+```powershell
+.\CaspianSetup-0.3.1-windows-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
+
+</div>
+
+سیٹ اپ کوئی سوال نہیں پوچھتا۔ نئی تنصیب میں پینل کا ایسا پاس ورڈ بنتا ہے جسے کوئی نہیں دیکھتا، اور Caspian Control پہلی بار کھلنے پر نیا پاس ورڈ بنانے کی پیشکش کرتا ہے۔ آپ منتظم کی حیثیت سے `caspian reset-password` چلا کر بھی پاس ورڈ بنا سکتے ہیں۔ محفوظ ترتیبات برقرار رکھنے والی اپ ڈیٹ پینل کا پاس ورڈ بھی برقرار رکھتی ہے۔ ایگزٹ کوڈ 20 کا مطلب ہے کہ سروسز سیٹ اپ نہیں ہو سکیں۔
 
 <a id="the-two-caspian-windows"></a>
 #### دو Caspian کھڑکیاں
@@ -247,8 +262,8 @@ Caspian انجن۔ آپ کو ٹرمینل، گو، ہومبریو، یا کسی 
 <a id="choose-the-correct-download-1"></a>
 #### صحیح ڈاؤن لوڈ کا انتخاب کریں۔
 
-- Intel Macs `Caspian-v0.3.0-macos-amd64.dmg` استعمال کرتے ہیں۔
-- Apple Silicon Macs (M1 یا بعد میں) `Caspian-v0.3.0-macos-arm64.dmg` استعمال کرتے ہیں۔
+- Intel Macs `Caspian-v0.3.1-macos-amd64.dmg` استعمال کرتے ہیں۔
+- Apple Silicon Macs (M1 یا بعد میں) `Caspian-v0.3.1-macos-arm64.dmg` استعمال کرتے ہیں۔
 
 **ایپل مینو → اس میک کے بارے میں** کھولیں اگر آپ نہیں جانتے کہ میک میں کوئی ہے۔
 انٹیل پروسیسر یا ایپل سلکان۔
@@ -381,7 +396,7 @@ curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh | less
 ایک مخصوص ریلیز کو انسٹال کرنے کے لیے، ذیل میں مثال کے ٹیگ کو تبدیل کریں:
 
 ```
-sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+sudo env CASPIAN_VERSION=v0.3.1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 ```
 
 
@@ -473,4 +488,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: 66cf888903eb7cfb6fa5eb189f4e061d1f2a7ede47d04eaa6130df064bf23e3b -->
+<!-- English-source-sha256: 9afcafb902b702b90b76315712966127f833f5757acdda4ee7c52451c3694183 -->

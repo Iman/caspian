@@ -54,12 +54,12 @@ PowerShell أو Go أو .NET SDK.
 
 تستخدم معظم أجهزة كمبيوتر Intel وAMD المثبت x64:
 
-- `CaspianSetup-0.3.0-windows-x64.exe`
+- `CaspianSetup-0.3.1-windows-x64.exe`
 
 تستخدم أجهزة الكمبيوتر التي تعمل بنظام Windows المزودة بمعالج Snapdragon أو معالج ARM آخر ARM64
 المثبت:
 
-- `CaspianSetup-0.3.0-windows-arm64.exe`
+- `CaspianSetup-0.3.1-windows-arm64.exe`
 
 إذا كنت لا تعرف نوع جهاز الكمبيوتر الخاص بك، فافتح **الإعدادات**. حدد **النظام**،
 ثم **حول**. اقرأ سطر **نوع النظام**.
@@ -94,6 +94,21 @@ PowerShell أو Go أو .NET SDK.
 صفحة الإصدار قبل المتابعة.
 
 ![Caspian Control on Windows](https://github.com/Iman/caspian/blob/main/docs/images/caspian-control-windows.png)
+
+<a id="silent-installation-for-administrators"></a>
+#### التثبيت الصامت للمسؤولين
+
+شغّل هذا الأمر بصلاحيات المسؤول من المجلد الذي يحتوي على المثبّت. على حاسوب ARM64 استخدم اسم ملف ARM64.
+
+<div dir="ltr" align="left">
+
+```powershell
+.\CaspianSetup-0.3.1-windows-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
+
+</div>
+
+لا يطرح برنامج الإعداد أي أسئلة. في التثبيت الجديد تُنشأ كلمة مرور للوحة لا يراها أحد، ويعرض Caspian Control إنشاء كلمة جديدة عند فتحه لأول مرة. يمكنك أيضًا إنشاؤها بالأمر `caspian reset-password` مع تشغيله كمسؤول. التحديث الذي يحتفظ بالإعدادات المحفوظة يحتفظ بكلمة مرور اللوحة. رمز الخروج 20 يعني أنه تعذّر إعداد الخدمات.
 
 <a id="the-two-caspian-windows"></a>
 #### نافذتان لCaspian
@@ -247,8 +262,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\windows\unin
 <a id="choose-the-correct-download-1"></a>
 #### اختر التنزيل الصحيح
 
-- تستخدم أجهزة Intel Mac `Caspian-v0.3.0-macos-amd64.dmg`.
-- تستخدم أجهزة Apple Silicon Mac (M1 أو الأحدث) `Caspian-v0.3.0-macos-arm64.dmg`.
+- تستخدم أجهزة Intel Mac `Caspian-v0.3.1-macos-amd64.dmg`.
+- تستخدم أجهزة Apple Silicon Mac (M1 أو الأحدث) `Caspian-v0.3.1-macos-arm64.dmg`.
 
 افتح **قائمة Apple → حول جهاز Mac هذا** إذا كنت لا تعرف ما إذا كان جهاز Mac مزودًا أم لا
 معالج Intel أو Apple silicon.
@@ -381,7 +396,7 @@ curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh | less
 لتثبيت إصدار محدد، استبدل علامة المثال أدناه:
 
 ```
-sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+sudo env CASPIAN_VERSION=v0.3.1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 ```
 
 
@@ -473,4 +488,4 @@ bash scripts/gate.sh
 </div>
 
 
-<!-- English-source-sha256: 66cf888903eb7cfb6fa5eb189f4e061d1f2a7ede47d04eaa6130df064bf23e3b -->
+<!-- English-source-sha256: 9afcafb902b702b90b76315712966127f833f5757acdda4ee7c52451c3694183 -->

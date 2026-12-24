@@ -47,12 +47,12 @@ PowerShell, Go, or the .NET SDK.
 
 Most Intel and AMD computers use the x64 installer:
 
-- `CaspianSetup-0.3.0-windows-x64.exe`
+- `CaspianSetup-0.3.1-windows-x64.exe`
 
 Windows computers with a Snapdragon or another ARM processor use the ARM64
 installer:
 
-- `CaspianSetup-0.3.0-windows-arm64.exe`
+- `CaspianSetup-0.3.1-windows-arm64.exe`
 
 If you do not know your computer type, open **Settings**. Select **System**,
 then **About**. Read the **System type** line.
@@ -86,6 +86,16 @@ code-signing certificate. Check that the file came from the official Caspian
 release page before you continue.
 
 ![Caspian Control on Windows](https://github.com/Iman/caspian/blob/main/docs/images/caspian-control-windows.png)
+
+#### Silent installation for administrators
+
+Run this command as an administrator, in the folder that holds the installer. On an ARM64 computer, use the ARM64 file name.
+
+```powershell
+.\CaspianSetup-0.3.1-windows-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
+
+Setup asks no questions. A new installation gets a panel password that nobody sees, and Caspian Control offers to make a new one when you first open it. You can also make one with `caspian reset-password`, run as administrator. An update that keeps the saved settings keeps the panel password. Exit code 20 means that the services could not be set up.
 
 #### The two Caspian windows
 
@@ -229,8 +239,8 @@ a wired Ethernet internet connection.
 
 #### Choose the correct download
 
-- Intel Macs use `Caspian-v0.3.0-macos-amd64.dmg`.
-- Apple Silicon Macs (M1 or later) use `Caspian-v0.3.0-macos-arm64.dmg`.
+- Intel Macs use `Caspian-v0.3.1-macos-amd64.dmg`.
+- Apple Silicon Macs (M1 or later) use `Caspian-v0.3.1-macos-arm64.dmg`.
 
 Open **Apple menu → About This Mac** if you do not know whether the Mac has an
 Intel processor or Apple silicon.
@@ -353,7 +363,7 @@ binary. Changes on `main` appear after a release includes them.
 
 To install a specific release, replace the example tag below:
 
-    sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+    sudo env CASPIAN_VERSION=v0.3.1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 
 
 ### Forgotten panel password

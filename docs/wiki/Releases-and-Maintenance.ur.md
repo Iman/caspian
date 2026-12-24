@@ -17,6 +17,8 @@
 
 
 
+نسخہ v0.3.1: Windows پر Caspian اپنے فائر وال قواعد ہٹانے سے پہلے ہاٹ اسپاٹ بند کرتا ہے، اور جو نیٹ ورک اڈاپٹر اب موجود نہیں اس کا ریکارڈ خود صاف ہو جاتا ہے۔ Windows کا سیٹ اپ بغیر سوال پوچھے انسٹال کر سکتا ہے، اور پھر Caspian Control پینل پاس ورڈ بنانے کی پیشکش کرتا ہے۔ ہر پیکج میں شامل تمام اجزا کے لائسنس متن موجود ہیں، اور Linux پر `caspian licenses` انہیں دکھاتا ہے۔
+
 نسخہ v0.3.0 بارہ کنکشن طریقے شامل کرتا ہے: WireGuard، AmneziaWG، TUIC v5، AnyTLS، NaiveProxy، ShadowTLS، Mieru، Juicity، Hysteria 1، ShadowsocksR، پلوں کے ساتھ Tor اور DNS ٹنل۔ یہ sing-box JSON اور SIP008 بھی پڑھتا ہے۔
 
 نسخہ v0.2.14 ٹنل ٹیسٹ میں پورٹ کے ٹکراؤ پر آغاز کی کوششوں کو زیادہ سے زیادہ پانچ تک محدود کرتا ہے۔ اس میں ریگریشن ٹیسٹ شامل ہیں اور مرکزی <span dir="ltr">CI</span> ایکشنز اب <span dir="ltr">Node.js 24</span> پر چلتے ہیں۔ یہ تبدیلیاں [پل ریکویسٹ نمبر 12](https://github.com/Iman/caspian/pull/12) میں شامل ہیں۔
@@ -39,4 +41,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: 086208cb00e1b83de9af7f1b5a74a77af2b90466de7d2d2fb65132f9b2343f29 -->
+<!-- English-source-sha256: 388d05ff550895c3c364d4f02872d429ca03191be3574a3a512884e32121cc2e -->

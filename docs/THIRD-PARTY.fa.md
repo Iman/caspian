@@ -69,6 +69,17 @@ Caspian از نویسندگان و مشارکت‌کنندگان پروژه‌ه
 اعلان‌های آن‌ها در [third_party](../third_party) باقی می‌ماند و کنار برنامه نصب می‌شود.
 رابط Go برای Wintun در Windows یک وابستگی زمان اجرا با مجوز MIT است.
 
+## متن پروانه‌ها در هر بسته
+
+نسخه، منبع، خط حق نشر و متن پروانه هر جزء در [THIRD-PARTY-LICENSES.txt](../THIRD-PARTY-LICENSES.txt) آمده است.
+
+- Windows: فایل‌های `THIRD-PARTY-LICENSES.txt`، `LICENSE.txt` و `NOTICE.txt` در `C:\Program Files\Caspian`.
+- macOS: همین سه فایل روی فایل دیسک و در `Caspian.app/Contents/Resources`.
+- Linux: فایل‌های `THIRD-PARTY-LICENSES.txt`، `LICENSE` و `NOTICE` در `/usr/local/share/doc/caspian/`. دستور `caspian licenses` متن‌ها را چاپ می‌کند.
+
+کد اقتباس‌شده Juicity در `internal/outbound/juicity/juicity.go` فقط زیر AGPL-3.0-only است.
+برنامه کمکی هات‌اسپات، `caspian-tethering`، برای `Microsoft.Windows.SDK.NET.dll` و `WinRT.Runtime.dll` یک اجازه افزوده بر پایه بند 7 پروانه AGPL دارد. این دو فایل زیر شرایط Microsoft می‌مانند. متن این اجازه در [NOTICE](../NOTICE) آمده است.
+
 <!-- Caspian guide navigation -->
 
 راهنماهای Caspian: [راه‌اندازی و پروتکل‌های پشتیبانی‌شده](../README.fa.md) · [جعل SNI برای عبور از DPI: تنظیم و محدودیت‌ها](SNI.fa.md).

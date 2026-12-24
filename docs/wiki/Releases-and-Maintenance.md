@@ -12,6 +12,8 @@
 
 Use the installation guide for download verification, updates, and available removal procedures. Packaging and release automation remain in the repository.
 
+Version v0.3.1: on Windows, Caspian turns the hotspot off before it removes its firewall rules, and records for a network adapter that no longer exists clear themselves. Windows Setup can install without questions, and Caspian Control then offers to make a panel password. Every package has the licence texts of all included components, and on Linux `caspian licenses` prints them.
+
 Version v0.3.0 adds twelve connection methods: WireGuard, AmneziaWG, TUIC v5, AnyTLS, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor with bridges and a DNS tunnel. It also reads sing-box JSON and SIP008.
 
 Version v0.2.14 limits retries for tunnel test port collisions to five attempts. It adds regression tests and updates the main CI actions to Node.js 24. [Pull request #12](https://github.com/Iman/caspian/pull/12) contains these changes.

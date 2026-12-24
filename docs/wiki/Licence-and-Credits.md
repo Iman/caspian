@@ -82,6 +82,10 @@ with Caspian and contains `Microsoft.Windows.SDK.NET.dll` and `WinRT.Runtime.dll
 Windows SDK projection. Microsoft's terms for these files allow redistribution
 as part of a program.
 
+The full licence texts are in `THIRD-PARTY-LICENSES.txt`. Windows installs it with `LICENSE.txt` and `NOTICE.txt` in `C:\Program Files\Caspian`. The macOS disk image holds the same three files, and `Caspian.app` holds them in `Contents/Resources`. On Linux, the installer writes `LICENSE`, `NOTICE` and `THIRD-PARTY-LICENSES.txt` to `/usr/local/share/doc/caspian/`, and `caspian licenses` prints the texts.
+
+The Juicity code that is adapted from other projects, in `internal/outbound/juicity/juicity.go`, is AGPL-3.0-only. The hotspot helper, `caspian-tethering`, has an additional permission under section 7 of the AGPL for `Microsoft.Windows.SDK.NET.dll` and `WinRT.Runtime.dll`, which keep Microsoft's terms.
+
 It also needs `hostapd`, `dnsmasq`, `nftables`, `iw` and `iproute2` on the
 machine. Those run as separate programs rather than being linked, so their
 licences do not affect this one, but the appliance is nothing without them.

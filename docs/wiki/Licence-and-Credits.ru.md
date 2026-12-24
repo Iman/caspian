@@ -56,6 +56,10 @@ Caspian - это небольшой объём кода вокруг чужой 
 
 `caspian-tethering.exe` и `CaspianControl.exe` - автономные программы .NET. Их компоненты .NET находятся внутри исполняемых файлов, а не рядом в виде отдельных DLL. Лицензия и уведомления .NET находятся в `third_party/dotnet/`. Вспомогательная программа Mobile Hotspot, `caspian-tethering.exe`, устанавливается вместе с Caspian и содержит `Microsoft.Windows.SDK.NET.dll` и `WinRT.Runtime.dll` из проекции Windows SDK. Условия Microsoft для этих файлов разрешают распространять их в составе программы.
 
+Полные тексты лицензий находятся в файле `THIRD-PARTY-LICENSES.txt`. В Windows он устанавливается вместе с `LICENSE.txt` и `NOTICE.txt` в `C:\Program Files\Caspian`. На образе диска macOS есть те же три файла, а внутри `Caspian.app` они лежат в `Contents/Resources`. В Linux установщик записывает `LICENSE`, `NOTICE` и `THIRD-PARTY-LICENSES.txt` в `/usr/local/share/doc/caspian/`, а `caspian licenses` выводит эти тексты.
+
+Код Juicity, адаптированный из других проектов, в файле `internal/outbound/juicity/juicity.go` распространяется по AGPL-3.0-only. Вспомогательная программа точки доступа `caspian-tethering` имеет дополнительное разрешение по разделу 7 AGPL для файлов `Microsoft.Windows.SDK.NET.dll` и `WinRT.Runtime.dll`, на которые по-прежнему распространяются условия Microsoft.
+
 Кроме того, на компьютере нужны `hostapd`, `dnsmasq`, `nftables`, `iw` и `iproute2`. Они запускаются как отдельные программы, а не связываются с Caspian, поэтому их лицензии не влияют на его лицензию, но без них программа не работает.
 
 Полный перечень - в [`NOTICE`](https://github.com/Iman/caspian/blob/main/NOTICE): каждый модуль в исполняемом файле, лицензия, прочитанная из его собственного файла лицензии, и обоснование совместимости.
@@ -84,4 +88,4 @@ Caspian также благодарит авторов и участников �
 
 [WinDivert, Basil (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0.
 
-<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->
+<!-- English-source-sha256: e0b8888795b2f111168e7ff666d10a0a8e852355f6c8df8d114344aa753f2f75 -->

@@ -17,6 +17,8 @@
 
 
 
+الإصدار v0.3.1: على Windows، يوقف Caspian نقطة الاتصال قبل أن يزيل قواعد جدار الحماية الخاصة به، وتُمحى من تلقاء نفسها السجلات المتعلقة بمحوّل شبكة لم يعد موجودًا. يمكن لبرنامج إعداد Windows أن يثبّت دون أسئلة، ثم يعرض Caspian Control إنشاء كلمة مرور للوحة. تحتوي كل حزمة على نصوص تراخيص جميع المكوّنات المضمّنة، وعلى Linux يطبعها الأمر `caspian licenses`.
+
 يضيف الإصدار v0.3.0 اثنتي عشرة طريقة اتصال: WireGuard وAmneziaWG وTUIC v5 وAnyTLS وNaiveProxy وShadowTLS وMieru وJuicity وHysteria 1 وShadowsocksR وTor مع الجسور ونفق DNS. ويقرأ أيضًا sing-box JSON وSIP008.
 
 يحدد الإصدار v0.2.14 عدد محاولات بدء اختبارات النفق عند تعارض المنافذ بخمس محاولات كحد أقصى. ويضيف اختبارات انحدار ويحدّث إجراءات <span dir="ltr">CI</span> الرئيسية لتعمل على <span dir="ltr">Node.js 24</span>. يتضمن [طلب الدمج رقم 12](https://github.com/Iman/caspian/pull/12) هذه التغييرات.
@@ -39,4 +41,4 @@
 </div>
 
 
-<!-- English-source-sha256: 086208cb00e1b83de9af7f1b5a74a77af2b90466de7d2d2fb65132f9b2343f29 -->
+<!-- English-source-sha256: 388d05ff550895c3c364d4f02872d429ca03191be3574a3a512884e32121cc2e -->
