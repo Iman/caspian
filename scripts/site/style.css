@@ -56,6 +56,7 @@ pre code { background: none; padding: 0; overflow-wrap: normal; font-size: 1em; 
 table { border-collapse: collapse; font-size: .93rem; }
 th, td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: start; vertical-align: top; min-width: 4.5rem; }
 th { background: var(--code); }
-td code { overflow-wrap: normal; }
+th code, td code { overflow-wrap: normal; }
+th code { white-space: nowrap; }
 @media (max-width: 40rem) { th, td { min-width: 3rem; padding: .3rem .4rem; } main { padding-inline: .9rem; } }
 footer { max-width: 76rem; margin: 0 auto; padding: 0 1rem 2rem; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 1.25rem; }
