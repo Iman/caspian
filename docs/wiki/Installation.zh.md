@@ -168,7 +168,7 @@ Web 面板变为绿色，然后重新连接每个设备。
 下面的 PowerShell 方法适用于开发人员。它由此构建了 Caspian
 存储库并安装 Windows 服务。
 
-此方法需要这些附加程序：
+此方法还需要：
 
 - 管理员帐户。
 - 有效的互联网连接。
@@ -469,4 +469,4 @@ SNI 欺骗来源：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-S
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: 67308c315492fdcc6d925967cdb4c65b9ae2005a816d297c4d1e02b6fc90d76e -->
+<!-- English-source-sha256: 66cf888903eb7cfb6fa5eb189f4e061d1f2a7ede47d04eaa6130df064bf23e3b -->

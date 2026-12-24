@@ -170,7 +170,7 @@ PowerShell أو Go أو .NET SDK.
 طريقة PowerShell أدناه مخصصة للمطورين. ومن هذا يبني Caspian
 المستودع وتثبيت خدمات Windows.
 
-تحتاج هذه الطريقة إلى هذه البرامج الإضافية:
+تحتاج هذه الطريقة أيضًا إلى ما يلي:
 
 - حساب مسؤول.
 - اتصال إنترنت نشط.
@@ -473,4 +473,4 @@ bash scripts/gate.sh
 </div>
 
 
-<!-- English-source-sha256: 67308c315492fdcc6d925967cdb4c65b9ae2005a816d297c4d1e02b6fc90d76e -->
+<!-- English-source-sha256: 66cf888903eb7cfb6fa5eb189f4e061d1f2a7ede47d04eaa6130df064bf23e3b -->

@@ -157,7 +157,7 @@ the web panel. The web panel tests the hotspot and the proxy tunnel.
 The PowerShell method below is for developers. It builds Caspian from this
 repository and installs the Windows services.
 
-This method needs these additional programs:
+This method also needs:
 
 - An administrator account.
 - An active internet connection.

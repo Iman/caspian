@@ -14,7 +14,7 @@
 <a id="wi-fi-country-is-not-set"></a>
 ## Wi-Fi 国家未设置
 
-自动检测仍然是默认设置。将国家/地区留空，除非 Caspian 无法检测到它。如果您看到“Wi-Fi 国家/地区未设置”，请按照将 Wi-Fi 国家/地区设置为高级设置进行操作。输入计算机所在国家/地区的两个字母代码，保存，然后再次打开 Caspian。保存的选择在服务重新启动后仍然有效。清除该字段并保存以返回自动检测。 Caspian 不假定 IR 或从面板语言或代理服务器中选择国家/地区。
+自动检测仍然是默认设置。将国家/地区留空，除非 Caspian 无法检测到它。如果您看到“Wi-Fi 国家/地区未设置”，请点击“设置 Wi-Fi 国家/地区”，打开“高级设置”。输入计算机所在国家/地区的两个字母代码，保存，然后再次打开 Caspian。保存的选择在服务重新启动后仍然有效。清除该字段并保存以返回自动检测。 Caspian 不假定 IR 或从面板语言或代理服务器中选择国家/地区。
 
 如果您安装的版本隐藏了“国家/地区”字段，则此恢复控制是问题 #3 更新的一部分。记录您的 Caspian 和 Linux 版本、适配器排列以及在更新的面板中选择国家/地区是否足够。不要发送私人配置或完整日志。手动 iw 命令有帮助的报告并不能证明该应用程序必须更改系统无线电设置。自动 iw reg 设置不属于此更改的一部分。
 
@@ -148,4 +148,4 @@ Caspian 接受 VLESS、VMess、Shadowsocks、SOCKS、Trojan 和 Hysteria2 链接
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: ffc956e2d9e7308a541cc80336a00ad2e39dff0a5a635ca4904ab593a6e84490 -->
+<!-- English-source-sha256: 0979ed507516e49c93182cd06142cfce340c973a53995b1231a1dd914ef7672f -->

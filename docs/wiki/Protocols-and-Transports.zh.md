@@ -331,11 +331,7 @@ XHTTP 的存在看起来就像普通的 Web 流量一样，用于检查
 `TestTheProofRejectsARequestThatDidNotGoThroughTheTunnel` 是什么让这些
 控制证据而不是意图。
 
-仔细阅读每一行。除 Hysteria2 之外的每一行都通过原始 TCP 运行。无行驱动器
-REALITY，其服务器端需要一个真正的握手目标。 Shadowsocks 是
-仅限 aes-256-gcm，因为 2022 密码采用不同的代码路径。每一行
-携带 TCP 请求，UDP 关联关闭。一切都在环回，所以
-没有捕获任何退出 IP，也不能捕获任何退出 IP。
+请严格按字面理解每一行。每一行只覆盖其列中写明的传输方式和安全层。没有任何一行测试 REALITY，因为它的服务器端需要一个真实的握手目标。Shadowsocks 只测试了 aes-256-gcm，因为 2022 系列加密算法走另一条代码路径。从 VLESS 到 Hysteria2 的六行只传输一个 TCP 请求，UDP associate 处于关闭状态。全部测试都在本机回环上进行，因此没有记录、也无法记录出口 IP。
 
 最后四行是新增的，与上一段的说明不同。TUIC、WireGuard 和 AmneziaWG 通过 UDP 到达服务器，四种方式也都用 UDP 数据报测试过。TUIC 和 AnyTLS 的测试服务器用各自的库搭建，而不是 xray-core。
 
@@ -484,4 +480,4 @@ sni=example.com          host=cdn.example.com
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: eefe15ddd656c74e3380f8cd2b4c64d5113ed88a8307be770721a6989f8f3b77 -->
+<!-- English-source-sha256: 5733355af3ab7936493ea5cf33e5354889499939f0d24fbb108c3982a6de291f -->

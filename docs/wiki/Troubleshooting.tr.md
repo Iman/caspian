@@ -14,7 +14,7 @@ Yönlendiricinizden Caspian çalıştıran bilgisayara Ethernet ile başlayın. 
 <a id="wi-fi-country-is-not-set"></a>
 ## Wi-Fi ülkesi ayarlanmamış
 
-Otomatik algılama varsayılan olarak kalır. Caspian tespit edemediği sürece Ülke alanını boş bırakın. "Wi-Fi ülkesi ayarlanmadı" mesajını görüyorsanız Wi-Fi ülkesini Gelişmiş ayarlara ayarla seçeneğini izleyin. Bilgisayarın bulunduğu ülkenin iki harfli kodunu girin, kaydedin ve Caspian'ı tekrar açın. Kaydedilen seçim, hizmetin yeniden başlatılmasından sonra hayatta kalır. Otomatik algılamaya dönmek için alanı temizleyin ve kaydedin. Caspian IR'yi üstlenmez veya panel dilinden veya proxy sunucusundan bir ülke seçmez.
+Otomatik algılama varsayılan olarak kalır. Caspian tespit edemediği sürece Ülke alanını boş bırakın. "Wi-Fi ülkesi ayarlanmadı" mesajını görüyorsanız "Wi-Fi ülkesini ayarla" düğmesine basarak Gelişmiş ayarları açın. Bilgisayarın bulunduğu ülkenin iki harfli kodunu girin, kaydedin ve Caspian'ı tekrar açın. Kaydedilen seçim, hizmetin yeniden başlatılmasından sonra hayatta kalır. Otomatik algılamaya dönmek için alanı temizleyin ve kaydedin. Caspian IR'yi üstlenmez veya panel dilinden veya proxy sunucusundan bir ülke seçmez.
 
 Yüklü sürümünüz Ülke alanını gizliyorsa bu kurtarma kontrolü, 3 numaralı sorun güncellemesinin bir parçasıdır. Caspian ve Linux sürümlerinizi, adaptör düzenlemenizi ve güncellenen panelde Ülke seçeneğinin yeterli olup olmadığını kaydedin. Özel yapılandırma veya tam günlükler göndermeyin. Manuel bir iw komutunun yardımcı olduğuna dair bir rapor, uygulamanın sistem radyo ayarlarını değiştirmesi gerektiğini kanıtlamaz. Otomatik iw reg seti bu değişikliğin bir parçası değildir.
 
@@ -148,4 +148,4 @@ Kusur kaydı, güvenlik ve kurtarma boşluklarını kaydeder. Bu sorun giderme a
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: ffc956e2d9e7308a541cc80336a00ad2e39dff0a5a635ca4904ab593a6e84490 -->
+<!-- English-source-sha256: 0979ed507516e49c93182cd06142cfce340c973a53995b1231a1dd914ef7672f -->

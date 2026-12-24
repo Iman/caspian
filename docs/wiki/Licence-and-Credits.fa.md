@@ -17,11 +17,11 @@
 <a id="licence"></a>
 ## پروانه
 
-AGPL-3.0-or-later، با سه شرط اضافی بر پایه بخش 7. هر سه شرط از نوعی است که بخش 7 مجاز می‌داند و هیچ‌کدام کاری را که می‌توانید با نرم‌افزار انجام دهید محدود نمی‌کند: اعلان حق نشر، همین انتساب و ارجاعی آشکار به پروژه Caspian را در هر رابط کاربری حفظ کنید؛ اگر نسخه خود را تغییر داده‌اید، آن را تغییریافته معرفی کنید؛ و نام نویسندگان یا نام پروژه را برای تبلیغ به کار نبرید. این شامل درخواست کمک مالی، حمایت مالی یا کمک‌هزینه (grant) به نام آن‌ها نیز می‌شود. متن کامل در [`LICENSE`](https://github.com/Iman/caspian/blob/main/LICENSE) و شرط‌ها در [`NOTICE`](https://github.com/Iman/caspian/blob/main/NOTICE) آمده است.
+AGPL-3.0-or-later، با سه شرط اضافی بر پایه بخش 7. هر سه شرط از نوعی است که بخش 7 مجاز می‌داند و هیچ‌کدام کاری را که می‌توانید با نرم‌افزار انجام دهید محدود نمی‌کند: اعلان حق نشر، همین انتساب و ارجاعی آشکار به پروژه کاسپین را در هر رابط کاربری حفظ کنید؛ اگر نسخه خود را تغییر داده‌اید، آن را تغییریافته معرفی کنید؛ و نام نویسندگان یا نام پروژه را برای تبلیغ به کار نبرید. این شامل درخواست کمک مالی، حمایت مالی یا کمک‌هزینه (grant) به نام آن‌ها نیز می‌شود. متن کامل در [`LICENSE`](https://github.com/Iman/caspian/blob/main/LICENSE) و شرط‌ها در [`NOTICE`](https://github.com/Iman/caspian/blob/main/NOTICE) آمده است.
 
 شرط سوم فقط استفاده از نام‌ها را محدود می‌کند و نه چیز دیگری را. طبق AGPL همچنان آزادید نرم‌افزار را برای هر هدفی، از جمله هدف تجاری، اجرا، بررسی، تغییر و بازتوزیع کنید. کاری که اجازه ندارید، جمع‌آوری پول به نام نویسندگان است.
 
-چرا AGPL و نه GPL: این برنامه معمولاً به صورت سرویسی به کار می‌رود که دیگران به آن وصل می‌شوند و بخش 13 خلأیی را که GPL ساده باقی می‌گذارد می‌بندد. چرا مجوز آسان‌گیر (permissive) نه: فایل اجرایی به صورت ایستا با کد GPL-3.0-or-later پیوند خورده است: `github.com/enfein/mieru`، `github.com/metacubex/mihomo`، `github.com/sagernet/sing`، `github.com/sagernet/sing-quic` و `github.com/anytls/sing-anytls`. بنابراین اثر ترکیبی باید تحت شرایط خانواده GPL باشد و MIT یا Apache-2.0 برای آن در دسترس نیست. روش‌ها و قالب‌های تازه در نسخه v0.3.0 هستند.
+چرا AGPL و نه GPL: این برنامه معمولاً به صورت سرویسی به کار می‌رود که دیگران به آن وصل می‌شوند و بخش 13 خلأیی را که GPL ساده باقی می‌گذارد می‌بندد. چرا مجوز آسان‌گیر (permissive) نه: فایل اجرایی به صورت ایستا با کد GPL-3.0 پیوند خورده است: `github.com/enfein/mieru`، `github.com/metacubex/mihomo`، `github.com/sagernet/sing`، `github.com/sagernet/sing-quic` و `github.com/anytls/sing-anytls`. بنابراین اثر ترکیبی باید تحت شرایط خانواده GPL باشد و MIT یا Apache-2.0 برای آن در دسترس نیست. روش‌ها و قالب‌های تازه در نسخه v0.3.0 هستند.
 
 <a id="built-on"></a>
 ## پایه‌های پروژه
@@ -35,8 +35,10 @@ AGPL-3.0-or-later، با سه شرط اضافی بر پایه بخش 7. هر س�
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | ترابری با استتار TLS |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | تقلید اثر انگشت TLS |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | پشته QUIC که Hysteria2 روی آن اجرا می‌شود |
-| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 و AnyTLS؛ و دلیل کپی‌لفت بودن این پروژه |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5، Hysteria 1 و AnyTLS؛ و دلیل کپی‌لفت بودن این پروژه |
 | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [wireguard-go](https://github.com/WireGuard/wireguard-go) | MIT | WireGuard |
+| [Go](https://go.dev/) | BSD-3-Clause | محیط اجرا و کتابخانه استاندارد Go که درون برنامه است |
 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | پشته QUIC که TUIC روی آن اجرا می‌شود |
 | [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
 | [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
@@ -94,4 +96,4 @@ AGPL-3.0-or-later، با سه شرط اضافی بر پایه بخش 7. هر س�
 
 </div>
 
-<!-- English-source-sha256: 9123ae50ce3737cbbe87b814746d9da2e3ea1e9c120071c6025e7af2f7baa43b -->
+<!-- English-source-sha256: 237ace24bdbc53cc809c441a69f4032c04c0e7b1effbd4e33d743f5161b7f86e -->

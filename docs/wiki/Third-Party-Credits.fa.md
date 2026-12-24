@@ -55,10 +55,24 @@
 اعلان‌های آن‌ها در [third_party](https://github.com/Iman/caspian/blob/main/third_party) قرار دارد و در کنار برنامه نصب می‌شود.
 کتابخانه رابط Wintun برای Go، یک وابستگی زمان اجرا با مجوز MIT در Windows است.
 
+روش‌های اتصالی که در v0.3.0 افزوده شده‌اند از منابع زیر استفاده می‌کنند. نسخه و حق نشر هر کدام در [فهرست کامل](https://github.com/Iman/caspian/blob/main/docs/THIRD-PARTY.md) آمده است.
+
+- WireGuard: [wireguard-go](https://github.com/WireGuard/wireguard-go) (MIT)
+- AmneziaWG: [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) (MIT)
+- TUIC v5, Hysteria 1: [sing-quic](https://github.com/sagernet/sing-quic), [sing](https://github.com/sagernet/sing) (GPL-3.0-or-later)
+- AnyTLS: [sing-anytls](https://github.com/anytls/sing-anytls) (GPL-3.0-or-later)
+- ShadowTLS: [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) (GPL-3.0-or-later)
+- Mieru: [mieru](https://github.com/enfein/mieru) (GPL-3.0-or-later)
+- ShadowsocksR: [mihomo](https://github.com/MetaCubeX/mihomo) (GPL-3.0)
+- DNS (dnstt, VayDNS): [VayDNS](https://github.com/net2share/vaydns) (CC0-1.0)
+- Juicity: بخش‌هایی برگرفته از [juicity](https://github.com/juicity/juicity) و [daeuniverse/outbound](https://github.com/daeuniverse/outbound) (AGPL-3.0)
+- NaiveProxy: کد کاسپین، نوشته‌شده بر پایه شرح عمومی [naiveproxy](https://github.com/klzgrad/naiveproxy)
+- Tor: همراه برنامه نیست. خودتان آن را نصب می‌کنید.
+
 <!-- Caspian guide navigation -->
 
 راهنماهای کاسپین: [راه‌اندازی و پروتکل‌های پشتیبانی‌شده](https://github.com/Iman/caspian/wiki/Home.fa) · [جعل SNI برای عبور از DPI: تنظیم و محدودیت‌ها](https://github.com/Iman/caspian/wiki/SNI-Spoofing.fa).
 
 </div>
 
-<!-- English-source-sha256: 864d784ba0ebb1ea531b44f2c6db08667bd3f5709be5f109e01c5f5c9cd3a768 -->
+<!-- English-source-sha256: e0ffa8423ab28bef91c85065291feb03af19adac9e0cbc0472ee3331c835151a -->

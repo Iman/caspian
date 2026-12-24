@@ -54,7 +54,7 @@ stateDiagram-v2
 2. نقطه دسترسی (access point) و سرور DHCP و DNS کنار آن را متوقف می‌کند
 3. فایل‌های تنظیمی را که برای آن دو ساخته شده بود پاک می‌کند
 4. اگر کاسپین رادیو را باز (unblock) کرده باشد، دوباره آن را می‌بندد
-5. فهرست ثبت‌شده تغییرها (journal) را اجرا می‌کند تا همه چیز برگردد
+5. دفتر ثبت تغییرها (journal) را اجرا می‌کند تا همه چیز برگردد
 
 [`internal/privsvc/start.go`](https://github.com/Iman/caspian/blob/main/internal/privsvc/start.go)، تابع `stopLocked`، و
 [`internal/hotspot/supervisor.go`](https://github.com/Iman/caspian/blob/main/internal/hotspot/supervisor.go)، تابع `Supervisor.Stop` را ببینید.

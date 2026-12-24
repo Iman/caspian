@@ -21,14 +21,12 @@
 
 <div dir="ltr" align="left">
 
-~~~text
-go build -o /tmp/caspian-linux-arm64 ./cmd/caspian
-sha256sum /tmp/caspian-linux-arm64 | sed 's|/tmp/||' > /tmp/SHA256SUMS
+    go build -o /tmp/caspian-linux-arm64 ./cmd/caspian
+    sha256sum /tmp/caspian-linux-arm64 | sed 's|/tmp/||' > /tmp/SHA256SUMS
 
-env CASPIAN_LOCAL_BINARY=/tmp/caspian-linux-arm64 \
-    CASPIAN_LOCAL_CHECKSUMS=/tmp/SHA256SUMS \
-    bash install.sh --dry-run --yes
-~~~
+    env CASPIAN_LOCAL_BINARY=/tmp/caspian-linux-arm64 \
+        CASPIAN_LOCAL_CHECKSUMS=/tmp/SHA256SUMS \
+        bash install.sh --dry-run --yes
 
 </div>
 
@@ -39,12 +37,10 @@ env CASPIAN_LOCAL_BINARY=/tmp/caspian-linux-arm64 \
 
 <div dir="ltr" align="left">
 
-~~~text
-caspian serve --privileged     root: routes, firewall, access point, engine
-caspian serve --panel          the caspian user: the web panel, nothing privileged
-caspian check                  report what this box looks like; changes nothing
-caspian version
-~~~
+    caspian serve --privileged     root: routes, firewall, access point, engine
+    caspian serve --panel          the caspian user: the web panel, nothing privileged
+    caspian check                  report what this box looks like; changes nothing
+    caspian version
 
 </div>
 
@@ -54,7 +50,7 @@ happens in the panel."
 
 [`uninstall.sh`](https://github.com/Iman/caspian/blob/main/uninstall.sh) واحدهای سرویس، فایل اجرایی و پوشه‌ها را حذف می‌کند و دفتر ثبت تغییرات شبکه (journal) را دوباره اجرا می‌کند تا دستگاه به حالتی که بود برگردد. پیش از تکیه بر آن، [نقص D5](https://github.com/Iman/caspian/wiki/Troubleshooting.fa) را بخوانید.
 
-اگر فرایند دیگری یک درگاه آزمون تونل را بگیرد، شنونده با درگاه تازه‌ای روی loopback دوباره تلاش می‌کند. راه‌اندازی حداکثر پنج بار تلاش می‌کند. خطاهای دیگر راه‌اندازی بلافاصله شکست محسوب می‌شوند. [آزمون‌های رگرسیون](https://github.com/Iman/caspian/blob/main/test/tunnel/ports_test.go) این موارد را پوشش می‌دهند: تداخل درگاه کلاینت و سرور، ترافیک پس از بازیابی، محدودیت تعداد تلاش، خطاهای دیگر و تشخیص خطای bind در Windows.
+اگر فرایند دیگری یک پورت آزمون تونل را بگیرد، شنونده با پورت تازه‌ای روی loopback دوباره تلاش می‌کند. راه‌اندازی حداکثر پنج بار تلاش می‌کند. خطاهای دیگر راه‌اندازی بلافاصله شکست محسوب می‌شوند. [آزمون‌های رگرسیون](https://github.com/Iman/caspian/blob/main/test/tunnel/ports_test.go) این موارد را پوشش می‌دهند: تداخل پورت کلاینت و سرور، ترافیک پس از بازیابی، محدودیت تعداد تلاش، خطاهای دیگر و تشخیص خطای bind در Windows.
 
 آزمون‌ها را با `go test -count=1 -race ./test/tunnel` اجرا کنید.
 

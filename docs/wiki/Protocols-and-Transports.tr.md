@@ -334,11 +334,7 @@ hiçbiri. `TestEveryCarriageProofCanFail` ve
 `TestTheProofRejectsARequestThatDidNotGoThroughTheTunnel` bunları yapan şeydir
 niyetten ziyade kanıtları kontrol eder.
 
-Her satırı dar bir şekilde okuyun. Hysteria2 dışındaki her satır ham TCP üzerinden çalışır. Satır sürücüsü yok
-Sunucu tarafının gerçek bir el sıkışma hedefine ihtiyacı olan REALITY. Shadowsocks:
-yalnızca aes-256-gcm, çünkü 2022 şifreleri farklı bir kod yolu kullanıyor. Her satır
-bir TCP isteği taşır ve UDP ilişkilendirmesi kapalıdır. Her şey geri döngüde, yani
-hiçbir çıkış IP'si yakalanmaz ve hiçbiri yakalanamaz.
+Her satırı dar anlamıyla okuyun. Bir satır yalnızca sütunlarında adı geçen taşıma ve güvenlik katmanını kapsar. Hiçbir satır REALITY'yi sınamaz; çünkü sunucu tarafı gerçek bir el sıkışma hedefi ister. Shadowsocks yalnızca aes-256-gcm ile sınanmıştır, çünkü 2022 şifreleri farklı bir kod yolu kullanır. VLESS'ten Hysteria2'ye kadar olan altı satır yalnızca bir TCP isteği taşır ve bunlarda UDP associate kapalıdır. Her şey loopback üzerindedir, bu yüzden çıkış IP'si kaydedilmez ve kaydedilemez.
 
 Son dört satır daha yenidir ve yukarıdaki paragraftan farklıdır. TUIC, WireGuard ve AmneziaWG sunucuya UDP ile ulaşır ve dördü de UDP datagramlarıyla sınanmıştır. TUIC ve AnyTLS, xray-core ile değil, kendi kitaplıklarıyla kurulan sunuculara karşı çalışır.
 
@@ -487,4 +483,4 @@ dahil.
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: eefe15ddd656c74e3380f8cd2b4c64d5113ed88a8307be770721a6989f8f3b77 -->
+<!-- English-source-sha256: 5733355af3ab7936493ea5cf33e5354889499939f0d24fbb108c3982a6de291f -->

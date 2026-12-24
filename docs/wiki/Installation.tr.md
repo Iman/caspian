@@ -168,7 +168,7 @@ web paneli. Web paneli, sıcak noktayı ve proxy tünelini test eder.
 Aşağıdaki PowerShell yöntemi geliştiriciler içindir. Caspian'ı bundan inşa ediyor
 depoyu açar ve Windows hizmetlerini yükler.
 
-Bu yöntem şu ek programlara ihtiyaç duyar:
+Bu yöntem için ayrıca şunlar gerekir:
 
 - Bir yönetici hesabı.
 - Aktif bir internet bağlantısı.
@@ -469,4 +469,4 @@ SNI kimlik sahtekarlığı kredileri: Windows x64'te WinDivert (LGPL-3.0) ile [p
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 67308c315492fdcc6d925967cdb4c65b9ae2005a816d297c4d1e02b6fc90d76e -->
+<!-- English-source-sha256: 66cf888903eb7cfb6fa5eb189f4e061d1f2a7ede47d04eaa6130df064bf23e3b -->

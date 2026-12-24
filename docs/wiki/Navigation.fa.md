@@ -23,7 +23,7 @@
 - [پروتکل‌ها و ترابری‌ها](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.fa)
 - [انتشار و نگهداری](https://github.com/Iman/caspian/wiki/Releases-and-Maintenance.fa)
 - [امنیت و حریم خصوصی](https://github.com/Iman/caspian/wiki/Security-and-Privacy.fa)
-- [جعل SNI و تکه‌کردن TLS در کاسپین برای عبور از DPI](https://github.com/Iman/caspian/wiki/SNI-Spoofing.fa)
+- [جعل SNI و تقسیم TLS در کاسپین برای عبور از DPI](https://github.com/Iman/caspian/wiki/SNI-Spoofing.fa)
 - [کد اشخاص ثالث و قدردانی](https://github.com/Iman/caspian/wiki/Third-Party-Credits.fa)
 - [ترجمه‌ها](https://github.com/Iman/caspian/wiki/Translations.fa)
 - [عیب‌یابی برای کاربران خانگی](https://github.com/Iman/caspian/wiki/Troubleshooting.fa)

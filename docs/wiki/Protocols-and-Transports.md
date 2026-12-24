@@ -327,11 +327,12 @@ none. `TestEveryCarriageProofCanFail` and
 `TestTheProofRejectsARequestThatDidNotGoThroughTheTunnel` are what make those
 controls evidence rather than intent.
 
-Read each row narrowly. Every row but Hysteria2 runs over raw TCP. No row drives
-REALITY, whose server side needs a real handshake target. Shadowsocks is
-aes-256-gcm only, because the 2022 ciphers take a different code path. Every row
-carries a TCP request, and UDP associate is off. Everything is on loopback, so
-no exit IP is captured and none can be.
+Read each row narrowly. A row covers only the transport and security that its
+columns name. No row drives REALITY, whose server side needs a real handshake
+target. Shadowsocks is aes-256-gcm only, because the 2022 ciphers take a
+different code path. The six rows from VLESS to Hysteria2 carry a TCP request
+only, with UDP associate off. Everything is on loopback, so no exit IP is
+captured and none can be.
 
 The last four rows are newer and differ from the paragraph above. TUIC, WireGuard and AmneziaWG reach the server over UDP, and all four were also driven with UDP datagrams. TUIC and AnyTLS run against servers built from their own libraries, not from xray-core.
 

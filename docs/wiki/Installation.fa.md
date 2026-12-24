@@ -17,7 +17,7 @@
 
 [ویکی کاسپین](https://github.com/Iman/caspian/wiki/Home.fa)
 
-> این راهنما از README قبلی آمده است. اندازه‌گیری‌ها تاریخ اصلی خود را دارند. این جابه‌جایی مستندات به معنی اجرای آزمون تازه نیست.
+> این مطلب قبلاً بخشی از README بود. تاریخ اندازه‌گیری‌ها همان تاریخ اصلی است. با این جابه‌جایی آزمون تازه‌ای انجام نشده است.
 > [English](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.md) | [فارسی](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.fa.md) | [Русский](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.ru.md) | [中文](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.zh.md)
 
 <a id="installing"></a>
@@ -38,8 +38,8 @@
 - کامپیوتری با Windows 10 نسخه 2004 (ساخت 19041) یا تازه‌تر، یا Windows 11، با پردازنده x64 یا ARM64.
   نصب‌کننده روی نسخه‌های قدیمی‌تر از Windows 10 نسخه 1607 نصب نمی‌شود. نسخه 1607 نخستین نسخه‌ای است
   که Mobile Hotspot دارد. در نسخه‌های 1607 تا 1909، کاسپین نصب می‌شود و پنل باز می‌شود، اما اتصال
-  انجام نمی‌شود و پیامی شماره نسخه را نشان می‌دهد. این نسخه‌ها راهی برای فرستادن درخواست‌های نام (DNS)
-  از داخل تونل ندارند. کاسپین در وضعیتی کار نمی‌کند که نام‌ها نشت کنند یا پیدا نشوند.
+  انجام نمی‌شود و پیامی با ذکر شماره نسخه دلیلش را می‌گوید. این نسخه‌ها راهی برای فرستادن درخواست‌های نام (DNS)
+  از داخل تونل ندارند. کاسپین حاضر نیست طوری کار کند که نام سایت‌ها نشت کند یا پیدا نشود.
 - یک حساب مدیر (Administrator) روی همان کامپیوتر.
 - آداپتور وای‌فایی که از Windows Mobile Hotspot پشتیبانی کند.
 - اتصال اینترنت.
@@ -281,7 +281,7 @@ Apple همین روش را در
 
 ممکن است پس از اجازه دادن به `Caspian.app`، فایل سرویس پس‌زمینه یعنی `/usr/local/bin/caspian`
 همچنان نشانه قرنطینه (quarantine) داشته باشد. در این حالت، هشدار نام `caspian` را با حرف کوچک
-نشان می‌دهد و پنجره کنترل ممکن است **Caspian needs attention** بنویسد.
+می‌نویسد و پنجره کنترل ممکن است **Caspian needs attention** بنویسد.
 
 **اگر هشدار نام یک Trojan را می‌برد یا از بدافزار خبر می‌دهد، دستور زیر را اجرا نکنید.**
 نصب را متوقف کنید و متن دقیق هشدار، نام تشخیص، شماره نسخه و آدرس دانلود را در یک
@@ -302,7 +302,7 @@ notarize‌نشده به کار ببرید، آن هم پس از اینکه به
    ```
 
 3. رمز ورود Mac را وارد کنید. Terminal هنگام تایپ، رمز را نشان نمی‌دهد.
-4. در Caspian، **Advanced options → Restart services** را انتخاب کنید.
+4. در کاسپین، **Advanced options → Restart services** را انتخاب کنید.
 
 این دستور فقط نشانه قرنطینه همان فایل را برمی‌دارد. فایل را بررسی، امضا یا notarize نمی‌کند.
 اگر Terminal پیام `No such xattr` نشان داد، این نشانه از قبل وجود ندارد. اگر سرویس هنوز کار
@@ -340,9 +340,7 @@ Caspian Control گزینه **Reset password** را بزنید. این کار م�
 
 <div dir="ltr" align="left">
 
- ```bash
- sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
- ```
+    sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 
 </div>
 
@@ -367,9 +365,7 @@ ARMv6 منتشر کند و آن دستگاه‌ها در نخستین اجرا �
 
 <div dir="ltr" align="left">
 
- ```bash
- curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh | less
- ```
+    curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh | less
 
 </div>
 
@@ -382,9 +378,7 @@ ARMv6 منتشر کند و آن دستگاه‌ها در نخستین اجرا �
 
 <div dir="ltr" align="left">
 
- ```bash
- sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
- ```
+    sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 
 </div>
 
@@ -410,11 +404,9 @@ sudo /usr/local/bin/caspian reset-password
 
 <div dir="ltr" align="left">
 
- ```bash
- curl -fsSLO https://github.com/Iman/caspian/releases/latest/download/caspian-linux-arm64
- curl -fsSLO https://github.com/Iman/caspian/releases/latest/download/SHA256SUMS
- sha256sum -c SHA256SUMS --ignore-missing
- ```
+    curl -fsSLO https://github.com/Iman/caspian/releases/latest/download/caspian-linux-arm64
+    curl -fsSLO https://github.com/Iman/caspian/releases/latest/download/SHA256SUMS
+    sha256sum -c SHA256SUMS --ignore-missing
 
 </div>
 
@@ -431,12 +423,10 @@ sudo /usr/local/bin/caspian reset-password
 
 <div dir="ltr" align="left">
 
- ```bash
- git clone https://github.com/Iman/caspian.git
- cd caspian
- go build -trimpath -o caspian ./cmd/caspian
- sudo CASPIAN_LOCAL_BINARY="$PWD/caspian" bash install.sh
- ```
+    git clone https://github.com/Iman/caspian.git
+    cd caspian
+    go build -trimpath -o caspian ./cmd/caspian
+    sudo CASPIAN_LOCAL_BINARY="$PWD/caspian" bash install.sh
 
 </div>
 
@@ -448,10 +438,8 @@ sudo /usr/local/bin/caspian reset-password
 
 <div dir="ltr" align="left">
 
- ```bash
- GOOS=linux GOARCH=arm64 go build -trimpath -o caspian-linux-arm64 ./cmd/caspian
- GOOS=linux GOARCH=arm GOARM=6 go build -trimpath -o caspian-linux-arm ./cmd/caspian
- ```
+    GOOS=linux GOARCH=arm64 go build -trimpath -o caspian-linux-arm64 ./cmd/caspian
+    GOOS=linux GOARCH=arm GOARM=6 go build -trimpath -o caspian-linux-arm ./cmd/caspian
 
 </div>
 
@@ -464,14 +452,12 @@ sudo /usr/local/bin/caspian reset-password
 
 <div dir="ltr" align="left">
 
- ```bash
- bash scripts/gate.sh
- ```
+    bash scripts/gate.sh
 
 </div>
 
 این اسکریپت قالب‌بندی، vet، همه آزمون‌ها با آشکارساز race، حداقل پوشش هر بسته، لایه آزمون‌های
-مرجع (golden)، بررسی حریم خصوصی و بخشی از آزمون‌های دود (smoke) را اجرا می‌کند. اگر چیزی ناموفق
+مرجع (golden)، بررسی حریم خصوصی و بخشی از آزمون‌های سریع اولیه (smoke) را اجرا می‌کند. اگر چیزی ناموفق
 باشد، با کد خطای غیرصفر پایان می‌یابد. خروجی آن را به دستور دیگری وصل (pipe) نکنید. پوسته وضعیت
 آخرین دستور را گزارش می‌کند، پس اگر خروجی را به `tail` بدهید، نتیجه‌ای را که می‌خواستید از دست می‌دهید.
 
@@ -487,4 +473,4 @@ sudo /usr/local/bin/caspian reset-password
 </div>
 
 
-<!-- English-source-sha256: 67308c315492fdcc6d925967cdb4c65b9ae2005a816d297c4d1e02b6fc90d76e -->
+<!-- English-source-sha256: 66cf888903eb7cfb6fa5eb189f4e061d1f2a7ede47d04eaa6130df064bf23e3b -->

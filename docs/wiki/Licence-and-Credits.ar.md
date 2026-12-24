@@ -113,9 +113,9 @@ Caspian.
 
 أدلة Caspian: [الإعداد والبروتوكولات المدعومة](https://github.com/Iman/caspian/wiki/Home.ar) · [انتحال SNI للتحايل على DPI: الإعداد والحدود](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ar).
 
-[WinDivert — باسل (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2): نظام التشغيل Windows x64، LGPL-3.0.
+[WinDivert، باسل (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2): نظام التشغيل Windows x64، LGPL-3.0.
 
 </div>
 
 
-<!-- English-source-sha256: 7013460450b913b885e9f153e41643f033a4846ba9cd81876162a21a2ec7dfca -->
+<!-- English-source-sha256: 237ace24bdbc53cc809c441a69f4032c04c0e7b1effbd4e33d743f5161b7f86e -->

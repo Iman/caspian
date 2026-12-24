@@ -264,10 +264,10 @@ Tor را باید خودتان نصب کنید. کاسپین آن را همرا�
 | WireGuard | UDP | WireGuard | بله |
 | AmneziaWG | UDP | AmneziaWG | بله |
 
-چهار کنترل مانع می‌شوند درخواستی که تونل را دور زده است قبول شود، و هر چهار اجرا می‌شوند، نه اینکه فقط در متن ادعا شوند. به کلاینت هرگز گفته نمی‌شود مبدأ (origin) کجاست و به او یک نام `.invalid` و درگاه یک طعمه داده می‌شود. این نام قابل ترجمه نیست و اگر resolver دستگاه با این حال به آن پاسخ دهد، مجموعه آزمون این را آشکارا می‌گوید. مبدأ بررسی می‌کند که درخواست به کجا نشانی داده شده است، نه فقط اینکه رسیده است. طعمه برخوردهای خود را می‌شمارد و درخواست تونل‌شده نباید هیچ برخوردی به آن اضافه کند. `TestEveryCarriageProofCanFail` و
+چهار کنترل مانع می‌شوند درخواستی که تونل را دور زده است قبول شود، و هر چهار اجرا می‌شوند، نه اینکه فقط در متن ادعا شوند. به کلاینت هرگز گفته نمی‌شود مبدأ (origin) کجاست و به او یک نام `.invalid` و پورت یک طعمه داده می‌شود. این نام قابل ترجمه نیست و اگر resolver دستگاه با این حال به آن پاسخ دهد، مجموعه آزمون این را آشکارا می‌گوید. مبدأ بررسی می‌کند که درخواست به کجا نشانی داده شده است، نه فقط اینکه رسیده است. طعمه برخوردهای خود را می‌شمارد و درخواست تونل‌شده نباید هیچ برخوردی به آن اضافه کند. `TestEveryCarriageProofCanFail` و
 `TestTheProofRejectsARequestThatDidNotGoThroughTheTunnel` این کنترل‌ها را از نیت به شاهد تبدیل می‌کنند.
 
-هر ردیف را در همان محدوده خودش بخوانید. همه ردیف‌ها به جز Hysteria2 روی TCP خام اجرا می‌شوند. هیچ ردیفی REALITY را اجرا نمی‌کند، چون سمت سرور آن به یک مقصد دست‌دهی واقعی نیاز دارد. Shadowsocks فقط aes-256-gcm است، چون رمزهای 2022 از مسیر کد دیگری می‌گذرند. همه ردیف‌ها یک درخواست TCP منتقل می‌کنند و UDP associate خاموش است. همه چیز روی loopback است، بنابراین هیچ IP خروجی ثبت نمی‌شود و نمی‌تواند ثبت شود.
+هر ردیف را در همان محدوده خودش بخوانید. هر ردیف فقط ترابری و امنیتی را پوشش می‌دهد که در ستون‌های خودش آمده است. هیچ ردیفی REALITY را اجرا نمی‌کند، چون سمت سرور آن به یک مقصد دست‌دهی واقعی نیاز دارد. Shadowsocks فقط aes-256-gcm است، چون رمزهای 2022 از مسیر کد دیگری می‌گذرند. شش ردیف VLESS تا Hysteria2 فقط یک درخواست TCP منتقل می‌کنند و UDP associate در آن‌ها خاموش است. همه چیز روی loopback است، بنابراین هیچ IP خروجی ثبت نمی‌شود و نمی‌تواند ثبت شود.
 
 چهار ردیف آخر تازه‌ترند و با بند بالا تفاوت دارند. TUIC، WireGuard و AmneziaWG روی UDP به سرور می‌رسند و هر چهار مورد با دیتاگرام‌های UDP هم اجرا شدند. TUIC و AnyTLS در برابر سرورهایی اجرا می‌شوند که از کتابخانه‌های خودشان ساخته شده‌اند، نه از xray-core.
 
@@ -306,7 +306,7 @@ VLESS به خودی خود رمزنگاری ندارد. پروتکلی بدون 
 
 آنچه آن ردیف را امن می‌کند VLESS Encryption است که در پارامتر `encryption=` لینک قرار دارد. یک تبادل کلید ترکیبی است: ML-KEM-768 برای مقاومت پساکوانتومی همراه با X25519، که در خود لایه VLESS اعمال می‌شود، نه زیر آن. پس ترافیک رمز می‌شود و رمزنگاری آن طوری طراحی شده است که در برابر مهاجمی که امروز ترافیک را ضبط کند و بعدها رایانه کوانتومی داشته باشد امن بماند. لینکی که هم `encryption=none` و هم `security=none` داشته باشد هیچ‌کدام را ندارد و چیز دیگری هم آن را رمز نمی‌کند.
 
-کانفیگ بدون رمزنگاری هم اجرا می‌شود: VLESS به سرور عمومی بدون TLS، REALITY یا VLESS Encryption، SOCKS به سرور عمومی و ShadowsocksR با رمز `none`. پنل هشدار می‌دهد که ارائه‌دهنده اینترنت می‌تواند نام‌ها و نشانی سایت‌های بازدیدشده را ببیند، اطلاعات ورود داخل کانفیگ را کپی کند و هر صفحه‌ای را که HTTPS نباشد بخواند. کانفیگ TLS یا REALITY بخواهید. برای چنین کانفیگی، SNI جعلی و تقسیم TLS رد می‌شوند.
+کانفیگ بدون رمزنگاری هم اجرا می‌شود: VLESS به سرور عمومی بدون TLS، REALITY یا VLESS Encryption، SOCKS به سرور عمومی و ShadowsocksR با رمز `none`. پنل هشدار می‌دهد که ارائه‌دهنده اینترنت می‌تواند نام‌ها و نشانی سایت‌های بازدیدشده را ببیند، اطلاعات ورود داخل کانفیگ را کپی کند و هر صفحه‌ای را که HTTPS نباشد بخواند. کانفیگ TLS یا REALITY بخواهید. برای چنین کانفیگی، جعل SNI و تقسیم TLS رد می‌شوند.
 
 این، چارچوب Noise Protocol Framework (noiseprotocol.org) **نیست**. هیچ چیز در کاسپین، در تجزیه‌کننده لینک همراه کد یا در موتور، Noise را پیاده نمی‌کند. واژه "noise" در تنظیمات xray-core برای چیز دیگری به کار می‌رود: افزودن بایت‌های تصادفی به ترافیک برای تغییر شکل آن در شبکه. این مبهم‌سازی است، نه دست‌دهی. آنچه به این ردیف محرمانگی می‌دهد VLESS Encryption است و نام مهم است، چون این دو تضمین‌های متفاوتی می‌دهند.
 
@@ -320,11 +320,9 @@ VLESS به خودی خود رمزنگاری ندارد. پروتکلی بدون 
 
 <div dir="ltr" align="left">
 
-~~~text
-transport/internet/httpupgrade: failed to dial request ...
-  tls: failed to verify certificate: x509: certificate is valid for
-  <the apex>, not <the cdn subdomain>
-~~~
+    transport/internet/httpupgrade: failed to dial request ...
+      tls: failed to verify certificate: x509: certificate is valid for
+      <the apex>, not <the cdn subdomain>
 
 </div>
 
@@ -334,10 +332,8 @@ transport/internet/httpupgrade: failed to dial request ...
 
 <div dir="ltr" align="left">
 
-~~~text
-sni   the name TLS validates the certificate against
-host  the name the server routes the request on, an HTTP header
-~~~
+    sni   the name TLS validates the certificate against
+    host  the name the server routes the request on, an HTTP header
 
 </div>
 
@@ -345,9 +341,7 @@ host  the name the server routes the request on, an HTTP header
 
 <div dir="ltr" align="left">
 
-~~~text
-sni=example.com          host=cdn.example.com
-~~~
+    sni=example.com          host=cdn.example.com
 
 </div>
 
@@ -368,4 +362,4 @@ sni=example.com          host=cdn.example.com
 
 </div>
 
-<!-- English-source-sha256: eefe15ddd656c74e3380f8cd2b4c64d5113ed88a8307be770721a6989f8f3b77 -->
+<!-- English-source-sha256: 5733355af3ab7936493ea5cf33e5354889499939f0d24fbb108c3982a6de291f -->
