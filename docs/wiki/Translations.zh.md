@@ -7,15 +7,13 @@
 <a id="translations"></a>
 # 翻译
 
+[Caspian Wiki](https://github.com/Iman/caspian/wiki/Home.zh)
 
+英语版是 Wiki 全部七种语言的原文版本。英语内容更改时，请更新每个语言版本。
 
-[Caspian维基](https://github.com/Iman/caspian/wiki/Home.zh)
+更新时，请修改所有现有语言中的对应页面。命令、路径、测试名称、测量数据和警告应保持一致。尚未解决的翻译差异应记录下来，不要隐藏。
 
-英语是所有七种维基语言的源版本。当英文内容发生变化时更新各个语言版本。
-
-如需更新，请更改每种可用语言的相应页面。保持命令、路径、测试名称、测量和警告一致。记录未解决的翻译差异而不是隐藏它们。
-
-所有维基主题都有英语、波斯语、俄语、简体中文、阿拉伯语、土耳其语和乌尔都语版本。翻译涵盖英文指南内容，包括警告和上游制作人员名单。自动检查会比较页面覆盖率、代码示例和链接。更新后的翻译仍需要独立的母语人士审核。
+所有 Wiki 主题都有英语、波斯语、俄语、简体中文、阿拉伯语、土耳其语和乌尔都语版本。译文涵盖英文指南的内容，包括警告和上游致谢。自动检查会比较页面覆盖范围、代码示例和链接。更新后的译文仍需由母语人士独立审校。
 
 <div dir="ltr" align="left">
 
@@ -23,11 +21,9 @@
 
 </div>
 
-
-
 <!-- Caspian guide navigation -->
 
-Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
+Caspian 指南：[安装设置与支持的协议](https://github.com/Iman/caspian/wiki/Home.zh) · [用 SNI 欺骗绕过 DPI：设置与限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
 <!-- English-source-sha256: 1b1084a444260779b06b41a118fbdca0a0bd59f51853dbf1af1655f9ef072a20 -->

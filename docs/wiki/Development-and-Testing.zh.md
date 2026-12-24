@@ -7,108 +7,68 @@
 <a id="development-and-testing"></a>
 # 开发与测试
 
+[Caspian Wiki](https://github.com/Iman/caspian/wiki/Home.zh)
 
-
-[Caspian维基](https://github.com/Iman/caspian/wiki/Home.zh)
-
-> 本指南来自现有的自述文件。其测量结果保留其原始日期；此文档移动不会报告新的测试运行。
+> 本指南的内容取自原有的 README。其中的测量结果保留原来的日期。这次移动文档不代表进行了新的测试。
 > [English](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.md) | [فارسی](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.fa.md) | [Русский](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.ru.md) | [中文](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.zh.md)
 
 <a id="running-it"></a>
-## 运行它
+## 运行方法
 
-构建二进制文件并将其交给安装程序。该路径不需要释放，并且
-安装程序将其用于实际安装和试运行：
+构建程序文件，并把它交给安装脚本。这种方法不需要正式发布版本，安装脚本在实际安装和演练时都接受它：
 
-```
-go build -o /tmp/caspian-linux-arm64 ./cmd/caspian
-sha256sum /tmp/caspian-linux-arm64 | sed 's|/tmp/||' > /tmp/SHA256SUMS
+    go build -o /tmp/caspian-linux-arm64 ./cmd/caspian
+    sha256sum /tmp/caspian-linux-arm64 | sed 's|/tmp/||' > /tmp/SHA256SUMS
 
-env CASPIAN_LOCAL_BINARY=/tmp/caspian-linux-arm64 \
-    CASPIAN_LOCAL_CHECKSUMS=/tmp/SHA256SUMS \
-    bash install.sh --dry-run --yes
-```
+    env CASPIAN_LOCAL_BINARY=/tmp/caspian-linux-arm64 \
+        CASPIAN_LOCAL_CHECKSUMS=/tmp/SHA256SUMS \
+        bash install.sh --dry-run --yes
 
-删除`--dry-run`即可真正安装。没有 `CASPIAN_LOCAL_CHECKSUMS` 的
-换句话说，安装程序警告它正在安装未经验证的二进制文件。
-[`docs/INSTALL.md`](https://github.com/Iman/caspian/blob/main/docs/INSTALL.md) 是完整的操作手册。它包括一个假 `uname` 安全带，用于
-在无法安装的机器上行走拒绝。
+去掉 `--dry-run` 即进行实际安装。如果没有设置 `CASPIAN_LOCAL_CHECKSUMS`，安装脚本会明确警告：它正在安装未经校验的程序文件。[`docs/INSTALL.md`](https://github.com/Iman/caspian/blob/main/docs/INSTALL.md) 是完整的操作手册。其中包含一个伪造 `uname` 的测试装置，用于在无法实际安装的机器上逐一检查各种拒绝情况。
 
-该二进制文件有四个子命令：
+该程序有四个子命令：
 
-```
-caspian serve --privileged     root: routes, firewall, access point, engine
-caspian serve --panel          the caspian user: the web panel, nothing privileged
-caspian check                  report what this box looks like; changes nothing
-caspian version
-```
+    caspian serve --privileged     root: routes, firewall, access point, engine
+    caspian serve --panel          the caspian user: the web panel, nothing privileged
+    caspian check                  report what this box looks like; changes nothing
+    caspian version
 
-故意没有应用配置或驱动交换机的子命令。
-CLI 本身是这样说的：“安装程序运行后，一个人所做的一切
-发生在面板中。”
+有意不提供应用配置或操作开关的子命令。命令行工具自己这样说明：“After the installer has run, everything a person does happens in the panel.”（安装脚本运行完成后，用户的所有操作都在面板中进行。）
 
-[`uninstall.sh`](https://github.com/Iman/caspian/blob/main/uninstall.sh) 删除单元、二进制文件和目录并重播
-网络日志，因此盒子保持被发现时的样子。在依赖它之前，请先阅读 [缺陷D5](https://github.com/Iman/caspian/wiki/Troubleshooting.zh)。
+[`uninstall.sh`](https://github.com/Iman/caspian/blob/main/uninstall.sh) 删除服务单元、程序文件和目录，并按网络更改日志执行撤销操作，使机器恢复原状。在依赖它之前，请阅读[缺陷 D5](https://github.com/Iman/caspian/wiki/Troubleshooting.zh)。
 
-如果其他进程占用了隧道测试端口，监听器会使用新的回环端口重试启动。启动最多尝试五次。其他启动错误会立即导致测试失败。[回归测试](https://github.com/Iman/caspian/blob/main/test/tunnel/ports_test.go)涵盖客户端和服务端的端口冲突、恢复后的流量、尝试次数上限、其他错误，以及 Windows 端口绑定错误识别。
+如果另一个进程占用了隧道测试端口，监听程序会换一个新的回环端口重试。启动最多尝试五次。其他启动错误立即失败。[回归测试](https://github.com/Iman/caspian/blob/main/test/tunnel/ports_test.go)覆盖客户端和服务端的端口冲突、恢复后的流量传输、重试次数上限、其他错误，以及对 Windows 绑定错误的识别。
 
 使用 `go test -count=1 -race ./test/tunnel` 运行测试。
 
 <a id="the-rules-this-project-holds-itself-to"></a>
-## 该项目遵守的规则
+## 本项目对自己的要求
 
-这些都不是愿望。每一种都有一种机制，并且该机制被命名。
+这些不是愿景。每一条都有对应的执行机制，并指明该机制。
 
-**如果没有从真实流量中捕获的退出 IP，任何东西都不能称为工作。**
-[`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md)，第 6 节。连接不是结果。硬件
-当未捕获任何退出 IP 并且退出 1 时，线束等级为 UNPROVEN，而不是 PASS。
+**没有从真实流量中记录到出口 IP，就不称任何功能为“可用”。** 见 [`docs/2026-08-29-design.md`](https://github.com/Iman/caspian/blob/main/docs/2026-08-29-design.md) 第 6 节。连接成功不算结果。如果没有记录到出口 IP，硬件测试装置评定为 UNPROVEN（未证实）而不是 PASS（通过），并以状态码 1 退出。
 
-**自信的错误句子比没有句子更糟糕。**被告知的读者
-某些事情处理正确就得出结论，没有什么需要检查的。所以一个
-修正留下的是测试而不是更好的句子。
-`TestNothingInTheApplianceWatchesTheUplink` 存在，因为两个文档一次
-声称该盒子会监视其上行链路并在移动时重新加载防火墙。
+**一句自信的错话比不说更糟。** 读者被告知某事处理正确，就会认为没有什么需要检查。因此，纠正错误后要留下一个测试，而不只是改出一个更好的句子。`TestNothingInTheApplianceWatchesTheUplink` 之所以存在，是因为曾有两份文档声称设备会监视上网接口，并在其变化时重新加载防火墙。
 
-**已启动的进程并不能证明它有效。** 热点接口是
-在任何东西绑定到内核之前从内核读回，并且访问点是
-在服务报告自身运行之前回读。添加了两个读回
-在一次测量事件之后，每个命令都返回成功。
+**进程已启动，并不能证明它工作正常。** 在任何程序绑定到热点接口之前，先从内核读回其状态；在服务报告自己正在运行之前，先读回接入点状态。这两项读回是在一次实测事件之后加入的：当时每条命令都返回了成功。
 
-**每个场景都被观察到失败。** `TestEveryScenarioCanFail` 注入
-将每个行为命名为缺陷，并要求其变为红色。无人能及的测试
-所见失败是绿灯没有连接。
+**每个场景都确认过能够失败。** `TestEveryScenarioCanFail` 向每项行为注入一个指名的缺陷，并要求场景变红（失败）。从没有人见过它失败的测试，就像一盏什么都没接的绿灯。
 
-**夹具的出处位于其文件名中。** `capture-pi5-` 是字节
-目标上真实命令的输出，`scenario-` 是一台无人拥有的机器
-测得，`golden-`是该项目自己的输出。测试阅读a
-`capture-pi5-` 文件对目标做出了声明。读取 `scenario-` 的测试
-文件没有。
+**测试数据的来源写在文件名中。** `capture-pi5-` 是目标机器上真实命令的字节输出，`scenario-` 表示没有人实测过的机器，`golden-` 是本项目自己的输出。读取 `capture-pi5-` 文件的测试是对目标机器作出断言。读取 `scenario-` 文件的测试则不是。
 
-**提交中的凭证是永久的。** `test/goldenscan` 扫描每个
-注册哨兵和凭证形状的承诺固定装置，并且它
-检查文件名和文件体。有人看到它捕捉了一个种植的
-它知道的每个类别的秘密。
+**提交中的凭据会永久存在。** `test/goldenscan` 扫描每个已提交的测试数据文件，查找登记过的哨兵值和形似凭据的内容，并同时检查文件名和文件内容。对于它所识别的每一类秘密，都确认过它能抓到事先埋入的样本。
 
-**覆盖楼层是一个棘轮。** [`scripts/gate.sh`](https://github.com/Iman/caspian/blob/main/scripts/gate.sh) 中的每个数字是什么
-在引入它的工作之后测量的包，而不是目标某人
-希望。没有行的包不是门控的，没有行意味着
-“尚未达成一致”而不是“涵盖此一揽子计划”。
+**覆盖率下限只升不降。** [`scripts/gate.sh`](https://github.com/Iman/caspian/blob/main/scripts/gate.sh) 中的每个数字，都是某个软件包在引入该项的工作完成后实测得到的值，而不是某人期望的目标。没有对应行的软件包不设门槛；没有这一行表示“尚未商定下限”，而不是“该软件包已被覆盖”。
 
-**特权方不信任调用者发送的任何内容。**每个字段
-请求会根据该机器自身检测到的内容进行检查。拒绝是一个
-来自闭集的错误代码，从来不是一个句子，也从来不是调用者的值
-已发送。
+**特权一侧不信任调用方发来的任何内容。** 每个请求的每个字段都与本机自行检测到的信息核对。拒绝结果是封闭集合中的故障代码，从不是一句话，也从不包含调用方发来的值。
 
-**该盒子会向互联网询问您未要求的任何信息。** 没有遥测，没有回拨，没有崩溃
-上传，没有网络字体，没有地理数据文件，并且在任何默认情况下都没有 Google 解析器。
+**运行 Caspian 的设备不会向互联网请求任何您没有要求的内容。** 没有遥测，不向外回传信息，不上传崩溃报告，不使用网络字体，不下载地理数据文件，任何默认设置中都没有 Google 解析器。
 
-
-
-[Architecture](https://github.com/Iman/caspian/wiki/Architecture.zh) | [Panel-and-Configuration](https://github.com/Iman/caspian/wiki/Panel-and-Configuration.zh) | [Troubleshooting](https://github.com/Iman/caspian/wiki/Troubleshooting.zh)
+[架构](https://github.com/Iman/caspian/wiki/Architecture.zh) | [面板与配置](https://github.com/Iman/caspian/wiki/Panel-and-Configuration.zh) | [故障排查](https://github.com/Iman/caspian/wiki/Troubleshooting.zh)
 
 <!-- Caspian guide navigation -->
 
-Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
+Caspian 指南：[安装设置与支持的协议](https://github.com/Iman/caspian/wiki/Home.zh) · [用 SNI 欺骗绕过 DPI：设置与限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
 <!-- English-source-sha256: d62d998eec33b27840ada6481069b381c06ac5bc739a8302523d58278f5885c9 -->

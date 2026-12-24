@@ -5,120 +5,84 @@
 </div>
 
 <a id="licence-and-credits"></a>
-# 许可证和学分
+# 许可证与致谢
 
+[Caspian Wiki](https://github.com/Iman/caspian/wiki/Home.zh)
 
-
-[Caspian维基](https://github.com/Iman/caspian/wiki/Home.zh)
-
-> 本指南来自现有的自述文件。其测量结果保留其原始日期；此文档移动不会报告新的测试运行。
+> 本指南的内容取自原有的 README。其中的测量结果保留原来的日期。这次移动文档不代表进行了新的测试。
 > [English](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.md) | [فارسی](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.fa.md) | [Русский](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.ru.md) | [中文](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.zh.md)
 
 <a id="licence"></a>
 ## 许可证
 
-AGPL-3.0-or-later，第 7 条下有三个附加条款。所有三个条款均属于
-第 7 条允许且不限制您可以使用该软件执行的操作：
-保留版权声明、归属权以及对
-任何用户界面中的 Caspian 项目；如果您将您的版本标记为已更改
-修改它；并且不要使用作者或项目的名称进行宣传，
-其中包括以这些名义募集捐款、赞助或赠款。的
-全文在 [`LICENSE`](https://github.com/Iman/caspian/blob/main/LICENSE) 中，术语在 [`NOTICE`](https://github.com/Iman/caspian/blob/main/NOTICE) 中。
+本程序采用 AGPL-3.0-or-later 许可证，并依据第 7 条附加三项条款。这三项均属于第 7 条允许的类型，且均不限制您可以对本软件进行的操作：在任何用户界面中保留版权声明、本署名以及对 Caspian 项目的可见引用；如果您修改了本软件，须将您的版本标明为已修改；不得使用作者或项目的名称进行宣传，包括以这些名称募集捐款、赞助或资助。许可证全文见 [`LICENSE`](https://github.com/Iman/caspian/blob/main/LICENSE)，附加条款见 [`NOTICE`](https://github.com/Iman/caspian/blob/main/NOTICE)。
 
-第三个术语限制了 NAMES 的使用，仅此而已。您仍然可以自由地
-根据 AGPL 运行、研究、修改和重新分发软件，以供任何人使用
-目的包括商业目的。你不可以做的就是筹集资金
-作者姓名。
+第三项条款只限制名称的使用，不限制其他任何事项。您仍可依据 AGPL 自由运行、研究、修改和再分发本软件，用于任何目的，包括商业目的。您不得做的是以作者的名义募集资金。
 
-选择 AGPL 而不是 GPL，是因为本程序通常作为供他人连接的服务运行，第 13 条弥补了普通 GPL 留下的缺口。不能使用宽松许可证，因为二进制文件静态链接了 GPL-3.0 代码：`github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`、`github.com/sagernet/sing-quic` 和 `github.com/anytls/sing-anytls`。因此组合作品必须采用 GPL 系列条款，不能使用 MIT 或 Apache-2.0。新的方式和格式包含在 v0.3.0 中。
+之所以采用 AGPL 而不是 GPL，是因为本程序通常作为供他人连接的服务运行，AGPL 第 13 条填补了普通 GPL 留下的缺口。之所以不采用宽松许可证，是因为程序文件静态链接了 GPL 第 3 版代码：`github.com/enfein/mieru`、`github.com/metacubex/mihomo`、`github.com/sagernet/sing`、`github.com/sagernet/sing-quic` 和 `github.com/anytls/sing-anytls`。因此，组合作品必须按 GPL 系列条款发布，不能采用 MIT 或 Apache-2.0。这些新的连接方式和配置格式包含在 v0.3.0 中。
 
 <a id="built-on"></a>
-## 建立在
+## 基于的项目
 
-Caspian 是围绕其他人的工作编写的少量代码。发动机是
-xray-core，共享链接解析器是 XTLS 的。两个项目都不认可这一点
-一；他们受到赞扬是因为这项工作是他们的。
+Caspian 是围绕他人成果编写的少量代码。引擎是 xray-core，分享链接解析器来自 XTLS。这两个项目都没有为本项目背书。这里向它们致谢，是因为相关成果属于它们。
 
-| 项目 | 许可证 | 它在这里做什么 |
+| 项目 | 许可证 | 在本程序中的用途 |
 |---|---|---|
-| [xray-core](https://github.com/xtls/xray-core) | MPL-2.0 | 代理引擎在进程内链接而不是作为单独的程序运行 |
-| [libXray](https://github.com/XTLS/libXray) | MIT | 共享链接解析器，以 `third_party/libxray-share/` 名义出售 |
-| [REALITY](https://github.com/xtls/reality) | MPL-2.0 | TLS迷彩运输机 |
-| [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | TLS 指纹模仿 |
-| [quic-go](https://github.com/apernet/quic-go) | MIT | QUIC 堆栈 Hysteria2 运行于 |
-| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5、Hysteria 1 和 AnyTLS，以及本项目采用 copyleft 的原因 |
+| [xray-core](https://github.com/xtls/xray-core) | MPL-2.0 | 代理引擎，链接在同一进程中，不作为单独程序运行 |
+| [libXray](https://github.com/XTLS/libXray) | MIT | 分享链接解析器，源码收录在 `third_party/libxray-share/` 下 |
+| [REALITY](https://github.com/xtls/reality) | MPL-2.0 | TLS 伪装传输 |
+| [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | TLS 指纹模拟 |
+| [quic-go](https://github.com/apernet/quic-go) | MIT | Hysteria2 所用的 QUIC 协议栈 |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5、Hysteria 1 和 AnyTLS，也是本项目采用 copyleft 许可证的原因 |
 | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
 | [wireguard-go](https://github.com/WireGuard/wireguard-go) | MIT | WireGuard |
-| [Go](https://go.dev/) | BSD-3-Clause | 程序内的 Go 运行时和标准库 |
+| [Go](https://go.dev/) | BSD-3-Clause | 程序内部的 Go 运行时和标准库 |
 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | TUIC 所用的 QUIC 协议栈 |
 | [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
 | [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
 | [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) | GPL-3.0-or-later | ShadowTLS |
 | [vaydns](https://github.com/net2share/vaydns) | CC0-1.0 | DNS (dnstt, VayDNS) |
 | [kcp-go](https://github.com/xtaci/kcp-go), [smux](https://github.com/xtaci/smux) | MIT | DNS (dnstt, VayDNS) |
-| [juicity](https://github.com/juicity/juicity) v0.5.0, Copyright (c) 2023 juicity | AGPL-3.0 | Juicity |
-| [daeuniverse/outbound](https://github.com/daeuniverse/outbound) c607702d1c85, Copyright (c) 2022-2024 daeuniverse Organization | AGPL-3.0 | Juicity |
-| [netlink](https://github.com/vishvananda/netlink) | Apache-2.0 | 接口、地址和路线 |
-| [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | DNS 消息处理 |
+| [juicity](https://github.com/juicity/juicity) v0.5.0，Copyright (c) 2023 juicity | AGPL-3.0 | Juicity |
+| [daeuniverse/outbound](https://github.com/daeuniverse/outbound) c607702d1c85，Copyright (c) 2022-2024 daeuniverse Organization | AGPL-3.0 | Juicity |
+| [netlink](https://github.com/vishvananda/netlink) | Apache-2.0 | 网络接口、地址和路由 |
+| [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | DNS 报文处理 |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | WebSocket 传输 |
-| [Wintun](https://www.wintun.net/) | Wintun 预构建二进制文件许可证 | Windows 上签名的 `wintun.dll` 隧道驱动程序 |
-| [.NET 运行时和 Windows 窗体](https://github.com/dotnet/runtime) | MIT；部分文件适用 .NET Library License | 独立的 Windows 帮助程序和托盘应用程序运行时 |
-| `System.ServiceProcess.ServiceController` | MIT | 来自 `CaspianControl.exe` 的 Windows 服务控制 |
+| [Wintun](https://www.wintun.net/) | Wintun Prebuilt Binaries License | Windows 上经过签名的 `wintun.dll` 隧道驱动 |
+| [.NET 运行时和 Windows Forms](https://github.com/dotnet/runtime) | MIT；部分文件适用 .NET Library License | 独立部署的 Windows 辅助程序和托盘应用的运行时 |
+| `System.ServiceProcess.ServiceController` | MIT | `CaspianControl.exe` 中的 Windows 服务控制 |
 
-Windows 安装包括 `wintun.dll`。 SNI 版本还包括 Windows x64 上的 WinDivert。
-Caspian 分发官方签名的 Wintun 0.14.1 二进制文件，未进行任何更改。
-其许可证位于
-[`third_party/wintun/PREBUILT-BINARIES-LICENSE.txt`](https://github.com/Iman/caspian/blob/main/third_party/wintun/PREBUILT-BINARIES-LICENSE.txt) 并复制到
-安装期间的 `C:\Program Files\Caspian\WINTUN-LICENSE.txt`。
+Windows 安装包中包含 `wintun.dll`。在 Windows x64 上，SNI 构建还包含 WinDivert。Caspian 分发官方签名的 Wintun 0.14.1 二进制文件，未作任何修改。其许可证位于 [`third_party/wintun/PREBUILT-BINARIES-LICENSE.txt`](https://github.com/Iman/caspian/blob/main/third_party/wintun/PREBUILT-BINARIES-LICENSE.txt)，安装时会复制到 `C:\Program Files\Caspian\WINTUN-LICENSE.txt`。
 
-`caspian-tethering.exe` 和 `CaspianControl.exe` 是独立的 .NET
-程序。它们的 .NET 组件位于可执行文件内，而不是旁边
-它们作为额外的 DLL。 .NET 许可证和声明位于 `third_party/dotnet/` 中。
-Mobile Hotspot 辅助程序 `caspian-tethering.exe` 随 Caspian 一起安装，其中包含来自 Windows SDK 投影的 `Microsoft.Windows.SDK.NET.dll` 和 `WinRT.Runtime.dll`。Microsoft 对这些文件的条款允许将它们作为程序的一部分再分发。
+`caspian-tethering.exe` 和 `CaspianControl.exe` 是独立部署的 .NET 程序。它们的 .NET 组件包含在可执行文件内部，而不是作为额外的 DLL 放在旁边。.NET 的许可证和声明位于 `third_party/dotnet/`。移动热点辅助程序 `caspian-tethering.exe` 随 Caspian 一起安装，其中包含来自 Windows SDK 投影的 `Microsoft.Windows.SDK.NET.dll` 和 `WinRT.Runtime.dll`。Microsoft 针对这些文件的条款允许将其作为程序的一部分再分发。
 
-还需要
+运行本程序的机器上还需要 `hostapd`、`dnsmasq`、`nftables`、`iw` 和 `iproute2`。它们作为单独的程序运行，并未链接进本程序，因此它们的许可证不影响本程序的许可证；但没有它们，Caspian 无法工作。
 
-`hostapd`, `dnsmasq`, `nftables`, `iw`
-
-和
-
-`iproute2`
-
-于
-机。这些程序作为单独的程序运行而不是链接在一起，因此它们的
-许可证不会影响这一点，但如果没有许可证，该设备就一无是处。
-
-[`NOTICE`](https://github.com/Iman/caspian/blob/main/NOTICE) 携带完整记录：二进制文件中的每个模块、许可证读取
-来自其自己的许可证文件和兼容性推理。
-
-
+[`NOTICE`](https://github.com/Iman/caspian/blob/main/NOTICE) 载有完整记录：程序文件中的每个模块、从各模块自身许可证文件中读出的许可证，以及兼容性分析。
 
 <!-- SNI upstream credits -->
 
-SNI 欺骗来源：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-Spoofing) (GPL-3.0)，以及 Windows x64 上的 WinDivert (LGPL-3.0)。
-[第三方许可证、源版本和积分](https://github.com/Iman/caspian/blob/main/docs/THIRD-PARTY.md)。
+SNI 欺骗致谢：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-Spoofing)（GPL-3.0），在 Windows x64 上另使用 WinDivert（LGPL-3.0）。
+[第三方许可证、源码版本和致谢](https://github.com/Iman/caspian/blob/main/docs/THIRD-PARTY.md)。
 
 <a id="sni-idea-acknowledgements"></a>
-## SNI 想法致谢
+## SNI 构想致谢
 
-Caspian 还感谢这些项目的作者和贡献者的想法和实施比较，这些想法和实施比较为其 SNI 工作提供了信息。
-他们的代码和可执行文件没有捆绑在一起。
+以下项目为 Caspian 的 SNI 功能提供了构想和实现对比参考，Caspian 在此向其作者和贡献者致谢。Caspian 不捆绑它们的代码和可执行文件。
 
-- [selfishblackberry177/sni-spoof](https://github.com/selfishblackberry177/sni-spoof)：去SNI转发对比。
-- [therealaleph/sni-spoofing-rust](https://github.com/therealaleph/sni-spoofing-rust)：Rust SNI 实现和功能比较。
-- [bol-van/zapret](https://github.com/bol-van/zapret)：DPI规避策略和诊断。
-- [ValdikSS/GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI)：DPI规避策略。
-- [Floxu1/UAC-SNI-Spoofer-Android](https://github.com/Floxu1/UAC-SNI-Spoofer-Android)：Android SNI集成思路。
+- [selfishblackberry177/sni-spoof](https://github.com/selfishblackberry177/sni-spoof)：Go 语言 SNI 转发实现对比。
+- [therealaleph/sni-spoofing-rust](https://github.com/therealaleph/sni-spoofing-rust)：Rust 语言 SNI 实现和功能对比。
+- [bol-van/zapret](https://github.com/bol-van/zapret)：DPI 绕过策略和诊断。
+- [ValdikSS/GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI)：DPI 绕过策略。
+- [Floxu1/UAC-SNI-Spoofer-Android](https://github.com/Floxu1/UAC-SNI-Spoofer-Android)：Android 上的 SNI 集成构想。
 
-改编后的代码保留其上游许可和通知。
-想法确认并不授予复制代码的许可或暗示认可。
-请参阅 [第三方信用](https://github.com/Iman/caspian/wiki/Third-Party-Credits.zh) 了解已审查的版本、许可证和使用范围。
+经改编的代码保留其上游许可证和声明。构想致谢并不授予复制代码的许可，也不表示对方认可。已审阅的版本、许可证和使用范围见[第三方致谢](https://github.com/Iman/caspian/wiki/Third-Party-Credits.zh)。
 
 <!-- Caspian guide navigation -->
 
-Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
+Caspian 指南：[安装设置与支持的协议](https://github.com/Iman/caspian/wiki/Home.zh) · [用 SNI 欺骗绕过 DPI：设置与限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
-[WinDivert，巴兹尔 (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2)：Windows x64、LGPL-3.0。
+[WinDivert, Basil (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2)：Windows x64，LGPL-3.0。
 
 
 <!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->

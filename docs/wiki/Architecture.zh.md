@@ -5,25 +5,20 @@
 </div>
 
 <a id="architecture-and-data-flow"></a>
-# 架构和数据流
+# 架构与数据流
 
+[Caspian Wiki](https://github.com/Iman/caspian/wiki/Home.zh)
 
-
-[Caspian维基](https://github.com/Iman/caspian/wiki/Home.zh)
-
-> 本指南来自现有的自述文件。其测量结果保留其原始日期；此文档移动不会报告新的测试运行。
+> 本指南的内容取自原有的 README。其中的测量结果保留原来的日期。这次移动文档不代表进行了新的测试。
 > [English](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.md) | [فارسی](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.fa.md) | [Русский](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.ru.md) | [中文](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.zh.md)
 
 <a id="architecture"></a>
-## 建筑
+## 架构
 
 <a id="two-processes-one-binary"></a>
-### 两个进程，一个二进制文件
+### 两个进程，一个程序文件
 
-一个二进制文件以两种角色运行，由子命令选择。分裂的存在使得
-解析用户输入并提供 HTTP 服务的部分的故障不是
-持有根的部分。 [`docs/LAYOUT.md`](https://github.com/Iman/caspian/blob/main/docs/LAYOUT.md)，“两个进程，一个二进制”，是
-它的固定声明。
+同一个程序文件以两种角色运行，由子命令选择。这样划分，是为了让解析用户输入、提供 HTTP 服务的部分出现故障时，不会波及持有 root 权限的部分。[`docs/LAYOUT.md`](https://github.com/Iman/caspian/blob/main/docs/LAYOUT.md) 的 “Two processes, one binary” 一节对此有固定的说明。
 
 ```mermaid
 flowchart LR
@@ -57,52 +52,35 @@ flowchart LR
     SVC --> ENG2
 ```
 
-[`cmd/caspian/main.go`](https://github.com/Iman/caspian/blob/main/cmd/caspian/main.go) 在其自己的使用文本中打印两个角色：
+[`cmd/caspian/main.go`](https://github.com/Iman/caspian/blob/main/cmd/caspian/main.go) 在它自己的用法说明中列出这两种角色：
 
-```
-caspian serve --privileged     root: routes, firewall, access point, engine
-caspian serve --panel          the caspian user: the web panel, nothing privileged
-```
+    caspian serve --privileged     root: routes, firewall, access point, engine
+    caspian serve --panel          the caspian user: the web panel, nothing privileged
 
 <a id="the-socket-and-why-the-vocabulary-is-closed"></a>
-### 套接字，以及为什么词汇被关闭
+### 套接字，以及指令集合为什么是封闭的
 
-[`internal/panel/priv.go`](https://github.com/Iman/caspian/blob/main/internal/panel/priv.go) 陈述了整个分割存在的规则：“A
-从客户端获取路径和参数列表的特权助手不是
-边界；这是一种以 root 身份运行任何东西的方法。”分号是他们的。的
-句子被准确地引用，因为规则的释义并不是规则。
+[`internal/panel/priv.go`](https://github.com/Iman/caspian/blob/main/internal/panel/priv.go) 写明了整个划分所依据的规则：“A privileged helper that takes a path and an argument list from its client is not a boundary; it is a way to run anything as root.”（接受客户端传来的路径和参数列表的特权辅助程序不构成边界；它只是一种以 root 身份运行任何东西的途径。）其中的分号是原文的。这句话照原样引用，因为对规则的转述并不是规则本身。
 
-所以面板无法表达“运行这个”。它只能命名八个动作之一，
-特权方决定每一项的含义。 `panel.Actions`就是那个
-闭集，如果方法是 `TestActionVocabularyMatchesTheInterface` 失败
-添加到列表中没有名称的界面。
+因此，面板无法表达“运行这个”。它只能指定八种操作之一，每种操作的含义由特权一侧决定。`panel.Actions` 就是这个封闭集合。如果接口增加了某个方法而列表中没有对应的名称，`TestActionVocabularyMatchesTheInterface` 会失败。
 
-| 行动 | 特权方做什么 | 换机器了 |
+| 操作 | 特权一侧执行的内容 | 是否改变机器 |
 |---|---|---|
-| `detect` | 报告接口、无线电限制和所选子网 | 不 |
-| `status` | 报告引擎阶段、热点以及流量是否被切断 | 不 |
-| `start` | 打开隧道和热点 | 是的 |
-| `stop` | 把它们拿下来并重播拆解日志 | 是的 |
-| `recover` | 停止，重播日志，然后从同一请求重新开始 | 是的 |
-| `engine-log` | 返回引擎最近的行，已经编辑过 | 不 |
-| `cut` | 丢弃转发的客户端流量并保持其他一切运行 | 是的 |
-| `restore` | 将转发的客户端流量放回 | 是的 |
+| `detect` | 报告网络接口、无线模块的限制和选定的子网 | 否 |
+| `status` | 报告引擎阶段、热点状态，以及流量是否被切断 | 否 |
+| `start` | 启动隧道和热点 | 是 |
+| `stop` | 关闭二者，并按更改日志执行撤销操作 | 是 |
+| `recover` | 停止，按日志执行撤销，然后用同一请求重新启动 | 是 |
+| `engine-log` | 返回引擎最近的日志行（已隐去敏感内容） | 否 |
+| `cut` | 丢弃转发的客户端流量，其他功能保持运行 | 是 |
+| `restore` | 恢复转发的客户端流量 | 是 |
 
-一个请求，一个响应，一个连接。消息是 4 字节的大端字节序
-length 后跟 JSON 的那么多字节。检查长度
-`maxFrameBytes` 在分配或解析任何内容之前，因此消息过大
-花费四个字节和拒绝。未知的 JSON 字段被拒绝而不是
-被忽略。每个请求都会检查 `protocolVersion`。所以一个面板
-释放与另一个特权服务的对话会被命名为拒绝，
-而不是默默地解码为零值的字段。
+一个请求、一个响应、一个连接。一条消息由 4 字节大端序长度和相应字节数的 JSON 组成。在分配内存或解析之前，先将长度与 `maxFrameBytes` 比较，因此超大消息的代价只是读取四个字节并拒绝。未知的 JSON 字段会被拒绝，而不是忽略。每个请求都检查 `protocolVersion`。因此，当某一版本的面板与另一版本的特权服务通信时，会得到一个指明原因的拒绝，而不是某个字段被悄悄解码为零值。
 
-除了一个词之外，故障路径上没有任何内容交叉回来：来自的 `panel.Fault`
-一个封闭集，或来自第二个封闭集的 `privsvc.Refusal`。发动机自己的
-错误文本嵌入了用户的密钥材料，因此以特权身份登录
-侧并掉落。响应中没有可以传输的字段。
+在失败路径上，返回的内容只有一个词：来自一个封闭集合的 `panel.Fault`，或来自另一个封闭集合的 `privsvc.Refusal`。引擎自身的错误文本包含用户的密钥内容，因此只在特权一侧记录日志，然后丢弃。响应中没有任何字段可以携带它。
 
 <a id="who-owns-which-package"></a>
-### 谁拥有哪个包
+### 各软件包的职责
 
 ```mermaid
 flowchart TB
@@ -126,18 +104,12 @@ flowchart TB
     XCFG --> ENGINE
 ```
 
-`internal/privsvc` 用 `internal/link` 重新解析 `StartRequest.ConfigJSON`
-而不是相信小组已经做到了。它还会检查互联网
-针对本机自身默认路由的接口，热点接口
-针对本机自带的`iw list`输出，以及通道针对什么
-无线电报告可用。
+`internal/privsvc` 用 `internal/link` 重新解析 `StartRequest.ConfigJSON`，而不是相信面板已经解析过。它还把上网接口与本机自己的默认路由核对，把热点接口与本机自己的 `iw list` 输出核对，把信道与无线模块报告的可用信道核对。
 
 <a id="where-state-lives-and-who-writes-it"></a>
-### 状态存在于何处以及由谁编写
+### 状态保存在哪里，由谁写入
 
-两个作家，两个文件，没有共享文件。两个进程都不写对方的，所以
-没有锁定，也没有丢失更新来防止。 [`docs/LAYOUT.md`](https://github.com/Iman/caspian/blob/main/docs/LAYOUT.md)，“谁
-写了什么”，记录了决定和它推翻的早期草案。
+两个写入者，两个文件，没有共用文件。任何一个进程都不写另一个进程的文件，因此不需要锁，也不存在更新丢失的问题。[`docs/LAYOUT.md`](https://github.com/Iman/caspian/blob/main/docs/LAYOUT.md) 的 “Who writes what” 一节记录了这一决定，以及它所推翻的早期草案。
 
 ```mermaid
 flowchart TB
@@ -158,24 +130,17 @@ flowchart TB
     end
 ```
 
-特权端根本不读取任何状态文件。它所需要的一切都到达了
-启动请求。 `TestPrivsvcReadsNoStateFile` 扫描该包自己的源
-如果它读到一个评论则不会提供的内容，则会失败。
+特权一侧完全不读取状态文件。它需要的一切都包含在启动请求中。`TestPrivsvcReadsNoStateFile` 扫描该软件包自身的源代码，一旦发现读取状态文件就会失败。仅靠一条注释做不到这一点。
 
-路径、模式和所有者的完整表位于 [`docs/LAYOUT.md`](https://github.com/Iman/caspian/blob/main/docs/LAYOUT.md) 中。这些端口是
-也已修复：热点上的客户端 DNS 为 53，环回上为 5354
-引擎的 DNS 侦听器，面板为 8088，环回为 10808
-诊断 SOCKS 入站。
+路径、权限和属主的完整表格见 [`docs/LAYOUT.md`](https://github.com/Iman/caspian/blob/main/docs/LAYOUT.md)。端口也固定在那里：热点上的客户端 DNS 用 53，回环地址上引擎的 DNS 监听用 5354，面板用 8088，回环地址上用于诊断的 SOCKS 入站用 10808。
 
 <a id="how-data-flows"></a>
 ## 数据如何流动
 
 <a id="a-pasted-share-link-becomes-a-running-tunnel"></a>
-### 粘贴的共享链接成为运行隧道
+### 粘贴的分享链接如何变成运行中的隧道
 
-[`internal/panel/handlers.go`](https://github.com/Iman/caspian/blob/main/internal/panel/handlers.go) 中的 `startNow` 记录了订单，订单为
-是什么区分了这三个配置失败。机器上没有任何东西被触及
-直到状态 1 和状态 2 都通过。
+[`internal/panel/handlers.go`](https://github.com/Iman/caspian/blob/main/internal/panel/handlers.go) 中的 `startNow` 记录了执行顺序，正是这一顺序区分了三种配置故障。在状态 1 和状态 2 都通过之前，不会改动机器上的任何东西。
 
 ```mermaid
 sequenceDiagram
@@ -211,22 +176,13 @@ sequenceDiagram
     PS-->>PA: nil, or one panel.Fault
 ```
 
-该序列中的三个细节是承重的。
+该流程中有三个细节至关重要。
 
-由于不同的原因，引擎文件被两次组成。 `internal/link`
-产生出站，仅此而已。 `internal/xcfg` 生产一切
-周围：客户端流量到达的 TUN 入站、环回 SOCKS
-诊断和临时 macOS 系统代理、本地 DNS 使用的入站
-监听器、解析器策略和路由规则。
-这些都不是从调用者发送的任何内容中获取的。
+引擎配置文件分两部分组装，原因各不相同。`internal/link` 只生成出站部分。`internal/xcfg` 生成它周围的所有内容：接收客户端流量的 TUN 入站、用于诊断和临时 macOS 系统代理的回环 SOCKS 入站、本地 DNS 监听、解析器策略和路由规则。这些内容都不取自调用方发送的任何数据。
 
-中途失败的开始就完全失败了。杂志已经
-保存每个更改的倒数，在更改到达之前写入磁盘
-内核。启动失败后，机器将保持被发现时的状态。
+启动过程中途失败时，会完全撤销。更改日志中已经有每一项更改的撤销操作，它在更改到达内核之前就已写入磁盘。启动失败后，机器保持启动前的原状。
 
-不应答的服务器并不是一个半应用的盒子。每一次改变都成功了
-防火墙生效，转发的客户端流量被阻止，因为
-隧道什么也没有承载。所以报了故障，什么也没拆。
+服务器没有响应，并不表示设备只完成了一半配置。每项更改都已成功，防火墙已经生效，由于隧道不传输任何数据，转发的客户端流量处于阻断状态。因此只报告故障，不撤销任何内容。
 
 <a id="the-network-path-of-a-client-packet"></a>
 ### 客户端数据包的网络路径
@@ -248,20 +204,14 @@ flowchart TB
     UP --> SRV["Your server"]
 ```
 
-泄漏块仅命名热点和上行链路。它无法停止工作
-当隧道走的时候，因为它没有提到隧道。每条规则都表明
-允许客户端流量确实命名了隧道，因此这些规则停止匹配并且
-政策放弃了一切。
+防泄漏阻断规则只指明热点接口和上网接口。它不会因隧道消失而失效，因为它不提隧道。所有放行客户端流量的规则都指明隧道，因此隧道消失后这些规则不再匹配，默认策略丢弃全部流量。
 
-每个接口都按名称匹配，而不是按索引匹配。当以下情况时，索引被解析：
-规则集加载，因此按索引命名隧道的规则集无法加载
-隧道已经塌陷，这正是它必须生效的时候。
+所有接口都按名称匹配，从不按索引匹配。索引在规则集加载时解析，因此按索引指定隧道的规则集在隧道未启动时无法加载，而那正是它必须生效的时候。
 
-后路由链故意为空。上行链路的伪装是
-一条线就能悄悄地将设备变成普通路由器。
+postrouting 链有意留空。向上网接口做 masquerade（地址伪装），这一行规则就足以在无提示的情况下把 Caspian 变成一台普通路由器。
 
 <a id="what-the-tunnel-disappearing-does-to-that-path"></a>
-### 隧道消失对该路径有何影响
+### 隧道消失后这条路径会怎样
 
 ```mermaid
 flowchart TB
@@ -275,19 +225,12 @@ flowchart TB
     NOWHERE --> SAFE
 ```
 
-哪个分支发生还没有确定。 [`internal/netcfg/testdata/PROVENANCE.md`](https://github.com/Iman/caspian/blob/main/internal/netcfg/testdata/PROVENANCE.md)
-记录了 2026 年 8 月 30 日对目标的观察结果：`xray0` 出现在
-服务关闭后的 NetworkManager 设备列表，如下
-`connected (externally)`。这里没有确定原因，而且引擎也没有
-这个项目的代码。两个分支都不会泄漏，也不依赖于知道哪个分支
-有一种情况发生了。这就是为什么该块被写入仅命名热点和
-上行链路。
+实际走哪一个分支尚无定论。[`internal/netcfg/testdata/PROVENANCE.md`](https://github.com/Iman/caspian/blob/main/internal/netcfg/testdata/PROVENANCE.md) 记录了 2026 年 8 月 30 日在目标机器上的一次观察：在服务关闭的情况下，`xray0` 仍出现在 NetworkManager 的设备列表中，状态为 `connected (externally)`。本项目没有查明原因，而且引擎并非本项目的代码。两个分支都不会泄漏，也都不依赖于知道实际走哪一个。这就是阻断规则只指明热点接口和上网接口的原因。
 
 <a id="the-dns-path-which-is-not-the-traffic-path"></a>
-### DNS 路径，不是流量路径
+### DNS 路径，它与流量路径不同
 
-这是人们容易犯错的部分。客户端的 DNS 问题不仅仅是
-允许的。它被采取了。
+这是人们容易弄错的地方。客户端的 DNS 查询不只是被放行，而是被接管。
 
 ```mermaid
 flowchart TB
@@ -302,39 +245,19 @@ flowchart TB
     OB --> EXIT["the resolver chain, reached from the far end of the tunnel"]
 ```
 
-该链的四个属性，每个属性都有承载它的东西。
+这条链路有四个特性，每个特性都有保证它的手段。
 
-重定向重写了目的地，因此具有硬编码解析器的设备
-在这里得到答复，而不是被允许到达它被告知的地方
-使用。场景：“客户端无法找到自己选择的解析器”。
+重定向会改写目的地址，因此写死了解析器地址的设备由这里应答，而不能连到它指定的那台解析器。场景：“a client cannot reach a resolver of its own choosing”（客户端无法访问自己选择的解析器）。
 
-DHCP 服务会命名此框一次，而不会使用其他解析器。那是值得自己的
-场景，因为出错是不可见的：重定向将重写
-无论如何，数据包，所以线路上看起来不会有任何问题。场景：“盒子
-将自己作为解析器，并且从不指定其他人”。
+DHCP 应答只指明本机一次，不指明任何其他解析器。这一点值得单独设一个场景，因为出错时无法察觉：重定向反正会改写数据包，线路上看不出任何异常。场景：“the box offers itself as the resolver and never names another”（设备只把自己作为解析器，从不指明其他解析器）。
 
-`internal/hotspot` 拒绝任何不是环回地址的 dnsmasq 上游。
-非环回目标是离开隧道外部的框的查询，例如
-每个客户要求的每个名字。引擎的监听器就是那里的答案，
-如果两个端口漂移，则 `TestLocalDNSDefaultMatchesTheHotspotUpstream` 会失败。
-[`docs/LAYOUT.md`](https://github.com/Iman/caspian/blob/main/docs/LAYOUT.md) 称这种配对为悄然破裂的配对：如果两者
-漂移，每个连接的设备都停止解析，而热点和隧道都
-看起来很健康。
+`internal/hotspot` 拒绝任何不是回环地址的 dnsmasq 上游。非回环目标意味着每个客户端查询的每个域名都在隧道之外离开本机。在该地址应答的是引擎的监听端口；如果两边的端口不一致，`TestLocalDNSDefaultMatchesTheHotspotUpstream` 会失败。[`docs/LAYOUT.md`](https://github.com/Iman/caspian/blob/main/docs/LAYOUT.md) 称这一对设置是会悄无声息出故障的一对：如果二者不一致，所有已连接设备都无法解析域名，而热点和隧道看起来都正常。
 
-将解析器自己的查询发送到隧道的规则位于
-直接发送私有地址的规则。所以私有地址上的解析器是
-仍然通过隧道而不是本地网络到达。
-`TestLocalDNSQueriesCannotFallOutToTheUplink` 和 `TestPrivateRangesRouteDirect`
-握住两半。
+把解析器自身查询送入隧道的规则，排在让私有地址直连的规则之上。因此，位于私有地址的解析器仍经隧道访问，而不是在本地网络上访问。`TestLocalDNSQueriesCannotFallOutToTheUplink` 和 `TestPrivateRangesRouteDirect` 分别保证这两方面。
 
-解析器链本身是三个管辖区的三个运营商：Quad9's
-过滤服务、Cloudflare FAMILY 变体和 CleanBrowsing Security。
-[`internal/xcfg/resolvers.go`](https://github.com/Iman/caspian/blob/main/internal/xcfg/resolvers.go) 记录了每一项的原因，以及哪些几乎相同
-它故意不是同一运营商的地址。没有出现 Google 解析器
-在任何默认情况下，`TestNoGoogleAnywhereInGeneratedConfigs` 都会扫描
-生成的文档之一。
+解析器链本身由三个司法辖区的三家运营方组成：Quad9 的过滤服务、Cloudflare 的 FAMILY 版本和 CleanBrowsing Security。[`internal/xcfg/resolvers.go`](https://github.com/Iman/caspian/blob/main/internal/xcfg/resolvers.go) 记录了选择每一家的理由，以及同一运营方的哪个几乎相同的地址是有意不用的。任何默认设置中都没有 Google 解析器，`TestNoGoogleAnywhereInGeneratedConfigs` 扫描每个生成的配置文件来检查这一点。
 
-其他端口已处理，但其中之一不能：
+其他端口也做了处理，其中有一种无法处理：
 
 ```mermaid
 flowchart LR
@@ -343,11 +266,9 @@ flowchart LR
     DOH["DNS over HTTPS<br/>port 443"] --> CAR["carried through the tunnel like any HTTPS.<br/>Not a leak. Not visible to anything here."]
 ```
 
-
-
 <!-- Caspian guide navigation -->
 
-Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
+Caspian 指南：[安装设置与支持的协议](https://github.com/Iman/caspian/wiki/Home.zh) · [用 SNI 欺骗绕过 DPI：设置与限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
 <!-- English-source-sha256: 6a4d740f24a08d243a4a2c7eb298f002975b2536e04ba23a779d3ec4542b77d3 -->

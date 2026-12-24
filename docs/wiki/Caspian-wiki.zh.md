@@ -5,19 +5,15 @@
 </div>
 
 <a id="caspian-wiki"></a>
-# Caspian维基
+# Caspian Wiki
 
+[Caspian Wiki](https://github.com/Iman/caspian/wiki/Home.zh)
 
-
-[Caspian维基](https://github.com/Iman/caspian/wiki/Home.zh)
-
-[Caspian维基](https://github.com/Iman/caspian/wiki/Home.zh)
-
-
+[Caspian Wiki](https://github.com/Iman/caspian/wiki/Home.zh)
 
 <!-- Caspian guide navigation -->
 
-Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
+Caspian 指南：[安装设置与支持的协议](https://github.com/Iman/caspian/wiki/Home.zh) · [用 SNI 欺骗绕过 DPI：设置与限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
 <!-- English-source-sha256: 6199b4f6140802a9f6e3795a8d8b61e3cefc182b8b1bf2e80decc18bdde986f7 -->
