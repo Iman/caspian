@@ -231,7 +231,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\windows\unin
 <a id="install-and-approve-the-first-opening"></a>
 #### Установка и разрешение первого запуска
 
-Приложение v0.3.0 имеет подпись ad-hoc, но ещё не подписано Apple Developer ID и не прошло нотаризацию Apple. Поэтому Gatekeeper показывает **“Caspian” Not Opened** (приложение не открыто) и сообщает, что Apple не смогла проверить отсутствие вредоносного кода. Это не сбой приложения. Обходите это предупреждение, только если файл скачан с официальной страницы релизов Caspian.
+Приложение v0.3.1 имеет подпись ad-hoc, но ещё не подписано Apple Developer ID и не прошло нотаризацию Apple. Поэтому Gatekeeper показывает **“Caspian” Not Opened** (приложение не открыто) и сообщает, что Apple не смогла проверить отсутствие вредоносного кода. Это не сбой приложения. Обходите это предупреждение, только если файл скачан с официальной страницы релизов Caspian.
 
 1. Откройте [последний релиз Caspian](https://github.com/Iman/caspian/releases/latest) и разверните **Assets**.
 2. Скачайте DMG для процессора вашего Mac и откройте его.
@@ -364,4 +364,4 @@ sudo /usr/local/bin/caspian reset-password
 
 Руководства Caspian: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
-<!-- English-source-sha256: 9afcafb902b702b90b76315712966127f833f5757acdda4ee7c52451c3694183 -->
+<!-- English-source-sha256: 80a355b500e1e51d6fa69c8ef3ebd617c142a0165b53436b8f3abf7f349172ab -->

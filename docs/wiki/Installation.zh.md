@@ -231,7 +231,7 @@ macOS 磁盘映像包含原生应用 **Caspian Control** 和 Caspian 引擎。�
 <a id="install-and-approve-the-first-opening"></a>
 #### 安装并批准首次打开
 
-v0.3.0 应用带有 ad-hoc 签名，但尚未使用 Apple Developer ID 签名，也未经 Apple 公证。因此 Gatekeeper 会显示 **“Caspian” Not Opened**（未打开“Caspian”），并提示 Apple 无法验证它不含恶意软件。这不是应用崩溃。只有当文件是从 Caspian 官方发布页面下载时，才可以忽略此警告继续打开。
+v0.3.1 应用带有 ad-hoc 签名，但尚未使用 Apple Developer ID 签名，也未经 Apple 公证。因此 Gatekeeper 会显示 **“Caspian” Not Opened**（未打开“Caspian”），并提示 Apple 无法验证它不含恶意软件。这不是应用崩溃。只有当文件是从 Caspian 官方发布页面下载时，才可以忽略此警告继续打开。
 
 1. 打开[最新的 Caspian 版本](https://github.com/Iman/caspian/releases/latest)，展开 **Assets**。
 2. 下载与 Mac 处理器对应的 DMG 文件，然后打开它。
@@ -365,4 +365,4 @@ SNI 欺骗致谢：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-S
 Caspian 指南：[安装设置与支持的协议](https://github.com/Iman/caspian/wiki/Home.zh) · [用 SNI 欺骗绕过 DPI：设置与限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: 9afcafb902b702b90b76315712966127f833f5757acdda4ee7c52451c3694183 -->
+<!-- English-source-sha256: 80a355b500e1e51d6fa69c8ef3ebd617c142a0165b53436b8f3abf7f349172ab -->

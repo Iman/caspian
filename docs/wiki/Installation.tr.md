@@ -265,7 +265,7 @@ Intel işlemci veya Apple silikon.
 <a id="install-and-approve-the-first-opening"></a>
 #### İlk açılışı kurun ve onaylayın
 
-v0.3.0 uygulaması geçici olarak imzalanmıştır ancak henüz bir Apple Geliştiricisi ile imzalanmamıştır
+v0.3.1 uygulaması geçici olarak imzalanmıştır ancak henüz bir Apple Geliştiricisi ile imzalanmamıştır
 Apple tarafından kimlik veya noter tasdikli. Bu nedenle Gatekeeper **“Caspian” Açılmamış** gösteriyor
 ve Apple'ın kötü amaçlı yazılım içermediğini doğrulayamadığını söylüyor. Bu bir şey değil
 uygulama çökmesi. Uyarıyı yalnızca şuradan indirilen bir dosya için geçersiz kılın:
@@ -480,4 +480,4 @@ SNI kimlik sahtekarlığı kredileri: Windows x64'te WinDivert (LGPL-3.0) ile [p
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 9afcafb902b702b90b76315712966127f833f5757acdda4ee7c52451c3694183 -->
+<!-- English-source-sha256: 80a355b500e1e51d6fa69c8ef3ebd617c142a0165b53436b8f3abf7f349172ab -->

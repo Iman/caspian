@@ -271,7 +271,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\windows\unin
 <a id="install-and-approve-the-first-opening"></a>
 #### تثبيت واعتماد الافتتاح الأول
 
-التطبيق v0.3.0 موقّع بشكل خاص، لكن لم يتم توقيعه بعد مع أحد مطوري Apple
+التطبيق v0.3.1 موقّع بشكل خاص، لكن لم يتم توقيعه بعد مع أحد مطوري Apple
 معرف أو موثق من قبل شركة أبل. لذلك يظهر برنامج حماية البوابة **"Caspian" غير مفتوح**
 وتقول إن شركة Apple لم تتمكن من التحقق من خلوها من البرامج الضارة. هذه ليست
 تعطل التطبيق. تجاوز التحذير فقط للملف الذي تم تنزيله من ملف
@@ -488,4 +488,4 @@ bash scripts/gate.sh
 </div>
 
 
-<!-- English-source-sha256: 9afcafb902b702b90b76315712966127f833f5757acdda4ee7c52451c3694183 -->
+<!-- English-source-sha256: 80a355b500e1e51d6fa69c8ef3ebd617c142a0165b53436b8f3abf7f349172ab -->

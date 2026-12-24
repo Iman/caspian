@@ -247,7 +247,7 @@ Intel processor or Apple silicon.
 
 #### Install and approve the first opening
 
-The v0.3.0 app is ad-hoc signed but is not yet signed with an Apple Developer
+The v0.3.1 app is ad-hoc signed but is not yet signed with an Apple Developer
 ID or notarized by Apple. Gatekeeper therefore shows **“Caspian” Not Opened**
 and says that Apple could not verify that it is free of malware. This is not an
 application crash. Override the warning only for a file downloaded from the
