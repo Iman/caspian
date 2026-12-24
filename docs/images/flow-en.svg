@@ -30,9 +30,9 @@
 <g fill="none" stroke="#b9791a" stroke-width="1.7" stroke-linecap="round"><circle cx="1162.0" cy="198" r="14"/><path d="M1148.0 198 h28 M1162.0 184 a20 20 0 0 0 0 28 a20 20 0 0 0 0 -28"/></g>
 <text class="n" x="1162.0" y="234" text-anchor="middle">The open internet</text>
 <rect x="214.0" y="314" width="360" height="25" rx="12.5" fill="#ffffff" stroke="#2f6fd0" stroke-dasharray="3 3"/>
-<text class="p" x="394.0" y="331" text-anchor="middle">VLESS   VMess   Trojan   Shadowsocks   SOCKS   Hysteria2</text>
-<rect x="260.0" y="344" width="268" height="25" rx="12.5" fill="#ffffff" stroke="#2f6fd0" stroke-dasharray="3 3"/>
-<text class="p" x="394.0" y="361" text-anchor="middle">share link  ·  Clash YAML  ·  xray JSON</text>
+<text class="p" x="394.0" y="331" text-anchor="middle">18 methods: VLESS, WireGuard, TUIC, Hysteria2 and more</text>
+<rect x="224.0" y="344" width="340" height="25" rx="12.5" fill="#ffffff" stroke="#2f6fd0" stroke-dasharray="3 3"/>
+<text class="p" x="394.0" y="361" text-anchor="middle">share link  ·  Clash YAML  ·  xray JSON  ·  sing-box JSON</text>
 <line x1="227" y1="234.0" x2="305" y2="234.0" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#ar)"/>
 <text class="a" x="266.0" y="155" text-anchor="middle">Wi-Fi</text>
 <line x1="483" y1="234.0" x2="561" y2="234.0" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#ar)"/>
@@ -41,7 +41,7 @@
 <text class="a" x="778.0" y="155" text-anchor="middle">encrypted</text>
 <line x1="995" y1="234.0" x2="1073" y2="234.0" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#ar)"/>
 <text class="a" x="1034.0" y="155" text-anchor="middle">ordinary traffic</text>
-<rect x="305" y="384" width="690" height="40" rx="10" fill="#e3edfb" stroke="#2f6fd0" stroke-dasharray="6 4"/>
+<rect x="255" y="384" width="790" height="40" rx="10" fill="#e3edfb" stroke="#2f6fd0" stroke-dasharray="6 4"/>
 <text class="tun" x="650.0" y="409" text-anchor="middle">Encrypted tunnel. The router and the internet provider see one connection to one address, not what you open.</text>
 <text class="f" x="44" y="456" text-anchor="start">Nothing is installed on any device. They join a Wi-Fi network, and that is all they do.</text>
 <text class="f" x="44" y="477" text-anchor="start">Your server can see your traffic. Use one you trust, or one you run.</text>
