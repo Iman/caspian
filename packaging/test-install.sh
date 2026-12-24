@@ -550,6 +550,7 @@ check_contains "fresh run writes the privileged unit" "$out" "caspian.service (m
 check_contains "fresh run writes the panel unit" "$out" "caspian-panel.service (mode 0644"
 check_contains "fresh run writes LICENSE" "$out" "/usr/local/share/doc/caspian/LICENSE (mode 0644, owner root:root"
 check_contains "fresh run writes NOTICE" "$out" "/usr/local/share/doc/caspian/NOTICE (mode 0644, owner root:root"
+check_contains "fresh run writes THIRD-PARTY-LICENSES.txt" "$out" "/usr/local/share/doc/caspian/THIRD-PARTY-LICENSES.txt (from the installed program)"
 check_contains "fresh run writes SNI-SPOOFING-LICENSE.txt" "$out" "/usr/local/share/doc/caspian/SNI-SPOOFING-LICENSE.txt (mode 0644, owner root:root"
 check_contains "fresh run writes SNI-SPOOFING-CREDITS.md" "$out" "/usr/local/share/doc/caspian/SNI-SPOOFING-CREDITS.md (mode 0644, owner root:root"
 check_contains "fresh run writes the tmpfiles fragment" "$out" "tmpfiles.d/caspian.conf (mode 0644"
@@ -597,7 +598,7 @@ printf '%s\n' '{"seq":1,"phase":"begin","op":"route","do":{"path":"ip","args":["
 
 doc_dir="${FAKE_ROOT}/sysroot/usr/local/share/doc/caspian"
 mkdir -p "$doc_dir"
-for name in LICENSE NOTICE SNI-SPOOFING-LICENSE.txt SNI-SPOOFING-CREDITS.md local-notes.txt; do
+for name in LICENSE NOTICE THIRD-PARTY-LICENSES.txt SNI-SPOOFING-LICENSE.txt SNI-SPOOFING-CREDITS.md local-notes.txt; do
   printf 'placeholder\n' >"$doc_dir/$name"
 done
 
@@ -607,7 +608,7 @@ check_contains "uninstall disables the panel first" "$out" "systemctl disable --
 check_contains "uninstall replays the journal" "$out" "would replay entry 1 (route)"
 check_not_contains "uninstall does not print the server address" "$out" "203.0.113.7"
 check_contains "uninstall removes the binary" "$out" "rm -f ${FAKE_ROOT}/sysroot/usr/local/bin/caspian"
-for name in LICENSE NOTICE SNI-SPOOFING-LICENSE.txt SNI-SPOOFING-CREDITS.md; do
+for name in LICENSE NOTICE THIRD-PARTY-LICENSES.txt SNI-SPOOFING-LICENSE.txt SNI-SPOOFING-CREDITS.md; do
   check_contains "uninstall removes $name" "$out" "rm -f $doc_dir/$name"
 done
 check_contains "uninstall only removes an empty doc directory" "$out" "rmdir $doc_dir"

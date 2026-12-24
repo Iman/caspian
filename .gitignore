@@ -37,6 +37,7 @@ state.json.*
 key.txt
 *.txt
 !/llms.txt
+!/THIRD-PARTY-LICENSES.txt
 *.log
 .gocache
 out/

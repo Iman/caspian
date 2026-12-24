@@ -2027,7 +2027,16 @@ CONNECTION METHOD SOURCES AND COPYRIGHT
     Tor           Not bundled and not linked. The user installs it.
 
     Also inside xray-core: the CONNECT-IP code, MIT, Copyright 2024 Marten
-    Seemann, adapted from github.com/quic-go/connect-ip-go.
+    Seemann, adapted from github.com/quic-go/connect-ip-go. Its cfb8.go is
+    copied from github.com/Tnze/go-mc, MIT, Copyright (c) 2019 Tnze.
+    Inside klauspost/reedsolomon: a port of github.com/catid/leopard,
+    BSD-3-Clause, Copyright (c) 2017, Christopher A. Taylor.
+
+FULL LICENCE TEXTS
+
+    THIRD-PARTY-LICENSES.txt holds the version, source, copyright lines and
+    licence text of every component. It accompanies this file in each package,
+    and "caspian licenses" prints it.
 
 TEST AND BUILD TOOLING, NOT DISTRIBUTED
 
@@ -2058,10 +2067,12 @@ WINDOWS DISTRIBUTION FILES
         third_party/wintun/PREBUILT-BINARIES-LICENSE.txt and is installed as
         WINTUN-LICENSE.txt beside the DLL.
 
-    .NET runtime and Windows Forms          MIT
+    .NET runtime and Windows Forms          MIT; some files .NET Library License
         caspian-tethering.exe and CaspianControl.exe are self-contained .NET
         applications. The runtime libraries form part of those single-file
-        executables. The .NET license and third-party notices are kept under
+        executables. Microsoft licenses most of those files under MIT and some,
+        among them coreclr in a single-file program, under the .NET Library
+        License. The texts and third-party notices are kept under
         third_party/dotnet/.
 
     System.ServiceProcess.ServiceController 9.0.0  MIT
@@ -2069,9 +2080,16 @@ WINDOWS DISTRIBUTION FILES
         services. Its license is kept at
         third_party/dotnet/System.ServiceProcess.ServiceController-LICENSE.txt.
 
-    Microsoft.Windows.SDK.NET.Ref           build input only
-        The Mobile Hotspot helper uses this reference package at build time.
-        Caspian does not distribute it as a separate DLL.
+    Microsoft.Windows.SDK.NET.Ref           Microsoft Windows SDK licence terms
+        The Mobile Hotspot helper is built with this package and carries
+        Microsoft.Windows.SDK.NET.dll and WinRT.Runtime.dll from it inside its
+        single file. Terms: https://aka.ms/WinSDKLicenseURL
+
+    Inno Setup                              Inno Setup License
+        The Windows Setup program contains Inno Setup code.
+        Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+        Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+        https://jrsoftware.org/
 
 JUICITY ATTRIBUTION
 -------------------
@@ -2822,6 +2840,21 @@ install_notices() {
   notice_project | write_file "$doc_dir/NOTICE" 0644 root root
   license_sni | write_file "$doc_dir/SNI-SPOOFING-LICENSE.txt" 0644 root root
   notice_sni | write_file "$doc_dir/SNI-SPOOFING-CREDITS.md" 0644 root root
+  install_third_party_licences "$doc_dir/THIRD-PARTY-LICENSES.txt"
+}
+
+# The third-party licence texts travel inside the binary, so they are the ones
+# for the release being installed. A release older than v0.3.1 has no command
+# for them.
+install_third_party_licences() {
+  local text
+  if [ "$DRY_RUN" = "1" ]; then
+    printf 'would write: %s (from the installed program)\n' "$1"
+  elif text="$("$DEST_BIN" licenses third-party 2>/dev/null)"; then
+    printf '%s\n' "$text" | write_file "$1" 0644 root root
+  else
+    warn "this release does not carry its third-party licence texts"
+  fi
 }
 
 install_units() {

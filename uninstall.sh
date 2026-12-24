@@ -519,7 +519,7 @@ remove_units() {
 
 remove_binaries() {
   local doc_dir="${CASPIAN_SYSROOT}/usr/local/share/doc/caspian" name
-  for name in LICENSE NOTICE SNI-SPOOFING-LICENSE.txt SNI-SPOOFING-CREDITS.md; do
+  for name in LICENSE NOTICE THIRD-PARTY-LICENSES.txt SNI-SPOOFING-LICENSE.txt SNI-SPOOFING-CREDITS.md; do
     if [ -f "$doc_dir/$name" ]; then
       run_tolerant rm -f "$doc_dir/$name"
     fi

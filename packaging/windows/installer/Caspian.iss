@@ -64,6 +64,7 @@ Source: "..\..\..\third_party\sni-spoofing\LICENSE.txt"; DestDir: "{app}"; DestN
 Source: "..\..\..\third_party\sni-spoofing\README.md"; DestDir: "{app}"; DestName: "SNI-SPOOFING-CREDITS.md"; Flags: ignoreversion
 Source: "..\..\..\NOTICE"; DestDir: "{app}"; DestName: "NOTICE.txt"; Flags: ignoreversion
 Source: "..\..\..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+Source: "..\..\..\THIRD-PARTY-LICENSES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\..\third_party\wintun\PREBUILT-BINARIES-LICENSE.txt"; DestDir: "{app}"; DestName: "WINTUN-LICENSE.txt"; Flags: ignoreversion
 Source: "..\..\..\third_party\dotnet\LICENSE.txt"; DestDir: "{app}"; DestName: "DOTNET-LICENSE.txt"; Flags: ignoreversion
 Source: "..\..\..\third_party\dotnet\ThirdPartyNotices.txt"; DestDir: "{app}"; DestName: "DOTNET-THIRD-PARTY-NOTICES.txt"; Flags: ignoreversion

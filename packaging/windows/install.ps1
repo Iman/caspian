@@ -157,6 +157,11 @@ foreach ($f in @("caspian.exe", "caspian-tethering.exe", "wintun.dll")) {
 if (Test-Path -LiteralPath $wintunLicense) {
     Copy-Item -LiteralPath $wintunLicense -Destination (Join-Path $programs "WINTUN-LICENSE.txt") -Force
 }
+# The same names Windows Setup uses.
+foreach ($pair in @(@("LICENSE", "LICENSE.txt"), @("NOTICE", "NOTICE.txt"),
+        @("THIRD-PARTY-LICENSES.txt", "THIRD-PARTY-LICENSES.txt"))) {
+    Copy-Item -LiteralPath (Join-Path $repo $pair[0]) -Destination (Join-Path $programs $pair[1]) -Force
+}
 
 # The two services. A virtual service account is tied to an existing service
 # name. Create the panel service first under the default LocalSystem account,

@@ -28,6 +28,14 @@ FROM alpine:3.21
 # report honestly rather than failing on a missing binary.
 RUN apk add --no-cache nftables iproute2 iw hostapd dnsmasq ca-certificates
 COPY --from=build /out/caspian /usr/local/bin/caspian
+COPY LICENSE NOTICE THIRD-PARTY-LICENSES.txt /usr/share/doc/caspian/
+# The Alpine packages in this image keep their own licences. Say where their
+# source is, and record the exact versions that were installed.
+RUN { echo "The Alpine Linux packages in this image have their source in"; \
+      echo "https://gitlab.alpinelinux.org/alpine/aports (branch 3.21-stable)."; \
+      echo "Each APKBUILD there names the upstream source archive."; \
+      echo; echo "Installed packages:"; apk list --installed; \
+    } > /usr/share/doc/caspian/ALPINE-SOURCES.txt
 # Not root by default. The privileged half of the product needs root on a real
 # machine; this image is for reading the panel, which does not.
 RUN adduser -S -D -H caspian

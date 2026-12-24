@@ -27,6 +27,8 @@ import (
 	"io"
 	"log/slog"
 	"os"
+
+	"caspianbyoc.org/caspian"
 )
 
 // Exit codes. They are few on purpose: a script can tell "it would not start"
@@ -57,6 +59,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 	case "version", "--version", "-version":
 		writeVersion(stdout)
 		return exitOK
+	case "licenses", "licences":
+		return writeLicences(args[1:], stdout, stderr)
 	case "help", "--help", "-h":
 		usage(stdout)
 		return exitOK
@@ -77,6 +81,7 @@ Usage:
   caspian reset-password         generate a new panel password (administrator required)
   caspian reset-panel-password   replace the panel password; reads two lines from stdin
   caspian version                print the version of this binary
+  caspian licenses               print the licence, the notice and the third-party licences
 
 Options for "serve --panel":
   --listen HOST:PORT   serve on this address as well as the ones detected.
@@ -89,6 +94,21 @@ box looks like from two vantages, and changes nothing.
 
 After the installer has run, everything a person does happens in the panel.
 `)
+}
+
+// writeLicences prints the licence files the binary carries. A release is also
+// downloaded as a bare program, so the texts have to be inside it.
+func writeLicences(args []string, stdout, stderr io.Writer) int {
+	switch {
+	case len(args) == 0:
+		fmt.Fprintf(stdout, "%s\n%s\n%s", caspian.License, caspian.Notice, caspian.ThirdPartyLicenses)
+	case len(args) == 1 && args[0] == "third-party":
+		fmt.Fprint(stdout, caspian.ThirdPartyLicenses)
+	default:
+		usage(stderr)
+		return exitUsage
+	}
+	return exitOK
 }
 
 // runServe dispatches to one of the two roles.
