@@ -54,9 +54,23 @@ Windows 安装程序还包含官方 Wintun 二进制文件和独立的 .NET 帮�
 他们的通知保留在 [third_party](https://github.com/Iman/caspian/blob/main/third_party) 下，并安装在应用程序旁边。
 Go Wintun 绑定是 Windows 上的 MIT 运行时依赖项。
 
+v0.3.0 新增的连接方式使用以下来源。[完整列表](https://github.com/Iman/caspian/blob/main/docs/THIRD-PARTY.md)给出各项的版本和版权信息。
+
+- WireGuard：[wireguard-go](https://github.com/WireGuard/wireguard-go)（MIT）
+- AmneziaWG：[amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go)（MIT）
+- TUIC v5, Hysteria 1：[sing-quic](https://github.com/sagernet/sing-quic), [sing](https://github.com/sagernet/sing)（GPL-3.0-or-later）
+- AnyTLS：[sing-anytls](https://github.com/anytls/sing-anytls)（GPL-3.0-or-later）
+- ShadowTLS：[sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks)（GPL-3.0-or-later）
+- Mieru：[mieru](https://github.com/enfein/mieru)（GPL-3.0-or-later）
+- ShadowsocksR：[mihomo](https://github.com/MetaCubeX/mihomo)（GPL-3.0）
+- DNS (dnstt, VayDNS)：[VayDNS](https://github.com/net2share/vaydns)（CC0-1.0）
+- Juicity：部分代码改编自 [juicity](https://github.com/juicity/juicity) 和 [daeuniverse/outbound](https://github.com/daeuniverse/outbound)（AGPL-3.0）
+- NaiveProxy：Caspian 自己的代码，依据 [naiveproxy](https://github.com/klzgrad/naiveproxy) 的公开说明编写
+- Tor：不包含在内，需要您自行安装。
+
 <!-- Caspian guide navigation -->
 
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: 864d784ba0ebb1ea531b44f2c6db08667bd3f5709be5f109e01c5f5c9cd3a768 -->
+<!-- English-source-sha256: e0ffa8423ab28bef91c85065291feb03af19adac9e0cbc0472ee3331c835151a -->

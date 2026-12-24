@@ -46,8 +46,8 @@ it, run it for others, and never publish the changes. Section 13 of the AGPL
 closes that.
 
 Why not a permissive licence: the binary statically links code under the GNU GPL
-version 3 or later, so the combined work must be licensed on GPL-family terms.
-MIT and Apache-2.0 are not available for the work as a whole. The GPL-3.0-or-later
+version 3, so the combined work must be licensed on GPL-family terms. MIT and
+Apache-2.0 are not available for the work as a whole. The GPL version 3
 modules include github.com/sagernet/sing, github.com/sagernet/sing-quic,
 github.com/anytls/sing-anytls, github.com/enfein/mieru and
 github.com/metacubex/mihomo; the full list is below. GPL-3.0 is one-way
@@ -68,6 +68,30 @@ third_party/libxray-share/
     that Go cannot resolve at its major version. Pinned deliberately: upstream
     has already replaced its exported API wholesale and does not promise
     stability.
+
+    The licence text:
+
+    MIT License
+
+    Copyright (c) 2023-2025 XTLS
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
 
 EVERY MODULE LINKED INTO THE BINARY
 
@@ -181,6 +205,38 @@ noted in brackets.
   Apache-2.0 is compatible with AGPL-3.0 and GPL-3.0 but not with GPL-2.0.
   Nothing here is GPL-2.0-only, so that incompatibility is inert. It would
   become live if a GPL-2.0-only dependency were ever added.
+
+GO RUNTIME AND STANDARD LIBRARY
+
+    Every binary contains them. BSD-3-Clause, Copyright 2009 The Go Authors.
+    https://go.dev/LICENSE
+
+CONNECTION METHOD SOURCES AND COPYRIGHT
+
+    WireGuard     golang.zx2c4.com/wireguard, through xray-core.
+                  Copyright (C) 2017-2025 WireGuard LLC
+    AmneziaWG     amneziawg-go. Copyright (C) WireGuard LLC (source headers)
+    TUIC v5,      sing and sing-quic. Copyright (C) 2022 by nekohasekai.
+    Hysteria 1    sagernet/quic-go. Copyright (c) 2016 the quic-go authors &
+                  Google, Inc.
+    ShadowTLS     sing-shadowtls and sing-shadowsocks.
+                  Copyright (C) 2022 by nekohasekai
+    AnyTLS        sing-anytls. Copyright (C) 2025 anytls
+    Mieru         mieru. Copyright (C) mieru authors. Its pkg/log is MIT,
+                  Copyright (c) 2014 Simon Eskildsen. Its pkg/socks5 is MIT and
+                  BSD-3-Clause, Copyright (c) 2014 Armon Dadgar and
+                  Copyright (c) 2012 Hailiang Wang
+    ShadowsocksR  mihomo. Its licence file names no copyright holder
+    DNS tunnel    vaydns, a fork of dnstt by David Fifield. xtaci/kcp-go,
+                  Copyright (c) 2015 xtaci. xtaci/smux, Copyright (c) 2016-2017
+                  xtaci. flynn/noise, Copyright (c) 2015 Prime Directive, Inc.
+    NaiveProxy    Caspian's own code, written from the public naiveproxy
+                  description. No naiveproxy code is included.
+    Juicity       See JUICITY ATTRIBUTION below.
+    Tor           Not bundled and not linked. The user installs it.
+
+    Also inside xray-core: the CONNECT-IP code, MIT, Copyright 2024 Marten
+    Seemann, adapted from github.com/quic-go/connect-ip-go.
 
 TEST AND BUILD TOOLING, NOT DISTRIBUTED
 

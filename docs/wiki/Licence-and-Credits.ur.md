@@ -32,7 +32,7 @@ AGPL کے تحت سافٹ ویئر کو چلائیں، مطالعہ کریں، �
 ایک تجارتی مقصد سمیت۔ آپ جو کچھ نہیں کر سکتے وہ ہے میں رقم جمع کرنا
 مصنفین کے نام.
 
-GPL کے بجائے AGPL اس لیے ہے کہ یہ پروگرام عموماً ایسی سروس کے طور پر چلتا ہے جس سے دوسرے لوگ جڑتے ہیں، اور دفعہ 13 سادہ GPL کا چھوڑا ہوا خلا بند کرتی ہے۔ نرم لائسنس ممکن نہیں کیونکہ بائنری GPL-3.0-or-later کوڈ کو statically لنک کرتی ہے: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`، `github.com/sagernet/sing-quic` اور `github.com/anytls/sing-anytls`۔ اس لیے مشترکہ کام GPL خاندان کی شرائط پر ہونا چاہیے، اور MIT یا Apache-2.0 اس کے لیے دستیاب نہیں۔ نئے طریقے اور فارمیٹ v0.3.0 میں ہیں۔
+GPL کے بجائے AGPL اس لیے ہے کہ یہ پروگرام عموماً ایسی سروس کے طور پر چلتا ہے جس سے دوسرے لوگ جڑتے ہیں، اور دفعہ 13 سادہ GPL کا چھوڑا ہوا خلا بند کرتی ہے۔ نرم لائسنس ممکن نہیں کیونکہ بائنری GPL-3.0 کوڈ کو statically لنک کرتی ہے: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`، `github.com/sagernet/sing-quic` اور `github.com/anytls/sing-anytls`۔ اس لیے مشترکہ کام GPL خاندان کی شرائط پر ہونا چاہیے، اور MIT یا Apache-2.0 اس کے لیے دستیاب نہیں۔ نئے طریقے اور فارمیٹ v0.3.0 میں ہیں۔
 
 <a id="built-on"></a>
 ## پر بنایا گیا۔
@@ -48,8 +48,10 @@ xray-core، اور شیئر لنک پارسر XTLS کا ہے۔ کوئی بھی �
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | TLS کیموفلاج ٹرانسپورٹ |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | TLS فنگر پرنٹ کی نقل |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | QUIC اسٹیک Hysteria2 چلتا ہے۔ |
-| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 اور AnyTLS، اور اس منصوبے کے copyleft ہونے کی وجہ |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5، Hysteria 1 اور AnyTLS، اور اس منصوبے کے copyleft ہونے کی وجہ |
 | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [wireguard-go](https://github.com/WireGuard/wireguard-go) | MIT | WireGuard |
+| [Go](https://go.dev/) | BSD-3-Clause | پروگرام کے اندر Go رن ٹائم اور معیاری لائبریری |
 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | وہ QUIC اسٹیک جس پر TUIC چلتا ہے |
 | [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
 | [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
@@ -116,4 +118,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: 9123ae50ce3737cbbe87b814746d9da2e3ea1e9c120071c6025e7af2f7baa43b -->
+<!-- English-source-sha256: 7013460450b913b885e9f153e41643f033a4846ba9cd81876162a21a2ec7dfca -->

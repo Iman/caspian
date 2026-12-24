@@ -54,9 +54,23 @@ Windows ARM64 не включает WinDivert и не может использ�
 Их уведомления остаются под [third_party](https://github.com/Iman/caspian/blob/main/third_party) и устанавливаются рядом с приложением.
 Привязка Go Wintun — это зависимость времени выполнения MIT от Windows.
 
+Способы подключения, добавленные в v0.3.0, используют эти источники. В [полном списке](https://github.com/Iman/caspian/blob/main/docs/THIRD-PARTY.md) указаны версия и авторские права каждого.
+
+- WireGuard: [wireguard-go](https://github.com/WireGuard/wireguard-go) (MIT)
+- AmneziaWG: [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) (MIT)
+- TUIC v5, Hysteria 1: [sing-quic](https://github.com/sagernet/sing-quic), [sing](https://github.com/sagernet/sing) (GPL-3.0-or-later)
+- AnyTLS: [sing-anytls](https://github.com/anytls/sing-anytls) (GPL-3.0-or-later)
+- ShadowTLS: [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) (GPL-3.0-or-later)
+- Mieru: [mieru](https://github.com/enfein/mieru) (GPL-3.0-or-later)
+- ShadowsocksR: [mihomo](https://github.com/MetaCubeX/mihomo) (GPL-3.0)
+- DNS (dnstt, VayDNS): [VayDNS](https://github.com/net2share/vaydns) (CC0-1.0)
+- Juicity: части адаптированы из [juicity](https://github.com/juicity/juicity) и [daeuniverse/outbound](https://github.com/daeuniverse/outbound) (AGPL-3.0)
+- NaiveProxy: собственный код Caspian по открытому описанию [naiveproxy](https://github.com/klzgrad/naiveproxy)
+- Tor: не входит в состав программы. Вы устанавливаете его сами.
+
 <!-- Caspian guide navigation -->
 
 Гиды Caspian: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
 
-<!-- English-source-sha256: 864d784ba0ebb1ea531b44f2c6db08667bd3f5709be5f109e01c5f5c9cd3a768 -->
+<!-- English-source-sha256: e0ffa8423ab28bef91c85065291feb03af19adac9e0cbc0472ee3331c835151a -->

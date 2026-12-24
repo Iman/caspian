@@ -318,6 +318,21 @@ AGPL-3.0-or-later. [LICENSE](LICENSE) | [NOTICE](NOTICE) | [English](https://git
 <!-- SNI upstream credits -->
 
 منابع جعل <span dir="ltr">SNI</span>: [patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-Spoofing) (<span dir="ltr">GPL-3.0</span>)، همراه با <span dir="ltr">WinDivert</span> (<span dir="ltr">LGPL-3.0</span>) روی <span dir="ltr">Windows x64</span>.
+
+منابع روش‌های اتصال افزوده‌شده:
+
+- WireGuard: [wireguard-go](https://github.com/WireGuard/wireguard-go) (<span dir="ltr">MIT</span>)
+- AmneziaWG: [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) (<span dir="ltr">MIT</span>)
+- TUIC v5, Hysteria 1: [sing-quic](https://github.com/sagernet/sing-quic), [sing](https://github.com/sagernet/sing) (<span dir="ltr">GPL-3.0-or-later</span>)
+- AnyTLS: [sing-anytls](https://github.com/anytls/sing-anytls) (<span dir="ltr">GPL-3.0-or-later</span>)
+- ShadowTLS: [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) (<span dir="ltr">GPL-3.0-or-later</span>)
+- Mieru: [mieru](https://github.com/enfein/mieru) (<span dir="ltr">GPL-3.0-or-later</span>)
+- ShadowsocksR: [mihomo](https://github.com/MetaCubeX/mihomo) (<span dir="ltr">GPL-3.0</span>)
+- DNS (dnstt, VayDNS): [VayDNS](https://github.com/net2share/vaydns) (<span dir="ltr">CC0-1.0</span>)
+- Juicity: بخش‌هایی برگرفته از [juicity](https://github.com/juicity/juicity) و [daeuniverse/outbound](https://github.com/daeuniverse/outbound) (<span dir="ltr">AGPL-3.0</span>)
+- NaiveProxy: کد کاسپین، نوشته‌شده بر پایه شرح عمومی [naiveproxy](https://github.com/klzgrad/naiveproxy)
+- Tor: همراه برنامه نیست. خودتان آن را نصب می‌کنید.
+
 [مجوزهای اشخاص ثالث، نسخه‌های منبع و قدردانی](docs/THIRD-PARTY.fa.md).
 
 </div>

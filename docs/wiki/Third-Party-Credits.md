@@ -50,6 +50,20 @@ Windows installers also contain official Wintun binaries and self-contained .NET
 Their notices remain under [third_party](https://github.com/Iman/caspian/blob/main/third_party) and are installed beside the application.
 The Go Wintun binding is an MIT runtime dependency on Windows.
 
+The connection methods added in v0.3.0 use these sources. The [full list](https://github.com/Iman/caspian/blob/main/docs/THIRD-PARTY.md) gives the version and copyright of each.
+
+- WireGuard: [wireguard-go](https://github.com/WireGuard/wireguard-go) (MIT)
+- AmneziaWG: [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) (MIT)
+- TUIC v5, Hysteria 1: [sing-quic](https://github.com/sagernet/sing-quic), [sing](https://github.com/sagernet/sing) (GPL-3.0-or-later)
+- AnyTLS: [sing-anytls](https://github.com/anytls/sing-anytls) (GPL-3.0-or-later)
+- ShadowTLS: [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) (GPL-3.0-or-later)
+- Mieru: [mieru](https://github.com/enfein/mieru) (GPL-3.0-or-later)
+- ShadowsocksR: [mihomo](https://github.com/MetaCubeX/mihomo) (GPL-3.0)
+- DNS (dnstt, VayDNS): [VayDNS](https://github.com/net2share/vaydns) (CC0-1.0)
+- Juicity: parts adapted from [juicity](https://github.com/juicity/juicity) and [daeuniverse/outbound](https://github.com/daeuniverse/outbound) (AGPL-3.0)
+- NaiveProxy: Caspian code, written from the public [naiveproxy](https://github.com/klzgrad/naiveproxy) description
+- Tor: not included. You install it.
+
 <!-- Caspian guide navigation -->
 
 Caspian guides: [setup and supported protocols](https://github.com/Iman/caspian/wiki/Home) · [SNI spoofing for DPI circumvention: setup and limits](https://github.com/Iman/caspian/wiki/SNI-Spoofing).

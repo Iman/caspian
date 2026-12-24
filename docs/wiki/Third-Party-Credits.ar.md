@@ -56,6 +56,20 @@
 تظل إشعاراتهم ضمن [third_party](https://github.com/Iman/caspian/blob/main/third_party) ويتم تثبيتها بجانب التطبيق.
 يعد ربط Go Wintun أحد تبعيات وقت التشغيل MIT على Windows.
 
+تستخدم طرق الاتصال المضافة في الإصدار v0.3.0 المصادر التالية. تعرض [القائمة الكاملة](https://github.com/Iman/caspian/blob/main/docs/THIRD-PARTY.md) إصدار كل منها وحقوق نشره.
+
+- WireGuard: [wireguard-go](https://github.com/WireGuard/wireguard-go) (MIT)
+- AmneziaWG: [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) (MIT)
+- TUIC v5, Hysteria 1: [sing-quic](https://github.com/sagernet/sing-quic), [sing](https://github.com/sagernet/sing) (GPL-3.0-or-later)
+- AnyTLS: [sing-anytls](https://github.com/anytls/sing-anytls) (GPL-3.0-or-later)
+- ShadowTLS: [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) (GPL-3.0-or-later)
+- Mieru: [mieru](https://github.com/enfein/mieru) (GPL-3.0-or-later)
+- ShadowsocksR: [mihomo](https://github.com/MetaCubeX/mihomo) (GPL-3.0)
+- DNS (dnstt, VayDNS): [VayDNS](https://github.com/net2share/vaydns) (CC0-1.0)
+- Juicity: أجزاء مقتبسة من [juicity](https://github.com/juicity/juicity) و[daeuniverse/outbound](https://github.com/daeuniverse/outbound) (AGPL-3.0)
+- NaiveProxy: شيفرة Caspian، مكتوبة من الوصف العلني لمشروع [naiveproxy](https://github.com/klzgrad/naiveproxy)
+- Tor: غير مضمّن. أنت تثبّته.
+
 <!-- Caspian guide navigation -->
 
 أدلة Caspian: [الإعداد والبروتوكولات المدعومة](https://github.com/Iman/caspian/wiki/Home.ar) · [انتحال SNI للتحايل على DPI: الإعداد والحدود](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ar).
@@ -63,4 +77,4 @@
 </div>
 
 
-<!-- English-source-sha256: 864d784ba0ebb1ea531b44f2c6db08667bd3f5709be5f109e01c5f5c9cd3a768 -->
+<!-- English-source-sha256: e0ffa8423ab28bef91c85065291feb03af19adac9e0cbc0472ee3331c835151a -->

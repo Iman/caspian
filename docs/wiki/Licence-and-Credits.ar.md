@@ -32,7 +32,7 @@ AGPL-3.0-or-later، مع ثلاثة شروط إضافية بموجب القسم 
 غرض بما في ذلك غرض تجاري. ما لا يجوز لك فعله هو جمع الأموال في
 اسم المؤلفين.
 
-اختيرت AGPL لا GPL لأن هذا البرنامج يُشغَّل عادةً خدمةً يتصل بها آخرون، والقسم 13 يسد الثغرة التي تتركها GPL العادية. ولا يمكن استخدام ترخيص متساهل لأن الملف التنفيذي يربط ربطًا ثابتًا شيفرة GPL-3.0-or-later: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing` و`github.com/sagernet/sing-quic` و`github.com/anytls/sing-anytls`. لذلك يجب أن يكون العمل المدمج بشروط عائلة GPL، ولا تتاح له MIT أو Apache-2.0. الطرق والصيغ الجديدة موجودة في الإصدار v0.3.0.
+اختيرت AGPL لا GPL لأن هذا البرنامج يُشغَّل عادةً خدمةً يتصل بها آخرون، والقسم 13 يسد الثغرة التي تتركها GPL العادية. ولا يمكن استخدام ترخيص متساهل لأن الملف التنفيذي يربط ربطًا ثابتًا شيفرة GPL-3.0: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing` و`github.com/sagernet/sing-quic` و`github.com/anytls/sing-anytls`. لذلك يجب أن يكون العمل المدمج بشروط عائلة GPL، ولا تتاح له MIT أو Apache-2.0. الطرق والصيغ الجديدة موجودة في الإصدار v0.3.0.
 
 <a id="built-on"></a>
 ## بنيت على
@@ -48,8 +48,10 @@ xray-core، ومحلل ارتباط المشاركة هو XTLS. ولا يؤيد 
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | نقل التمويه TLS |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | تقليد بصمة TLS |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | يتم تشغيل مكدس QUIC Hysteria2 |
-| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 وAnyTLS، وسبب كون هذا المشروع copyleft |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 وHysteria 1 وAnyTLS، وسبب كون هذا المشروع copyleft |
 | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [wireguard-go](https://github.com/WireGuard/wireguard-go) | MIT | WireGuard |
+| [Go](https://go.dev/) | BSD-3-Clause | بيئة تشغيل Go ومكتبتها القياسية داخل البرنامج |
 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | مكدس QUIC الذي يعمل عليه TUIC |
 | [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
 | [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
@@ -116,4 +118,4 @@ Caspian.
 </div>
 
 
-<!-- English-source-sha256: 9123ae50ce3737cbbe87b814746d9da2e3ea1e9c120071c6025e7af2f7baa43b -->
+<!-- English-source-sha256: 7013460450b913b885e9f153e41643f033a4846ba9cd81876162a21a2ec7dfca -->

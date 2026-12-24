@@ -30,7 +30,7 @@ AGPL-3.0-or-later, с тремя дополнительными условиям
 цели, в том числе коммерческой. Чего вы не можете делать, так это собирать деньги в
 имя авторов.
 
-Выбрана AGPL, а не GPL, потому что эту программу обычно запускают как службу, к которой подключаются другие люди, и раздел 13 закрывает пробел, который оставляет обычная GPL. Разрешительная лицензия невозможна, потому что исполняемый файл статически связывает код GPL-3.0-or-later: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`, `github.com/sagernet/sing-quic` и `github.com/anytls/sing-anytls`. Поэтому объединённое произведение должно распространяться на условиях семейства GPL, а MIT или Apache-2.0 для него недоступны. Новые методы и форматы есть в v0.3.0.
+Выбрана AGPL, а не GPL, потому что эту программу обычно запускают как службу, к которой подключаются другие люди, и раздел 13 закрывает пробел, который оставляет обычная GPL. Разрешительная лицензия невозможна, потому что исполняемый файл статически связывает код GPL-3.0: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`, `github.com/sagernet/sing-quic` и `github.com/anytls/sing-anytls`. Поэтому объединённое произведение должно распространяться на условиях семейства GPL, а MIT или Apache-2.0 для него недоступны. Новые методы и форматы есть в v0.3.0.
 
 <a id="built-on"></a>
 ## Построен на
@@ -46,8 +46,10 @@ xray-core, а анализатор общих ссылок — XTLS. Ни оди
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | Камуфляжный транспорт TLS |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | Имитация отпечатков пальцев TLS |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | Стек QUIC Hysteria2 работает на |
-| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 и AnyTLS, а также причина, по которой проект распространяется на условиях копилефта |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5, Hysteria 1 и AnyTLS, а также причина, по которой проект распространяется на условиях копилефта |
 | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [wireguard-go](https://github.com/WireGuard/wireguard-go) | MIT | WireGuard |
+| [Go](https://go.dev/) | BSD-3-Clause | Среда выполнения и стандартная библиотека Go внутри программы |
 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | Стек QUIC, на котором работает TUIC |
 | [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
 | [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
@@ -112,4 +114,4 @@ Caspian.
 [WinDivert — Василий (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0.
 
 
-<!-- English-source-sha256: 9123ae50ce3737cbbe87b814746d9da2e3ea1e9c120071c6025e7af2f7baa43b -->
+<!-- English-source-sha256: 7013460450b913b885e9f153e41643f033a4846ba9cd81876162a21a2ec7dfca -->

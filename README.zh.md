@@ -300,4 +300,19 @@ AGPL-3.0-or-later. [LICENSE](LICENSE) | [NOTICE](NOTICE) | [English](https://git
 <!-- SNI upstream credits -->
 
 SNI 欺骗致谢：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-Spoofing)（GPL-3.0），在 Windows x64 上另使用 WinDivert（LGPL-3.0）。
+
+新增连接方式的致谢：
+
+- WireGuard：[wireguard-go](https://github.com/WireGuard/wireguard-go)（MIT）
+- AmneziaWG：[amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go)（MIT）
+- TUIC v5, Hysteria 1：[sing-quic](https://github.com/sagernet/sing-quic), [sing](https://github.com/sagernet/sing)（GPL-3.0-or-later）
+- AnyTLS：[sing-anytls](https://github.com/anytls/sing-anytls)（GPL-3.0-or-later）
+- ShadowTLS：[sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks)（GPL-3.0-or-later）
+- Mieru：[mieru](https://github.com/enfein/mieru)（GPL-3.0-or-later）
+- ShadowsocksR：[mihomo](https://github.com/MetaCubeX/mihomo)（GPL-3.0）
+- DNS (dnstt, VayDNS)：[VayDNS](https://github.com/net2share/vaydns)（CC0-1.0）
+- Juicity：部分代码改编自 [juicity](https://github.com/juicity/juicity) 和 [daeuniverse/outbound](https://github.com/daeuniverse/outbound)（AGPL-3.0）
+- NaiveProxy：Caspian 自己的代码，依据 [naiveproxy](https://github.com/klzgrad/naiveproxy) 的公开说明编写
+- Tor：不包含在内，需要您自行安装。
+
 [第三方许可证、源码版本和致谢](docs/THIRD-PARTY.md)。

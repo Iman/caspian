@@ -300,4 +300,19 @@ AGPL-3.0-or-later. [LICENSE](LICENSE) | [NOTICE](NOTICE) | [English](https://git
 <!-- SNI upstream credits -->
 
 Благодарности за подмену SNI: [patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-Spoofing) (GPL-3.0), а также WinDivert (LGPL-3.0) в Windows x64.
+
+Благодарности за добавленные способы подключения:
+
+- WireGuard: [wireguard-go](https://github.com/WireGuard/wireguard-go) (MIT)
+- AmneziaWG: [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) (MIT)
+- TUIC v5, Hysteria 1: [sing-quic](https://github.com/sagernet/sing-quic), [sing](https://github.com/sagernet/sing) (GPL-3.0-or-later)
+- AnyTLS: [sing-anytls](https://github.com/anytls/sing-anytls) (GPL-3.0-or-later)
+- ShadowTLS: [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) (GPL-3.0-or-later)
+- Mieru: [mieru](https://github.com/enfein/mieru) (GPL-3.0-or-later)
+- ShadowsocksR: [mihomo](https://github.com/MetaCubeX/mihomo) (GPL-3.0)
+- DNS (dnstt, VayDNS): [VayDNS](https://github.com/net2share/vaydns) (CC0-1.0)
+- Juicity: части адаптированы из [juicity](https://github.com/juicity/juicity) и [daeuniverse/outbound](https://github.com/daeuniverse/outbound) (AGPL-3.0)
+- NaiveProxy: собственный код Caspian по открытому описанию [naiveproxy](https://github.com/klzgrad/naiveproxy)
+- Tor: не входит в состав программы. Вы устанавливаете его сами.
+
 [Сторонние лицензии, версии исходного кода и благодарности](docs/THIRD-PARTY.md).

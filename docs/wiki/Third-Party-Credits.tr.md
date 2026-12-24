@@ -54,9 +54,23 @@ Windows yükleyicileri ayrıca resmi Wintun ikili dosyalarını ve bağımsız .
 Bildirimleri [third_party](https://github.com/Iman/caspian/blob/main/third_party) altında kalır ve uygulamanın yanına yüklenir.
 Go Wintun bağlaması, Windows'ta bir MIT çalışma zamanı bağımlılığıdır.
 
+v0.3.0 ile eklenen bağlantı yöntemleri şu kaynakları kullanır. [Tam liste](https://github.com/Iman/caspian/blob/main/docs/THIRD-PARTY.md) her birinin sürümünü ve telif hakkını verir.
+
+- WireGuard: [wireguard-go](https://github.com/WireGuard/wireguard-go) (MIT)
+- AmneziaWG: [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) (MIT)
+- TUIC v5, Hysteria 1: [sing-quic](https://github.com/sagernet/sing-quic), [sing](https://github.com/sagernet/sing) (GPL-3.0-or-later)
+- AnyTLS: [sing-anytls](https://github.com/anytls/sing-anytls) (GPL-3.0-or-later)
+- ShadowTLS: [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) (GPL-3.0-or-later)
+- Mieru: [mieru](https://github.com/enfein/mieru) (GPL-3.0-or-later)
+- ShadowsocksR: [mihomo](https://github.com/MetaCubeX/mihomo) (GPL-3.0)
+- DNS (dnstt, VayDNS): [VayDNS](https://github.com/net2share/vaydns) (CC0-1.0)
+- Juicity: bazı bölümler [juicity](https://github.com/juicity/juicity) ve [daeuniverse/outbound](https://github.com/daeuniverse/outbound) projelerinden uyarlandı (AGPL-3.0)
+- NaiveProxy: [naiveproxy](https://github.com/klzgrad/naiveproxy) projesinin herkese açık açıklamasından yazılan Caspian kodu
+- Tor: dahil değildir. Siz kurarsınız.
+
 <!-- Caspian guide navigation -->
 
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 864d784ba0ebb1ea531b44f2c6db08667bd3f5709be5f109e01c5f5c9cd3a768 -->
+<!-- English-source-sha256: e0ffa8423ab28bef91c85065291feb03af19adac9e0cbc0472ee3331c835151a -->

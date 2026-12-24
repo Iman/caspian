@@ -39,6 +39,29 @@ Their code and executables are not bundled.
 | [therealaleph/sni-spoofing-rust](https://github.com/therealaleph/sni-spoofing-rust) | `d2956025c31d96f0f0a341af4f1a8eda204857c7` | Declares MIT; GPL template provenance needs clarification; no code copied |
 
 
+## Connection methods
+
+The methods added in v0.3.0 use these sources.
+[NOTICE](../NOTICE) lists every linked module.
+The program also contains the Go runtime and standard library (BSD-3-Clause, The Go Authors).
+
+| Method | Source and version | Licence | Copyright |
+| --- | --- | --- | --- |
+| WireGuard | [wireguard-go](https://github.com/WireGuard/wireguard-go) `v0.0.0-20250521234502-f333402bd9cb`, through Xray-core | MIT | WireGuard LLC |
+| AmneziaWG | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) `v1.0.4` | MIT | WireGuard LLC |
+| TUIC v5, Hysteria 1 | [sing-quic](https://github.com/sagernet/sing-quic) `v0.7.1`, [sing](https://github.com/sagernet/sing) `v0.9.6` | GPL-3.0-or-later | 2022 nekohasekai |
+| TUIC v5, Hysteria 1 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) `v0.61.0-sing-box-mod.6` | MIT | 2016 quic-go authors, Google |
+| AnyTLS | [sing-anytls](https://github.com/anytls/sing-anytls) `v0.0.13` | GPL-3.0-or-later | 2025 anytls |
+| ShadowTLS | [sing-shadowtls](https://github.com/sagernet/sing-shadowtls) `v0.2.1`, [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) `v0.2.9` | GPL-3.0-or-later | 2022 nekohasekai |
+| Mieru | [mieru](https://github.com/enfein/mieru) `v3.41.0` | GPL-3.0-or-later | mieru authors |
+| ShadowsocksR | [mihomo](https://github.com/MetaCubeX/mihomo) `v1.19.35` | GPL-3.0 | None named in its licence file |
+| DNS (dnstt, VayDNS) | [VayDNS](https://github.com/net2share/vaydns) `v0.2.8`, a fork of dnstt by David Fifield | CC0-1.0 | Public domain dedication |
+| DNS (dnstt, VayDNS) | [kcp-go](https://github.com/xtaci/kcp-go) `v5.6.61`, [smux](https://github.com/xtaci/smux) `v1.5.50` | MIT | xtaci |
+| DNS (dnstt, VayDNS) | [noise](https://github.com/flynn/noise) `v1.1.0` | BSD-3-Clause | 2015 Prime Directive, Inc. |
+| Juicity | Parts adapted from [juicity](https://github.com/juicity/juicity) `v0.5.0`, [daeuniverse/outbound](https://github.com/daeuniverse/outbound) `c607702d1c85` | AGPL-3.0 | 2023 juicity; 2022-2024 daeuniverse Organization |
+| NaiveProxy | Caspian code, from the public [naiveproxy](https://github.com/klzgrad/naiveproxy) description; [uTLS](https://github.com/refraction-networking/utls) | AGPL-3.0-or-later; uTLS BSD-3-Clause | Iman Samizadeh; The Go Authors |
+| Tor | Not included. The user installs it. | - | - |
+
 ## Other distributed components
 
 The [share-link parser](../third_party/libxray-share/LICENSE) retains its MIT license.

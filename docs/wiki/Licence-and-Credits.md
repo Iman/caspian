@@ -31,7 +31,7 @@ authors' name.
 The AGPL rather than the GPL, because this program is normally operated as a
 service other people connect to, and section 13 closes the gap the plain GPL
 leaves. Not a permissive licence, because the binary statically links
-GPL-3.0-or-later code: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`,
+GPL version 3 code: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`,
 `github.com/sagernet/sing-quic` and `github.com/anytls/sing-anytls`. So the
 combined work must be on GPL-family terms, and MIT or Apache-2.0 are not
 available for it. The new methods and formats are in v0.3.0.
@@ -49,8 +49,10 @@ one; they are credited because the work is theirs.
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | The TLS camouflage transport |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | TLS fingerprint mimicry |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | The QUIC stack Hysteria2 runs on |
-| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 and AnyTLS, and the reason this project is copyleft |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5, Hysteria 1 and AnyTLS, and the reason this project is copyleft |
 | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [wireguard-go](https://github.com/WireGuard/wireguard-go) | MIT | WireGuard |
+| [Go](https://go.dev/) | BSD-3-Clause | The Go runtime and standard library inside the program |
 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | The QUIC stack TUIC runs on |
 | [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
 | [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |

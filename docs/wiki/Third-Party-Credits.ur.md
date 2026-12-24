@@ -56,6 +56,20 @@ Caspian ان منصوبوں کے مصنفین اور تعاون کنندگان �
 ان کے نوٹسز [third_party](https://github.com/Iman/caspian/blob/main/third_party) کے تحت رہتے ہیں اور درخواست کے ساتھ نصب ہیں۔
 گو ونٹن بائنڈنگ ایک MIT ونڈوز پر رن ٹائم انحصار ہے۔
 
+v0.3.0 میں شامل کیے گئے کنکشن طریقے یہ ذرائع استعمال کرتے ہیں۔ [مکمل فہرست](https://github.com/Iman/caspian/blob/main/docs/THIRD-PARTY.md) میں ہر ایک کا ورژن اور کاپی رائٹ درج ہے۔
+
+- WireGuard: [wireguard-go](https://github.com/WireGuard/wireguard-go) (MIT)
+- AmneziaWG: [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) (MIT)
+- TUIC v5, Hysteria 1: [sing-quic](https://github.com/sagernet/sing-quic), [sing](https://github.com/sagernet/sing) (GPL-3.0-or-later)
+- AnyTLS: [sing-anytls](https://github.com/anytls/sing-anytls) (GPL-3.0-or-later)
+- ShadowTLS: [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) (GPL-3.0-or-later)
+- Mieru: [mieru](https://github.com/enfein/mieru) (GPL-3.0-or-later)
+- ShadowsocksR: [mihomo](https://github.com/MetaCubeX/mihomo) (GPL-3.0)
+- DNS (dnstt, VayDNS): [VayDNS](https://github.com/net2share/vaydns) (CC0-1.0)
+- Juicity: کچھ حصے [juicity](https://github.com/juicity/juicity) اور [daeuniverse/outbound](https://github.com/daeuniverse/outbound) سے اخذ کیے گئے (AGPL-3.0)
+- NaiveProxy: Caspian کا اپنا کوڈ، [naiveproxy](https://github.com/klzgrad/naiveproxy) کی عوامی وضاحت سے لکھا گیا
+- Tor: شامل نہیں۔ آپ خود انسٹال کرتے ہیں۔
+
 <!-- Caspian guide navigation -->
 
 Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://github.com/Iman/caspian/wiki/Home.ur) · [ڈی پی آئی کو روکنے کے لیے SNI کی جعل سازی: سیٹ اپ اور حدود](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ur)۔
@@ -63,4 +77,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: 864d784ba0ebb1ea531b44f2c6db08667bd3f5709be5f109e01c5f5c9cd3a768 -->
+<!-- English-source-sha256: e0ffa8423ab28bef91c85065291feb03af19adac9e0cbc0472ee3331c835151a -->
