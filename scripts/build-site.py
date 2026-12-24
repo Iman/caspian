@@ -210,9 +210,11 @@ def drop_unpublished(children):
     return kept
 
 
-def drop_blocks(tokens):
+def drop_blocks(tokens, note):
     """Leave out what the site cannot show: Mermaid source, and a paragraph that is
-    only a link back to a page the site does not have. Return the diagrams left out."""
+    only a link back to a page the site does not have. Put note where a diagram was, so
+    that text such as "the arrangements below" is not left pointing at nothing.
+    Return the diagrams left out."""
     kept, omitted, heading, i = [], [], "", 0
     while i < len(tokens):
         token = tokens[i]
@@ -220,6 +222,7 @@ def drop_blocks(tokens):
             heading = plain(tokens[i + 1])
         if token.type == "fence" and token.info.strip() == "mermaid":
             omitted.append(heading)
+            kept += note
             i += 1
             continue
         if token.type == "paragraph_open" and token.level == 0:
@@ -346,7 +349,9 @@ def load(wiki):
             else:
                 name = f"{topic}.md" if lang == "en" else f"{topic}.{lang}.md"
                 tokens = drop_language_bar(md.parse((wiki / name).read_text(encoding="utf-8")))
-            tokens, diagrams = drop_blocks(tokens)
+            label = {"en": "See this diagram on GitHub", "fa": "دیدن این نمودار در GitHub"}[lang]
+            note = md.parse(f"[{label}]({REPO}/blob/main/docs/wiki/{name})")
+            tokens, diagrams = drop_blocks(tokens, note)
             omitted += [f"{name}, under '{heading}'" for heading in diagrams]
             h1 = [plain(tokens[i + 1]) for i, t in enumerate(tokens) if t.type == "heading_open" and t.tag == "h1"]
             if len(h1) != 1:
