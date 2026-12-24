@@ -13,10 +13,45 @@ LANGUAGES = ("fa", "ru", "zh", "ar", "tr", "ur")
 BASE = "https://github.com/Iman/caspian/wiki/"
 
 
+def split_code(text):
+    """Return the code blocks as (info, content) pairs and the remaining prose."""
+    blocks, prose, lines = [], [], text.split("\n")
+    i, blank, in_list = 0, True, False
+    while i < len(lines):
+        line = lines[i]
+        fence = re.match(r"( *)(`{3,}|~{3,})(.*)", line)
+        if fence:
+            pad, mark, info = fence.groups()
+            content = []
+            i += 1
+            while i < len(lines) and not re.fullmatch(rf" *{mark}{mark[0]}* *", lines[i]):
+                content.append(re.sub(rf"^ {{0,{len(pad)}}}", "", lines[i]))
+                i += 1
+            if i == len(lines):
+                content.append("<unclosed fence>")
+            blocks.append((info.strip(), "\n".join(content)))
+            i, blank = i + 1, False
+            continue
+        # An indented block follows a blank line and is not list continuation.
+        if blank and not in_list and line.startswith("    ") and line.strip():
+            content = []
+            while i < len(lines) and (lines[i].startswith("    ") or not lines[i].strip()):
+                content.append(lines[i][4:])
+                i += 1
+            blocks.append(("", "\n".join(content).rstrip()))
+            blank = True
+            continue
+        blank = not line.strip()
+        if not blank and not line.startswith(" "):
+            in_list = bool(re.match(r"([-*+]|\d+\.) ", line))
+        prose.append(line)
+        i += 1
+    return blocks, "\n".join(prose)
+
+
 def literals(text):
-    fences = re.findall(r"^```[^\n]*\n.*?^```[^\n]*$", text, re.M | re.S)
-    body = re.sub(r"^```[^\n]*\n.*?^```[^\n]*$", "", text, flags=re.M | re.S)
-    return Counter(fences), Counter(re.findall(r"`[^`\n]+`", body))
+    blocks, prose = split_code(text)
+    return Counter(blocks), Counter(re.findall(r"`[^`\n]+`", prose))
 
 
 def check(root):
@@ -50,8 +85,9 @@ def check(root):
         expected = literals(english)
         digest = hashlib.sha256(english.encode("utf-8")).hexdigest()
         def tables(text):
-            body = re.sub(r"^```[^\n]*\n.*?^```[^\n]*$", "", text, flags=re.M | re.S)
-            return [line.count("|") for line in body.splitlines() if line.startswith("|")]
+            return [line.count("|") for line in split_code(text)[1].splitlines() if line.startswith("|")]
+        def headings(text):
+            return re.findall(r"^#{1,6} ", split_code(text)[1], re.M)
         def external_links(text):
             return {url for url in re.findall(r"\]\((https?://[^)]+)\)", text) if not url.startswith(BASE)}
         for language in LANGUAGES:
@@ -62,9 +98,13 @@ def check(root):
             text = target.read_text(encoding="utf-8")
             if f"<!-- English-source-sha256: {digest} -->" not in text:
                 errors.append(f"{target.name}: translation needs review against the current English source")
-            if literals(text) != expected:
-                errors.append(f"{target.name}: code blocks or inline code differ from English")
-            if re.findall(r"^#{1,6} ", text, re.M) != re.findall(r"^#{1,6} ", english, re.M):
+            found = literals(text)
+            for kind, want, have in zip(("code block", "inline code"), expected, found):
+                for label, items in (("missing", want - have), ("not in English", have - want)):
+                    for item in items.elements():
+                        shown = item[1] if isinstance(item, tuple) else item
+                        errors.append(f"{target.name}: {kind} {label}: {shown.splitlines()[0] if shown else ''!r}")
+            if headings(text) != headings(english):
                 errors.append(f"{target.name}: heading structure differs from English")
             if re.search(r"ZXQ[LP]\d|\ufffd", text):
                 errors.append(f"{target.name}: unresolved translation marker or encoding error")

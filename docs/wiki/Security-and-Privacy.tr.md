@@ -30,7 +30,9 @@ tespit"in kendisi bir test sonucudur.
 İleri zincirin politikası `drop`'dir. Buradaki ilk kural sızıntının engellenmesidir,
 ve yalnızca etkin noktayı ve yukarı bağlantıyı adlandırır:
 
-iifname "wlan0" oifname "eth0" yorumu bırak "başarısızlıkla kapatıldı: istemci trafiği hiçbir zaman yukarı bağlantıdan ayrılmaz"
+```
+iifname "wlan0" oifname "eth0" drop comment "fail-closed: client traffic never leaves by the uplink"
+```
 
 İstemci trafiğine izin veren her kural, tünel cihazını adlandırır;
 tünel kaybolur, bu kurallar eşleşmeyi bırakır ve politika her şeyi bırakır.

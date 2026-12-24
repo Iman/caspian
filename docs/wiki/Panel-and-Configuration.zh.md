@@ -55,7 +55,7 @@ stateDiagram-v2
 1. 停止发动机
 2. 停止接入点及其旁边的 DHCP 和 DNS 服务器
 3. 删除这两个生成的配置文件
-4. 再次封锁无线电，如果凯斯宾是解除封锁的人的话
+4. 再次封锁无线电，如果 Caspian是解除封锁的人的话
 5. 重播拆解日志
 
 参见 [`internal/privsvc/start.go`](https://github.com/Iman/caspian/blob/main/internal/privsvc/start.go)、`stopLocked` 和
@@ -79,7 +79,9 @@ stateDiagram-v2
 上面有一个原因，因此操作员阅读实时规则集就会明白为什么流量如此
 停止而不是缺乏规则：
 
-iifname“wlan0”删除评论“客户端流量被用户削减”
+```
+iifname "wlan0" drop comment "client traffic cut by the user"
+```
 
 输入链未受影响。所以盒子继续在端口 67 上应答 DHCP、DNS
 在客户端 DNS 端口上，面板在其自己的端口上，每个端口都来自

@@ -344,7 +344,9 @@ macOS پر، کنٹرول ونڈو کو بند کرنا Caspian کو مینو ب
 <a id="automated-one-line"></a>
 #### خودکار: ایک لائن
 
+```
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+```
 
 انسٹالر کام کرتا ہے کہ یہ کس مشین پر ہے، مماثل بائنری ڈاؤن لوڈ کرتا ہے۔
 تازہ ترین ریلیز سے، اور اگر ڈاؤن لوڈ سے مماثل نہیں ہے تو انکار کرتا ہے۔
@@ -367,7 +369,9 @@ kernel، جان بوجھ کر نقشہ نہیں بنایا گیا ہے، کیو�
 اسکرپٹ کو شیل میں پائپ کرنے سے پہلے اسے پڑھیں۔ یہ مشورہ کوئی رسمی بات نہیں ہے۔
 اس قسم کے سافٹ ویئر کے لیے، اور اسکرپٹ کو پڑھنے کے لیے لکھا جاتا ہے۔
 
-curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh | کم
+```
+curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh | less
+```
 
 اوپر دی گئی کمانڈ اسکرپٹ کو دکھاتی ہے۔ یہ Caspian کو انسٹال یا اپ ڈیٹ نہیں کرتا ہے۔
 اپ گریڈ کرنے کے لیے دوبارہ انسٹالیشن کمانڈ چلائیں۔ انسٹالر تازہ ترین کا انتخاب کرتا ہے۔
@@ -376,7 +380,9 @@ curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh | کم
 
 ایک مخصوص ریلیز کو انسٹال کرنے کے لیے، ذیل میں مثال کے ٹیگ کو تبدیل کریں:
 
+```
 sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+```
 
 
 <a id="forgotten-panel-password"></a>
@@ -399,9 +405,11 @@ Wi-Fi کی ترتیبات محفوظ رہیں۔ لاگ ان پیج پر نیا �
 ہر ریلیز میں ایک `SHA256SUMS` فائل ہوتی ہے۔ انسٹالر اسے آپ کے لیے چیک کرتا ہے، اور
 آپ اسے آزادانہ طور پر چیک کر سکتے ہیں:
 
+```
 curl -fsSLO https://github.com/Iman/caspian/releases/latest/download/caspian-linux-arm64
 curl -fsSLO https://github.com/Iman/caspian/releases/latest/download/SHA256SUMS
-sha256sum -c SHA256SUMS --نظر انداز-لاپتہ
+sha256sum -c SHA256SUMS --ignore-missing
+```
 
 اس سے کیا ثابت ہوتا ہے اور کیا نہیں: یہ ثابت کرتا ہے کہ آپ کے پاس جو فائل ہے وہ فائل ہے۔
 ریلیز شائع. یہ ثابت نہیں کرتا کہ اس ریلیز کو کس نے بنایا۔ بائنریز
@@ -415,10 +423,12 @@ GitHub ایکشنز کے ذریعے ٹیگ شدہ کمٹ، اور ورک فلو 
 خودکار راستے کے بارے میں کچھ بھی ضروری نہیں ہے۔ ماخذ سے تعمیر Go کی ضرورت ہے۔
 1.27 یا بعد میں اور فنکشن میں ایک جیسی بائنری دیتا ہے۔
 
-گٹ کلون https://github.com/Iman/caspian.git
-سی ڈی Caspian
+```
+git clone https://github.com/Iman/caspian.git
+cd caspian
 go build -trimpath -o caspian ./cmd/caspian
 sudo CASPIAN_LOCAL_BINARY="$PWD/caspian" bash install.sh
+```
 
 `CASPIAN_LOCAL_BINARY` انسٹالر سے کہتا ہے کہ وہ فائل استعمال کرے جو آپ نے ابھی بنائی ہے۔
 ایک ڈاؤن لوڈ کرنے کے مقابلے میں. باقی سب کچھ جو انسٹالر کرتا ہے، سروس تخلیق کرتا ہے۔
@@ -426,8 +436,10 @@ sudo CASPIAN_LOCAL_BINARY="$PWD/caspian" bash install.sh
 
 دوسری مشین سے ایک Pi کے لیے کراس کمپائلنگ:
 
+```
 GOOS=linux GOARCH=arm64 go build -trimpath -o caspian-linux-arm64 ./cmd/caspian
 GOOS=linux GOARCH=arm GOARM=6 go build -trimpath -o caspian-linux-arm ./cmd/caspian
+```
 
 32 بٹ بلڈ پر `GOARM=6` اختیاری نہیں ہے۔ `armv6l` اور `armv7l` دونوں
 مشینیں وہی `arm` آرٹ فیکٹ انسٹال کرتی ہیں، لہذا ARMv7 کی تعمیر ہر Pi 1 پر ٹوٹ جاتی ہے،
@@ -437,7 +449,9 @@ GOOS=linux GOARCH=arm GOARM=6 go build -trimpath -o caspian-linux-arm ./cmd/casp
 
 اس سے پہلے کہ آپ کسی تعمیر پر بھروسہ کریں، گیٹ چلائیں:
 
-bash اسکرپٹس/gate.sh
+```
+bash scripts/gate.sh
+```
 
 یہ فارمیٹنگ، ڈاکٹر، ریس ڈیٹیکٹر کے ساتھ پورے سوٹ، فی پیکج چلاتا ہے۔
 کوریج فلورز، سنہری ریگریشن لیئر، پرائیویسی اسکین اور دھواں

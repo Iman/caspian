@@ -73,7 +73,7 @@ Caspian 分发官方签名的 Wintun 0.14.1 二进制文件，未进行任何更
 程序。它们的 .NET 组件位于可执行文件内，而不是旁边
 它们作为额外的 DLL。 .NET 许可证和声明位于 `third_party/dotnet/` 中。
 Windows SDK 参考包是构建输入，不随
-凯斯宾。
+Caspian。
 
 还需要
 

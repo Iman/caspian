@@ -7,7 +7,7 @@
 <a id="third-party-code-and-credits"></a>
 # Сторонний код и кредиты
 
-[NOTICE](https://github.com/Iman/caspian/blob/main/NOTICE) перечисляет связанные библиотеки и файлы дистрибутива Каспиана.
+[NOTICE](https://github.com/Iman/caspian/blob/main/NOTICE) перечисляет связанные библиотеки и файлы дистрибутива Caspian.
 Каждый вышестоящий компонент имеет собственную лицензию.
 Условия AGPL проекта Caspian не заменяют лицензионные уведомления исходных проектов.
 
@@ -15,9 +15,9 @@
 ## SNI-спуфинг
 
 Основной код и идея взяты из **[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-Spoofing)**.
-Каспиан рассмотрел коммит `13b78cf7e073f38d9cadcff542faf4a00b0a6de2`.
+Caspian рассмотрел коммит `13b78cf7e073f38d9cadcff542faf4a00b0a6de2`.
 Шаблон ClientHello и алгоритм установления связи информируют `internal/snispoof`.
-Изменения Каспиана включают интеграцию Go, проверку, владение соединением, ограничения ресурсов, откат и тесты.
+Изменения Caspian включают интеграцию Go, проверку, владение соединением, ограничения ресурсов, откат и тесты.
 
 В производных исходных файлах сохраняются уведомления GPL-3.0-only.
 Полные версии [исходная лицензия GPL](https://github.com/Iman/caspian/blob/main/third_party/sni-spoofing/LICENSE.txt) и [указание авторства](https://github.com/Iman/caspian/blob/main/third_party/sni-spoofing/README.md) остаются в репозитории.
@@ -56,7 +56,7 @@ Windows ARM64 не включает WinDivert и не может использ�
 
 <!-- Caspian guide navigation -->
 
-Caspianские гиды: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
+Гиды Caspian: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
 
 <!-- English-source-sha256: 864d784ba0ebb1ea531b44f2c6db08667bd3f5709be5f109e01c5f5c9cd3a768 -->

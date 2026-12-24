@@ -11,7 +11,7 @@
 
 
 
-[ويكي قزوين](https://github.com/Iman/caspian/wiki/Home.ar)
+[ويكي Caspian](https://github.com/Iman/caspian/wiki/Home.ar)
 
 > يأتي هذا الدليل من ملف README الموجود. تحتفظ قياساتها بتواريخها الأصلية. لا يُبلغ نقل التوثيق هذا عن تشغيل اختباري جديد.
 > [English](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.md) | [فارسی](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.fa.md) | [Русский](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.ru.md) | [中文](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.zh.md)
@@ -61,8 +61,10 @@ flowchart LR
 
 يطبع [`cmd/caspian/main.go`](https://github.com/Iman/caspian/blob/main/cmd/caspian/main.go) الدورين في نص الاستخدام الخاص به:
 
-خدمة قزوين - الجذر المميز: الطرق، جدار الحماية، نقطة الوصول، المحرك
-خدمة قزوين - لوحة مستخدم قزوين: لوحة الويب، لا يوجد شيء مميز
+```
+caspian serve --privileged     root: routes, firewall, access point, engine
+caspian serve --panel          the caspian user: the web panel, nothing privileged
+```
 
 <a id="the-socket-and-why-the-vocabulary-is-closed"></a>
 ### المقبس، وسبب إغلاق المفردات

@@ -59,8 +59,10 @@ flowchart LR
 
 [`cmd/caspian/main.go`](https://github.com/Iman/caspian/blob/main/cmd/caspian/main.go) iki rolü kendi kullanım metninde yazdırır:
 
-caspian service --ayrıcalıklı kök: yollar, güvenlik duvarı, erişim noktası, motor
-caspian service --panel caspian kullanıcısını: web paneli, ayrıcalıklı bir şey yok
+```
+caspian serve --privileged     root: routes, firewall, access point, engine
+caspian serve --panel          the caspian user: the web panel, nothing privileged
+```
 
 <a id="the-socket-and-why-the-vocabulary-is-closed"></a>
 ### Soket ve kelime dağarcığının neden kapalı olduğu

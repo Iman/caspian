@@ -11,7 +11,7 @@
 
 
 
-[ويكي قزوين](https://github.com/Iman/caspian/wiki/Home.ar)
+[ويكي Caspian](https://github.com/Iman/caspian/wiki/Home.ar)
 
 > يأتي هذا الدليل من ملف README الموجود. تحتفظ قياساتها بتواريخها الأصلية. لا يُبلغ نقل التوثيق هذا عن تشغيل اختباري جديد.
 > [English](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.md) | [فارسی](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.fa.md) | [Русский](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.ru.md) | [中文](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.zh.md)
@@ -32,7 +32,9 @@ Detect" هي في حد ذاتها نتيجة اختبار.
 سياسة السلسلة الأمامية هي `drop`. القاعدة الأولى فيه هي منع التسرب،
 ويسمي فقط نقطة الاتصال والوصلة الصاعدة:
 
-iifname "wlan0" oifname "eth0" إسقاط التعليق "فشل الإغلاق: حركة مرور العميل لا تغادر أبدًا عبر الوصلة الصاعدة"
+```
+iifname "wlan0" oifname "eth0" drop comment "fail-closed: client traffic never leaves by the uplink"
+```
 
 كل قاعدة تسمح بحركة مرور العميل تسمي جهاز النفق، لذا عندما
 يختفي النفق وتتوقف تلك القواعد عن المطابقة وتسقط السياسة كل شيء. ال

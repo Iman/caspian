@@ -429,9 +429,11 @@ Bir sonuç kaydedilmeye değer çünkü bu cihazın doğru bir şekilde arızala
 kağıt üzerinde çalışmayı reddediyor. Sunucunun kendi adresine işaret eden iki yapılandırma
 önünde CDN'nin TLS adını taşırken. Motor şunları bildirdi:
 
-taşıma/internet/httpupgrade: istek çevrilemedi...
-tls: sertifika doğrulanamadı: x509: sertifika şunun için geçerli:
-      <the apex>, not <the cdn subdomain>
+```
+transport/internet/httpupgrade: failed to dial request ...
+  tls: failed to verify certificate: x509: certificate is valid for
+  <the apex>, not <the cdn subdomain>
+```
 
 Bu, istenen adla gerçekten eşleşmeyen bir sertifikadır ve
 bunu reddetmek istediğiniz davranıştır. Bunu kabul etmek, tünelin
@@ -441,8 +443,10 @@ Hem nedeni hem de çözümü istemci tarafındadır ve sunucuda herhangi bir de�
 ihtiyaç vardı. Bir paylaşım bağlantısı, insanların eşleşmesi ve eşleştirmesi gerektiğini düşündüğü iki adı taşır
 değil:
 
-sni TLS adı sertifikayı doğrular
-sunucunun isteği yönlendirdiği adı barındırır, bir HTTP başlığı
+```
+sni   the name TLS validates the certificate against
+host  the name the server routes the request on, an HTTP header
+```
 
 Arızalı bağlantılar HER İKİSİNDE de CDN'nin adını taşıyordu. Çalışan CDN aracılığıyla,
 çünkü CDN bunun için bir sertifikaya sahiptir. Doğrudan orijine işaret etti
@@ -450,7 +454,9 @@ olamaz, çünkü kaynak yalnızca tepe noktası için bir sertifikaya sahiptir. 
 sertifikanın gerçekte taşıdığı adı girin ve adı `host` olarak bırakın.
 sunucu rotaları:
 
-sni=example.com ana bilgisayar=cdn.example.com
+```
+sni=example.com          host=cdn.example.com
+```
 
 30.08.2026'DA ÖLÇÜLDÜ. Sertifika hatası nedeniyle başarısız olan iki bağlantı
 yukarıda her ikisi de bu tek değişiklikten sonra birbirine bağlandı. Çıkış adresleri şuradan ele geçirildi:

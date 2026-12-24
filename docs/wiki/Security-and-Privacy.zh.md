@@ -30,7 +30,9 @@
 正向链的策略是`drop`。其中的第一条规则是泄漏阻止，
 它仅命名热点和上行链路：
 
-iifname“wlan0”oifname“eth0”删除评论“失败关闭：客户端流量永远不会通过上行链路离开”
+```
+iifname "wlan0" oifname "eth0" drop comment "fail-closed: client traffic never leaves by the uplink"
+```
 
 每条允许客户端流量的规则都会对隧道设备进行命名，因此当
 隧道消失，那些规则停止匹配，并且策略会丢弃所有内容。的

@@ -41,11 +41,11 @@
 ## Что ему нужно
 
 Для подключения требуется Windows 10 версии 2004 (сборка 19041) или более поздней версии. На более старом
-Винда, вернулась к версии 1607, Каспиан устанавливает и открывается панель и говорит
+Винда, вернулась к версии 1607, Caspian устанавливает и открывается панель и говорит
 что эта версия не может сделать. Текущие выпуски включают Windows 10 версии 2004 (сборка 19041) или более позднюю версию.
 Windows 11 на x64 и ARM64, macOS 13 или новее на Intel и Apple Silicon, а также
 Linux на x86_64, ARM64, ARMv7 и ARMv6. Андроид и iOS
-не являются узлами шлюза; телефоны и планшеты присоединяются к «Caspianскому Wi-Fi» в качестве клиентов.
+не являются узлами шлюза; телефоны и планшеты присоединяются к «Wi-Fi Caspian» в качестве клиентов.
 
 [`internal/netcfg/testdata/PROVENANCE.md`](https://github.com/Iman/caspian/blob/main/internal/netcfg/testdata/PROVENANCE.md) записывает машину, на которой это было сделано.
 разработано и протестировано на основе: Raspberry Pi 5 Model B Rev 1.0, Debian 13.
@@ -97,7 +97,7 @@ flowchart LR
 
 <!-- Caspian guide navigation -->
 
-Caspianские гиды: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
+Гиды Caspian: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
 
 <!-- English-source-sha256: bfaada8371e7415d0a69c962e94adadd9f0564bafe265491a8619ac509f909db -->

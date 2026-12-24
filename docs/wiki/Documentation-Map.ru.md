@@ -30,7 +30,7 @@ README содержит обзор, снимки экрана и записан�
 
 <!-- Caspian guide navigation -->
 
-Caspianские гиды: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
+Гиды Caspian: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
 
 <!-- English-source-sha256: d7c9f069e99fc473709cf5b25f9f27972bc6d1092e4b17a999e39b9f35cd224b -->

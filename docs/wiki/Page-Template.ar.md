@@ -11,7 +11,7 @@
 
 
 
-[ويكي قزوين](https://github.com/Iman/caspian/wiki/Home.ar)
+[ويكي Caspian](https://github.com/Iman/caspian/wiki/Home.ar)
 
 الحالة: الخطوط العريضة. استبدل كل عنصر نائب قبل نشر الدليل الكامل.
 

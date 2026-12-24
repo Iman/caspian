@@ -17,7 +17,7 @@
 
 تستهدف ثنائيات إصدار Linux x86-64 وARM64 وARMv6/ARMv7. التوافق مع البنية وحده لا ينشئ أداءً قابلاً للاستخدام.
 
-[ويكي قزوين](https://github.com/Iman/caspian/wiki/Home.ar)
+[ويكي Caspian](https://github.com/Iman/caspian/wiki/Home.ar)
 
 > يأتي هذا الدليل من ملف README الموجود. تحتفظ قياساتها بتواريخها الأصلية. لا يُبلغ نقل التوثيق هذا عن تشغيل اختباري جديد.
 > [English](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.md) | [فارسی](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.fa.md) | [Русский](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.ru.md) | [中文](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.zh.md)
@@ -40,7 +40,7 @@ PowerShell أو Go أو .NET SDK.
 
 - جهاز كمبيوتر يعمل بنظام التشغيل Windows 10 الإصدار 2004 (النسخة 19041) أو إصدار أحدث، أو Windows 11، على x64 أو ARM64.
 يرفض المثبت أي شيء أقدم من الإصدار 1607 من نظام التشغيل Windows 10، وهو الإصدار 1607
-أولاً باستخدام Mobile Hotspot. بين 1607 و1909 قام بتثبيت لوحة قزوين
+أولاً باستخدام Mobile Hotspot. بين 1607 و1909 قام بتثبيت لوحة Caspian
 يتم فتحه، ولكن يتم رفض الاتصال برسالة تسمي الإصدار: تلك الإصدارات
 ليس لديهم طريقة لإرسال عمليات البحث عن الأسماء عبر النفق، ولن يتمكن Caspian من الدخول
 حالة تتسرب فيها الأسماء أو تتوقف عن الحل.
@@ -65,9 +65,9 @@ PowerShell أو Go أو .NET SDK.
 ثم **حول**. اقرأ سطر **نوع النظام**.
 
 <a id="install-caspian"></a>
-#### قم بتثبيت قزوين
+#### قم بتثبيت Caspian
 
-1. افتح [صفحة إصدار قزوين](https://github.com/Iman/caspian/releases/latest).
+1. افتح [صفحة إصدار Caspian](https://github.com/Iman/caspian/releases/latest).
 2. قم بتوسيع **الأصول** ضمن الإصدار الأحدث.
 3. قم بتنزيل مثبت Windows الصحيح.
 4. انقر نقرًا مزدوجًا فوق الملف الذي تم تنزيله.
@@ -90,7 +90,7 @@ PowerShell أو Go أو .NET SDK.
 التحكم** المحدد ثم انقر فوق **إنهاء**.
 
 يمكن لنظام التشغيل Windows عرض تحذير **ناشر غير معروف** حتى يحصل المثبت على
-شهادة توقيع الكود. تأكد من أن الملف جاء من قزوين الرسمي
+شهادة توقيع الكود. تأكد من أن الملف جاء من Caspian الرسمي
 صفحة الإصدار قبل المتابعة.
 
 ![Caspian Control on Windows](https://github.com/Iman/caspian/blob/main/docs/images/caspian-control-windows.png)
@@ -149,7 +149,7 @@ PowerShell أو Go أو .NET SDK.
 | **اللوحة المفتوحة** | يفتح لوحة الويب Caspian في متصفحك |
 
 يبقى التطبيق في منطقة إعلام Windows بعد إغلاق نافذته.
-منطقة الإعلام بجانب الساعة. انقر نقراً مزدوجاً فوق رمز قزوين ل
+منطقة الإعلام بجانب الساعة. انقر نقراً مزدوجاً فوق رمز Caspian ل
 افتح التطبيق مرة أخرى.
 
 <a id="what-to-expect"></a>
@@ -240,7 +240,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\windows\unin
 ### نظام التشغيل MacOS 13 أو الأحدث
 
 تحتوي صورة قرص macOS على تطبيق **Caspian Control** الأصلي وملف
-محرك قزوين. لا تحتاج إلى Terminal أو Go أو Homebrew أو أي وقت تشغيل آخر.
+محرك Caspian. لا تحتاج إلى Terminal أو Go أو Homebrew أو أي وقت تشغيل آخر.
 أنت بحاجة إلى حساب مسؤول، وعندما تكون شبكة Wi-Fi المدمجة هي نقطة الاتصال،
 اتصال إنترنت إيثرنت سلكي.
 
@@ -260,9 +260,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\windows\unin
 معرف أو موثق من قبل شركة أبل. لذلك يظهر برنامج حماية البوابة **"Caspian" غير مفتوح**
 وتقول إن شركة Apple لم تتمكن من التحقق من خلوها من البرامج الضارة. هذه ليست
 تعطل التطبيق. تجاوز التحذير فقط للملف الذي تم تنزيله من ملف
-الصفحة الرسمية لإصدار قزوين.
+الصفحة الرسمية لإصدار Caspian.
 
-1. افتح [أحدث إصدار من قزوين](https://github.com/Iman/caspian/releases/latest)
+1. افتح [أحدث إصدار من Caspian](https://github.com/Iman/caspian/releases/latest)
 وقم بتوسيع **الأصول**.
 2. قم بتنزيل DMG لمعالج Mac وافتحه.
 3. اسحب `Caspian.app` إلى مجلد **التطبيقات**.
@@ -344,7 +344,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\windows\unin
 <a id="automated-one-line"></a>
 #### آلي: سطر واحد
 
-سودو /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+```
+sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+```
 
 يعمل المثبت على تحديد الجهاز الموجود عليه، ويقوم بتنزيل الملف الثنائي المطابق
 من الإصدار الأخير، ويرفض إذا كان التنزيل لا يتطابق مع
@@ -367,7 +369,9 @@ kernel، لم يتم تعيينه عمدا، لأن التخمين هو كيف �
 اقرأ النص قبل أن تقوم بإدخاله في الصدفة. هذه النصيحة ليست شكلية
 لبرامج من هذا النوع، ويتم كتابة النص ليتم قراءته.
 
-حليقة -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh | أقل
+```
+curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh | less
+```
 
 يعرض الأمر أعلاه البرنامج النصي؛ لا يتم تثبيت أو تحديث Caspian.
 قم بتشغيل أمر التثبيت مرة أخرى للترقية. يقوم المثبت باختيار الأحدث
@@ -376,7 +380,9 @@ kernel، لم يتم تعيينه عمدا، لأن التخمين هو كيف �
 
 لتثبيت إصدار محدد، استبدل علامة المثال أدناه:
 
+```
 sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+```
 
 
 <a id="forgotten-panel-password"></a>
@@ -399,9 +405,11 @@ sudo /usr/local/bin/caspian reset-password
 يحمل كل إصدار ملف `SHA256SUMS`. يقوم المثبت بالتحقق من ذلك لك، و
 يمكنك التحقق من ذلك بشكل مستقل:
 
-حليقة -fsSLO https://github.com/Iman/caspian/releases/latest/download/caspian-linux-arm64
-حليقة -fsSLO https://github.com/Iman/caspian/releases/latest/download/SHA256SUMS
-sha256sum -c SHA256SUMS - تجاهل مفقود
+```
+curl -fsSLO https://github.com/Iman/caspian/releases/latest/download/caspian-linux-arm64
+curl -fsSLO https://github.com/Iman/caspian/releases/latest/download/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing
+```
 
 ما يثبته وما لا يثبته: فهو يثبت أن الملف الذي لديك هو الملف
 تم نشر الإصدار. لا يثبت من قام ببناء هذا الإصدار. الثنائيات
@@ -415,10 +423,12 @@ sha256sum -c SHA256SUMS - تجاهل مفقود
 ليس هناك أي شيء مطلوب بشأن المسار الآلي. البناء من المصدر يحتاج إلى الذهاب
 1.27 أو أحدث ويعطي وظيفة ثنائية متطابقة.
 
-بوابة استنساخ https://github.com/Iman/caspian.git
-مؤتمر نزع السلاح قزوين
-اذهب للبناء -trimpath -o caspian ./cmd/caspian
-Sudo CASPIAN_LOCAL_BINARY = "$PWD/caspian" bash install.sh
+```
+git clone https://github.com/Iman/caspian.git
+cd caspian
+go build -trimpath -o caspian ./cmd/caspian
+sudo CASPIAN_LOCAL_BINARY="$PWD/caspian" bash install.sh
+```
 
 يخبر `CASPIAN_LOCAL_BINARY` المثبت باستخدام الملف الذي قمت بإنشائه للتو بدلاً من ذلك
 من تنزيل واحد. كل ما يفعله المثبت، إنشاء الخدمة
@@ -426,8 +436,10 @@ Sudo CASPIAN_LOCAL_BINARY = "$PWD/caspian" bash install.sh
 
 التجميع المتقاطع لـ Pi من جهاز آخر:
 
-GOOS=linux GOARCH=arm64 اذهب للبناء -trimpath -o caspian-linux-arm64 ./cmd/caspian
-GOOS=linux GOARCH=arm GOORM=6 go build -trimpath -o caspian-linux-arm ./cmd/caspian
+```
+GOOS=linux GOARCH=arm64 go build -trimpath -o caspian-linux-arm64 ./cmd/caspian
+GOOS=linux GOARCH=arm GOARM=6 go build -trimpath -o caspian-linux-arm ./cmd/caspian
+```
 
 `GOARM=6` على الإصدار 32 بت ليس اختياريًا. كلا `armv6l` و`armv7l`
 تقوم الأجهزة بتثبيت نفس القطعة الأثرية `arm`، لذا فإن تصميم ARMv7 يكسر كل Pi 1،
@@ -437,7 +449,9 @@ Zero وZero W الذي يقوم بتثبيته. يتحقق سير عمل الإ�
 
 قبل أن تثق في البناء، قم بتشغيل البوابة:
 
-مخطوطات باش/gate.sh
+```
+bash scripts/gate.sh
+```
 
 يقوم بتشغيل التنسيق، والطبيب البيطري، والمجموعة بأكملها مع كاشف السباق، لكل حزمة
 أرضيات التغطية وطبقة الانحدار الذهبية ومسح الخصوصية والدخان

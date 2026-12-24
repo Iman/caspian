@@ -20,7 +20,7 @@
 AGPL-3.0-or-later, с тремя дополнительными условиями в разделе 7. Все три имеют
 раздел 7 разрешает и не ограничивает то, что вы можете делать с программным обеспечением:
 сохранить уведомление об авторских правах, указание авторства и видимую ссылку на
-Caspianский проект в любом пользовательском интерфейсе; отметьте свою версию как измененную, если вы
+проект Caspian в любом пользовательском интерфейсе; отметьте свою версию как измененную, если вы
 изменить его; и не используйте имена авторов или имена проектов в рекламных целях,
 что включает в себя сбор пожертвований, спонсорства или грантов на эти имена.
 полный текст находится в [`LICENSE`](https://github.com/Iman/caspian/blob/main/LICENSE), а условия — в [`NOTICE`](https://github.com/Iman/caspian/blob/main/NOTICE).
@@ -35,7 +35,7 @@ Caspianский проект в любом пользовательском ин
 <a id="built-on"></a>
 ## Построен на
 
-Каспиан — это небольшое количество кода вокруг работы других людей. Двигатель
+Caspian — это небольшое количество кода вокруг работы других людей. Двигатель
 xray-core, а анализатор общих ссылок — XTLS. Ни один проект этого не поддерживает
 один; им доверяют, потому что это их работа.
 
@@ -64,7 +64,7 @@ xray-core, а анализатор общих ссылок — XTLS. Ни оди
 | `System.ServiceProcess.ServiceController` | MIT | Управление службами Windows из `CaspianControl.exe` |
 
 Установка Windows включает `wintun.dll`. Сборка SNI также включает WinDivert для Windows x64.
-Каспиан распространяет официальный подписанный бинарный файл Wintun 0.14.1 без изменений.
+Caspian распространяет официальный подписанный бинарный файл Wintun 0.14.1 без изменений.
 Его лицензия находится в
 [`third_party/wintun/PREBUILT-BINARIES-LICENSE.txt`](https://github.com/Iman/caspian/blob/main/third_party/wintun/PREBUILT-BINARIES-LICENSE.txt) и копируется в
 `C:\Program Files\Caspian\WINTUN-LICENSE.txt` во время установки.
@@ -107,7 +107,7 @@ Caspian.
 
 <!-- Caspian guide navigation -->
 
-Путеводители по Каспию: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
+Путеводители по Caspian: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
 [WinDivert — Василий (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0.
 

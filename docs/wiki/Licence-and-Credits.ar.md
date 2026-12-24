@@ -11,7 +11,7 @@
 
 
 
-[ويكي قزوين](https://github.com/Iman/caspian/wiki/Home.ar)
+[ويكي Caspian](https://github.com/Iman/caspian/wiki/Home.ar)
 
 > يأتي هذا الدليل من ملف README الموجود. تحتفظ قياساتها بتواريخها الأصلية. لا يُبلغ نقل التوثيق هذا عن تشغيل اختباري جديد.
 > [English](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.md) | [فارسی](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.fa.md) | [Русский](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.ru.md) | [中文](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.zh.md)
@@ -22,7 +22,7 @@
 AGPL-3.0-or-later، مع ثلاثة شروط إضافية بموجب القسم 7. الثلاثة جميعها من
 يسمح القسم 7 اللطيف ولا شيء يقيد ما يمكنك فعله بالبرنامج:
 الحفاظ على إشعار حقوق الطبع والنشر، وهذا الإسناد وإشارة واضحة إلى
-مشروع قزوين في أي واجهة مستخدم؛ ضع علامة على الإصدار الخاص بك على أنه تم تغييره إذا كنت
+مشروع Caspian في أي واجهة مستخدم؛ ضع علامة على الإصدار الخاص بك على أنه تم تغييره إذا كنت
 تعديله؛ ولا تستخدم أسماء المؤلفين أو المشروع للدعاية،
 والتي تتضمن التماس التبرعات أو الرعاية أو المنح بهذه الأسماء. ال
 النص الكامل موجود في [`LICENSE`](https://github.com/Iman/caspian/blob/main/LICENSE) والمصطلحات موجودة في [`NOTICE`](https://github.com/Iman/caspian/blob/main/NOTICE).
@@ -75,7 +75,7 @@ xray-core، ومحلل ارتباط المشاركة هو XTLS. ولا يؤيد 
 البرامج. مكونات .NET الخاصة بهم موجودة داخل الملفات القابلة للتنفيذ، وليس بجانبها
 لهم كمكتبات DLL إضافية. ترخيص .NET والإشعارات موجودة في `third_party/dotnet/`.
 تعد الحزمة المرجعية لـ Windows SDK عبارة عن إدخال بناء ولم يتم تثبيتها معها
-قزوين.
+Caspian.
 
 كما أنها تحتاج إلى `hostapd` و`dnsmasq` و`nftables` و`iw` و`iproute2` على
 آلة. يتم تشغيل هذه البرامج كبرامج منفصلة بدلاً من ربطها ببعضها البعض

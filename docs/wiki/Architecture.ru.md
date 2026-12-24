@@ -59,8 +59,10 @@ flowchart LR
 
 [`cmd/caspian/main.go`](https://github.com/Iman/caspian/blob/main/cmd/caspian/main.go) печатает две роли в своем собственном тексте использования:
 
-каспийская служба --привилегированный корень: маршруты, брандмауэр, точка доступа, движок
-каспийский сервис --panel пользователь каспийского: веб-панель, без привилегий
+```
+caspian serve --privileged     root: routes, firewall, access point, engine
+caspian serve --panel          the caspian user: the web panel, nothing privileged
+```
 
 <a id="the-socket-and-why-the-vocabulary-is-closed"></a>
 ### Розетка, и почему словарь закрыт
@@ -345,7 +347,7 @@ flowchart LR
 
 <!-- Caspian guide navigation -->
 
-Путеводители по Каспию: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
+Путеводители по Caspian: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
 
 <!-- English-source-sha256: 6a4d740f24a08d243a4a2c7eb298f002975b2536e04ba23a779d3ec4542b77d3 -->

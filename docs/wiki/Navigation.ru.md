@@ -5,7 +5,7 @@
 </div>
 
 <a id="caspian-guides"></a>
-# Caspianские гиды
+# Гиды Caspian
 
 - [Архитектура и поток данных](https://github.com/Iman/caspian/wiki/Architecture.ru)
 - [Разработка и тестирование](https://github.com/Iman/caspian/wiki/Development-and-Testing.ru)

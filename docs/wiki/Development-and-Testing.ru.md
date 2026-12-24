@@ -20,12 +20,14 @@
 Соберите двоичный файл и передайте его установщику. Этот путь не нуждается в освобождении, и
 установщик воспринимает его как для реальной установки, так и для пробного прогона:
 
-идите build -o /tmp/caspian-linux-arm64 ./cmd/caspian
+```
+go build -o /tmp/caspian-linux-arm64 ./cmd/caspian
 sha256sum /tmp/caspian-linux-arm64 | sed 's|/tmp/||' > /tmp/SHA256SUMS
 
 env CASPIAN_LOCAL_BINARY=/tmp/caspian-linux-arm64 \
-CASPIAN_LOCAL_CHECKSUMS=/tmp/SHA256SUMS \
-bash install.sh --dry-run --да
+    CASPIAN_LOCAL_CHECKSUMS=/tmp/SHA256SUMS \
+    bash install.sh --dry-run --yes
+```
 
 Загрузите `--dry-run`, чтобы установить по-настоящему. Без `CASPIAN_LOCAL_CHECKSUMS`
 Таким образом, установщик предупреждает, что он устанавливает непроверенный двоичный файл.
@@ -34,10 +36,12 @@ bash install.sh --dry-run --да
 
 Бинарный файл имеет четыре подкоманды:
 
-каспийская служба --привилегированный корень: маршруты, брандмауэр, точка доступа, движок
-каспийский сервис --panel пользователь каспийского: веб-панель, без привилегий
-каспийская проверка отчета, как выглядит эта коробка; ничего не меняет
-каспийская версия
+```
+caspian serve --privileged     root: routes, firewall, access point, engine
+caspian serve --panel          the caspian user: the web panel, nothing privileged
+caspian check                  report what this box looks like; changes nothing
+caspian version
+```
 
 Намеренно отсутствует подкоманда, которая применяет конфигурацию или управляет коммутатором.
 CLI сам об этом говорит: «После запуска установщика все, что делает человек,
@@ -104,7 +108,7 @@ CLI сам об этом говорит: «После запуска устан�
 
 <!-- Caspian guide navigation -->
 
-Путеводители по Каспию: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
+Путеводители по Caspian: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
 
 <!-- English-source-sha256: d62d998eec33b27840ada6481069b381c06ac5bc739a8302523d58278f5885c9 -->

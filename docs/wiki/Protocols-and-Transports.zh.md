@@ -426,9 +426,11 @@ TLS。通过 WebSocket 与 `security=none` 进行 VLESS 链接，仅此而已
 拒绝用纸覆盖。两个配置指向服务器自己的地址
 同时在其前面携带 CDN 的 TLS 名称。引擎报告：
 
-传输/互联网/httpupgrade：无法拨打请求...
-tls：无法验证证书：x509：证书的有效期为
-      <the apex>, not <the cdn subdomain>
+```
+transport/internet/httpupgrade: failed to dial request ...
+  tls: failed to verify certificate: x509: certificate is valid for
+  <the apex>, not <the cdn subdomain>
+```
 
 该证书与所要求的姓名确实不符，并且
 拒绝是你想要的行为。接受它意味着隧道可以
@@ -438,8 +440,10 @@ tls：无法验证证书：x509：证书的有效期为
 需要。共享链接带有两个人们认为必须匹配的名称
 不是：
 
-sni 名称 TLS 验证证书所依据的
-host 服务器路由请求的名称，HTTP 标头
+```
+sni   the name TLS validates the certificate against
+host  the name the server routes the request on, an HTTP header
+```
 
 失败的链接在两者中都带有 CDN 的名称。通过有效的 CDN，
 因为 CDN 拥有它的证书。直指原点吧
@@ -447,7 +451,9 @@ host 服务器路由请求的名称，HTTP 标头
 证书实际携带的名称，并将 `host` 保留为证书的名称
 服务器路由：
 
-sni=example.com 主机=cdn.example.com
+```
+sni=example.com          host=cdn.example.com
+```
 
 测量日期：2026 年 8 月 30 日。由于证书错误而失败的两个链接
 在那一项更改之后，上面两者都连接了。退出地址捕获自

@@ -11,7 +11,7 @@
 
 
 
-[ويكي قزوين](https://github.com/Iman/caspian/wiki/Home.ar)
+[ويكي Caspian](https://github.com/Iman/caspian/wiki/Home.ar)
 
 اللغة الإنجليزية هي الإصدار المصدر لجميع لغات الويكي السبعة. قم بتحديث كل إصدار لغة عندما يتغير محتوى اللغة الإنجليزية.
 

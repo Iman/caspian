@@ -22,12 +22,14 @@
 بائنری بنائیں اور اسے انسٹالر کے حوالے کریں۔ یہ راستہ کوئی رہائی کی ضرورت نہیں ہے، اور
 انسٹالر اسے حقیقی انسٹال کے ساتھ ساتھ ڈرائی رن کے لیے بھی لیتا ہے:
 
+```
 go build -o /tmp/caspian-linux-arm64 ./cmd/caspian
 sha256sum /tmp/caspian-linux-arm64 | sed 's|/tmp/||' > /tmp/SHA256SUMS
 
 env CASPIAN_LOCAL_BINARY=/tmp/caspian-linux-arm64 \
-CASPIAN_LOCAL_CHECKSUMS=/tmp/SHA256SUMS \
-bash install.sh --dry-run --yes
+    CASPIAN_LOCAL_CHECKSUMS=/tmp/SHA256SUMS \
+    bash install.sh --dry-run --yes
+```
 
 اصل میں انسٹال کرنے کے لیے `--dry-run` ڈراپ کریں۔ `CASPIAN_LOCAL_CHECKSUMS` کے بغیر
 انسٹالر ان الفاظ میں خبردار کرتا ہے کہ یہ ایک غیر تصدیق شدہ بائنری انسٹال کر رہا ہے۔
@@ -36,10 +38,12 @@ bash install.sh --dry-run --yes
 
 بائنری میں چار ذیلی کمانڈز ہیں:
 
-caspian serve --privileged root: راستے، فائر وال، ایکسیس پوائنٹ، انجن
-caspian serve --panel the caspian user: ویب پینل، کچھ بھی مراعات یافتہ نہیں۔
-Caspian چیک رپورٹ کریں کہ یہ باکس کیسا لگتا ہے۔ کچھ نہیں بدلتا
-Caspian ورژن
+```
+caspian serve --privileged     root: routes, firewall, access point, engine
+caspian serve --panel          the caspian user: the web panel, nothing privileged
+caspian check                  report what this box looks like; changes nothing
+caspian version
+```
 
 جان بوجھ کر کوئی ذیلی کمانڈ نہیں ہے جو کنفگ کو لاگو کرتی ہے یا سوئچ کو چلاتی ہے۔
 CLI خود ہی کہتا ہے: "انسٹالر کے چلنے کے بعد، ہر وہ کام جو ایک شخص کرتا ہے۔

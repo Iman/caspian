@@ -7,13 +7,13 @@
 <div dir="rtl" align="right">
 
 <a id="caspian-wiki"></a>
-# ويكي قزوين
+# ويكي Caspian
 
 
 
-[ويكي قزوين](https://github.com/Iman/caspian/wiki/Home.ar)
+[ويكي Caspian](https://github.com/Iman/caspian/wiki/Home.ar)
 
-[ويكي قزوين](https://github.com/Iman/caspian/wiki/Home.ar)
+[ويكي Caspian](https://github.com/Iman/caspian/wiki/Home.ar)
 
 
 

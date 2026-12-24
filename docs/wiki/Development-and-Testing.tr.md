@@ -20,12 +20,14 @@
 İkili dosyayı oluşturun ve yükleyiciye verin. Bu yolun serbest bırakılmasına gerek yok ve
 yükleyici bunu gerçek bir kurulumun yanı sıra bir deneme çalışması için de alır:
 
-git build -o /tmp/caspian-linux-arm64 ./cmd/caspian
+```
+go build -o /tmp/caspian-linux-arm64 ./cmd/caspian
 sha256sum /tmp/caspian-linux-arm64 | sed 's|/tmp/||' > /tmp/SHA256SUMS
 
 env CASPIAN_LOCAL_BINARY=/tmp/caspian-linux-arm64 \
-CASPIAN_LOCAL_CHECKSUMS=/tmp/SHA256SUMS \
-bash install.sh --dry-run --yes
+    CASPIAN_LOCAL_CHECKSUMS=/tmp/SHA256SUMS \
+    bash install.sh --dry-run --yes
+```
 
 Gerçek kurulum için `--dry-run`'yi bırakın. `CASPIAN_LOCAL_CHECKSUMS` olmadan
 yükleyici bu sözlerle doğrulanmamış bir ikili dosya yüklediği konusunda uyarıyor.
@@ -34,10 +36,12 @@ Kurulamayan bir makine üzerinde retlerin yürümesi.
 
 İkili dosyanın dört alt komutu vardır:
 
-caspian service --ayrıcalıklı kök: yollar, güvenlik duvarı, erişim noktası, motor
-caspian service --panel caspian kullanıcısını: web paneli, ayrıcalıklı bir şey yok
-caspian check bu kutunun neye benzediğini bildiriyor; hiçbir şeyi değiştirmez
-Caspian versiyonu
+```
+caspian serve --privileged     root: routes, firewall, access point, engine
+caspian serve --panel          the caspian user: the web panel, nothing privileged
+caspian check                  report what this box looks like; changes nothing
+caspian version
+```
 
 Bir yapılandırmayı uygulayan veya anahtarı yönlendiren hiçbir alt komut kasıtlı olarak yoktur.
 CLI'nin kendisi şunu söylüyor: "Yükleyici çalıştırıldıktan sonra kişinin yaptığı her şey

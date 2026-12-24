@@ -61,8 +61,10 @@ flowchart LR
 
 [`cmd/caspian/main.go`](https://github.com/Iman/caspian/blob/main/cmd/caspian/main.go) اپنے استعمال کے متن میں دو کرداروں کو پرنٹ کرتا ہے:
 
-caspian serve --privileged root: راستے، فائر وال، ایکسیس پوائنٹ، انجن
-caspian serve --panel the caspian user: ویب پینل، کچھ بھی مراعات یافتہ نہیں۔
+```
+caspian serve --privileged     root: routes, firewall, access point, engine
+caspian serve --panel          the caspian user: the web panel, nothing privileged
+```
 
 <a id="the-socket-and-why-the-vocabulary-is-closed"></a>
 ### ساکٹ، اور الفاظ کیوں بند ہیں

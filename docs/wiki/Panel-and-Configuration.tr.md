@@ -79,7 +79,9 @@ Kural seti ileri zincir hiçbir şeyi kabul etmez. Açık bir düşüş taşıyo
 Bunun bir nedeni vardır, böylece canlı kural setini okuyan bir operatör trafiğin neden aktığını görür.
 kuralların yokluğundan ziyade durduruldu:
 
-iifname "wlan0" yorum bırak "istemci trafiği kullanıcı tarafından kesildi"
+```
+iifname "wlan0" drop comment "client traffic cut by the user"
+```
 
 Giriş zincirine dokunulmaz. Böylece kutu 67 numaralı bağlantı noktasındaki DHCP'yi yanıtlamaya devam eder, DNS
 istemcinin DNS portunda ve panelin kendi portunda, her biri

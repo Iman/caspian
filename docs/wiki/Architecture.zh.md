@@ -59,8 +59,10 @@ flowchart LR
 
 [`cmd/caspian/main.go`](https://github.com/Iman/caspian/blob/main/cmd/caspian/main.go) 在其自己的使用文本中打印两个角色：
 
-caspian服务--特权根：路由、防火墙、接入点、引擎
-caspianserve --panel caspian 用户：Web 面板，没有任何特权
+```
+caspian serve --privileged     root: routes, firewall, access point, engine
+caspian serve --panel          the caspian user: the web panel, nothing privileged
+```
 
 <a id="the-socket-and-why-the-vocabulary-is-closed"></a>
 ### 套接字，以及为什么词汇被关闭

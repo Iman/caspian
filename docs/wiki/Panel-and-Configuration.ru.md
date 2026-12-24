@@ -55,7 +55,7 @@ stateDiagram-v2
 1. останавливает двигатель
 2. останавливает точку доступа и DHCP- и DNS-сервер рядом с ней
 3. удаляет файлы конфигурации, с помощью которых были созданы эти двое
-4. снова блокирует радио, если Каспиан был тем, кто его разблокировал
+4. снова блокирует радио, если Caspian был тем, кто его разблокировал
 5. воспроизводит журнал разборки
 
 См. [`internal/privsvc/start.go`](https://github.com/Iman/caspian/blob/main/internal/privsvc/start.go), `stopLocked` и
@@ -79,7 +79,9 @@ Ruleset прямая цепочка вообще ничего не приним�
 с указанием причины, поэтому оператор, читающий текущий набор правил, видит, почему трафик
 остановился, а не отсутствие правил:
 
-iifname "wlan0" оставить комментарий "клиентский трафик сокращен пользователем"
+```
+iifname "wlan0" drop comment "client traffic cut by the user"
+```
 
 Входная цепочка нетронута. Итак, коробка продолжает отвечать на DHCP на порту 67, DNS
 на DNS-порт клиента, а панель на свой порт, каждый из
@@ -147,7 +149,7 @@ iifname "wlan0" оставить комментарий "клиентский т
 
 <!-- Caspian guide navigation -->
 
-Caspianские гиды: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
+Гиды Caspian: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [Подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
 
 <!-- English-source-sha256: a8e4593b041147f8a67533ec5f1eb75b6017a32cf457d4ea6151af7a8232382b -->

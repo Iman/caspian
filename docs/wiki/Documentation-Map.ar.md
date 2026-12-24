@@ -11,7 +11,7 @@
 
 
 
-[ويكي قزوين](https://github.com/Iman/caspian/wiki/Home.ar)
+[ويكي Caspian](https://github.com/Iman/caspian/wiki/Home.ar)
 
 يحتفظ الملف README بنظرة عامة ولقطات الشاشة والتجارب المسجلة. يحمل الويكي الأدلة التفصيلية. توفر وثائق المستودع هذه السجلات الداعمة.
 

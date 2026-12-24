@@ -342,7 +342,9 @@ Caspian控制；需要管理员授权，但是保存的代理
 <a id="automated-one-line"></a>
 #### 自动化：一条线
 
+```
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+```
 
 安装程序确定它所在的机器，下载匹配的二进制文件
 从最新版本开始，如果下载与版本不符则拒绝
@@ -365,7 +367,9 @@ sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/m
 在将脚本通过管道传输到 shell 之前，请先阅读该脚本。这个建议不是一个形式
 对于此类软件，脚本是为了可读而编写的。
 
-卷曲-fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh |少
+```
+curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh | less
+```
 
 上面的命令显示脚本；它不会安装或更新 Caspian。
 再次运行安装命令进行升级。安装程序选择最新的
@@ -374,7 +378,9 @@ sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/m
 
 要安装特定版本，请替换下面的示例标签：
 
+```
 sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+```
 
 
 <a id="forgotten-panel-password"></a>
@@ -397,9 +403,11 @@ PowerShell 窗口。重新安装 Caspian 不会重置您的密码。
 每个版本都带有 `SHA256SUMS` 文件。安装程序会为您检查，然后
 您可以独立检查：
 
-卷曲-fsSLO https://github.com/Iman/caspian/releases/latest/download/caspian-linux-arm64
-卷曲-fsSLO https://github.com/Iman/caspian/releases/latest/download/SHA256SUMS
-sha256sum -c SHA256SUMS --忽略缺失
+```
+curl -fsSLO https://github.com/Iman/caspian/releases/latest/download/caspian-linux-arm64
+curl -fsSLO https://github.com/Iman/caspian/releases/latest/download/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing
+```
 
 这证明了什么，没有证明什么：它证明你拥有的文件就是文件
 发布的版本。它并不能证明是谁构建了该版本。二进制文件
@@ -413,10 +421,12 @@ sha256sum -c SHA256SUMS --忽略缺失
 不需要任何关于自动路线的信息。从源代码构建需要 Go
 1.27 或更高版本并给出功能相同的二进制文件。
 
-git 克隆 https://github.com/Iman/caspian.git
-CaspianCD
-去构建-trimpath -o caspian ./cmd/caspian
+```
+git clone https://github.com/Iman/caspian.git
+cd caspian
+go build -trimpath -o caspian ./cmd/caspian
 sudo CASPIAN_LOCAL_BINARY="$PWD/caspian" bash install.sh
+```
 
 `CASPIAN_LOCAL_BINARY` 告诉安装程序使用您刚刚构建的文件
 比下载一个。安装程序执行的其他所有操作（创建服务）
@@ -424,8 +434,10 @@ sudo CASPIAN_LOCAL_BINARY="$PWD/caspian" bash install.sh
 
 从另一台机器交叉编译 Pi：
 
+```
 GOOS=linux GOARCH=arm64 go build -trimpath -o caspian-linux-arm64 ./cmd/caspian
 GOOS=linux GOARCH=arm GOARM=6 go build -trimpath -o caspian-linux-arm ./cmd/caspian
+```
 
 32 位版本上的 `GOARM=6` 不是可选的。 `armv6l` 和 `armv7l`
 机器安装相同的 `arm` 工件，因此 ARMv7 构建会破坏每个 Pi 1，
@@ -435,7 +447,9 @@ GOOS=linux GOARCH=arm GOARM=6 go build -trimpath -o caspian-linux-arm ./cmd/casp
 
 在信任构建之前，请运行gate：
 
-bash 脚本/gate.sh
+```
+bash scripts/gate.sh
+```
 
 它运行格式化、审查、带有种族检测器的整个套件、每个包
 覆盖层、黄金回归层、隐私扫描和烟雾

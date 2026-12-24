@@ -7,7 +7,7 @@
 <div dir="rtl" align="right">
 
 <a id="caspian-wiki"></a>
-# ويكي قزوين
+# ويكي Caspian
 
 
 

@@ -11,7 +11,7 @@
 
 
 
-[ويكي قزوين](https://github.com/Iman/caspian/wiki/Home.ar)
+[ويكي Caspian](https://github.com/Iman/caspian/wiki/Home.ar)
 
 > يأتي هذا الدليل من ملف README الموجود. تحتفظ قياساتها بتواريخها الأصلية. لا يُبلغ نقل التوثيق هذا عن تشغيل اختباري جديد.
 > [English](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.md) | [فارسی](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.fa.md) | [Русский](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.ru.md) | [中文](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.zh.md)
@@ -22,12 +22,14 @@
 قم ببناء الملف الثنائي وسلمه إلى المثبت. هذا المسار لا يحتاج إلى إطلاق، و
 يأخذها المثبت للتثبيت الحقيقي بالإضافة إلى التشغيل الجاف:
 
-انتقل إلى البناء -o /tmp/caspian-linux-arm64 ./cmd/caspian
-sha256sum /tmp/caspian-linux-arm64 | سيد 's|/tmp/||' > /tmp/SHA256SUMS
+```
+go build -o /tmp/caspian-linux-arm64 ./cmd/caspian
+sha256sum /tmp/caspian-linux-arm64 | sed 's|/tmp/||' > /tmp/SHA256SUMS
 
 env CASPIAN_LOCAL_BINARY=/tmp/caspian-linux-arm64 \
-CASPIAN_LOCAL_CHECKSUMS=/tmp/SHA256SUMS \
-bash install.sh --dry-run --yes
+    CASPIAN_LOCAL_CHECKSUMS=/tmp/SHA256SUMS \
+    bash install.sh --dry-run --yes
+```
 
 قم بإسقاط `--dry-run` للتثبيت بشكل حقيقي. بدون `CASPIAN_LOCAL_CHECKSUMS`
 يحذر المثبت، بهذه الكلمات، من أنه يقوم بتثبيت برنامج ثنائي لم يتم التحقق منه.
@@ -36,10 +38,12 @@ bash install.sh --dry-run --yes
 
 يحتوي الثنائي على أربعة أوامر فرعية:
 
-خدمة قزوين - الجذر المميز: الطرق، جدار الحماية، نقطة الوصول، المحرك
-خدمة قزوين - لوحة مستخدم قزوين: لوحة الويب، لا يوجد شيء مميز
-قزوين تحقق من تقرير كيف يبدو هذا المربع؛ لا يغير شيئا
-نسخة قزوين
+```
+caspian serve --privileged     root: routes, firewall, access point, engine
+caspian serve --panel          the caspian user: the web panel, nothing privileged
+caspian check                  report what this box looks like; changes nothing
+caspian version
+```
 
 لا يوجد أي أمر فرعي يطبق التكوين أو يحرك المفتاح بشكل متعمد.
 تقول واجهة سطر الأوامر (CLI) ذلك بنفسها: "بعد تشغيل برنامج التثبيت، كل ما يفعله الشخص

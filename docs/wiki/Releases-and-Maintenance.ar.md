@@ -11,7 +11,7 @@
 
 
 
-[ويكي قزوين](https://github.com/Iman/caspian/wiki/Home.ar)
+[ويكي Caspian](https://github.com/Iman/caspian/wiki/Home.ar)
 
 استخدم دليل التثبيت للتحقق من التنزيل والتحديثات وإجراءات الإزالة المتاحة. تبقى أتمتة التعبئة والتغليف والإصدار في المستودع.
 

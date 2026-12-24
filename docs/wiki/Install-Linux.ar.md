@@ -17,7 +17,7 @@
 
 تستهدف ثنائيات إصدار Linux x86-64 وARM64 وARMv6/ARMv7. التوافق مع البنية وحده لا ينشئ أداءً قابلاً للاستخدام.
 
-[ويكي قزوين](https://github.com/Iman/caspian/wiki/Home.ar)
+[ويكي Caspian](https://github.com/Iman/caspian/wiki/Home.ar)
 
 [اقرأ خطوات التثبيت](https://github.com/Iman/caspian/wiki/Installation.ar#linux-and-raspberry-pi).
 

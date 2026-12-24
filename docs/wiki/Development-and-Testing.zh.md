@@ -20,12 +20,14 @@
 构建二进制文件并将其交给安装程序。该路径不需要释放，并且
 安装程序将其用于实际安装和试运行：
 
-去构建-o /tmp/caspian-linux-arm64 ./cmd/caspian
-sha256sum /tmp/caspian-linux-arm64 | sha256sum /tmp/caspian-linux-arm64 | sed 's|/tmp/||' > /tmp/SHA256SUMS
+```
+go build -o /tmp/caspian-linux-arm64 ./cmd/caspian
+sha256sum /tmp/caspian-linux-arm64 | sed 's|/tmp/||' > /tmp/SHA256SUMS
 
 env CASPIAN_LOCAL_BINARY=/tmp/caspian-linux-arm64 \
-CASPIAN_LOCAL_CHECKSUMS=/tmp/SHA256SUMS \
-bash install.sh --dry-run --yes
+    CASPIAN_LOCAL_CHECKSUMS=/tmp/SHA256SUMS \
+    bash install.sh --dry-run --yes
+```
 
 删除`--dry-run`即可真正安装。没有 `CASPIAN_LOCAL_CHECKSUMS` 的
 换句话说，安装程序警告它正在安装未经验证的二进制文件。
@@ -34,10 +36,12 @@ bash install.sh --dry-run --yes
 
 该二进制文件有四个子命令：
 
-caspian服务--特权根：路由、防火墙、接入点、引擎
-caspianserve --panel caspian 用户：Web 面板，没有任何特权
-Caspian检查报告这个盒子是什么样子；没有改变任何东西
-Caspian版本
+```
+caspian serve --privileged     root: routes, firewall, access point, engine
+caspian serve --panel          the caspian user: the web panel, nothing privileged
+caspian check                  report what this box looks like; changes nothing
+caspian version
+```
 
 故意没有应用配置或驱动交换机的子命令。
 CLI 本身是这样说的：“安装程序运行后，一个人所做的一切
