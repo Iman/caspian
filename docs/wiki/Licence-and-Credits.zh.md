@@ -74,8 +74,7 @@ Caspian 分发官方签名的 Wintun 0.14.1 二进制文件，未进行任何更
 `caspian-tethering.exe` 和 `CaspianControl.exe` 是独立的 .NET
 程序。它们的 .NET 组件位于可执行文件内，而不是旁边
 它们作为额外的 DLL。 .NET 许可证和声明位于 `third_party/dotnet/` 中。
-Windows SDK 参考包是构建输入，不随
-Caspian。
+Mobile Hotspot 辅助程序 `caspian-tethering.exe` 随 Caspian 一起安装，其中包含来自 Windows SDK 投影的 `Microsoft.Windows.SDK.NET.dll` 和 `WinRT.Runtime.dll`。Microsoft 对这些文件的条款允许将它们作为程序的一部分再分发。
 
 还需要
 
@@ -122,4 +121,4 @@ Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/
 [WinDivert，巴兹尔 (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2)：Windows x64、LGPL-3.0。
 
 
-<!-- English-source-sha256: a2b7a9b41aca0d8dc990151b877d281200120d73fb414805b1d037d4032eac24 -->
+<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->

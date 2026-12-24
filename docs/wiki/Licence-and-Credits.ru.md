@@ -74,8 +74,7 @@ Caspian распространяет официальный подписанны
 `caspian-tethering.exe` и `CaspianControl.exe` являются автономными .NET.
 программы. Их .NET-компоненты находятся внутри исполняемых файлов, а не рядом с ними.
 их как дополнительные DLL. Лицензия .NET и уведомления находятся в `third_party/dotnet/`.
-Справочный пакет Windows SDK является входными данными для сборки и не устанавливается вместе с
-Caspian.
+Вспомогательная программа Mobile Hotspot, `caspian-tethering.exe`, устанавливается вместе с Caspian и содержит `Microsoft.Windows.SDK.NET.dll` и `WinRT.Runtime.dll` из проекции Windows SDK. Условия Microsoft для этих файлов разрешают распространять их в составе программы.
 
 Также необходимы `hostapd`, `dnsmasq`, `nftables`, `iw` и `iproute2` на
 машина. Они запускаются как отдельные программы, а не связаны друг с другом, поэтому их
@@ -114,4 +113,4 @@ Caspian.
 [WinDivert, Василий (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0.
 
 
-<!-- English-source-sha256: a2b7a9b41aca0d8dc990151b877d281200120d73fb414805b1d037d4032eac24 -->
+<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->

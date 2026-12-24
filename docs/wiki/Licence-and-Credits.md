@@ -77,8 +77,10 @@ Its license is in
 `caspian-tethering.exe` and `CaspianControl.exe` are self-contained .NET
 programs. Their .NET components are inside the executable files, not beside
 them as extra DLLs. The .NET license and notices are in `third_party/dotnet/`.
-The Windows SDK reference package is a build input and is not installed with
-Caspian.
+The Mobile Hotspot helper, `caspian-tethering.exe`, is installed
+with Caspian and contains `Microsoft.Windows.SDK.NET.dll` and `WinRT.Runtime.dll` from the
+Windows SDK projection. Microsoft's terms for these files allow redistribution
+as part of a program.
 
 It also needs `hostapd`, `dnsmasq`, `nftables`, `iw` and `iproute2` on the
 machine. Those run as separate programs rather than being linked, so their

@@ -76,8 +76,7 @@ Caspian سرکاری دستخط شدہ Wintun 0.14.1 بائنری کو بغیر 
 `caspian-tethering.exe` اور `CaspianControl.exe` خود موجود ہیں .NET
 پروگرام ان کے .NET اجزاء قابل عمل فائلوں کے اندر ہیں، ساتھ میں نہیں۔
 انہیں اضافی DLLs کے طور پر۔ .NET لائسنس اور نوٹسز `third_party/dotnet/` میں ہیں۔
-Windows SDK حوالہ پیکج ایک تعمیراتی ان پٹ ہے اور اس کے ساتھ انسٹال نہیں ہے۔
-Caspian
+Mobile Hotspot مددگار پروگرام `caspian-tethering.exe` کو Caspian کے ساتھ انسٹال کیا جاتا ہے اور اس میں Windows SDK projection کی `Microsoft.Windows.SDK.NET.dll` اور `WinRT.Runtime.dll` شامل ہیں۔ ان فائلوں کے لیے Microsoft کی شرائط انہیں کسی پروگرام کے حصے کے طور پر دوبارہ تقسیم کرنے کی اجازت دیتی ہیں۔
 
 اسے `hostapd`، `dnsmasq`، `nftables`، `iw` اور `iproute2` کی بھی ضرورت ہے
 مشین وہ منسلک ہونے کے بجائے الگ الگ پروگراموں کے طور پر چلتے ہیں، لہذا ان کا
@@ -118,4 +117,4 @@ Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://g
 </div>
 
 
-<!-- English-source-sha256: a2b7a9b41aca0d8dc990151b877d281200120d73fb414805b1d037d4032eac24 -->
+<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->

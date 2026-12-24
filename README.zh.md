@@ -14,7 +14,7 @@
 
 </div>
 
-Caspian 为家中所有设备提供一个 Wi-Fi 热点。它是适用于 Windows、macOS、Linux、Raspberry Pi 和 Orange Pi Zero 的程序。Caspian 尚未在 Orange Pi Zero 上测试过。热点上的所有设备都通过您的代理服务器连接互联网。
+Caspian 为家中所有设备提供一个 Wi-Fi 热点。它是适用于 Windows、macOS、Linux、Raspberry Pi 和 Orange Pi Zero 的程序。热点上的所有设备都通过您的代理服务器连接互联网。
 
 ![您的设备连接到盒子的 Wi-Fi。盒子用您粘贴的配置建立连接，把所有流量隧道转发到您自己在境外的服务器，于是家里的路由器和您的网络运营商只看到一条通往一个地址的加密连接，而看不到您打开了什么。](docs/images/flow-zh.svg)
 

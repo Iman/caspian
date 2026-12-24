@@ -61,7 +61,7 @@ AGPL-3.0-or-later، با سه شرط اضافی بر پایه بخش 7. هر س�
 
 `caspian-tethering.exe` و `CaspianControl.exe` برنامه‌های مستقل .NET هستند.
 اجزای .NET آن‌ها درون خود فایل اجرایی است و به صورت DLL جداگانه در کنارشان نیست. مجوز و اعلان‌های .NET در `third_party/dotnet/` قرار دارد.
-بسته مرجع Windows SDK ورودی ساخت است و همراه کاسپین نصب نمی‌شود.
+برنامه کمکی Mobile Hotspot، یعنی `caspian-tethering.exe`، همراه کاسپین نصب می‌شود و `Microsoft.Windows.SDK.NET.dll` و `WinRT.Runtime.dll` را از Windows SDK projection در خود دارد. شرایط Microsoft برای این فایل‌ها بازتوزیع آن‌ها را به عنوان بخشی از یک برنامه مجاز می‌داند.
 
 کاسپین به `hostapd`، `dnsmasq`، `nftables`، `iw` و `iproute2` روی دستگاه نیز نیاز دارد. این‌ها برنامه‌های جداگانه‌اند و با کاسپین پیوند نمی‌خورند. بنابراین مجوزشان بر مجوز کاسپین اثر ندارد، ولی کاسپین بدون آن‌ها هیچ کاری نمی‌کند.
 
@@ -96,4 +96,4 @@ AGPL-3.0-or-later، با سه شرط اضافی بر پایه بخش 7. هر س�
 
 </div>
 
-<!-- English-source-sha256: a2b7a9b41aca0d8dc990151b877d281200120d73fb414805b1d037d4032eac24 -->
+<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->

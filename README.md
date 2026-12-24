@@ -14,7 +14,7 @@
 
 </div>
 
-Caspian makes one Wi-Fi hotspot for all devices in the home. It is a program for Windows, macOS, Linux, Raspberry Pi and Orange Pi Zero. Caspian has not been tested on an Orange Pi Zero. All devices on the hotspot connect to the internet through your proxy server.
+Caspian makes one Wi-Fi hotspot for all devices in the home. It is a program for Windows, macOS, Linux, Raspberry Pi and Orange Pi Zero. All devices on the hotspot connect to the internet through your proxy server.
 
 ![Your devices join the box's Wi-Fi. The box connects with the config you pasted and tunnels everything to your own server abroad, so your home router and your internet provider see one encrypted connection to one address instead of what you open.](docs/images/flow-en.svg)
 

@@ -74,8 +74,7 @@ Kurulum sırasında `C:\Program Files\Caspian\WINTUN-LICENSE.txt`.
 `caspian-tethering.exe` ve `CaspianControl.exe` bağımsız .NET'tir
 programlar. .NET bileşenleri yürütülebilir dosyaların içindedir, yanında değil
 bunları ekstra DLL'ler olarak kullanın. .NET lisansı ve bildirimleri `third_party/dotnet/`'de bulunmaktadır.
-Windows SDK referans paketi bir derleme girişidir ve Windows SDK ile yüklenmez.
-Caspian.
+Mobile Hotspot yardımcı programı `caspian-tethering.exe`, Caspian ile birlikte yüklenir ve Windows SDK projeksiyonundan `Microsoft.Windows.SDK.NET.dll` ile `WinRT.Runtime.dll` dosyalarını içerir. Microsoft'un bu dosyalara ilişkin koşulları, bir programın parçası olarak yeniden dağıtılmalarına izin verir.
 
 Ayrıca `hostapd`, `dnsmasq`, `nftables`, `iw` ve `iproute2`'ye de ihtiyacı vardır.
 makine. Bunlar bağlantılı olmak yerine ayrı programlar olarak çalışırlar, dolayısıyla
@@ -114,4 +113,4 @@ Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/I
 [WinDivert — Fesleğen (fesleğen00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0.
 
 
-<!-- English-source-sha256: a2b7a9b41aca0d8dc990151b877d281200120d73fb414805b1d037d4032eac24 -->
+<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->

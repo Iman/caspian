@@ -76,8 +76,7 @@ xray-core، ومحلل ارتباط المشاركة هو XTLS. ولا يؤيد 
 `caspian-tethering.exe` و`CaspianControl.exe` هما .NET مستقلان بذاتهما
 البرامج. مكونات .NET الخاصة بهم موجودة داخل الملفات القابلة للتنفيذ، وليس بجانبها
 لهم كمكتبات DLL إضافية. ترخيص .NET والإشعارات موجودة في `third_party/dotnet/`.
-تعد الحزمة المرجعية لـ Windows SDK عبارة عن إدخال بناء ولم يتم تثبيتها معها
-Caspian.
+يُثبَّت البرنامج المساعد لـ Mobile Hotspot، وهو `caspian-tethering.exe`، مع Caspian ويحتوي على `Microsoft.Windows.SDK.NET.dll` و`WinRT.Runtime.dll` من إسقاط Windows SDK. تسمح شروط Microsoft لهذه الملفات بإعادة توزيعها كجزء من برنامج.
 
 كما أنها تحتاج إلى `hostapd` و`dnsmasq` و`nftables` و`iw` و`iproute2` على
 آلة. يتم تشغيل هذه البرامج كبرامج منفصلة بدلاً من ربطها ببعضها البعض
@@ -118,4 +117,4 @@ Caspian.
 </div>
 
 
-<!-- English-source-sha256: a2b7a9b41aca0d8dc990151b877d281200120d73fb414805b1d037d4032eac24 -->
+<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->
