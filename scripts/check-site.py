@@ -3,6 +3,7 @@
 """Build the website into a temporary directory and check it without network access."""
 
 import argparse
+import importlib.util
 import posixpath
 import re
 import subprocess
@@ -15,7 +16,12 @@ from urllib.parse import unquote, urlsplit
 
 SCRIPTS = Path(__file__).resolve().parent
 SITE = "https://iman.github.io/caspian/"
-LANGUAGES = {"en": "ltr", "fa": "rtl", "ru": "ltr", "zh": "ltr", "ar": "rtl", "tr": "ltr", "ur": "rtl"}
+# The generator owns the lists of languages and pages; the checks read them from it.
+SPEC = importlib.util.spec_from_file_location("build_site", SCRIPTS / "build-site.py")
+BUILD = importlib.util.module_from_spec(SPEC)
+sys.dont_write_bytecode = True
+SPEC.loader.exec_module(BUILD)
+LANGUAGES = {code: BUILD.LANGUAGES[code][1] for code in BUILD.PUBLISHED}
 # Any other tag means that text such as <address> in a wiki page was read as HTML.
 TAGS = set("""html head meta title link script body a header div main nav h1 h2 h3 h4 h5 h6 ul ol li
     footer p br hr em strong code pre blockquote table thead tbody tr th td img s span""".split())
@@ -109,6 +115,8 @@ def check_pages(site, pages, expected):
             errors.append(f"{where}: repeated ids: {repeated}")
         if not page.meta.get("description"):
             errors.append(f"{where}: no meta description")
+        if path.strip("/").split("/")[-1] in BUILD.EXCLUDED:
+            errors.append(f"{where}: a page that the site leaves out")
         if page.canonical != SITE + path:
             errors.append(f"{where}: canonical is {page.canonical}")
         if set(page.alternates) != {*LANGUAGES, "x-default"}:
@@ -119,9 +127,16 @@ def check_pages(site, pages, expected):
             other = pages.get(url.removeprefix(SITE))
             if other is None or other.alternates != page.alternates:
                 errors.append(f"{where}: hreflang {code} is not symmetric: {url}")
-    for title, count in Counter(p.title for p in pages.values()).items():
-        if count > 1:
-            errors.append(f"title used {count} times: {title}")
+    for kind, values in (("title", [p.title for p in pages.values()]),
+                         ("description", [p.meta.get("description") for p in pages.values()])):
+        errors += [f"{kind} used {count} times: {value}" for value, count in Counter(values).items() if count > 1]
+    llms = (site / "llms.txt").read_text(encoding="utf-8")
+    if "github.com/Iman/caspian/wiki" in llms:
+        errors.append("llms.txt links to the GitHub wiki")
+    for url in re.findall(re.escape(SITE) + r"[^\s)]*", llms):
+        path, _, fragment = url.removeprefix(SITE).partition("#")
+        if path not in pages or (fragment and fragment not in pages[path].ids):
+            errors.append(f"llms.txt: broken link: {url}")
     listed = re.findall(r"<loc>([^<]+)</loc>", (site / "sitemap.xml").read_text(encoding="utf-8"))
     if sorted(listed) != sorted(SITE + path for path in pages):
         errors.append("sitemap.xml does not list exactly the built pages")
@@ -138,8 +153,18 @@ def main():
         site = Path(temporary) / "site"
         subprocess.run([sys.executable, SCRIPTS / "build-site.py", "--wiki", args.wiki, "--output", site], check=True)
         pages = read(site)
-        topics = [p for p in args.wiki.glob("*.md") if not p.name.startswith("_") and "." not in p.stem]
-        errors = check_pages(site, pages, len(topics) * len(LANGUAGES)) + check_links(site, pages)
+        topics = [p for p in args.wiki.glob("*.md")
+                  if not p.name.startswith("_") and "." not in p.stem and p.stem not in BUILD.EXCLUDED]
+        errors = check_pages(site, pages, (len(topics) + 1) * len(LANGUAGES)) + check_links(site, pages)
+        # A README heading that disappears must stop the build.
+        name, _, sections = BUILD.HOME["en"]
+        readme = (BUILD.ROOT / name).read_text(encoding="utf-8").replace(f"\n## {sections[0]}\n", "\n## Renamed\n")
+        try:
+            BUILD.readme_home(BUILD.parser(), readme, "en", name)
+            errors.append("a missing README heading did not stop the build")
+        except SystemExit as error:
+            if sections[0] not in str(error):
+                errors.append(f"unclear message for a missing README heading: {error}")
         # The link check must be able to fail: plant a missing page and a missing anchor.
         pages[""].links += ["No-Such-Page/", "fa/#no-such-anchor"]
         planted = [e for e in check_links(site, pages) if "no-such" in e.lower()]
@@ -150,7 +175,7 @@ def main():
     if errors:
         print(f"FAIL: {len(errors)} website errors")
         return 1
-    print(f"PASS: {len(pages)} pages; links, anchors, hreflang, h1 and titles; planted broken links were caught")
+    print(f"PASS: {len(pages)} pages; links, anchors, hreflang, h1, titles and descriptions; planted faults were caught")
     return 0
 
 

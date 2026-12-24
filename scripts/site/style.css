@@ -44,6 +44,9 @@ h1 { font-size: 1.7rem; }
 h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid var(--line); padding-bottom: .25rem; }
 h3 { font-size: 1.12rem; margin-top: 1.5rem; }
 img { max-width: 100%; height: auto; }
+a.picture { display: block; }
+.button { display: inline-block; margin-inline-end: .5rem; margin-bottom: .5rem; padding: .5rem 1.2rem; border: 2px solid #0a7b87; border-radius: 2rem; background: #0a7b87; color: #fff; font-weight: 700; text-decoration: none; }
+.button.plain { background: none; color: var(--link); border-color: var(--link); }
 blockquote { margin: 1rem 0; padding: .1rem 1rem; border-inline-start: 4px solid var(--line); color: var(--muted); }
 code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; }
 code { direction: ltr; unicode-bidi: isolate; background: var(--code); border-radius: .25rem; padding: .05em .25em; overflow-wrap: anywhere; }
@@ -54,4 +57,5 @@ table { border-collapse: collapse; font-size: .93rem; }
 th, td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: start; vertical-align: top; min-width: 4.5rem; }
 th { background: var(--code); }
 td code { overflow-wrap: normal; }
+@media (max-width: 40rem) { th, td { min-width: 3rem; padding: .3rem .4rem; } main { padding-inline: .9rem; } }
 footer { max-width: 76rem; margin: 0 auto; padding: 0 1rem 2rem; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 1.25rem; }

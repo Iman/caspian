@@ -1,4 +1,5 @@
-# The website at https://iman.github.io/caspian/, built from docs/wiki.
+# The website at https://iman.github.io/caspian/, built from docs/wiki
+# and the README files.
 # Pages must use "GitHub Actions" as its source in the repository settings.
 name: pages
 
@@ -8,6 +9,8 @@ on:
     paths:
       - docs/wiki/**
       - llms.txt
+      - README*.md
+      - docs/images/**
       - scripts/build-site.py
       - scripts/check-site.py
       - scripts/site/**
