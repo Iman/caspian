@@ -404,7 +404,7 @@ func ifaceCommand(args []string) error {
 	row.Family = afInet
 	row.InterfaceLUID = luid
 	if err := call(procGetIpInterfaceEntry, uintptr(unsafe.Pointer(&row))); err != nil {
-		if gone := windowsAbsent("GetIpInterfaceEntry "+args[1], err, windows.ERROR_FILE_NOT_FOUND); gone != nil {
+		if gone := windowsAbsent("GetIpInterfaceEntry "+args[1], err, windows.ERROR_NOT_FOUND, windows.ERROR_FILE_NOT_FOUND); gone != nil {
 			return gone
 		}
 		return classify("GetIpInterfaceEntry "+args[1], err)

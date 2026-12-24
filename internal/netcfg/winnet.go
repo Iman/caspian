@@ -376,11 +376,13 @@ func resetsTunnel(c Command) bool {
 	return c.Args[0] == "iface" || c.Args[0] == "dns" && c.Args[1] == "clear"
 }
 
-// windowsAbsent words err as "not found" when it carries the code Windows
-// documents for an adapter that is not there, and is nil otherwise.
-func windowsAbsent(what string, err error, absent syscall.Errno) error {
-	if errors.Is(err, absent) {
-		return fmt.Errorf("%s: not in table", what)
+// windowsAbsent words err as "not found" when it carries one of the codes that
+// Windows gives for an adapter that is not there, and is nil otherwise.
+func windowsAbsent(what string, err error, absent ...syscall.Errno) error {
+	for _, code := range absent {
+		if errors.Is(err, code) {
+			return fmt.Errorf("%s: not in table", what)
+		}
 	}
 	return nil
 }

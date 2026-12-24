@@ -120,17 +120,21 @@ func TestWindowsTeardown_OrderAndSingleFailures(t *testing.T) {
 	}
 }
 
-// The documented codes for an adapter that is not there, put into the words the
-// shared rules read. Any other error is left for classify.
+// The codes Windows gives, or documents, for an adapter that is not there, put
+// into the words the shared rules read. Any other error is left for classify.
+// GetIpInterfaceEntry is documented to give 2 and was measured to give 1168 on
+// Windows 11, so a call may name more than one code.
 func TestWindowsAbsentAdapterCodes(t *testing.T) {
-	for code, absent := range map[syscall.Errno]syscall.Errno{2: 2, 87: 87} {
-		got := windowsAbsent("adapter x", code, absent)
-		if got == nil || !IsNotFound(Result{}, got) {
-			t.Errorf("code %d is not read as not found: %v", code, got)
+	for _, absent := range [][]syscall.Errno{{87}, {1168, 2}} {
+		for _, code := range absent {
+			got := windowsAbsent("adapter x", code, absent...)
+			if got == nil || !IsNotFound(Result{}, got) {
+				t.Errorf("code %d of %v is not read as not found: %v", code, absent, got)
+			}
 		}
-	}
-	if got := windowsAbsent("adapter x", syscall.Errno(5), 87); got != nil {
-		t.Errorf("another code must pass through, got %v", got)
+		if got := windowsAbsent("adapter x", syscall.Errno(5), absent...); got != nil {
+			t.Errorf("another code must pass through, got %v", got)
+		}
 	}
 }
 

@@ -27,15 +27,16 @@ func TestWindowsCodesForAMissingAdapter(t *testing.T) {
 	row.Family = afInet
 	row.InterfaceLUID = netLUID(uint64(131)<<48 | uint64(0x00fffffe)<<24) // held by no adapter
 	err = call(procGetIpInterfaceEntry, uintptr(unsafe.Pointer(&row)))
-	report(t, "GetIpInterfaceEntry", err, windows.ERROR_FILE_NOT_FOUND)
+	// Microsoft documents ERROR_FILE_NOT_FOUND. Windows 11 answers this one.
+	report(t, "GetIpInterfaceEntry", err, windows.ERROR_NOT_FOUND)
 }
 
-func report(t *testing.T, what string, got error, documented windows.Errno) {
+func report(t *testing.T, what string, got error, want windows.Errno) {
 	t.Helper()
 	var code windows.Errno
 	errors.As(got, &code)
 	t.Logf("%s: code %d, %v", what, uint32(code), got)
-	if code != documented {
-		t.Errorf("%s: code %d, documented %d", what, uint32(code), uint32(documented))
+	if code != want {
+		t.Errorf("%s: code %d, want %d", what, uint32(code), uint32(want))
 	}
 }
