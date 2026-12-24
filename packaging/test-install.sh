@@ -720,6 +720,28 @@ for f in "${win}/install.ps1" "${win}/uninstall.ps1" "${win}"/installer/*.ps1 "$
   if LC_ALL=C grep -q "$(printf '\r')" "$f"; then fail "LF only in $(basename "$f")"; else pass "LF only in $(basename "$f")"; fi
 done
 
+# A silent installation: no dialog Setup cannot suppress, no password file in
+# Setup, and one marker name in the three places that use it.
+svc="$(< "${win}/installer/service-install.ps1")"
+if printf '%s' "$iss" | grep -Eq '(^|[^A-Za-z])MsgBox\('; then
+  fail "every Setup message box is suppressible"
+else
+  pass "every Setup message box is suppressible"
+fi
+check_contains "silent Setup skips the password page" "$iss" \
+  '(PageID = PasswordPage.ID) and (WizardSilent or not IsFreshInstall)'
+check_contains "silent Setup writes no password file" "$iss" 'if IsFreshInstall and not WizardSilent then'
+check_contains "silent Setup asks the script for a password" "$iss" "' -GeneratePassword'"
+check_contains "a failed service setup sets a silent exit code" "$iss" 'function GetCustomSetupExitCode'
+check_contains "the script makes the password with the system generator" "$svc" 'RandomNumberGenerator'
+for f in "${win}/installer/service-install.ps1" "${REPO_ROOT}/tools/caspian-control/FirstPassword.cs" \
+  "${REPO_ROOT}/cmd/caspian/password_reset.go"; do
+  check_contains "$(basename "$f") names the unshown-password marker" "$(cat "$f" 2>/dev/null)" "panel-password-not-shown"
+done
+for f in "${REPO_ROOT}/tools/caspian-control/FirstPassword.cs" "${REPO_ROOT}/cmd/caspian/password_reset.go"; do
+  check_contains "$(basename "$f") agrees on the password line" "$(cat "$f" 2>/dev/null)" "New Caspian panel password: "
+done
+
 # ---------------------------------------------------------------------------
 
 section "latest release selection"

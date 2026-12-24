@@ -69,6 +69,7 @@ func resetPanelPassword(args []string, in io.Reader, out, errOut io.Writer) int 
 		fmt.Fprintln(errOut, "caspian: cannot restore state ownership:", err)
 		return exitError
 	}
+	_ = os.Remove(filepath.Join(stateDir, unshownPasswordFile))
 	fmt.Fprintln(out, "panel password updated")
 	return exitOK
 }

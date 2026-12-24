@@ -20,6 +20,11 @@ import (
 	"caspianbyoc.org/caspian/internal/state"
 )
 
+// unshownPasswordFile is the empty marker a silent Windows installation leaves
+// in the state folder: the panel password it made has not been shown to anyone.
+// The name is also in service-install.ps1 and tools/caspian-control.
+const unshownPasswordFile = "panel-password-not-shown"
+
 func runResetPassword(args []string, stdout, stderr io.Writer) int {
 	if len(args) != 0 {
 		fmt.Fprintln(stderr, "Usage: caspian reset-password")
@@ -77,6 +82,9 @@ func generatePanelPassword(dir string, out io.Writer, service func(bool) error) 
 	if err := restoreStateOwner(path, fi); err != nil {
 		return fmt.Errorf("password changed but state ownership could not be restored: %w", err)
 	}
+	// Ignored: the file is absent except after a silent installation, and a
+	// marker that stays only repeats the offer.
+	_ = os.Remove(filepath.Join(dir, unshownPasswordFile))
 	_, err = fmt.Fprintf(out, "New Caspian panel password: %s\nProxy and Wi-Fi settings are unchanged.\n", password)
 	return err
 }

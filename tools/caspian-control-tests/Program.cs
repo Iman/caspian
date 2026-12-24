@@ -13,6 +13,7 @@ internal static class Program
             contender.NotifyFirst();
             return 0;
         }
+        FirstPasswordTests();
         ApplicationConfiguration.Initialize();
         foreach (bool duringStartup in new[] { false, true })
         {
@@ -43,6 +44,22 @@ internal static class Program
             Console.WriteLine($"PASS: second launch {(duringStartup ? "during startup" : "while running")} activates first and exits; reopening succeeds.");
         }
         return 0;
+    }
+
+    private static void FirstPasswordTests()
+    {
+        var output = "New Caspian panel password: abc-DEF_123\r\nProxy and Wi-Fi settings are unchanged.\r\n";
+        if (FirstPassword.FromOutput(output) != "abc-DEF_123") throw new Exception("Password not read from the output.");
+        if (FirstPassword.FromOutput("caspian: password unchanged\n") is not null) throw new Exception("Password read from a failure.");
+        var directory = Directory.CreateTempSubdirectory().FullName;
+        try
+        {
+            if (FirstPassword.Pending(directory)) throw new Exception("Offer without a marker.");
+            File.WriteAllText(Path.Combine(directory, "panel-password-not-shown"), "");
+            if (!FirstPassword.Pending(directory)) throw new Exception("No offer with a marker.");
+        }
+        finally { Directory.Delete(directory, true); }
+        Console.WriteLine("PASS: the first-password offer follows the marker and reads the reset output.");
     }
 
     private static Process Launch(string name)

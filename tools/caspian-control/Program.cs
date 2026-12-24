@@ -38,6 +38,7 @@ internal static class Program
             return;
         }
         using var mainWindow = new ControlWindow();
+        mainWindow.Shown += async (_, _) => await mainWindow.OfferFirstPasswordAsync();
         var activation = instance.OnActivation(mainWindow, mainWindow.ShowAlreadyRunning);
         try { Application.Run(mainWindow); }
         finally { activation.Unregister(null); }
@@ -170,6 +171,82 @@ internal sealed class ControlWindow : Form
                 Hide();
             }
         };
+    }
+
+    internal async Task OfferFirstPasswordAsync()
+    {
+        var data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Caspian");
+        if (!FirstPassword.Pending(data)) return;
+        const string caption = "Caspian / کاسپین";
+        if (MessageBox.Show(this,
+                "Caspian was installed without its window, so nobody has seen the panel password.\r\n" +
+                "Make a new password now and show it? The panel restarts.\r\n\r\n" +
+                "\u200fکاسپین بدون پنجره نصب شده و کسی رمز پنل را ندیده است.\r\n" +
+                "\u200fاکنون رمز تازه ساخته و نشان داده شود؟ پنل دوباره راه‌اندازی می‌شود.",
+                caption, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+        busy = true;
+        SetButtons(false);
+        try
+        {
+            var (output, error) = await Task.Run(ResetPassword);
+            // The password is printed before the panel is started again, so it
+            // is shown even when that start fails.
+            var password = FirstPassword.FromOutput(output);
+            if (password is not null) ShowPassword(password);
+            if (error.Length > 0) MessageBox.Show(this, error, caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message, caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        finally { busy = false; SetButtons(true); }
+    }
+
+    // The password travels only through this pipe: not in a command line, a
+    // file or a log.
+    private static (string Output, string Error) ResetPassword()
+    {
+        using var process = Process.Start(new ProcessStartInfo
+        {
+            FileName = Path.Combine(AppContext.BaseDirectory, "caspian.exe"),
+            Arguments = "reset-password",
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        }) ?? throw new InvalidOperationException("Windows could not start caspian.exe.");
+        var error = process.StandardError.ReadToEndAsync();
+        var output = process.StandardOutput.ReadToEnd();
+        process.WaitForExit();
+        return (output, process.ExitCode == 0 ? "" : error.Result);
+    }
+
+    private void ShowPassword(string password)
+    {
+        using var dialog = new Form
+        {
+            Text = "Caspian / کاسپین", ClientSize = new Size(440, 190), Font = Font,
+            FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, MinimizeBox = false,
+            StartPosition = FormStartPosition.CenterParent
+        };
+        var note = new Label
+        {
+            Text = "Panel password, shown only once. Sign in and change it in the panel.\r\n" +
+                   "\u200fرمز پنل، فقط یک بار نشان داده می‌شود. وارد پنل شوید و آن را تغییر دهید.",
+            TextAlign = ContentAlignment.MiddleCenter
+        };
+        note.SetBounds(12, 12, 416, 76);
+        var box = new TextBox
+        {
+            Text = password, ReadOnly = true, TextAlign = HorizontalAlignment.Center,
+            Font = new Font("Consolas", 12)
+        };
+        box.SetBounds(40, 96, 360, 30);
+        var close = new Button { Text = "Close / بستن", DialogResult = DialogResult.OK };
+        close.SetBounds(160, 140, 120, 34);
+        dialog.Controls.AddRange([note, box, close]);
+        dialog.AcceptButton = close;
+        dialog.ShowDialog(this);
     }
 
     private void Configure(Button button, string text, int left, Color background, Color foreground, EventHandler click)

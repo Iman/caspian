@@ -100,7 +100,7 @@ Filename: "{sys}\sc.exe"; Parameters: "delete caspian"; Flags: runhidden waitunt
 [Code]
 var
   PasswordPage: TInputQueryWizardPage;
-  StateChecked, StateKept: Boolean;
+  StateChecked, StateKept, ServicesFailed: Boolean;
 
 procedure InitializeWizard;
 begin
@@ -133,7 +133,9 @@ end;
 
 function ShouldSkipPage(PageID: Integer): Boolean;
 begin
-  Result := (PageID = PasswordPage.ID) and not IsFreshInstall;
+  // A silent installation has nobody to type a password. NextButtonClick is not
+  // called for a skipped page.
+  Result := (PageID = PasswordPage.ID) and (WizardSilent or not IsFreshInstall);
 end;
 
 function NextButtonClick(CurPageID: Integer): Boolean;
@@ -149,12 +151,12 @@ begin
   PasswordPage.Values[1] := Trim(PasswordPage.Values[1]);
   if Length(Password) < 8 then
   begin
-    MsgBox('Use at least 8 characters for the panel password.', mbError, MB_OK);
+    SuppressibleMsgBox('Use at least 8 characters for the panel password.', mbError, MB_OK, IDOK);
     Result := False;
   end
   else if Password <> PasswordPage.Values[1] then
   begin
-    MsgBox('The two passwords do not match. Type them again.', mbError, MB_OK);
+    SuppressibleMsgBox('The two passwords do not match. Type them again.', mbError, MB_OK, IDOK);
     Result := False;
   end;
 end;
@@ -163,17 +165,33 @@ procedure InstallServices;
 var
   ResultCode: Integer;
   Notice: AnsiString;
+  PasswordArgument: String;
 begin
+  // Stays set unless the script succeeds: Setup itself can report success
+  // after an exception here.
+  ServicesFailed := True;
+  if WizardSilent then
+    PasswordArgument := ' -GeneratePassword'
+  else
+    PasswordArgument := ' -PasswordFile "' + ExpandConstant('{tmp}\panel-password.txt') + '"';
   WizardForm.StatusLabel.Caption := 'Installing and starting Caspian services...';
   if not Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
     '-NoProfile -ExecutionPolicy Bypass -File "' + ExpandConstant('{tmp}\service-install.ps1') +
-    '" -InstallDirectory "' + ExpandConstant('{app}') + '" -PasswordFile "' +
-    ExpandConstant('{tmp}\panel-password.txt') + '" -NoticeFile "' +
+    '" -InstallDirectory "' + ExpandConstant('{app}') + '"' + PasswordArgument + ' -NoticeFile "' +
     ExpandConstant('{tmp}\notice.txt') + '"', '', SW_HIDE,
     ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
     RaiseException('Caspian service setup failed with exit code ' + IntToStr(ResultCode) + '.');
+  ServicesFailed := False;
   if LoadStringFromFile(ExpandConstant('{tmp}\notice.txt'), Notice) then
     SuppressibleMsgBox(String(Notice), mbInformation, MB_OK, IDOK);
+end;
+
+// Exit code 20: a silent installation could not set up or start the services.
+function GetCustomSetupExitCode: Integer;
+begin
+  Result := 0;
+  if WizardSilent and ServicesFailed then
+    Result := 20;
 end;
 
 procedure StopCaspianProcesses;
@@ -195,7 +213,7 @@ function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   PasswordLines: TArrayOfString;
 begin
-  if IsFreshInstall then
+  if IsFreshInstall and not WizardSilent then
   begin
     SetArrayLength(PasswordLines, 1);
     PasswordLines[0] := PasswordPage.Values[0];

@@ -8,5 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\caspian-control\SingleInstance.cs" Link="SingleInstance.cs" />
+    <Compile Include="..\caspian-control\FirstPassword.cs" Link="FirstPassword.cs" />
   </ItemGroup>
 </Project>

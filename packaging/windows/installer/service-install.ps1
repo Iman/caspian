@@ -2,6 +2,9 @@ param(
     [Parameter(Mandatory = $true)][string]$InstallDirectory,
     [string]$PasswordFile = "",
     [string]$NoticeFile = "",
+    # Silent Setup: nobody can type a password, so a fresh installation makes one
+    # that is never shown and Caspian Control offers to make another.
+    [switch]$GeneratePassword,
     # Changes nothing. Exit 0 when the saved settings would be kept.
     [switch]$CheckState
 )
@@ -37,15 +40,25 @@ Invoke-SC @("failure", "caspian", "reset=", "300", "actions=", "restart/2000/res
 $stateFile = Join-Path $state "state.json"
 $seed = Join-Path $state "first-run-password"
 if (-not (Test-Path $stateFile)) {
-    if (-not $PasswordFile -or -not (Test-Path -LiteralPath $PasswordFile)) {
-        throw "A fresh installation needs a panel password from Setup."
+    # Empty. Says that nobody has seen the panel password.
+    $unshown = Join-Path $state "panel-password-not-shown"
+    if ($GeneratePassword) {
+        $bytes = New-Object byte[] 18
+        [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+        $password = [Convert]::ToBase64String($bytes)
+        [IO.File]::WriteAllText($unshown, "")
+    } else {
+        if (-not $PasswordFile -or -not (Test-Path -LiteralPath $PasswordFile)) {
+            throw "A fresh installation needs a panel password from Setup."
+        }
+        try {
+            $password = ([IO.File]::ReadAllText($PasswordFile, [Text.Encoding]::UTF8)) -replace "`r?`n$", ""
+        } finally {
+            Remove-Item -LiteralPath $PasswordFile -Force -ErrorAction SilentlyContinue
+        }
+        if ($password.Length -lt 8) { throw "The panel password must contain at least 8 characters." }
+        Remove-Item -LiteralPath $unshown -Force -ErrorAction SilentlyContinue
     }
-    try {
-        $password = ([IO.File]::ReadAllText($PasswordFile, [Text.Encoding]::UTF8)) -replace "`r?`n$", ""
-    } finally {
-        Remove-Item -LiteralPath $PasswordFile -Force -ErrorAction SilentlyContinue
-    }
-    if ($password.Length -lt 8) { throw "The panel password must contain at least 8 characters." }
     [IO.File]::WriteAllText($seed, $password)
     & icacls.exe $seed /inheritance:r /grant:r "${panelAccount}:F" "*S-1-5-18:F" | Out-Null
 }
