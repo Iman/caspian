@@ -13,6 +13,11 @@
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Every size below is in rem, so these lines set the size of all text. Persian
+   and Arabic letters look smaller at the same size. */
+html { font-size: 112.5%; }
+html[dir="rtl"] { font-size: 118.75%; }
+@media (min-width: 40rem) { html { font-size: 118.75%; } html[dir="rtl"] { font-size: 128.125%; } }
 body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 [dir="rtl"] body { line-height: 1.85; }
 a { color: var(--link); }
@@ -27,7 +32,7 @@ header a { color: #fff; }
 .layout { display: flex; flex-direction: column; gap: 1rem; max-width: 76rem; margin: 0 auto; padding: 1rem; }
 main, nav.topics { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; min-width: 0; }
 main { padding: .5rem 1.25rem 1.5rem; border-top: 3px solid #22cfd8; overflow-wrap: break-word; }
-nav.topics { padding: .5rem 1rem 1rem; font-size: .93rem; }
+nav.topics { padding: .5rem 1rem 1rem; }
 nav.topics h2 { font-size: 1rem; margin-top: .5rem; }
 nav.topics ul { list-style: none; margin: 0; padding: 0; }
 nav.topics li { margin: .35rem 0; line-height: 1.4; }
@@ -53,7 +58,7 @@ code { direction: ltr; unicode-bidi: isolate; background: var(--code); border-ra
 pre { direction: ltr; unicode-bidi: isolate; text-align: left; overflow-x: auto; background: var(--code); border: 1px solid var(--line); border-radius: .5rem; padding: .75rem 1rem; line-height: 1.5; }
 pre code { background: none; padding: 0; overflow-wrap: normal; font-size: 1em; }
 .scroll { overflow-x: auto; margin: 1rem 0; }
-table { border-collapse: collapse; font-size: .93rem; }
+table { border-collapse: collapse; font-size: .95rem; }
 th, td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: start; vertical-align: top; min-width: 4.5rem; }
 th { background: var(--code); }
 th code, td code { overflow-wrap: normal; }
