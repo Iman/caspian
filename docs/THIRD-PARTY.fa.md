@@ -58,7 +58,7 @@ Caspian از نویسندگان و مشارکت‌کنندگان پروژه‌ه
 | DNS (dnstt, VayDNS) | [VayDNS](https://github.com/net2share/vaydns) `v0.2.8`، انشعابی از dnstt اثر David Fifield | CC0-1.0 | واگذاری به مالکیت عمومی |
 | DNS (dnstt, VayDNS) | [kcp-go](https://github.com/xtaci/kcp-go) `v5.6.61`, [smux](https://github.com/xtaci/smux) `v1.5.50` | MIT | xtaci |
 | DNS (dnstt, VayDNS) | [noise](https://github.com/flynn/noise) `v1.1.0` | BSD-3-Clause | 2015 Prime Directive, Inc. |
-| Juicity | بخش‌هایی برگرفته از [juicity](https://github.com/juicity/juicity) `v0.5.0`, [daeuniverse/outbound](https://github.com/daeuniverse/outbound) `c607702d1c85` | AGPL-3.0 | 2023 juicity; 2022-2024 daeuniverse Organization |
+| Juicity | بخش‌هایی برگرفته از [juicity](https://github.com/juicity/juicity) `v0.5.0`, [daeuniverse/outbound](https://github.com/daeuniverse/outbound) `c607702d1c85` | AGPL-3.0-only | 2023 juicity; 2022-2024 daeuniverse Organization |
 | NaiveProxy | کد کاسپین، بر پایه شرح عمومی [naiveproxy](https://github.com/klzgrad/naiveproxy); [uTLS](https://github.com/refraction-networking/utls) | AGPL-3.0-or-later; uTLS BSD-3-Clause | Iman Samizadeh; The Go Authors |
 | Tor | همراه برنامه نیست. کاربر آن را نصب می‌کند. | - | - |
 

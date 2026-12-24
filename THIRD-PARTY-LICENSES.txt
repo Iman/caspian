@@ -30,14 +30,14 @@ SNI-Spoofing, adapted in internal/snispoof
 
 juicity, parts adapted in internal/outbound/juicity
   Version: v0.5.0
-  Licence: AGPL-3.0
+  Licence: AGPL-3.0-only
   Source: https://github.com/juicity/juicity
   Copyright (c) 2023 juicity
   The AGPL version 3 text is in the LICENSE file that accompanies this one.
 
 daeuniverse/outbound, parts adapted in internal/outbound/juicity
   Version: c607702d1c85
-  Licence: AGPL-3.0
+  Licence: AGPL-3.0-only
   Source: https://github.com/daeuniverse/outbound
   Copyright (c) 2022-2024 daeuniverse Organization
   The AGPL version 3 text is in the LICENSE file that accompanies this one.

@@ -2097,13 +2097,18 @@ JUICITY ATTRIBUTION
     The Juicity client in internal/outbound/juicity was written after reading,
     and is in parts adapted from, these two sources. No file was copied.
 
+    internal/outbound/juicity/juicity.go holds the adapted parts and is
+    AGPL-3.0-only, not "or later", because neither source grants a later
+    version. A program that contains it is conveyed under version 3 of the
+    AGPL.
+
     juicity v0.5.0
     https://github.com/juicity/juicity
-    AGPL-3.0, Copyright (c) 2023 juicity
+    AGPL-3.0-only, Copyright (c) 2023 juicity
 
     daeuniverse/outbound c607702d1c85
     https://github.com/daeuniverse/outbound
-    AGPL-3.0, Copyright (c) 2022-2024 daeuniverse Organization
+    AGPL-3.0-only, Copyright (c) 2022-2024 daeuniverse Organization
 
 SNI SPOOFING ATTRIBUTION
 ------------------------

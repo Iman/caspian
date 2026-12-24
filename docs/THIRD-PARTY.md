@@ -58,7 +58,7 @@ The program also contains the Go runtime and standard library (BSD-3-Clause, The
 | DNS (dnstt, VayDNS) | [VayDNS](https://github.com/net2share/vaydns) `v0.2.8`, a fork of dnstt by David Fifield | CC0-1.0 | Public domain dedication |
 | DNS (dnstt, VayDNS) | [kcp-go](https://github.com/xtaci/kcp-go) `v5.6.61`, [smux](https://github.com/xtaci/smux) `v1.5.50` | MIT | xtaci |
 | DNS (dnstt, VayDNS) | [noise](https://github.com/flynn/noise) `v1.1.0` | BSD-3-Clause | 2015 Prime Directive, Inc. |
-| Juicity | Parts adapted from [juicity](https://github.com/juicity/juicity) `v0.5.0`, [daeuniverse/outbound](https://github.com/daeuniverse/outbound) `c607702d1c85` | AGPL-3.0 | 2023 juicity; 2022-2024 daeuniverse Organization |
+| Juicity | Parts adapted from [juicity](https://github.com/juicity/juicity) `v0.5.0`, [daeuniverse/outbound](https://github.com/daeuniverse/outbound) `c607702d1c85` | AGPL-3.0-only | 2023 juicity; 2022-2024 daeuniverse Organization |
 | NaiveProxy | Caspian code, from the public [naiveproxy](https://github.com/klzgrad/naiveproxy) description; [uTLS](https://github.com/refraction-networking/utls) | AGPL-3.0-or-later; uTLS BSD-3-Clause | Iman Samizadeh; The Go Authors |
 | Tor | Not included. The user installs it. | - | - |
 

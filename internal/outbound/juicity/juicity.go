@@ -1,5 +1,9 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Iman Samizadeh
+//
+// This file is AGPL version 3 only, unlike the rest of Caspian: it holds code
+// adapted from juicity and daeuniverse/outbound (see Origin below), which
+// grant no "or later" option.
 //
 // Package juicity connects to a juicity server.
 //
