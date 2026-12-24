@@ -28,7 +28,7 @@ RELEASE = REPO + "/releases/latest"
 NAME = "Caspian-BYOC"
 # The languages the site publishes. Add one here to publish it: it also needs an
 # entry in HOME (its README) and in LANGUAGES below.
-PUBLISHED = ("en", "fa")
+PUBLISHED = ("en", "fa", "ru", "zh")
 
 # The sign beside the language links: a Chinese character and a Latin letter.
 LANGUAGE_ICON = (
