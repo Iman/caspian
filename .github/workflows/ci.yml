@@ -24,6 +24,7 @@ jobs:
           check-latest: true
       - name: Run the build gate
         run: bash scripts/gate.sh
+      - run: python3 -m venv "$RUNNER_TEMP/site" && "$RUNNER_TEMP/site/bin/pip" install -q -r scripts/site/requirements.in && "$RUNNER_TEMP/site/bin/python" scripts/check-site.py
 
   bdd:
     runs-on: ubuntu-latest

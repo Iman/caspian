@@ -1,0 +1,54 @@
+# The website at https://iman.github.io/caspian/, built from docs/wiki.
+# Pages must use "GitHub Actions" as its source in the repository settings.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/wiki/**
+      - llms.txt
+      - scripts/build-site.py
+      - scripts/check-site.py
+      - scripts/site/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the Markdown library
+        run: |
+          python3 -m venv "$RUNNER_TEMP/site"
+          "$RUNNER_TEMP/site/bin/pip" install -q -r scripts/site/requirements.in
+      - name: Check and build the website
+        run: |
+          "$RUNNER_TEMP/site/bin/python" scripts/check-site.py
+          "$RUNNER_TEMP/site/bin/python" scripts/build-site.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
