@@ -9,17 +9,13 @@
 <a id="caspian-wiki"></a>
 # ویکی کاسپین
 
-
-
 [ویکی کاسپین](https://github.com/Iman/caspian/wiki/Home.fa)
 
 [ویکی کاسپین](https://github.com/Iman/caspian/wiki/Home.fa)
-
-
 
 <!-- Caspian guide navigation -->
 
-راهنماهای کاسپین: [راه اندازی و پروتکل های پشتیبانی شده](https://github.com/Iman/caspian/wiki/Home.fa) · [جعل SNI برای دور زدن DPI: راه اندازی و محدودیت ها](https://github.com/Iman/caspian/wiki/SNI-Spoofing.fa).
+راهنماهای کاسپین: [راه‌اندازی و پروتکل‌های پشتیبانی‌شده](https://github.com/Iman/caspian/wiki/Home.fa) · [جعل SNI برای عبور از DPI: راه‌اندازی و محدودیت‌ها](https://github.com/Iman/caspian/wiki/SNI-Spoofing.fa).
 
 </div>
 

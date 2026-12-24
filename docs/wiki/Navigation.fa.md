@@ -7,26 +7,26 @@
 <div dir="rtl" align="right">
 
 <a id="caspian-guides"></a>
-# راهنمایان خزر
+# راهنمای خزر
 
-- [معماری و جریان داده ها](https://github.com/Iman/caspian/wiki/Architecture.fa)
-- [توسعه و آزمایش](https://github.com/Iman/caspian/wiki/Development-and-Testing.fa)
-- [نقشه اسناد و مدارک](https://github.com/Iman/caspian/wiki/Documentation-Map.fa)
-- [شروع کردن](https://github.com/Iman/caspian/wiki/Getting-Started.fa)
-- [روی لینوکس و رزبری پای نصب کنید](https://github.com/Iman/caspian/wiki/Install-Linux.fa)
-- [روی macOS نصب کنید](https://github.com/Iman/caspian/wiki/Install-macOS.fa)
-- [روی ویندوز نصب کنید](https://github.com/Iman/caspian/wiki/Install-Windows.fa)
-- [Installation](https://github.com/Iman/caspian/wiki/Installation.fa)
-- [مجوز و اعتبار](https://github.com/Iman/caspian/wiki/Licence-and-Credits.fa)
-- [قالب صفحه](https://github.com/Iman/caspian/wiki/Page-Template.fa)
-- [پنل و پیکربندی](https://github.com/Iman/caspian/wiki/Panel-and-Configuration.fa)
-- [پروتکل ها و حمل و نقل](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.fa)
+- [معماری و جریان داده](https://github.com/Iman/caspian/wiki/Architecture.fa)
+- [توسعه و آزمون](https://github.com/Iman/caspian/wiki/Development-and-Testing.fa)
+- [نقشه مستندات](https://github.com/Iman/caspian/wiki/Documentation-Map.fa)
+- [شروع کار](https://github.com/Iman/caspian/wiki/Getting-Started.fa)
+- [نصب در Linux و Raspberry Pi](https://github.com/Iman/caspian/wiki/Install-Linux.fa)
+- [نصب در macOS](https://github.com/Iman/caspian/wiki/Install-macOS.fa)
+- [نصب در Windows](https://github.com/Iman/caspian/wiki/Install-Windows.fa)
+- [نصب](https://github.com/Iman/caspian/wiki/Installation.fa)
+- [پروانه و منابع پروژه](https://github.com/Iman/caspian/wiki/Licence-and-Credits.fa)
+- [الگوی صفحه](https://github.com/Iman/caspian/wiki/Page-Template.fa)
+- [پنل و تنظیمات](https://github.com/Iman/caspian/wiki/Panel-and-Configuration.fa)
+- [پروتکل‌ها و ترابری‌ها](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.fa)
 - [انتشار و نگهداری](https://github.com/Iman/caspian/wiki/Releases-and-Maintenance.fa)
 - [امنیت و حریم خصوصی](https://github.com/Iman/caspian/wiki/Security-and-Privacy.fa)
-- [جعل کاسپین SNI و تقسیم TLS برای دور زدن DPI](https://github.com/Iman/caspian/wiki/SNI-Spoofing.fa)
-- [کد و اعتبار شخص ثالث](https://github.com/Iman/caspian/wiki/Third-Party-Credits.fa)
-- [Translations](https://github.com/Iman/caspian/wiki/Translations.fa)
-- [عیب یابی برای کاربران خانگی](https://github.com/Iman/caspian/wiki/Troubleshooting.fa)
+- [جعل SNI و تکه‌کردن TLS در کاسپین برای عبور از DPI](https://github.com/Iman/caspian/wiki/SNI-Spoofing.fa)
+- [کد اشخاص ثالث و قدردانی](https://github.com/Iman/caspian/wiki/Third-Party-Credits.fa)
+- [ترجمه‌ها](https://github.com/Iman/caspian/wiki/Translations.fa)
+- [عیب‌یابی برای کاربران خانگی](https://github.com/Iman/caspian/wiki/Troubleshooting.fa)
 
 </div>
 
