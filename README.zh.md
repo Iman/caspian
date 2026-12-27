@@ -320,9 +320,4 @@ SNI 欺骗致谢：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-S
 
 ## Star 历史
 
-<a href="https://www.star-history.com/#iman/caspian&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&theme=dark&legend=top-left">
-    <img alt="Caspian 的 GitHub Star 历史图" src="https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&legend=top-left">
-  </picture>
-</a>
+[![Caspian 的 GitHub Star 历史图](https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&legend=top-left)](https://www.star-history.com/#iman/caspian&Date)

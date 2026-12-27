@@ -320,9 +320,4 @@ Credits for the added connection methods:
 
 ## Star history
 
-<a href="https://www.star-history.com/#iman/caspian&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&theme=dark&legend=top-left">
-    <img alt="Star history chart of Caspian" src="https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&legend=top-left">
-  </picture>
-</a>
+[![Star history chart of Caspian](https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&legend=top-left)](https://www.star-history.com/#iman/caspian&Date)

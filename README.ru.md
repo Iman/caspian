@@ -320,9 +320,4 @@ AGPL-3.0-or-later. [LICENSE](LICENSE) | [NOTICE](NOTICE) | [English](https://git
 
 ## История звёзд
 
-<a href="https://www.star-history.com/#iman/caspian&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&theme=dark&legend=top-left">
-    <img alt="График звёзд Caspian на GitHub" src="https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&legend=top-left">
-  </picture>
-</a>
+[![График звёзд Caspian на GitHub](https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&legend=top-left)](https://www.star-history.com/#iman/caspian&Date)
