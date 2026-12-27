@@ -34,6 +34,7 @@ Caspian 为家中所有设备提供一个 Wi-Fi 热点。它是适用于 Windows
 12. [指南](#指南)
 13. [报告问题](#报告问题)
 14. [许可证](#许可证)
+15. [Star 历史](#star-历史)
 
 ## 产品说明
 
@@ -316,3 +317,12 @@ SNI 欺骗致谢：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-S
 - Tor：不包含在内，需要您自行安装。
 
 [第三方许可证、源码版本和致谢](docs/THIRD-PARTY.md)。
+
+## Star 历史
+
+<a href="https://www.star-history.com/#iman/caspian&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&theme=dark&legend=top-left">
+    <img alt="Caspian 的 GitHub Star 历史图" src="https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&legend=top-left">
+  </picture>
+</a>

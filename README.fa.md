@@ -36,6 +36,7 @@
 12. [راهنماها](#راهنماها)
 13. [گزارش مشکل](#گزارش-مشکل)
 14. [پروانه](#پروانه)
+15. [تاریخچه ستاره‌ها](#تاریخچه-ستاره‌ها)
 
 ## شرح
 
@@ -334,5 +335,14 @@ AGPL-3.0-or-later. [LICENSE](LICENSE) | [NOTICE](NOTICE) | [English](https://git
 - Tor: همراه برنامه نیست. خودتان آن را نصب می‌کنید.
 
 [مجوزهای اشخاص ثالث، نسخه‌های منبع و قدردانی](docs/THIRD-PARTY.fa.md).
+
+## تاریخچه ستاره‌ها
+
+<a href="https://www.star-history.com/#iman/caspian&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&theme=dark&legend=top-left">
+    <img alt="نمودار تاریخچه ستاره‌های کاسپین در گیت‌هاب" src="https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&legend=top-left">
+  </picture>
+</a>
 
 </div>

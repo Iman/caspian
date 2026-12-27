@@ -34,6 +34,7 @@ Caspian makes one Wi-Fi hotspot for all devices in the home. It is a program for
 12. [Guides](#guides)
 13. [Report a problem](#report-a-problem)
 14. [Licence](#licence)
+15. [Star history](#star-history)
 
 ## Description
 
@@ -316,3 +317,12 @@ Credits for the added connection methods:
 - Tor: not included. You install it.
 
 [Third-party licences, source versions, and credits](docs/THIRD-PARTY.md).
+
+## Star history
+
+<a href="https://www.star-history.com/#iman/caspian&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&theme=dark&legend=top-left">
+    <img alt="Star history chart of Caspian" src="https://api.star-history.com/chart?repos=iman%2Fcaspian&type=date&legend=top-left">
+  </picture>
+</a>
