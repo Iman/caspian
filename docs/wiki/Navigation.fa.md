@@ -7,7 +7,7 @@
 <div dir="rtl" align="right">
 
 <a id="caspian-guides"></a>
-# راهنمای خزر
+# راهنمای کاسپین
 
 - [معماری و جریان داده](https://github.com/Iman/caspian/wiki/Architecture.fa)
 - [توسعه و آزمون](https://github.com/Iman/caspian/wiki/Development-and-Testing.fa)

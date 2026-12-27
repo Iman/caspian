@@ -38,7 +38,7 @@ LANGUAGE_ICON = (
 # code: (name of the language, direction, label of the release link, Open Graph locale, menu title)
 LANGUAGES = {
     "en": ("English", "ltr", "Latest release", "en_GB", "Caspian guides"),
-    "fa": ("فارسی", "rtl", "آخرین نسخه", "fa_IR", "راهنمای خزر"),
+    "fa": ("فارسی", "rtl", "آخرین نسخه", "fa_IR", "راهنمای کاسپین"),
     "ru": ("Русский", "ltr", "Последний выпуск", "ru_RU", "Руководства Caspian"),
     "zh": ("中文", "ltr", "最新版本", "zh_CN", "Caspian 指南"),
     "ar": ("العربية", "rtl", "أحدث إصدار", "ar_AR", "أدلة Caspian"),
